@@ -4,6 +4,8 @@
 
 ## 新版 · 回村篇试玩
 
+[查看每版更新内容与试玩记录](docs/release/版本迭代记录.md) · [版本管理规则](docs/spec/版本管理规则.md)
+
 打开 [归乡·新版.html](dist/归乡·新版.html) 即可开始。安卓手机请单独传输 [归乡·新版手机.html](dist/归乡·新版手机.html)，用浏览器打开。选择「踏上归途」，看完车站独白，沿小路往右走。两份文件均可离线运行。浏览器可能按文件路径分别保存进度，换设备前可在地图里导出存档，再从标题页读入。
 
 方向键或 WASD 移动，Shift 切换奔跑，E 互动，M 看地图，H 查看操作。进入自由行动后 B 骑车，田里 Q 换种。手机点地或用摇杆，右上角设置可以改布局。点击绿色指引沿路走到下一处，点图钉恢复收起的指引。
@@ -28,6 +30,7 @@
 
 | 要做什么 | 入口 |
 | --- | --- |
+| 更新游戏版本 | [迭代记录](docs/release/版本迭代记录.md) · [升号与交付流程](docs/spec/版本管理规则.md) |
 | 调整剧情、地图、任务、数值与表现 | [按功能查找工作簿](docs/spec/新版配置索引.md) · [Excel 源表](config/excel) · [配置表规范](docs/spec/正式版配置表规范.md) · [表结构](config/schema/tables.json) |
 | 找游戏代码、存档和打包入口 | [工程约定](AGENTS.md) · [目录与依赖决策](docs/adr/0026-project-layout.md) |
 | 了解版本边界 | [版本说明](docs/版本说明.md) · [旧版 Web 4.4.0 的玩法和命令](legacy/README.md) |
@@ -39,7 +42,8 @@
 | `npm start` | 先导表，再启动新版开发服，访问 http://127.0.0.1:4186/ |
 | `npm run config:export` | 核对所有源表、跨表引用与图集，整批导出 JSON 和模块入口。开发服已运行时导出后刷新页面 |
 | `npm run config:check` | 只读验表，并检查 JSON 是否匹配当前源表 |
-| `npm run build` | 导表并生成新版标准、手机两份单文件 HTML |
+| `npm run version:check` | 只读检查游戏版本、锁文件和版本迭代记录 |
+| `npm run build` | 导表并生成新版标准、手机两份单文件 HTML，共用一个 Build 号。构建信息见 `dist/build.json` |
 | `npm test` | 新旧版单元测试、配置检查、依赖边界和存档迁移测试 |
 | `npm run check:village` | 重新构建新版、执行新版单元测试和完整浏览器回归，结果截图写入 qa |
 | `npm run build:cast` | 人物原画变化后重建人物图集与帧坐标 |

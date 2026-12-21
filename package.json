@@ -1,9 +1,10 @@
 {
   "name": "gui-xiang",
   "private": true,
-  "version": "4.4.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "version:check": "node tools/version.mjs",
     "config:export": "node tools/config/run.mjs",
     "config:check": "node tools/config/run.mjs --check",
     "start": "npm run config:export && node tools/serve.mjs",

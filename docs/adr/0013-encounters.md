@@ -14,13 +14,13 @@
 
 ## 实现边界
 
-- [现场界面](../../field-ui.mjs)只记住本次查看的物品。菜单、物件和按钮沿用[主流程](../../main.mjs)的原始动作索引。按下实际执行键才会进入已有的确认、小游戏或结算流程。阁楼寄物即使只剩一件也要能反悔，修缮阁楼是另一处独立操作。
-- [五家店](../../shop-library.mjs)采用翻开的册页，保留已锁品目、预订、定制与经营费用。工位继续使用[经营画布](../../shopfront.mjs)和原手势。
-- [当面来往](../../npc-ui.mjs)和[对白递礼](../../dialogue.mjs)分开。见面能直接递礼，换一件和收回不触发礼物结算。约货单使用原有报价。家庭、恋爱和街坊往事沿用原有触发条件。
-- [相簿和手记](../../scrapbook.mjs)沿用原文和去向。设置、存档和导入仍用常规控件。没有改变存档结构、交易价格和章节条件。
+- [现场界面](../../legacy/field-ui.mjs)只记住本次查看的物品。菜单、物件和按钮沿用[主流程](../../legacy/main.mjs)的原始动作索引。按下实际执行键才会进入已有的确认、小游戏或结算流程。阁楼寄物即使只剩一件也要能反悔，修缮阁楼是另一处独立操作。
+- [五家店](../../legacy/shop-library.mjs)采用翻开的册页，保留已锁品目、预订、定制与经营费用。工位继续使用[经营画布](../../legacy/shopfront.mjs)和原手势。
+- [当面来往](../../legacy/npc-ui.mjs)和[对白递礼](../../legacy/dialogue.mjs)分开。见面能直接递礼，换一件和收回不触发礼物结算。约货单使用原有报价。家庭、恋爱和街坊往事沿用原有触发条件。
+- [相簿和手记](../../legacy/scrapbook.mjs)沿用原文和去向。设置、存档和导入仍用常规控件。没有改变存档结构、交易价格和章节条件。
 
 ## 图稿与回归入口
 
-[摊子和工具](../../assets/book/encounters.png)为 1448 × 1086 透明原图，四列三排。第一排是菜车、货箱、馄饨和花摊，第二排是篾刀、线轴、花剪和木刨，第三排是鱼竿、饵团、鱼篓和茶壶。[木工桌](../../assets/book/benchTop.png)为 1774 × 887 俯视原图，桌面中央留给工具。两张新图均由内置 image_gen 生成，提示要求暖色水粉、自然纸纹、无文字，未引入第三方素材。使用 [tools/images.mjs](../../tools/images.mjs) 编码成 [960 × 720 图集](../../art/encounters.webp)和 [960 × 480 桌面](../../art/benchTop.webp)。它们按界面取用，不增加开场必载项。其余复用[行囊图集](../design/绘本-行囊.md)和原场景素材。商业发行时的素材权属及披露要求【待确认】，由发行负责人按所用工具条款及目标站点复核。
+[摊子和工具](../../art-source/book/encounters.png)为 1448 × 1086 透明原图，四列三排。第一排是菜车、货箱、馄饨和花摊，第二排是篾刀、线轴、花剪和木刨，第三排是鱼竿、饵团、鱼篓和茶壶。[木工桌](../../art-source/book/benchTop.png)为 1774 × 887 俯视原图，桌面中央留给工具。两张新图均由内置 image_gen 生成，提示要求暖色水粉、自然纸纹、无文字，未引入第三方素材。使用 [tools/images.mjs](../../legacy/tools/images.mjs) 编码成 [960 × 720 图集](../../assets/atlas/encounters.webp)和 [960 × 480 桌面](../../assets/atlas/benchTop.webp)。它们按界面取用，不增加开场必载项。其余复用[行囊图集](../design/绘本-行囊.md)和原场景素材。商业发行时的素材权属及披露要求【待确认】，由发行负责人按所用工具条款及目标站点复核。
 
-运行 `npm.cmd run build` 和 `npm.cmd run check:encounters`，覆盖[实物、取消与结算](../../tools/interaction-check.mjs)、[来往、送礼与读档](../../tools/npc-check.mjs)、[店内翻阅、预订与工具](../../tools/catalog-check.mjs)。默认读取标准离线包，可将 TEST_URL 指向手机包的 file 地址。真机触感和辨认速度需制作人试玩确认。
+运行 `npm.cmd run build` 和 `npm.cmd run check:encounters`，覆盖[实物、取消与结算](../../legacy/tools/interaction-check.mjs)、[来往、送礼与读档](../../legacy/tools/npc-check.mjs)、[店内翻阅、预订与工具](../../legacy/tools/catalog-check.mjs)。默认读取标准离线包，可将 TEST_URL 指向手机包的 file 地址。真机触感和辨认速度需制作人试玩确认。

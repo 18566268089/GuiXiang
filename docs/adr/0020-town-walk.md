@@ -6,7 +6,7 @@
 
 [电脑离线版](../../dist/归乡·新版.html) · [手机离线版](../../dist/归乡·新版手机.html) · [镇图与实景](../design/新版小镇地图.md)
 
-接着[《回来的车》](0019-return-bus.md)的存档玩即可。已在老屋点灯的玩家，下一次进镇就能逛全镇。也可以先导出自己的存档，再在标题页读入[第五天清晨试玩档](../../qa/柳溪镇·第五天清晨.json)。这份进度里，小满向陈川说了实话，村长来接站，车票还垫在台灯底下。它由[离线检查](../../tools/check-village-trip.mjs)走到第四晚后调用正常睡眠结算生成，读入会替换当前进度。
+接着[《回来的车》](0019-return-bus.md)的存档玩即可。已在老屋点灯的玩家，下一次进镇就能逛全镇。也可以先导出自己的存档，再在标题页读入[第五天清晨试玩档](../../qa/柳溪镇·第五天清晨.json)。这份进度里，小满向陈川说了实话，村长来接站，车票还垫在台灯底下。它由[离线检查](../../tests/browser/check-village-trip.mjs)走到第四晚后调用正常睡眠结算生成，读入会替换当前进度。
 
 ## 为什么从第二次进镇开始
 
@@ -19,8 +19,8 @@
 
 | 检查 | 依据 |
 | --- | --- |
-| 进度与往返 | [走访状态](../../village/town-walk.mjs) · [见闻对白](../../village/walk-story.mjs) · [测试](../../tests/village-trip.test.mjs)覆盖旧存档、双向环行、逐句读档、键盘与摇杆输入、末班车和两种灯脚 |
-| 场景 | [东门老街、书院巷](../../village/streets.mjs) · [柳溪河埠](../../village/wharf.mjs)。运行 `node village/scene-check.mjs --shots` 检查十个场景共 634 组场景内路径并保存实景 |
+| 进度与往返 | [走访状态](../../src/systems/travel/town-walk.mjs) · [见闻对白](../../src/systems/story/walk-story.mjs) · [测试](../../tests/village-trip.test.mjs)覆盖旧存档、双向环行、逐句读档、键盘与摇杆输入、末班车和两种灯脚 |
+| 场景 | [东门老街、书院巷](../../src/render/streets.mjs) · [柳溪河埠](../../src/render/wharf.mjs)。运行 `node village/scene-check.mjs --shots` 检查十个场景共 634 组场景内路径并保存实景 |
 | 镇图 | `node village/town-map-check.mjs` 检查七种屏幕尺寸、首访锁定、当前位置、到访标志与十三个目的地 |
 | 试玩流程 | 依次运行 `npm run build:village`、`node tools/check-village-trip.mjs`、`node tools/check-town-walk.mjs`，用离线文件读入进度，再从老屋出发游镇、回屋换灯脚 |
 

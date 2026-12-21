@@ -24,27 +24,27 @@
 
 ## 素材来源和范围
 
-以下 12 张透明 PNG 共 167 个独立形象，计入备选姿势。原画由 OpenAI 内置 imagegen 根据项目已有的 [绘本街坊](../../art/neighbors1.webp) 和同批人物图生成。AI 参与原画生成、图集处理和代码编写，工具没有提供具体模型版本。逐张参考和生成要求见[生成提示词](../../assets/village-cast/prompts.md)。这批未另行下载第三方人物。用于本地试玩，发行授权、署名与渠道 AI 披露要求【待确认】，由发行负责人按所用工具条款和目标平台复核。
+以下 12 张透明 PNG 共 167 个独立形象，计入备选姿势。原画由 OpenAI 内置 imagegen 根据项目已有的 [绘本街坊](../../assets/atlas/neighbors1.webp) 和同批人物图生成。AI 参与原画生成、图集处理和代码编写，工具没有提供具体模型版本。逐张参考和生成要求见[生成提示词](../../art-source/village-cast/prompts.md)。这批未另行下载第三方人物。用于本地试玩，发行授权、署名与渠道 AI 披露要求【待确认】，由发行负责人按所用工具条款和目标平台复核。
 
 | 原画 | 像素 | 姿势数 | 用途 |
 | --- | --- | ---: | --- |
-| [xiaoman](../../assets/village-cast/xiaoman.png) | 1536 × 1024 | 15 | 小满正面、侧面、背面与步行 |
-| [homeward](../../assets/village-cast/homeward.png) | 1536 × 1024 | 16 | 跑步、交谈、捡拾和抱箱 |
-| [journey](../../assets/village-cast/journey.png) | 1448 × 1086 | 12 | 锄地、洒水、收菜心与骑车 |
-| [fieldwork](../../assets/village-cast/fieldwork.png) | 1536 × 1024 | 12 | 播种、收萝卜、抱南瓜和提行李 |
-| [steps](../../assets/village-cast/steps.png) | 1536 × 1024 | 12 | 交替步伐、回头与停步 |
-| [neighbors](../../assets/village-cast/neighbors.png) | 1086 × 1448 | 16 | 推车、听人说话、量线与递物 |
-| [homecoming](../../assets/village-cast/homecoming.png) | 1774 × 887 | 8 | 村长认人、递种与指路，许知书捞船与起身 |
-| [stationfolk](../../assets/village-cast/stationfolk.png) | 1199 × 1312 | 16 | 陈川、司机、收菜人和过路人 |
-| [platform](../../assets/village-cast/platform.png) | 1312 × 1199 | 12 | 站前街的平视、工作与对话姿态 |
-| [villagefolk](../../assets/village-cast/villagefolk.png) | 1086 × 1448 | 16 | 村长、许知书、五金铺师傅和裁缝 |
-| [riverfolk](../../assets/village-cast/riverfolk.png) | 1199 × 1312 | 16 | 船工、货栈小哥、书摊摊主和茶摊阿伯 |
-| [streetlife](../../assets/village-cast/streetlife.png) | 1086 × 1448 | 16 | 操场孩子和亭边吹笛人，另留一组拍照备选 |
+| [xiaoman](../../art-source/village-cast/xiaoman.png) | 1536 × 1024 | 15 | 小满正面、侧面、背面与步行 |
+| [homeward](../../art-source/village-cast/homeward.png) | 1536 × 1024 | 16 | 跑步、交谈、捡拾和抱箱 |
+| [journey](../../art-source/village-cast/journey.png) | 1448 × 1086 | 12 | 锄地、洒水、收菜心与骑车 |
+| [fieldwork](../../art-source/village-cast/fieldwork.png) | 1536 × 1024 | 12 | 播种、收萝卜、抱南瓜和提行李 |
+| [steps](../../art-source/village-cast/steps.png) | 1536 × 1024 | 12 | 交替步伐、回头与停步 |
+| [neighbors](../../art-source/village-cast/neighbors.png) | 1086 × 1448 | 16 | 推车、听人说话、量线与递物 |
+| [homecoming](../../art-source/village-cast/homecoming.png) | 1774 × 887 | 8 | 村长认人、递种与指路，许知书捞船与起身 |
+| [stationfolk](../../art-source/village-cast/stationfolk.png) | 1199 × 1312 | 16 | 陈川、司机、收菜人和过路人 |
+| [platform](../../art-source/village-cast/platform.png) | 1312 × 1199 | 12 | 站前街的平视、工作与对话姿态 |
+| [villagefolk](../../art-source/village-cast/villagefolk.png) | 1086 × 1448 | 16 | 村长、许知书、五金铺师傅和裁缝 |
+| [riverfolk](../../art-source/village-cast/riverfolk.png) | 1199 × 1312 | 16 | 船工、货栈小哥、书摊摊主和茶摊阿伯 |
+| [streetlife](../../art-source/village-cast/streetlife.png) | 1086 × 1448 | 16 | 操场孩子和亭边吹笛人，另留一组拍照备选 |
 
 ## 接入与代价
 
-- [打包脚本](../../tools/pack-village-cast.mjs)按透明边界分帧，核对数量，保留脚底和道具的空隙。生成 [castHome](../../art/castHome.webp)、[castTown](../../art/castTown.webp)、[坐标表](../../village/cast-frames.mjs)与 [12 张头像](../../art/castFaces.webp)。手机离线版按一半分辨率打包。两份文件均嵌入资源。
-- [场景和道具](../../village/scenes.mjs)负责落点、遮挡和人与人的朝向。[动作](../../village/cast.mjs)按职业分配工作、说话和倾听姿势。[移动](../../village/world.mjs)按实际位移换步，原地碰墙不计脚步。提物时上身和脚步分开取帧。头像按[说话人](../../village/cast-portraits.mjs)取图，旁白与心里话不显示头像。
+- [打包脚本](../../tools/pack-village-cast.mjs)按透明边界分帧，核对数量，保留脚底和道具的空隙。生成 [castHome](../../assets/atlas/castHome.webp)、[castTown](../../assets/atlas/castTown.webp)、[坐标表](../../src/render/cast-frames.mjs)与 [12 张头像](../../assets/atlas/castFaces.webp)。手机离线版按一半分辨率打包。两份文件均嵌入资源。
+- [场景和道具](../../src/render/scenes.mjs)负责落点、遮挡和人与人的朝向。[动作](../../src/render/cast.mjs)按职业分配工作、说话和倾听姿势。[移动](../../src/world/world.mjs)按实际位移换步，原地碰墙不计脚步。提物时上身和脚步分开取帧。头像按[说话人](../../src/render/cast-portraits.mjs)取图，旁白与心里话不显示头像。
 - 主要代价是关键姿势之间存在跳切，部分职业仍在固定工位循环，新增动作需要另画。改动对白顺序后须核对 `scenePose` 所指的台词。未实现连续骨骼动画或全镇作息模拟。旧版备份和旧版角色代码保持独立。
 
 ## 复查

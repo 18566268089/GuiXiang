@@ -6,7 +6,7 @@
 
 打开[电脑离线版](../../dist/归乡·新版.html)或[手机离线版](../../dist/归乡·新版手机.html)。从头玩时，第二天种下菜心，浇水，睡一晚再收。错过纸船之约或没有卖过菜，照样能去镇上。已经收过菜的回村篇旧存档，在下次回屋时补收通知。若继续时就在屋里，读完手头的对白即可。
 
-快速试玩可在标题页读入[第三天清晨](../../qa/回来的车·第三天清晨.json)。这是由[离线流程检查](../../tools/check-village-trip.mjs)按初始剧情走出来的普通存档。小满已和许知书折过船，第一垄菜心成熟，尚未收菜。读入会替换当前进度，已有存档时请先导出自己的存档。
+快速试玩可在标题页读入[第三天清晨](../../qa/回来的车·第三天清晨.json)。这是由[离线流程检查](../../tests/browser/check-village-trip.mjs)按初始剧情走出来的普通存档。小满已和许知书折过船，第一垄菜心成熟，尚未收菜。读入会替换当前进度，已有存档时请先导出自己的存档。
 
 ## 首次往返
 
@@ -21,13 +21,13 @@
 | 回村当日 | 从车站走回老屋。提早到家可以先做别的事，完成拆箱才进入夜晚。用旧车票或硬纸片垫好灯脚。窗外镜头结束后仍由玩家决定何时上床。 |
 | 后续 | 点灯可以开关，也能取回垫灯的车票。陈川只记得自己听到的回答。之后在班车时段可往返，不重播取件剧情。 |
 
-本次按提案的首次收获路线推进。时间取值为试玩参数，集中在 [trip.mjs](../../village/trip.mjs)。结束点是首次回村亮灯。镇上开放客运站、行包房、面馆与菜市一带的自由行走、人物对白和探索，未开放镇上创业、长期订单或恋爱关系。村里仍以耕作为生。原有两份 Web 4.4.0 离线文件和备份保留。
+本次按提案的首次收获路线推进。时间取值为试玩参数，集中在 [trip.mjs](../../src/systems/travel/trip.mjs)。结束点是首次回村亮灯。镇上开放客运站、行包房、面馆与菜市一带的自由行走、人物对白和探索，未开放镇上创业、长期订单或恋爱关系。村里仍以耕作为生。原有两份 Web 4.4.0 离线文件和备份保留。
 
 ## 画面与复核
 
 [镇街全景](../../qa/village-world-town-out.jpg) · [手机捞船](../../qa/village-trip-pole-390.jpg) · [行包房](../../qa/village-trip-cargo-1366.jpg) · [面馆对话](../../qa/village-trip-choice-390.jpg) · [比对站名](../../qa/village-trip-slips-1366.jpg) · [菜市账簿](../../qa/village-trip-ledger-390.jpg) · [回程电话](../../qa/village-trip-phone-390.jpg) · [接站](../../qa/village-trip-pickup-1366.jpg) · [拆箱](../../qa/village-trip-unbox-390.jpg) · [折票](../../qa/village-trip-fold-1366.jpg) · [窗外](../../qa/village-trip-window-390.jpg)
 
-- [故事与人物](../../village/trip-story.mjs)、[分支与物品](../../village/trip.mjs)、[进度校验](../../village/trip-save.mjs)、[场景](../../village/trip-art.mjs)和[物件操作](../../village/trip-objects.mjs)共用回村篇存档。读档恢复到对应对白或当前物件，物件内尚未完成的手势从头操作。取消后可在原处再试。
+- [故事与人物](../../src/systems/story/trip-story.mjs)、[分支与物品](../../src/systems/travel/trip.mjs)、[进度校验](../../src/save/trip-save.mjs)、[场景](../../src/render/trip-art.mjs)和[物件操作](../../src/ui/trip-objects.mjs)共用回村篇存档。读档恢复到对应对白或当前物件，物件内尚未完成的手势从头操作。取消后可在原处再试。
 - [状态检查](../../tests/village-trip.test.mjs)覆盖延后初遇、错过班车、提前睡觉、三种归途、两种答复、两种垫脚、南瓜粥、存档兼容与拒绝损坏分支。运行 `node --test tests/village-trip.test.mjs`。
 - `node tools/build-village.mjs` 生成两个离线包。`node tools/check-village-trip.mjs` 用 Chromium 打开这两份文件并从第三天走到亮灯，核对中途重载、回程人选、当天进度、灯和车票。`node village/trip-objects-check.mjs` 另查七种视口和触摸拖动。完整检查入口为 `npm run check:village`。
 - 触屏检查使用浏览器仿真。安卓真机的本地文件调用及实际手感仍需实机复核。

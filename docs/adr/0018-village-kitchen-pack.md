@@ -23,10 +23,10 @@
 | 手机灶台 | [竖屏](../../qa/village-kitchen-legacy-stove-390.jpg) | [竖屏](../../qa/village-kitchen-new-stove-390.jpg) · [横屏](../../qa/village-kitchen-new-stove-568.jpg) |
 | 切配与上桌 | [切配](../../qa/village-kitchen-legacy-cut-390.jpg) | [切配](../../qa/village-kitchen-new-cut-390.jpg) · [第一碗饭](../../qa/village-kitchen-first-eat-390.jpg) |
 
-[行囊](../../village/pack.mjs)复用旧版布袋图、物件图和 [satchel.css](../../satchel.css)。从吃食袋选中收成后，角色走到灶台、田边竹筐或许老师身边。走到目的地不扣物品，遇到剧情先对话。由行囊进入灶台，返回时保留原布袋和选中的物品。
+[行囊](../../src/ui/pack.mjs)复用旧版布袋图、物件图和 [satchel.css](../../legacy/satchel.css)。从吃食袋选中收成后，角色走到灶台、田边竹筐或许老师身边。走到目的地不扣物品，遇到剧情先对话。由行囊进入灶台，返回时保留原布袋和选中的物品。
 
-[灶台](../../village/kitchen.mjs)复用旧版 [场景组件](../../field-ui.mjs) 和 [切配掌火](../../play.mjs)。蛋炒饭用行李里的白饭和鸡蛋，日常三道菜各用一份对应收成。两道汤粥沿用旧青花碗，[新增绘制](../../village/kitchen-art.mjs)萝卜片、南瓜块和汤面。[吃饭](../../village/dinner.mjs)沿用每日一餐限制和原存档字段。
+[灶台](../../src/ui/kitchen.mjs)复用旧版 [场景组件](../../legacy/field-ui.mjs) 和 [切配掌火](../../legacy/play.mjs)。蛋炒饭用行李里的白饭和鸡蛋，日常三道菜各用一份对应收成。两道汤粥沿用旧青花碗，[新增绘制](../../src/render/kitchen-art.mjs)萝卜片、南瓜块和汤面。[吃饭](../../src/ui/dinner.mjs)沿用每日一餐限制和原存档字段。
 
 ## 复核入口
 
-运行 `npm run build:village` 后执行 `npm run check:village`。[新旧对照](../../tools/check-village-kitchen.mjs)在七种视口检查主图、布局和按钮，另用键盘与触屏模拟检查下厨、取消和读档。[跨区检查](../../tools/check-village-life.mjs)覆盖拿菜回家、原路返回行囊、装筐与赠礼。[库存检查](../../tests/village-state.test.mjs)覆盖首晚食材、三种收成及重复结算。手机画面来自 Chromium 触控仿真，安卓浏览器的本地文件打开和触感仍待真机复核。
+运行 `npm run build:village` 后执行 `npm run check:village`。[新旧对照](../../tests/browser/check-village-kitchen.mjs)在七种视口检查主图、布局和按钮，另用键盘与触屏模拟检查下厨、取消和读档。[跨区检查](../../tests/browser/check-village-life.mjs)覆盖拿菜回家、原路返回行囊、装筐与赠礼。[库存检查](../../tests/village-state.test.mjs)覆盖首晚食材、三种收成及重复结算。手机画面来自 Chromium 触控仿真，安卓浏览器的本地文件打开和触感仍待真机复核。

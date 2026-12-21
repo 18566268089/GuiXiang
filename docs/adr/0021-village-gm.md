@@ -24,6 +24,6 @@
 
 ## 复查
 
-[剧情起点](../../village/gm-chapters.mjs)调用游戏原有操作生成普通进度。[调试命令](../../village/gm-actions.mjs)先复制状态，应用前后用正式读档规则检查。界面与快捷键见[调试手册](../../village/gm.mjs)和[游戏入口](../../village/main.mjs)。
+[剧情起点](../../src/debug/gm-chapters.mjs)调用游戏原有操作生成普通进度。[调试命令](../../src/debug/gm-actions.mjs)先复制状态，应用前后用正式读档规则检查。界面与快捷键见[调试手册](../../src/debug/gm.mjs)和[游戏入口](../../src/main.mjs)。
 
 在项目根目录执行 `node --test tests/village-gm-*.test.mjs` 检查起点、十区传送、数值边界和读档。运行 `npm run build:village`，再运行 `node tools/check-village-gm.mjs` 检查两份离线包、普通存档隔离、刷新续玩和横竖屏操作。第三天试玩档如需重建，可运行 `node tools/check-village-trip.mjs`。手机测试使用触屏模拟，安卓真机留待设备复核。

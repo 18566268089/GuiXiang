@@ -1,29 +1,23 @@
+import {feedback} from '../data/feedback.mjs'
 import {kitchen} from './cooking-art.mjs'
 
 // 柳溪日常。小游戏只报告一次结果，扣时、扣料和收益由外层统一处理。
-const tuning = {
-  heatTime:2.55, safe:[.28,.73], blade:[.27,.73], cuts:4, slash:18,
-  warming:.54, cooling:.29, warning:.88,
-  breakAfter:1.15, display:1.15, swing:3.25, bladeCooldown:.18, maxStep:.05,
+import {rows,byKey} from '../data/tables.mjs'
+function parameters(method){
+  const record=byKey('cookRule',method)
+  return {...record,blade:[record.bladeMin,record.bladeMax],safe:[record.safeMin,record.safeMax],maxStep:.05}
 }
 
 const clamp = n => Math.max(0,Math.min(1,n))
 const {cos}=Math
 const inside = (v,[lo,hi])=>v>=lo && v<=hi
-const steps = {
-  cut:['切配','刀锋','在案板上向下划一刀。\n也可以等指针进入绿区，再轻点下刀。'],
-  heat:['掌勺','火候','按住添火，松开降温。\n指针留在绿区，等这一锅熟透。'],
-  win:['收获','好手艺',''],
-  miss:['再试一次','歇一歇',''],
-}
+const steps=Object.fromEntries(rows('cookStep').map(row=>[row.key,[row.label,row.badge,row.tip??'']]))
 export function play(kind,label,done,technique={}) {
   if(kind!=='cook'||document.getElementById('lx-play')){
     done(false)
     return ()=>{}
   }
-  const recipe=technique.task==='simmer'
-    ? {...tuning,safe:[.21,.61],heatTime:3.1,warming:tuning.warming*.82}
-    : tuning
+  const recipe=parameters(technique.task??'stir')
   const prior=document.activeElement
   const root=document.createElement('div')
   root.id='lx-play'
@@ -96,9 +90,9 @@ export function play(kind,label,done,technique={}) {
     title.textContent='灶间烟火  ·  '+step
     gauge.textContent=meter
     help.textContent=state==='heat'&&technique.task==='simmer'
-      ?'小火慢煨，别把清汤滚浑了。\n按住添火，松开降温，保持在绿区。'
+      ?feedback('slow')
       :guide
-    const [left,right]=state==='cut'?tuning.blade:recipe.safe
+    const [left,right]=state==='cut'?recipe.blade:recipe.safe
     zone.style.left=left*100+'%'
     zone.style.right=(1-right)*100+'%'
     zone.style.opacity=state==='miss'?'0':'1'
@@ -106,19 +100,19 @@ export function play(kind,label,done,technique={}) {
     if(state==='heat'){game.progress=0;game.value=.22}
     if(state==='miss'||state==='win'){
       release()
-      help.textContent=state==='win'?'香气刚刚好，装盘上桌。':'火太大了，试试早点松手。没有消耗时间和物品。'
+      help.textContent=state==='win'?feedback('plate'):feedback('tooHot')
     }
   }
   function cut(swipe=false) {
     if(game.slice>0) return
-    if(!swipe && !inside(game.value,tuning.blade)){
-      message('等指针到绿色再切')
+    if(!swipe && !inside(game.value,recipe.blade)){
+      message(feedback('knifeWait'))
       return
     }
     game.cuts++
     technique.onCut?.()
-    game.slice=tuning.bladeCooldown
-    message('切得漂亮！',.38)
+    game.slice=recipe.bladeCooldown
+    message(feedback('niceCut'),.38)
   }
   function down(source,swipeY=null) {
     if(input!==null || game.state==='win')return
@@ -149,7 +143,7 @@ export function play(kind,label,done,technique={}) {
     listen(node,'pointermove',e=>{
       if(input!==e.pointerId||dragY===null||game.state!=='cut')return
       if(e.clientY<dragY)dragY=e.clientY
-      if(e.clientY-dragY>=tuning.slash){cut(true);dragY=e.clientY}
+      if(e.clientY-dragY>=recipe.slash){cut(true);dragY=e.clientY}
     })
     listen(node,'pointerup',e=>up(e.pointerId))
     for (const type of ['pointercancel','lostpointercapture']) listen(node,type,e=>{if(input===e.pointerId)release()})
@@ -209,13 +203,13 @@ export function play(kind,label,done,technique={}) {
     const g=game, t=recipe
     const low=g.value<t.safe[0], high=g.value>t.safe[1]
     const views={
-      cut:[`切配 ${g.cuts} / ${t.cuts}`,inside(g.value,t.blade)?'现在切！':'等指针进绿区','下刀'],
-      win:['完成','收获满满','出锅了！'],
-      miss:['这次差一点','重试免费','再来一次'],
+      cut:[`${steps.cut[0]} ${g.cuts} / ${t.cuts}`,inside(g.value,t.blade)?feedback('cutNow'):feedback('waitGreen'),feedback('cutAction')],
+      win:[feedback('cookDone'),feedback('cookResult'),feedback('cookPlate')],
+      miss:[feedback('cookMiss'),feedback('freeRetry'),feedback('tryAgain')],
     }
-    const pressure=high?'快松手':low?'按住添火':g.held?'慢慢松手':'靠左时按住'
+    const pressure=high?feedback('release'):low?feedback('hold'):g.held?feedback('releaseSlow'):feedback('leftHold')
     const [status,note,action]=views[g.state]||[
-      '烹制 '+Math.floor(g.progress*100)+'%',pressure,g.held?'松开降温':'按住添火',
+      '烹制 '+Math.floor(g.progress*100)+'%',pressure,g.held?feedback('cool'):feedback('hold'),
     ]
     const write=(node,v)=>{if(node.textContent!==v)node.textContent=v}
     write(badge,status)
@@ -225,10 +219,10 @@ export function play(kind,label,done,technique={}) {
     pin.style.left=g.value*100+'%'
   }
   function drawView() {
-    kitchen(ctx,game,tuning)
+    kitchen(ctx,game,recipe)
   }
   function animate(now) {
-    const dt=previous?Math.max(0,Math.min(tuning.maxStep,(now-previous)/1000)):0
+    const dt=previous?Math.max(0,Math.min(recipe.maxStep,(now-previous)/1000)):0
     previous=now
     if(!document.hidden && !paused){
       tick(dt)

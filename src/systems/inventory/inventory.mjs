@@ -1,4 +1,5 @@
-import {recipes} from '../cooking/recipes.mjs'
+import {feedback} from '../../data/feedback.mjs'
+import {recipes,available} from '../cooking/recipes.mjs'
 import {cropCatalog as crops,farmRule,choy} from '../../data/catalog.mjs'
 import {record,reflect} from '../life/life.mjs'
 
@@ -8,23 +9,24 @@ export function useItem(s,mode,n,i){
     const p=s.plots[i]
     if(s.zone!=='farm'||s.bamboo<farmRule.stakeCost||!p||p.stage!=='growing'||p.stake)return
     s.bamboo-=farmRule.stakeCost;p.stake=true
-    return '搭好了竹架，收成会多'+(farmRule.stakeBonus===1?'一':farmRule.stakeBonus)+'份。'
+    return feedback('addStake',{amount:farmRule.stakeBonus===1?'一':farmRule.stakeBonus})
   }
   if(!Object.hasOwn(crops,n))return
-  if(mode==='seed'&&s.seeds[n]>0){s.seed=n;return '下一垄种'+n}
-  if(mode==='unpack'&&s.zone==='farm'&&s.crate[n]>0){s.crate[n]--;s.produce[n]++;return '拿回一份'+n}
+  if(mode==='seed'&&s.seeds[n]>0){s.seed=n;return feedback('nextSeed',{crop:n})}
+  if(mode==='unpack'&&s.zone==='farm'&&s.crate[n]>0){s.crate[n]--;s.produce[n]++;return feedback('unpack',{crop:n})}
   if(!s.produce[n])return
-  if(mode==='pack'&&s.zone==='farm'){s.crate[n]++;s.produce[n]--;return '装进一份'+n}
+  if(mode==='pack'&&s.zone==='farm'){s.crate[n]++;s.produce[n]--;return feedback('pack',{crop:n})}
   if(mode==='gift'&&s.zone==='center'&&s.met&&s.giftDay!==s.day){
-    record(s,'送了一份自家种的'+n+'给许老师。')
-    s.produce[n]--;s.giftDay=s.day;s.lastGift=n;s.replied=false;s.talk='gift';s.line=0;return '送出一份'+n
+    record(s,feedback('giftJournal',{crop:n}))
+    s.produce[n]--;s.giftDay=s.day;s.lastGift=n;s.replied=false;s.talk='gift';s.line=0;return feedback('gift',{crop:n})
   }
   if(mode==='meal'&&s.zone==='room'&&s.lastMeal!==s.day){
     const recipe=recipes.find(r=>r.id===n)
-    if(!recipe)return
+    if(!recipe||available(s,n))return
     if(n===choy)s.trip.fried=true
-    s.produce[n]--;s.lastMeal=s.day
-    reflect(s,'meal','用自家的'+n+'做了一顿饭。')
-    return '吃了一碗'+recipe.label+'，浑身都暖了。'
+    for(const [ingredient,amount] of Object.entries(recipe.needs))s.produce[ingredient]-=amount
+    s.lastMeal=s.day
+    reflect(s,'meal',feedback('mealJournal',{crop:n}))
+    return feedback('ate',{dish:recipe.label})
   }
 }

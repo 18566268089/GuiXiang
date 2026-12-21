@@ -1,0 +1,32 @@
+[
+  {
+    "id": 7601,
+    "pointId": 7107,
+    "when": "day",
+    "label": "进屋"
+  },
+  {
+    "id": 7602,
+    "pointId": 7107,
+    "when": "ready",
+    "label": "修窗"
+  },
+  {
+    "id": 7603,
+    "pointId": 7112,
+    "when": "done",
+    "label": "台灯"
+  },
+  {
+    "id": 7604,
+    "pointId": 7112,
+    "when": "opened",
+    "label": "垫灯脚"
+  },
+  {
+    "id": 7605,
+    "pointId": 7112,
+    "when": "night",
+    "label": "拆箱"
+  }
+]

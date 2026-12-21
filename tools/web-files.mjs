@@ -11,7 +11,7 @@ export function webPath(path,legacy=false){
   }
   if(['/','/index.html','/src/','/village/','/village/index.html'].includes(path))return 'src/index.html'
   if(/^\/src\/(?:[\w-]+\/)*[\w-]+\.(?:html|css|mjs)$/.test(path))return path.slice(1)
-  if(/^\/config\/generated\/[\w-]+\.json$/.test(path))return path.slice(1)
+  if(path==='/config/generated/sources.mjs'||/^\/config\/generated\/[\w-]+\.json$/.test(path))return path.slice(1)
 }
 export async function webFile(path,legacy=false){
   const file=webPath(path,legacy)

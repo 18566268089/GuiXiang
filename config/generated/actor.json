@@ -1,0 +1,122 @@
+[
+  {
+    "id": 9001,
+    "key": "player",
+    "name": "我",
+    "fullName": "小满",
+    "age": null,
+    "portrait": 11
+  },
+  {
+    "id": 9002,
+    "key": "thought",
+    "name": "心里话",
+    "fullName": null,
+    "age": null,
+    "portrait": null
+  },
+  {
+    "id": 9003,
+    "key": "chief",
+    "name": "村长",
+    "fullName": null,
+    "age": null,
+    "portrait": 3
+  },
+  {
+    "id": 9004,
+    "key": "teacher",
+    "name": "许知书",
+    "fullName": null,
+    "age": null,
+    "portrait": 4
+  },
+  {
+    "id": 9005,
+    "key": "noodles",
+    "name": "陈川",
+    "fullName": null,
+    "age": null,
+    "portrait": 0
+  },
+  {
+    "id": 9006,
+    "key": "driver",
+    "name": "司机",
+    "fullName": null,
+    "age": null,
+    "portrait": 1
+  },
+  {
+    "id": 9007,
+    "key": "market",
+    "name": "收菜人",
+    "fullName": null,
+    "age": null,
+    "portrait": 2
+  },
+  {
+    "id": 9008,
+    "key": "agent",
+    "name": "托运员",
+    "fullName": null,
+    "age": null,
+    "portrait": null
+  },
+  {
+    "id": 9009,
+    "key": "terminal",
+    "name": "镇客运站",
+    "fullName": null,
+    "age": null,
+    "portrait": null
+  },
+  {
+    "id": 9010,
+    "key": "hardware",
+    "name": "五金铺师傅",
+    "fullName": null,
+    "age": 29,
+    "portrait": 5
+  },
+  {
+    "id": 9011,
+    "key": "tailor",
+    "name": "裁缝",
+    "fullName": null,
+    "age": 43,
+    "portrait": 6
+  },
+  {
+    "id": 9012,
+    "key": "tea",
+    "name": "茶摊阿伯",
+    "fullName": null,
+    "age": 70,
+    "portrait": 10
+  },
+  {
+    "id": 9013,
+    "key": "books",
+    "name": "书摊摊主",
+    "fullName": null,
+    "age": 49,
+    "portrait": 9
+  },
+  {
+    "id": 9014,
+    "key": "ferry",
+    "name": "船工",
+    "fullName": null,
+    "age": 68,
+    "portrait": 7
+  },
+  {
+    "id": 9015,
+    "key": "cargoShed",
+    "name": "货栈小哥",
+    "fullName": null,
+    "age": 27,
+    "portrait": 8
+  }
+]

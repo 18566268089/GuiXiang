@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "key": "materials",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 2,
+    "key": "stones",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 3,
+    "key": "fields",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 4,
+    "key": "trees",
+    "preload": true,
+    "count": 6
+  },
+  {
+    "id": 5,
+    "key": "houses",
+    "preload": true,
+    "count": 6
+  },
+  {
+    "id": 6,
+    "key": "cottages",
+    "preload": true,
+    "count": 6
+  },
+  {
+    "id": 7,
+    "key": "banks",
+    "preload": true,
+    "count": 8
+  },
+  {
+    "id": 8,
+    "key": "details",
+    "preload": true,
+    "count": 9
+  },
+  {
+    "id": 9,
+    "key": "rooms",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 10,
+    "key": "district",
+    "preload": true,
+    "count": 6
+  },
+  {
+    "id": 11,
+    "key": "districtProps",
+    "preload": true,
+    "count": 6
+  },
+  {
+    "id": 12,
+    "key": "furniture",
+    "preload": true,
+    "count": 12
+  },
+  {
+    "id": 13,
+    "key": "supper",
+    "preload": true,
+    "count": 6
+  },
+  {
+    "id": 14,
+    "key": "crops",
+    "preload": true,
+    "count": 9
+  },
+  {
+    "id": 15,
+    "key": "kitchen",
+    "preload": true,
+    "count": 6
+  },
+  {
+    "id": 16,
+    "key": "meals",
+    "preload": true,
+    "count": 9
+  },
+  {
+    "id": 17,
+    "key": "activities",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 18,
+    "key": "castHome",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 19,
+    "key": "castTown",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 20,
+    "key": "cover",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 21,
+    "key": "logo",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 22,
+    "key": "props",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 23,
+    "key": "satchel",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 24,
+    "key": "goods1",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 25,
+    "key": "goods2",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 26,
+    "key": "goods3",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 27,
+    "key": "goods4",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 28,
+    "key": "castFaces",
+    "preload": false,
+    "count": 0
+  }
+]

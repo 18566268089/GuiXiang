@@ -1,0 +1,107 @@
+[
+  {
+    "id": 21601,
+    "key": "arrival",
+    "energy": 0,
+    "mood": 0,
+    "journal": "趁着站台上没人，把票折起来，悄悄回了村。"
+  },
+  {
+    "id": 21602,
+    "key": "door",
+    "energy": 0,
+    "mood": 0,
+    "journal": "{chief}认出了我。我只说是回来放几天假。他扶着窗，让我上后山找木板。"
+  },
+  {
+    "id": 21603,
+    "key": "gather",
+    "energy": -2,
+    "mood": 0,
+    "journal": null
+  },
+  {
+    "id": 21604,
+    "key": "repair",
+    "energy": -8,
+    "mood": 4,
+    "journal": null
+  },
+  {
+    "id": 21605,
+    "key": "meal",
+    "energy": 12,
+    "mood": 4,
+    "journal": null
+  },
+  {
+    "id": 21606,
+    "key": "hoe",
+    "energy": -2,
+    "mood": 0,
+    "journal": null
+  },
+  {
+    "id": 21607,
+    "key": "sow",
+    "energy": -1,
+    "mood": 0,
+    "journal": null
+  },
+  {
+    "id": 21608,
+    "key": "water",
+    "energy": -1,
+    "mood": 0,
+    "journal": null
+  },
+  {
+    "id": 21609,
+    "key": "harvest",
+    "energy": -2,
+    "mood": 2,
+    "journal": null
+  },
+  {
+    "id": 21610,
+    "key": "gift",
+    "energy": 0,
+    "mood": 4,
+    "journal": null
+  },
+  {
+    "id": 21611,
+    "key": "taught",
+    "energy": 0,
+    "mood": 4,
+    "journal": "第一垄菜浇透了。{chief}说，明早就来看看吧。"
+  },
+  {
+    "id": 21612,
+    "key": "teacher",
+    "energy": 0,
+    "mood": 4,
+    "journal": "和{teacher}在池塘边折了一只纸船。我们约好明天再见。"
+  },
+  {
+    "id": 21613,
+    "key": "echo",
+    "energy": 0,
+    "mood": 4,
+    "journal": "纸船漂到了对岸。我终于能跟人说说以后的打算了。"
+  },
+  {
+    "id": 21614,
+    "key": "reply",
+    "energy": 0,
+    "mood": 2,
+    "journal": "许老师替她母亲捎来了一包{pumpkinSeed}。"
+  },
+  {
+    "id": 21615,
+    "key": "photo",
+    "energy": 0,
+    "mood": 0,
+    "journal": "在{location}留了一张纪念照。"
+  }
+]

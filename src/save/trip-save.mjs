@@ -1,22 +1,10 @@
+import {tripSteps,tripObjects} from '../data/travel.mjs'
 import {tripDefaults,bus,canScoop} from '../systems/travel/trip.mjs'
 import {tripDialogue} from '../systems/story/trip-story.mjs'
 import {inTown} from '../systems/travel/town-walk.mjs'
 
 // 旧版回村篇进度保留原有事件，不从累计收款反推已经卖出的菜。
 const stages=['start','notice','out','box','met','back','home','done']
-const objects={
-  cargo:['town','out'],slips:['town','box'],phone:['town','met'],
-  fold:['room','home'],unbox:['room','home'],pole:['center'],ledger:['town']
-}
-const at={
-  kettle:'farm',chiefCall:'farm',rod:'center',wet:'center',porridge:'center',
-  notice:'room',light:'room',lit:'room',outward:'station',reunion:'station',walkHome:'home',
-  parcel:'town',request:'town',address:'town',kitchenVisit:'town',chenChat:'town',ledger:'town',bazaar:'town',returning:'town',call:'town'
-}
-const dialogueStage={
-  notice:'start',outward:'notice',parcel:'out',request:'box',address:'box',returning:'met',call:'met',
-  reunion:'back',walkHome:'back',light:'home',lit:'home'
-}
 const count=n=>Number.isSafeInteger(n)&&n>=0
 export function loadTrip(s){
   if(!Object.hasOwn(s,'trip'))s.trip={...tripDefaults(),legacy:s.harvests>0}
@@ -36,8 +24,8 @@ export function loadTrip(s){
   if(index<3&&t.city||index>=4&&!t.city||index<5&&t.pickup&&s.talk!=='call'||index>=5&&!t.pickup)return false
   if(index<6&&(t.opened||t.foot||t.light)||index===7&&!t.opened||t.foot&&index!==7&&s.talk!=='lit')return false
   if(t.doze&&s.talk!=='notice'||s.talk==='call'&&!t.pickup||s.talk==='lit'&&!t.foot)return false
-  if(Object.hasOwn(at,s.talk)&&(at[s.talk]!==s.zone||s.phase!=='free'))return false
-  if(Object.hasOwn(dialogueStage,s.talk)&&dialogueStage[s.talk]!==t.stage)return false
+  const step=Object.hasOwn(tripSteps,s.talk)&&tripSteps[s.talk]
+  if(step&&(step.zone!==s.zone||s.phase!=='free'||step.stage&&step.stage!==t.stage))return false
   if(s.talk==='request'&&(s.line>tripDialogue.request(s).findIndex(row=>row[2]))!==Boolean(t.city))return false
   if(s.talk==='address'&&!t.city||t.pending==='pole'&&!canScoop(s))return false
   if(t.sale!==null){
@@ -47,8 +35,8 @@ export function loadTrip(s){
   }
   if((s.talk==='ledger'||t.pending==='ledger')&&!t.sale)return false
   if(t.pending){
-    if(s.talk||!Object.hasOwn(objects,t.pending)||s.phase!=='free')return false
-    const [zone,stage]=objects[t.pending]
+    if(s.talk||!Object.hasOwn(tripObjects,t.pending)||s.phase!=='free')return false
+    const {zone,stage}=tripObjects[t.pending]
     if(zone!==s.zone||stage&&stage!==t.stage||t.pending==='slips'&&!t.city||t.pending==='pole'&&!s.echo||
       t.pending==='fold'&&!t.opened||t.pending==='unbox'&&t.opened)return false
   }

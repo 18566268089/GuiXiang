@@ -1,0 +1,92 @@
+[
+  {
+    "id": 8801,
+    "pointId": 7139,
+    "priority": 1,
+    "sound": "wood",
+    "journal": "拿到一小块橡胶皮，回老屋能给台灯换个脚。",
+    "guide": "去五金铺找橡胶皮",
+    "notice": "收好橡胶皮，回屋点台灯垫上。",
+    "lastNotice": "收好橡胶皮。九处见闻都记进了日记。"
+  },
+  {
+    "id": 8802,
+    "pointId": 7140,
+    "priority": 2,
+    "sound": "tap",
+    "journal": "裁缝铺的小布头在檐下排成了一道彩虹。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  },
+  {
+    "id": 8803,
+    "pointId": 7141,
+    "priority": 3,
+    "sound": "tap",
+    "journal": "东门老街的茶摊，收摊前还会给赶车的人留壶水。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  },
+  {
+    "id": 8804,
+    "pointId": 7149,
+    "priority": 4,
+    "sound": "confirm",
+    "journal": "老校舍的铃声没变，变的是我已经不用赶着进教室了。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  },
+  {
+    "id": 8805,
+    "pointId": 7151,
+    "priority": 5,
+    "sound": "letter",
+    "journal": "一本书在书摊等了好些年，才等到下一位读者。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  },
+  {
+    "id": 8806,
+    "pointId": 7150,
+    "priority": 6,
+    "sound": "letter",
+    "journal": "书院巷有个绿邮筒。开口矮，是给孩子留的。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  },
+  {
+    "id": 8807,
+    "pointId": 7144,
+    "priority": 7,
+    "sound": "water",
+    "journal": "船靠岸前，船工先找水面上那一小片平静的地方。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  },
+  {
+    "id": 8808,
+    "pointId": 7146,
+    "priority": 8,
+    "sound": "tap",
+    "journal": "原来货栈的空箱要按远近码，最先下船的装在最上面。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  },
+  {
+    "id": 8809,
+    "pointId": 7145,
+    "priority": 9,
+    "sound": "water",
+    "journal": "在柳溪河上听见木板响了两声，像有人在脚底下敲门。",
+    "guide": null,
+    "notice": null,
+    "lastNotice": null
+  }
+]

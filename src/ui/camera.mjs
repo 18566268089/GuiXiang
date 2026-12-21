@@ -1,3 +1,4 @@
+import {get,rows} from '../data/tables.mjs'
 import {icon} from '../shared/icons.mjs'
 import {sound} from '../audio/sound.mjs'
 import {locations} from '../data/data.mjs'
@@ -5,16 +6,17 @@ import {clock} from '../core/state.mjs'
 
 // 每台设备上的照片单独收纳。主存档只记录拍照这件事，不复制图像。
 const albumKey='guixiang.village.album.1'
-const capacity=8
-const inks=[['墨色','#46352b'],['朱砂','#a14b37'],['松绿','#2d6553'],['藤黄','#bd8c39']]
+const {capacity,startZoom,maxZoom,zoomStep,quality,penSize,pressure}=get('photoRule',1)
+const inks=rows('ink').map(row=>[row.name,row.color])
 let unsaved=[]
 function loadAlbum(){
   try{
     const records=JSON.parse(localStorage.getItem(albumKey)||'[]')
     if(!Array.isArray(records))return []
+    // 降低容量后仍能查看、导出旧照片，仅限制新拍摄。
     return records.filter(r=>r&&Number.isSafeInteger(r.day)&&r.day>0&&Object.hasOwn(locations,r.zone)
       &&typeof r.time==='string'&&/^(白天|夜晚|清晨|\d\d∶\d\d)$/.test(r.time)
-      &&typeof r.image==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(r.image)).slice(0,capacity)
+      &&typeof r.image==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(r.image))
   }catch{return []}
 }
 function storeAlbum(records){
@@ -37,7 +39,7 @@ export function openCamera(source,s,{close,onPhoto}){
   document.body.append(dialog)
   const find=css=>dialog.querySelector(css)
   const caption={zone:s.zone,day:s.day,time:clock(s)}
-  let records=[...unsaved,...loadAlbum()].slice(0,capacity),index=0,confirming=false
+  let records=[...unsaved,...loadAlbum()],index=0,confirming=false
   const portrait=source.width<source.height
   const sheet=document.createElement('canvas')
   sheet.width=portrait?720:1056
@@ -45,7 +47,7 @@ export function openCamera(source,s,{close,onPhoto}){
   sheet.setAttribute('aria-label','取景画面')
   const ctx=sheet.getContext('2d')
   const w=sheet.width,h=sheet.height,ratio=Math.max(w/source.width,h/source.height)
-  let zoom=1.08,dx=0,dy=0,pen=null,sketch=false,ink=0,drawn=false
+  let zoom=startZoom/100,dx=0,dy=0,pen=null,sketch=false,ink=0,drawn=false
   function paint(){
     const a=source.width*ratio*zoom,b=source.height*ratio*zoom
     dx=clamp(dx,(w-a)/2,(a-w)/2)
@@ -67,7 +69,7 @@ export function openCamera(source,s,{close,onPhoto}){
     if(!pen||pen.id!==e.pointerId)return
     const q=coords(e)
     if(sketch){
-      ctx.lineCap='round';ctx.strokeStyle=inks[ink][1];ctx.lineWidth=3+5*e.pressure
+      ctx.lineCap='round';ctx.strokeStyle=inks[ink][1];ctx.lineWidth=penSize+pressure*e.pressure
       ctx.beginPath();ctx.moveTo(pen.x,pen.y);ctx.lineTo(q.x,q.y);ctx.stroke()
       drawn=true
     }else{
@@ -87,7 +89,7 @@ export function openCamera(source,s,{close,onPhoto}){
     dialog.innerHTML=header(sketch?'沿景写生':'随手留影',dateText(caption))+
       '<div class="cam-stage"><div class="cam-lens"></div></div>'+
       '<div class="cam-tools">'+(sketch?palette+button('clear','重画'):
-        '<label>远近<input type="range" aria-label="取景倍率" min="100" max="220" step="2" value="'+Math.round(zoom*100)+'"><output>'+zoom.toFixed(2)+'×</output></label>')+'</div>'+
+        '<label>远近<input type="range" aria-label="取景倍率" min="100" max="'+maxZoom+'" step="'+zoomStep+'" value="'+Math.round(zoom*100)+'"><output>'+zoom.toFixed(2)+'×</output></label>')+'</div>'+
       '<p class="cam-note" role="status">'+(sketch?'挑一种颜色，在画面上勾几笔。':'拖动取景，拍下的画面会收入本机相册。')+'</p>'+
       '<div class="cam-buttons">'+button('sketch',sketch?'取景':'写生',sketch?'camera':'leaf')+
       button('snap',sketch?'落款':'拍下',sketch?'check':'camera')+button('album','相册 '+records.length,'book')+'</div>'
@@ -126,7 +128,7 @@ export function openCamera(source,s,{close,onPhoto}){
     if(sketch&&!drawn)return message('在画面上画几笔，再落款吧。')
     if(records.length>=capacity)return message('相册满了，请先到相册腾一个位置。')
     let image
-    try{image=sheet.toDataURL('image/jpeg',.86)}catch{return message('这次没能拍下，请重新打开游戏后再试。')}
+    try{image=sheet.toDataURL('image/jpeg',quality)}catch{return message('这次没能拍下，请重新打开游戏后再试。')}
     const record={...caption,sketch,image}
     records.unshift(record)
     const stored=storeAlbum(records)

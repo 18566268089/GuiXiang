@@ -4,5 +4,11 @@
     "mode": "set",
     "once": true,
     "notice": "收到三包种子和两截竹材"
+  },
+  {
+    "id": 3002,
+    "mode": "add",
+    "once": false,
+    "notice": "许老师的回礼"
   }
 ]

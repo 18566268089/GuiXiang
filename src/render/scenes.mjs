@@ -1,4 +1,5 @@
 import {scenes as maps} from '../world/geography.mjs'
+import {stageAt} from '../data/maps.mjs'
 import {streetArt,schoolArt} from './streets.mjs'
 import {wharfArt} from './wharf.mjs'
 import {resident,player,partner} from './cast.mjs'
@@ -287,13 +288,11 @@ export function drawScene(c,s,p,t,reduced){
    if(s.zone==='farm'&&sheet==='furniture'&&i===8)basket(c,s.crate,x,y-40)
    c.globalAlpha=1
  })
- let host=s.zone==='station'&&s.talk==='outward'?{x:385,y:471}:null
+ let host=stageAt(s.zone,'driver',s.talk)
  for(const [kind,npc] of Object.entries(a.people||{})){
   if(s.zone==='home'&&!['door','morning'].includes(s.phase))continue
   if(s.phase==='morning'&&!s.bamboo)sprite(c,'details',0,npc.x-30,npc.y+2,48,36)
-  let at=npc
-  if(kind==='noodles'&&s.talk==='parcel')at={x:540,y:442}
-  if(kind==='teacher'&&s.talk==='teacher')at={x:550,y:574}
+  const at=stageAt(s.zone,kind,s.talk)??npc
   add(at.y,()=>resident(c,s,p,at,kind,t))
   if(partner(s,kind))host=at
  }

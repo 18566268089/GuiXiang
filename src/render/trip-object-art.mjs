@@ -1,3 +1,4 @@
+import {propCaptions as labels} from '../data/trip-objects.mjs'
 import {drawCrop,sprite} from '../shared/artwork.mjs'
 
 // 与修窗、灶台同一套水粉图集。热区和插画共用 800 × 480 逻辑坐标。
@@ -93,7 +94,7 @@ function parcel(c,x,y,id,dy){
     local(c,34,33,id==='cargo'?.24:-.08,()=>stamp(c,id))
     path(c,'M-106 -3H104M-106 0H104',null,'#f5e4bf',3)
     path(c,'M-30 -103L-44 -49V106',null,'#fae6be',5)
-    box(c,-90,25,57,29,'#fff1d8',2);text(c,id==='cargo'?'07':id==='leaf'?'09':'04',-62,41,22)
+    box(c,-90,25,57,29,'#fff1d8',2);text(c,labels[id+'Number'],-62,41,22)
   })
 }
 function cargo(c,v){
@@ -106,8 +107,8 @@ function cargo(c,v){
   local(c,385,388,-.036,()=>{
     shade(c,()=>box(c,-244,-62,488,124,'#f7eac5',5))
     box(c,-236,-53,472,106,'#fff4dc',1,'#c09d6a')
-    text(c,'行 李 托 运 单',-60,-20,34,pine)
-    text(c,'小满　→　柳溪镇',-60,22,29)
+    text(c,labels.waybill,-60,-20,34,pine)
+    text(c,labels.destination,-60,22,29)
     path(c,'M104 -51V51',null,'#c89e71')
     local(c,169,8,.22,()=>{c.scale(.76,.76);stamp(c,'cargo')})
   })
@@ -122,17 +123,17 @@ function slips(c,v){
     local(c,x,y,side*.09*(1-p),()=>{
       shade(c,()=>box(c,-182,-132,364,264,'#fff8e9',20))
       box(c,-182,-132,364,68,color,[20,20,0,0])
-      text(c,left?'到 站 信 息':'顺 安 旅 店',0,-97,32,'#fff8e9')
+      text(c,left?labels.arrival:labels.hotel,0,-97,32,'#fff8e9')
       if(p>.97)box(c,left?-1:-21,-30,left?46:43,51,'#ffdb96')
-      text(c,left?'云州南站':'云州站南广场店',0,-4,left?44:40)
+      text(c,left?labels.station:labels.branch,0,-4,left?44:40)
       c.setLineDash([9,5]);path(c,'M-167 42H166',null,'#ab875a80',2);c.setLineDash([])
-      text(c,left?'22:40':'步行约五分钟',0,88,34,umber)
+      text(c,left?labels.arrivalTime:labels.walk,0,88,34,umber)
     })
   }
   if(!v.step&&p<.18){
     cue(c,640,433,Math.PI)
     box(c,71,373,219,62,'#402719b5',28)
-    text(c,'先还给他',181,405,34,'#fff9e9')
+    text(c,labels.return,181,405,34,'#fff9e9')
   }
 }
 function phone(c,contacts){
@@ -154,9 +155,9 @@ function phone(c,contacts){
       text(c,item.label,item.x,293,34,'#fffaeb')
     }
   }else{
-    box(c,181,154,438,95,'#24372dd9',17);text(c,'还没存下谁的号码',400,203,37,'#fff8d9')
+    box(c,181,154,438,95,'#24372dd9',17);text(c,labels.empty,400,203,37,'#fff8d9')
   }
-  box(c,248,346,304,69,'#fff4d5',35);text(c,'揣回口袋',400,382,36,pine)
+  box(c,248,346,304,69,'#fff4d5',35);text(c,labels.pocket,400,382,36,pine)
 }
 export function lamp(c,x,y,k,lit,tilt=0){
   local(c,x,y,tilt,()=>{
@@ -198,7 +199,7 @@ function books(c,x,y,rot){
       path(c,'M-64 23H67M-61 30H74',null,'#a4855066',1)
       box(c,-78,-66,157,82,color,4,'#663b29')
       path(c,'M-63 -61V9',null,'#41342667',3)
-      if(i===3){box(c,-41,-44,106,39,'#f4e7bd',2);text(c,'文 选',10,-24,26,pine)}
+      if(i===3){box(c,-41,-44,106,39,'#f4e7bd',2);text(c,labels.book,10,-24,26,pine)}
     }))
   })
 }
@@ -256,8 +257,8 @@ function ticket(c,w,h,paper){
     path(c,'M'+x+' '+y+'l'+w+' '+h,null,'#8766404b',2)
   }else{
     box(c,x,y,w,h*.23,'#a65c43',[6,6,0,0])
-    text(c,'客 运 车 票',0,y+h*.12,Math.min(32,h*.16),'#fff6da')
-    text(c,'云州 → 柳溪村',0,y+h*.47,Math.min(42,w/8))
+    text(c,labels.ticketTitle,0,y+h*.12,Math.min(32,h*.16),'#fff6da')
+    text(c,labels.route,0,y+h*.47,Math.min(42,w/8))
     c.setLineDash([10,5]);path(c,'M'+x+' '+h*.18+'h'+w,null,umber,2);c.setLineDash([])
     for(let i=0;i<24;i++)box(c,x+w*.23+w*.023*i,y+h*.76,w*.009*(1+i%2),h*.14,umber,0)
   }
@@ -268,7 +269,7 @@ function fold(c,v){
     lamp(c,391,205,.59,true,.05)
     local(c,217,311,-.09,()=>ticket(c,342,175,false))
     local(c,590,300,.102,()=>ticket(c,235,143,true))
-    for(const [x,s] of [[210,'旧车票'],[589,'硬纸片']]){
+    for(const [x,s] of [[210,labels.ticket],[589,labels.paper]]){
       box(c,x-89,403,178,53,'#fff8db',10);text(c,s,x,431,34,pine)
     }
   }else if(v.step<=3){

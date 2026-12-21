@@ -1,20 +1,23 @@
+import {feedback} from '../data/feedback.mjs'
+import {actor} from '../data/actors.mjs'
+import {rows,byKey} from '../data/tables.mjs'
 import {icon,blossom} from '../shared/icons.mjs'
 import {round} from './paper.mjs'
-import {locations} from '../data/data.mjs'
+import {locations,opening} from '../data/data.mjs'
 import {scenes} from '../world/geography.mjs'
 import {dateOf} from '../systems/life/life.mjs'
 import {sound} from '../audio/sound.mjs'
 const $=id=>document.getElementById(id)
-const tiles=[['bag','行囊','I'],['social','街坊','N'],['business','产业','P'],['journal','日记','J'],['home','归家'],['sleep','休息']]
+const tiles=rows('hotkey').filter(t=>t.tile!==null).map(r=>[r.key,r.label,r.shortcut,r.tile])
 const arrows=['→','↘','↓','↙','←','↖','↑','↗']
-export const shortcuts={m:'map',l:'leisure',i:'bag',j:'journal',n:'social',p:'business',h:'help'}
+export const shortcuts=Object.fromEntries(rows('hotkey').filter(r=>r.shortcut).map(r=>[r.shortcut.toLowerCase(),r.key]))
 export function obstacles(){
   return [...['date','tools','intent','location','packet','letters','dock'].map($),$('date').querySelector('.meters')].filter(n=>n?.offsetWidth).map(n=>n.getBoundingClientRect())
 }
 export function createHud(){
   let calendar='',hint='',lastGoal='',lastDirection=''
-  $('dock').innerHTML=tiles.map(([id,name,k],i)=>`<button class="tile" data-do="${id}" title="${name}${k?' ('+k+')':''}" aria-label="${name}"><i class="prop" aria-hidden="true" style="background-position:${i%3*50}% ${Math.floor(i/3)*100}%"></i><span>${name}</span></button>`).join('')
-  $('tools').innerHTML='<button class="cash" data-do="profile" title="小满 · 随身钱袋">'+icon('coin')+'<b></b></button>'+round('map','村子地图与手记 (M)')+round('settings','设置')
+  $('dock').innerHTML=tiles.map(([id,name,k,i])=>`<button class="tile" data-do="${id}" title="${name}${k?' ('+k+')':''}" aria-label="${name}"><i class="prop" aria-hidden="true" style="background-position:${i%3*50}% ${Math.floor(i/3)*100}%"></i><span>${name}</span></button>`).join('')
+  $('tools').innerHTML='<button class="cash" data-do="profile" title="'+actor('player').fullName+' · 随身钱袋">'+icon('coin')+'<b></b></button>'+round('map','村子地图与手记 ('+byKey('hotkey','map').shortcut+')')+round('settings','设置')
   $('date').innerHTML=`<button class="calendar" data-do="calendar" aria-label="日历与人生进度"><strong></strong><span><b></b><span></span></span></button>
     <button class="meters" data-do="meters" title="精力与心情">${['energy','smile'].map((i,index)=>`<span title="${index?'心情':'精力'}">${icon(i)}<b><em></em></b><small></small></span>`).join('')}</button>`
   $('guide').innerHTML='<span class="needle"></span><span class="intentCopy"><strong></strong><small></small></span><b></b>'
@@ -42,7 +45,7 @@ export function createHud(){
     meters.setAttribute('aria-label',`精力 ${s.energy}，心情 ${s.mood}`)
     for(const [index,value] of [s.energy,s.mood].entries()){
       const row=meters.children[index]
-      row.querySelector('em').style.width=value+'%'
+      row.querySelector('em').style.width=100*value/(index?opening.maxMood:opening.energy)+'%'
       row.lastElementChild.textContent=value
     }
     $('location').innerHTML=(gmStatus?'<button class="gm-tag" data-do="gm" title="GM 调试（F8）">'+gmStatus+'</button>':icon('pin'))+locations[s.zone]+(ride?' · 骑行':run&&s.zone!=='room'?' · 奔跑':'')
@@ -50,9 +53,9 @@ export function createHud(){
     const letters=$('letters'),edition=d.fair+'-'+(s.readDay!==s.day)
     if(letters.dataset.edition!==edition){
       letters.dataset.edition=edition
-      letters.innerHTML=`<button id="news" class="round" data-do="news" aria-label="柳溪村报${s.readDay!==s.day?'，未读':''}" title="柳溪村报">${icon('paper')}${s.readDay!==s.day?'<i></i>':''}</button><button class="round pastime" data-do="leisure" title="闲趣 · 拍照与相册 (L)">${icon('camera')}闲趣</button>${d.fair?'<button class="fair" data-do="fair" title="今日节庆 · 查看村报">'+icon('star')+d.fair+'</button>':''}`
+      letters.innerHTML=`<button id="news" class="round" data-do="news" aria-label="柳溪村报${s.readDay!==s.day?'，未读':''}" title="柳溪村报">${icon('paper')}${s.readDay!==s.day?'<i></i>':''}</button><button class="round pastime" data-do="leisure" title="${byKey('hotkey','leisure').label} · 拍照与相册 (${byKey('hotkey','leisure').shortcut})">${icon('camera')}${byKey('hotkey','leisure').label}</button>${d.fair?'<button class="fair" data-do="fair" title="今日节庆 · 查看村报">'+icon('star')+d.fair+'</button>':''}`
     }
-    const tip='<kbd>WASD</kbd> 移动　<kbd>Shift</kbd> '+(run?'切换步行':'切换跑步')+'　<kbd>E</kbd> 互动　<kbd>M</kbd> 地图'
+    const tip='<kbd>WASD</kbd> 移动　<kbd>Shift</kbd> '+(run?'切换步行':'切换跑步')+'　<kbd>E</kbd> 互动　<kbd>'+byKey('hotkey','map').shortcut+'</kbd> '+byKey('hotkey','map').label
     if(tip!==hint)$('pc').innerHTML=hint=tip
     sound.scene(d.season,d.weather,s.zone==='room',s.night,s.zone)
   }
@@ -79,5 +82,7 @@ export function createHud(){
 }
 
 export function helpPage(){
-  return `<article class="folio keyhelp">${blossom}${round('close','收起')}<h2>在柳溪村走走</h2><p>点地面行走，点路牌或指引前往目标。靠近人物或物件就能互动。点击指引旁的小叉收起，再点图钉展开。</p><div>${[['WASD','移动'],['Shift','切换奔跑'],['E','互动'],['B','骑车或下车'],['Q','田间换种'],['M','地图'],['I','行囊'],['N','街坊'],['P','产业'],['J','日记'],['L','闲趣'],['Esc','返回或设置']].map(([k,t])=>'<span><kbd>'+k+'</kbd>'+t+'</span>').join('')}</div><p>学完种地后就可以骑车。触屏模式和摇杆位置都可以在设置里调整。</p></article>`
+  const commands=['map','bag','social','business','journal','leisure']
+    .map(key=>byKey('hotkey',key)).filter(t=>t.shortcut).map(t=>[t.shortcut,t.label])
+  return `<article class="folio keyhelp">${blossom}${round('close','收起')}<h2>${feedback('helpTitle')}</h2><p>${feedback('helpMove')}</p><div>${[['WASD','移动'],['Shift','切换奔跑'],['E','互动'],['B','骑车或下车'],['Q','田间换种'],...commands,['Esc','返回或设置']].map(([k,t])=>'<span><kbd>'+k+'</kbd>'+t+'</span>').join('')}</div><p>${feedback('helpRide')}</p></article>`
 }

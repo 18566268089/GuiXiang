@@ -1,21 +1,14 @@
+import {rows} from '../data/tables.mjs'
 import {lessonCrop,cropCatalog} from '../data/catalog.mjs'
 import {materials,pace} from '../data/data.mjs'
 import {act,advance,doWork,newGame,sleep,tick,useItem} from '../core/state.mjs'
 import {finishObject} from '../systems/travel/trip.mjs'
 
 const harvestDay=2+cropCatalog[lessonCrop].nights
-export const chapters=[
-  {id:'arrival',label:'回村车站',detail:'第 1 天 · 开场独白'},
-  {id:'gather',label:'后山拾料',detail:'第 1 天 · 修窗前'},
-  {id:'cook',label:'老屋晚饭',detail:'第 1 夜 · 灶台教学'},
-  {id:'lesson',label:'学种菜',detail:'第 2 天 · 第一垄地'},
-  {id:'free',label:'村里走走',detail:'第 2 天 · 初见许知书前'},
-  {id:'harvest',label:'第一茬菜',detail:'第 '+harvestDay+' 天 · '+lessonCrop+'待收'},
-  {id:'out',label:'初到镇上',detail:'第 '+(harvestDay+1)+' 天 · 行包房取件前'},
-  {id:'chen',label:'陈记面馆',detail:'第 '+(harvestDay+1)+' 天 · 回答陈川前'},
-  {id:'light',label:'拆箱点灯',detail:'第 '+(harvestDay+1)+' 夜 · 窗边的箱子'},
-  {id:'town',label:'重游柳溪镇',detail:'第 '+(harvestDay+2)+' 天 · 四个街区全开'}
-]
+const params={收成日:harvestDay,收成后1日:harvestDay+1,收成后2日:harvestDay+2,教学作物:lessonCrop}
+export const chapters=rows('chapter').map(row=>({
+  id:row.key,label:row.label,detail:row.detail.replace(/\{([^}]+)\}/g,(_,k)=>params[k])
+}))
 
 // 用同一条试玩路线从头走到指定节点。每次从新游戏开始，不借用当前进度或外部存档。
 const answers={teacher:1,request:0}

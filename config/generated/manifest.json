@@ -1,7 +1,82 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "887853b489003f4f88296ad1a95fabf82853bb05781911f620d4b088f7b1b82b",
+  "contentVersion": "6334ea5c83c429bf2a735d2e3d596ffe50d7c879cf40080f9b6fddcf0f8f271d",
   "tables": {
+    "actor": {
+      "file": "actor.json",
+      "rowCount": 15,
+      "sha256": "3cac22c21662e57033a1bc027a5610aafc51b2eaf574caf742879f9da7430592"
+    },
+    "atlas": {
+      "file": "atlas.json",
+      "rowCount": 28,
+      "sha256": "1e62bd1bac0fc14fc04ce4dc62c0ac784890e24362073a03b2d54dc4db0b665d"
+    },
+    "bar": {
+      "file": "bar.json",
+      "rowCount": 40,
+      "sha256": "9ffe157967b3ffe6f970db981f45d3e2f53cfec8a7ac640bc6537c9d49f894e1"
+    },
+    "belonging": {
+      "file": "belonging.json",
+      "rowCount": 9,
+      "sha256": "52d769470d8c2ae55ad343107e904ca6181743efe88d923dc0c13fefbcdef475"
+    },
+    "buttonSize": {
+      "file": "buttonSize.json",
+      "rowCount": 4,
+      "sha256": "f567658a9d03d72e79dc6692a43c15b4c694ccfc1797d39341f387fb20704744"
+    },
+    "castPose": {
+      "file": "castPose.json",
+      "rowCount": 190,
+      "sha256": "91b4ce28ce893f0508eeb62e936be4ed59788e032f83bfa31e808dc1c5264844"
+    },
+    "castSheet": {
+      "file": "castSheet.json",
+      "rowCount": 12,
+      "sha256": "e748799dd847e9b3e65028a43cc4be7dd9b839520ac5e377041ab32cb9dabb96"
+    },
+    "castTiming": {
+      "file": "castTiming.json",
+      "rowCount": 1,
+      "sha256": "87ccffa68aa691cf70f210d529773ed99a007af7b23db9216f4fca62a5ac6d53"
+    },
+    "chapter": {
+      "file": "chapter.json",
+      "rowCount": 10,
+      "sha256": "413113c37dadcc42155e097c38edc77e326a28ed43799837910d273d3c13d6d2"
+    },
+    "chord": {
+      "file": "chord.json",
+      "rowCount": 6,
+      "sha256": "9f459ed58bb2b816efb40d8a152749bbd1065f2dfcdb312c35452035775f7cd2"
+    },
+    "clockRule": {
+      "file": "clockRule.json",
+      "rowCount": 1,
+      "sha256": "7187f428bb396597cea70cabfbcdab96d35bbcc299d9e1325340be13d7b16e64"
+    },
+    "coach": {
+      "file": "coach.json",
+      "rowCount": 1,
+      "sha256": "d74504f51aa59630ac447eb88d96409ceea7f4aaf686f5a88145d3b35b7f1d7d"
+    },
+    "controlPreset": {
+      "file": "controlPreset.json",
+      "rowCount": 1,
+      "sha256": "c619866384ed35326c683784b7faba40f8522275ee25f1d84a317d2f8d15387e"
+    },
+    "cookRule": {
+      "file": "cookRule.json",
+      "rowCount": 2,
+      "sha256": "f836873221bba388b72e1361666888c6d6d615085aec1af39843e0da516f21cc"
+    },
+    "cookStep": {
+      "file": "cookStep.json",
+      "rowCount": 4,
+      "sha256": "0b274ba81228c4cb6dfd5b3cd92996c770d4f1b3209dbe9ed4f4911a3cb93090"
+    },
     "crop": {
       "file": "crop.json",
       "rowCount": 3,
@@ -12,35 +87,330 @@
       "rowCount": 3,
       "sha256": "07d4469b2dd22bd6255551e14ebb37a7ead5c1aeeb568a9994544e910f2534e8"
     },
+    "dialogueChoice": {
+      "file": "dialogueChoice.json",
+      "rowCount": 4,
+      "sha256": "87abecea40a9f6dab8cf123ff2b6b60c10997467cc3a5f60e05dd2d7438c6a10"
+    },
+    "dialogueLine": {
+      "file": "dialogueLine.json",
+      "rowCount": 306,
+      "sha256": "57ea57e124f82119dead512ba58d80adf09aa0ad9cc35f2e5100cecb11a39adc"
+    },
+    "dialogueSegment": {
+      "file": "dialogueSegment.json",
+      "rowCount": 45,
+      "sha256": "6997e3bdc39c5064a0acc559ac75af65b5eb0634414260b83ee579f22de6fc27"
+    },
+    "effect": {
+      "file": "effect.json",
+      "rowCount": 42,
+      "sha256": "4cea2a245ddebde00eacb4e049f996115e123cca22047f4a04b2bccfa7a3821d"
+    },
     "farmRule": {
       "file": "farmRule.json",
       "rowCount": 1,
       "sha256": "8ccada345ddd54340731cdd6bd6a071f076fc3bcf7cc02427bff6c98d75f69a1"
+    },
+    "feedback": {
+      "file": "feedback.json",
+      "rowCount": 113,
+      "sha256": "0f85f1fd58dd2604a6d7ed541e21dfb8903df4be324f98af85b0a7bf40aac998"
+    },
+    "gather": {
+      "file": "gather.json",
+      "rowCount": 4,
+      "sha256": "879df249abd94c1f029c429d8b531431b4d7f5b4b43e950b2f35bab7457328cf"
+    },
+    "gmRule": {
+      "file": "gmRule.json",
+      "rowCount": 1,
+      "sha256": "ef17063c74e23f1408c4aecda1a492014bd0d0465a2353528e6aeeb262a01acd"
+    },
+    "guide": {
+      "file": "guide.json",
+      "rowCount": 41,
+      "sha256": "d9ceeaa60b4f380c94ad75a35b3905098e02db9d807724793d81da72fcdcc011"
+    },
+    "hotkey": {
+      "file": "hotkey.json",
+      "rowCount": 9,
+      "sha256": "29aa9fd148a2d1f8ce992e85d9b981db6aaf11eabdffd6691b2b15774ed8ea41"
+    },
+    "iconBinding": {
+      "file": "iconBinding.json",
+      "rowCount": 5,
+      "sha256": "1bdfa9de37d6ae9626d02c705e6995d0b817bc705899caf9d29d224c20cfbbd5"
+    },
+    "iconTile": {
+      "file": "iconTile.json",
+      "rowCount": 80,
+      "sha256": "c6a6efa7390d409196b7fd9688dcc176c146586379328f25c1d3537c6004dc54"
+    },
+    "ingredient": {
+      "file": "ingredient.json",
+      "rowCount": 5,
+      "sha256": "5bdb8613604dd58ef2aef0f830f5ba0583ce90ed83bbbcd7de83ea70e0069e96"
+    },
+    "ink": {
+      "file": "ink.json",
+      "rowCount": 4,
+      "sha256": "a42b6d357b328f53b1cb3c0484228bbbbc9d94e72493909b9407311facfee0d6"
     },
     "item": {
       "file": "item.json",
       "rowCount": 7,
       "sha256": "14e340b0eab73de1f657db92dd5e1969092ad01e0fe3dcd25065dd30a919ec13"
     },
+    "itemHint": {
+      "file": "itemHint.json",
+      "rowCount": 1,
+      "sha256": "0d44191612fdfa731b9122d137647567cecd4b2c8feafb0a980aabccad75ef34"
+    },
+    "lifeEvent": {
+      "file": "lifeEvent.json",
+      "rowCount": 15,
+      "sha256": "c56c3d9e133dc057547900446509759667411a3b8ae400f4552cbee1e863b731"
+    },
+    "lifeNote": {
+      "file": "lifeNote.json",
+      "rowCount": 44,
+      "sha256": "a7f901ba060b75641b0131ee62ab20d9801566493152694fd31354545fcc0e42"
+    },
+    "lifeRule": {
+      "file": "lifeRule.json",
+      "rowCount": 1,
+      "sha256": "17c03f520601e9e53f572eaee9947ab1ffa1aea2de434fb11aaa9c182ef0c9d4"
+    },
+    "mapBank": {
+      "file": "mapBank.json",
+      "rowCount": 1,
+      "sha256": "1e0a783436bd59c6ba5805c69004ab559f739a2aea621e1d34f637cdb14285bf"
+    },
+    "mapDeck": {
+      "file": "mapDeck.json",
+      "rowCount": 2,
+      "sha256": "cc0b31012f31655c24b29e5ac45553568735d01b53bfa941459e82ad67955e7e"
+    },
+    "mapExit": {
+      "file": "mapExit.json",
+      "rowCount": 20,
+      "sha256": "101dc24896af571a4cf01d5ae19c92ac9e9d9fcd4e43d4542a4a11ef7a77fd52"
+    },
+    "mapLane": {
+      "file": "mapLane.json",
+      "rowCount": 171,
+      "sha256": "db0423bed3a45db3a12ae778251b01ae703edd971cf15c2683bd838b9088f7de"
+    },
+    "mapObject": {
+      "file": "mapObject.json",
+      "rowCount": 152,
+      "sha256": "30ac719f92eb2db76eb4144ce6fe106825eda89dcfbc4bb130201089a96b0143"
+    },
+    "mapPoint": {
+      "file": "mapPoint.json",
+      "rowCount": 51,
+      "sha256": "9278f03123b722ba32b1dcf29d70dcd548ca11c855f9fde9a4796a1585fe6826"
+    },
+    "mapPond": {
+      "file": "mapPond.json",
+      "rowCount": 1,
+      "sha256": "c80f7ff207dae4740696f84e1b759d44e51f23ed7cecab529d50b747fd10eb84"
+    },
+    "mapResident": {
+      "file": "mapResident.json",
+      "rowCount": 12,
+      "sha256": "6b27ea1368cae2c98cd77a24b2fe5e704c50e6d7c13a637ee58fedf2898edfea"
+    },
+    "mapSign": {
+      "file": "mapSign.json",
+      "rowCount": 5,
+      "sha256": "9b6f1e73599ed7f5081a4bcf4065fda0bb6e914733b5beeff8bbeeaaacf91e9e"
+    },
+    "mapSpawn": {
+      "file": "mapSpawn.json",
+      "rowCount": 31,
+      "sha256": "0ccd9cd8a7dc8fc0779882ec66d8f0a94ccefa1c78928e01b7f0b96b72410df5"
+    },
+    "mapStage": {
+      "file": "mapStage.json",
+      "rowCount": 3,
+      "sha256": "d364e0827a279f53e44c5f3323d04fd825e577ef7967c2a4185f5db142b8df1a"
+    },
+    "mapTree": {
+      "file": "mapTree.json",
+      "rowCount": 110,
+      "sha256": "bf78980f8ef7b7f072d5c8d7e4cebb329d1a40fb1652c3d27befceb3ede635c6"
+    },
+    "mapWall": {
+      "file": "mapWall.json",
+      "rowCount": 3,
+      "sha256": "30037a5253b2169f1546f40c6b7b91cb2442f3bf03d7d9dd42c33f26687bde1c"
+    },
+    "melody": {
+      "file": "melody.json",
+      "rowCount": 5,
+      "sha256": "38cea6c0c2033ba94dc2c48781e271c01e210781cfb5702c6e29a18a59d4fd2e"
+    },
+    "mobileLabel": {
+      "file": "mobileLabel.json",
+      "rowCount": 4,
+      "sha256": "01410e320aae777b564e3d722a8832dbf9b3d929cfe0b077d564884b22c4688b"
+    },
+    "neighbor": {
+      "file": "neighbor.json",
+      "rowCount": 16,
+      "sha256": "1b198d7b2e8e6e07c83aee922bcf461dcfde2fc0676863f86fda9939b614def2"
+    },
+    "newsTip": {
+      "file": "newsTip.json",
+      "rowCount": 3,
+      "sha256": "bb4be46d0cd4ad39605c6ca1043a77b96950b184c80c74071d980f0238e04cd1"
+    },
     "node": {
       "file": "node.json",
       "rowCount": 7,
       "sha256": "87c9a750c586ba03ef74e177416c4e270e5e1e0d0968bae830394a64bd356ad7"
     },
+    "note": {
+      "file": "note.json",
+      "rowCount": 79,
+      "sha256": "c6e3113c9f8a3ad4116c5acad451018a463788c5845acb73dce2fc91917fdc0e"
+    },
+    "opening": {
+      "file": "opening.json",
+      "rowCount": 1,
+      "sha256": "fe7f097563183c9aa1ebc453889028cc3a8347fe59cf39b80131cea82b2702ce"
+    },
+    "photoRule": {
+      "file": "photoRule.json",
+      "rowCount": 1,
+      "sha256": "f26020e3839f3eb4273c57eefc0a083f1b489577ebe8bffd91f213871cc01911"
+    },
+    "pocket": {
+      "file": "pocket.json",
+      "rowCount": 5,
+      "sha256": "9234772b05d4734772312f068e168a93def9a8425644d0387384cd7cf2fd7c22"
+    },
+    "pond": {
+      "file": "pond.json",
+      "rowCount": 3,
+      "sha256": "3ef945568ded40ee9a0ecb94726327a82f97692e134c74eb21900081eb45f474"
+    },
+    "portraitCrop": {
+      "file": "portraitCrop.json",
+      "rowCount": 12,
+      "sha256": "774291ed685a95301eaba1f946e3b63c4a4a3b3faace4e885d79bb3b0d584dac"
+    },
+    "propCaption": {
+      "file": "propCaption.json",
+      "rowCount": 35,
+      "sha256": "6bb60b6b59030807b8c2b1cd16e35e717a2aaa1e92809d9c1a29b4b6dc648461"
+    },
+    "propRule": {
+      "file": "propRule.json",
+      "rowCount": 1,
+      "sha256": "76c8b6dbfc87ea3cd695d1fde7ffd6133ca9a0e11ebd97b6435d0f320b3bc5e1"
+    },
+    "propScene": {
+      "file": "propScene.json",
+      "rowCount": 6,
+      "sha256": "86b9b41c3b7c762ed6987b3314cb7610d1de9899cad7ca09f905d6848955e22d"
+    },
+    "propStep": {
+      "file": "propStep.json",
+      "rowCount": 17,
+      "sha256": "a32afe544baa95b0b70c681ab7858ab69f2693372c89df5b6240a13ede5c8715"
+    },
+    "propTarget": {
+      "file": "propTarget.json",
+      "rowCount": 25,
+      "sha256": "dd54f13aad6db0721c56a6b3d61301ce3273db99921c343804407d0c3c01afdd"
+    },
+    "recipe": {
+      "file": "recipe.json",
+      "rowCount": 4,
+      "sha256": "9ab2f23c8def47d358041377ca797fce6f83244cbe87fb31b7e68a5cce30df3a"
+    },
+    "repairRule": {
+      "file": "repairRule.json",
+      "rowCount": 1,
+      "sha256": "cf38d8444e175f710cab93463f567eb684776ddcc724d257585495523a74a40c"
+    },
+    "repairStep": {
+      "file": "repairStep.json",
+      "rowCount": 2,
+      "sha256": "19ab693b2632d3cc09a26d2a3e703374dd9a7cc987520c0bfbd9ccc4c8acf503"
+    },
     "reward": {
       "file": "reward.json",
-      "rowCount": 1,
-      "sha256": "8724e6eb4cae41810ac575b5c8cc59102494faafbac5ffa846f425b08e624e2d"
+      "rowCount": 2,
+      "sha256": "44be9e6ca7a0806c2a27a017cf47519515395a7b023541f1062c8726dab09203"
     },
     "rewardLine": {
       "file": "rewardLine.json",
+      "rowCount": 5,
+      "sha256": "8eb360d2c3b23cf7d7cf7ee3759b7a6b9fccda0730ee8ee304c18f2127a9a465"
+    },
+    "rhythm": {
+      "file": "rhythm.json",
+      "rowCount": 14,
+      "sha256": "f2a8a47c58bf5e75954d0e0b9ebb740d132bc2e5a2baf83f7624656755314529"
+    },
+    "season": {
+      "file": "season.json",
       "rowCount": 4,
-      "sha256": "bee693502bac7316a838f9308331c1ec194fe28ff1d329456fe30622f1641281"
+      "sha256": "e5c5fd05a2dfeaa975f04cef0c5273defa8afba7d18b2ab41e2362886fa1f9af"
+    },
+    "sprite": {
+      "file": "sprite.json",
+      "rowCount": 89,
+      "sha256": "8ec6cda1232824768eaeec563fc0d8e79a83bcaaa0f709a9452c49a628beb3c6"
     },
     "story": {
       "file": "story.json",
       "rowCount": 1,
       "sha256": "ad79867416030a568a201753b37d45ee125679fe647f866642561f101aec84c3"
+    },
+    "townCopy": {
+      "file": "townCopy.json",
+      "rowCount": 17,
+      "sha256": "394656553b42ebb0b300955f194fe3a7b6e276a09833f3d494c4bca3a415e8d7"
+    },
+    "townStop": {
+      "file": "townStop.json",
+      "rowCount": 13,
+      "sha256": "44b7d4efa1a3ab1250e5398bc394e39120880c30d60b13ed00924eff1eea6f73"
+    },
+    "townVisit": {
+      "file": "townVisit.json",
+      "rowCount": 9,
+      "sha256": "b646a21425e0f449db0c98c746e0f7632bf78d660749e24894c10fa5b4a20dc6"
+    },
+    "tripAction": {
+      "file": "tripAction.json",
+      "rowCount": 7,
+      "sha256": "3aad57f5a44bad4cbbc74ac6f577d02bcd10857bc9c62f318aaea3a1a96dec1a"
+    },
+    "tripNote": {
+      "file": "tripNote.json",
+      "rowCount": 36,
+      "sha256": "afccb87808299c1905832faa613b6c23241ddd636aebecbdccf1d7bf66fa8100"
+    },
+    "tripStep": {
+      "file": "tripStep.json",
+      "rowCount": 20,
+      "sha256": "ca2dd9d9d0f7727b83636635a1815807f1a816d47b93c1ec9e1b9ce6a4efbbb4"
+    },
+    "villagePin": {
+      "file": "villagePin.json",
+      "rowCount": 5,
+      "sha256": "f927a02003fcee7b806906527135fc307c269fef1b640122c3abde13da88bcd2"
+    },
+    "zone": {
+      "file": "zone.json",
+      "rowCount": 10,
+      "sha256": "0df170f33f896c6f568c2686dfe977c8c144c8940016a744819240261d946df9"
     }
   }
 }

@@ -1,0 +1,12 @@
+[
+  {
+    "id": 32101,
+    "tapRadius": 25,
+    "dragRatio": 0.43,
+    "settleMs": 225,
+    "switchMs": 130,
+    "finishMs": 220,
+    "reducedMs": 70,
+    "closeLabel": "暂时收起"
+  }
+]

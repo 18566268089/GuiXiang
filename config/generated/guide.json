@@ -1,0 +1,412 @@
+[
+  {
+    "id": 21001,
+    "rank": 10,
+    "tripPhase": "out",
+    "gate": "takeParcel",
+    "zoneId": 7007,
+    "point": "parcel",
+    "title": "到行包房取件",
+    "detail": "找画着歪灯泡的箱子"
+  },
+  {
+    "id": 21002,
+    "rank": 20,
+    "tripPhase": "box",
+    "gate": "readTickets",
+    "zoneId": 7007,
+    "point": "noodles",
+    "title": "帮{noodles}看看车票",
+    "detail": "箱子裂了，找{noodles}帮忙"
+  },
+  {
+    "id": 21003,
+    "rank": 30,
+    "tripPhase": "box",
+    "gate": "requestHelp",
+    "zoneId": 7007,
+    "point": "noodles",
+    "title": "去对面的小面馆",
+    "detail": "箱子裂了，找{noodles}帮忙"
+  },
+  {
+    "id": 21004,
+    "rank": 40,
+    "tripPhase": "met",
+    "gate": "visitChen",
+    "zoneId": 7007,
+    "point": "noodles",
+    "title": "再和{noodles}说两句",
+    "detail": "也可以先逛菜市或坐车"
+  },
+  {
+    "id": 21005,
+    "rank": 50,
+    "tripPhase": "met",
+    "gate": "checkSale",
+    "zoneId": 7007,
+    "point": "market",
+    "title": "在菜市对对小票",
+    "detail": "我的菜卖到哪儿了？"
+  },
+  {
+    "id": 21006,
+    "rank": 60,
+    "tripPhase": null,
+    "gate": "returnBus",
+    "zoneId": 7007,
+    "point": "go-station",
+    "title": "去客运站坐车",
+    "detail": "回柳溪村 · 末班 {lastBack}"
+  },
+  {
+    "id": 21007,
+    "rank": 70,
+    "tripPhase": "back",
+    "gate": "carryBox",
+    "zoneId": 7003,
+    "point": "lamp",
+    "title": "把箱子带回老屋",
+    "detail": "先往家走，再进屋"
+  },
+  {
+    "id": 21008,
+    "rank": 80,
+    "tripPhase": "home",
+    "gate": "stabilize",
+    "zoneId": 7003,
+    "point": "lamp",
+    "title": "把灯垫稳",
+    "detail": "窗边的桌子 · 老屋"
+  },
+  {
+    "id": 21009,
+    "rank": 90,
+    "tripPhase": "home",
+    "gate": "unbox",
+    "zoneId": 7003,
+    "point": "lamp",
+    "title": "拆开最后一箱",
+    "detail": "窗边的桌子 · 老屋"
+  },
+  {
+    "id": 21010,
+    "rank": 100,
+    "tripPhase": "home",
+    "gate": "untilNight",
+    "zoneId": 7003,
+    "point": "lamp",
+    "title": "等到晚上拆箱",
+    "detail": "窗边的桌子 · 老屋"
+  },
+  {
+    "id": 21011,
+    "rank": 110,
+    "tripPhase": null,
+    "gate": "porridge",
+    "zoneId": 7006,
+    "point": "teacher",
+    "title": "去喝{pumpkin}粥",
+    "detail": "和许老师约好了"
+  },
+  {
+    "id": 21012,
+    "rank": 120,
+    "tripPhase": null,
+    "gate": "invite",
+    "zoneId": 7006,
+    "point": "teacher",
+    "title": "傍晚一起喝粥",
+    "detail": "和许老师约好了"
+  },
+  {
+    "id": 21013,
+    "rank": 130,
+    "tripPhase": "notice",
+    "gate": "tomorrow",
+    "zoneId": 7003,
+    "point": "bed",
+    "title": "明早去车站",
+    "detail": "托运单已收好，先休息"
+  },
+  {
+    "id": 21014,
+    "rank": 140,
+    "tripPhase": "notice",
+    "gate": "depart",
+    "zoneId": 7001,
+    "point": "go-town",
+    "title": "坐班车去镇上",
+    "detail": "村西车站 · {lastOut} 前"
+  },
+  {
+    "id": 21015,
+    "rank": 150,
+    "tripPhase": "done",
+    "gate": "rubber",
+    "zoneId": 7003,
+    "point": "lamp",
+    "title": "给灯换个脚",
+    "detail": "用老街带回来的橡胶皮"
+  },
+  {
+    "id": 21016,
+    "rank": 160,
+    "tripPhase": "done",
+    "gate": "revisit",
+    "zoneId": 7001,
+    "point": "go-town",
+    "title": "去镇上逛逛",
+    "detail": "东门老街 · 给台灯找块橡胶皮"
+  },
+  {
+    "id": 21017,
+    "rank": 170,
+    "tripPhase": "start",
+    "gate": "nightNotice",
+    "zoneId": 7003,
+    "point": "bed",
+    "title": "回屋看看消息",
+    "detail": "睡前留意手机"
+  },
+  {
+    "id": 21018,
+    "rank": 180,
+    "tripPhase": "start",
+    "gate": "boatHelp",
+    "zoneId": 7006,
+    "point": "rod",
+    "title": "帮忙捞纸船",
+    "detail": "窗前那根晾衣竿"
+  },
+  {
+    "id": 21019,
+    "rank": 190,
+    "tripPhase": "start",
+    "gate": "dayNotice",
+    "zoneId": 7003,
+    "point": "bed",
+    "title": "回屋看看消息",
+    "detail": "也可先装筐、赠礼或做饭"
+  },
+  {
+    "id": 21020,
+    "rank": 200,
+    "tripPhase": null,
+    "gate": "emptyHands",
+    "zoneId": 7006,
+    "point": "rod",
+    "title": "帮忙捞纸船",
+    "detail": "窗前那根晾衣竿"
+  },
+  {
+    "id": 21021,
+    "rank": 210,
+    "tripPhase": null,
+    "gate": "doorNearby",
+    "zoneId": 7002,
+    "point": "chief",
+    "title": "走到老屋门前",
+    "detail": "门前站着个熟悉的身影"
+  },
+  {
+    "id": 21022,
+    "rank": 220,
+    "tripPhase": null,
+    "gate": "door",
+    "zoneId": 7002,
+    "point": "chief",
+    "title": "沿小路回老屋",
+    "detail": "点路牌，或走近后互动"
+  },
+  {
+    "id": 21023,
+    "rank": 230,
+    "tripPhase": null,
+    "gate": "repair",
+    "zoneId": 7002,
+    "point": "go-room",
+    "title": "回老屋修窗",
+    "detail": "木板和藤条都齐了"
+  },
+  {
+    "id": 21024,
+    "rank": 240,
+    "tripPhase": null,
+    "gate": "gather",
+    "zoneId": 7004,
+    "point": "@missing",
+    "title": "去后山找材料",
+    "detail": "木板 {wood}/{woodTotal}　藤条 {vine}/{vineTotal}"
+  },
+  {
+    "id": 21025,
+    "rank": 250,
+    "tripPhase": null,
+    "gate": "dinner",
+    "zoneId": 7003,
+    "point": "stove",
+    "title": "到灶台做晚饭",
+    "detail": "用包里的白饭和鸡蛋"
+  },
+  {
+    "id": 21026,
+    "rank": 260,
+    "tripPhase": null,
+    "gate": "sleep",
+    "zoneId": 7003,
+    "point": "bed",
+    "title": "上床睡觉",
+    "detail": "门窗都关好了"
+  },
+  {
+    "id": 21027,
+    "rank": 270,
+    "tripPhase": null,
+    "gate": "morning",
+    "zoneId": 7003,
+    "point": "go-home",
+    "title": "开门看看",
+    "detail": "门口好像有人"
+  },
+  {
+    "id": 21028,
+    "rank": 280,
+    "tripPhase": null,
+    "gate": "lesson",
+    "zoneId": 7005,
+    "point": "plot0",
+    "title": "跟{chief}去田垄",
+    "detail": "从老屋往下走"
+  },
+  {
+    "id": 21029,
+    "rank": 290,
+    "tripPhase": null,
+    "gate": "hoe",
+    "zoneId": 7005,
+    "point": "plot0",
+    "title": "{job} · 第一垄菜",
+    "detail": "走到左上角那垄荒地"
+  },
+  {
+    "id": 21030,
+    "rank": 300,
+    "tripPhase": null,
+    "gate": "sow",
+    "zoneId": 7005,
+    "point": "plot0",
+    "title": "{job} · 第一垄菜",
+    "detail": "把{lessonSeed}撒进土里"
+  },
+  {
+    "id": 21031,
+    "rank": 310,
+    "tripPhase": null,
+    "gate": "water",
+    "zoneId": 7005,
+    "point": "plot0",
+    "title": "{job} · 第一垄菜",
+    "detail": "浇透刚播种的土地"
+  },
+  {
+    "id": 21032,
+    "rank": 320,
+    "tripPhase": null,
+    "gate": "teacher",
+    "zoneId": 7006,
+    "point": "teacher",
+    "title": "去村中心逛逛",
+    "detail": "老屋右边　·　自由行动"
+  },
+  {
+    "id": 21033,
+    "rank": 330,
+    "tripPhase": null,
+    "gate": "harvestSeed",
+    "zoneId": 7005,
+    "point": "@ripe",
+    "title": "去田里收{ripe}",
+    "detail": "收获时会自动留种"
+  },
+  {
+    "id": 21034,
+    "rank": 340,
+    "tripPhase": null,
+    "gate": "harvest",
+    "zoneId": 7005,
+    "point": "@ripe",
+    "title": "去田里收{ripe}",
+    "detail": "收获后可以装筐"
+  },
+  {
+    "id": 21035,
+    "rank": 350,
+    "tripPhase": null,
+    "gate": "dry",
+    "zoneId": 7005,
+    "point": "@dry",
+    "title": "给{dry}浇水",
+    "detail": "浇过水，睡一晚才会长"
+  },
+  {
+    "id": 21036,
+    "rank": 360,
+    "tripPhase": null,
+    "gate": "echo",
+    "zoneId": 7006,
+    "point": "teacher",
+    "title": "去池塘边赴约",
+    "detail": "纸船漂过去了吗？"
+  },
+  {
+    "id": 21037,
+    "rank": 370,
+    "tripPhase": null,
+    "gate": "reply",
+    "zoneId": 7006,
+    "point": "teacher",
+    "title": "去看望{teacher}",
+    "detail": "她好像有东西要给我"
+  },
+  {
+    "id": 21038,
+    "rank": 380,
+    "tripPhase": null,
+    "gate": "crate",
+    "zoneId": 7005,
+    "point": "crate",
+    "title": "收成可以装筐了",
+    "detail": "也能回家下厨，或送给许老师"
+  },
+  {
+    "id": 21039,
+    "rank": 390,
+    "tripPhase": null,
+    "gate": "plant",
+    "zoneId": 7005,
+    "point": "plot0",
+    "title": "种点什么好呢",
+    "detail": "点种子袋换种　·　自由行动"
+  },
+  {
+    "id": 21040,
+    "rank": 400,
+    "tripPhase": null,
+    "gate": "sold",
+    "zoneId": 7003,
+    "point": "bed",
+    "title": "回家歇一晚",
+    "detail": "明早收菜钱　·　也能继续逛逛"
+  },
+  {
+    "id": 21041,
+    "rank": 410,
+    "tripPhase": null,
+    "gate": "rest",
+    "zoneId": 7003,
+    "point": "bed",
+    "title": "回家歇一晚",
+    "detail": "睡醒再去田边看看"
+  }
+]

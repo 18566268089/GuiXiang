@@ -1,0 +1,142 @@
+[
+  {
+    "id": 7301,
+    "pointId": 7101,
+    "passage": "bus",
+    "direction": null,
+    "priority": 9
+  },
+  {
+    "id": 7302,
+    "pointId": 7102,
+    "passage": "foot",
+    "direction": "right",
+    "priority": 1
+  },
+  {
+    "id": 7303,
+    "pointId": 7103,
+    "passage": "foot",
+    "direction": "left",
+    "priority": 1
+  },
+  {
+    "id": 7304,
+    "pointId": 7104,
+    "passage": "foot",
+    "direction": "up",
+    "priority": 2
+  },
+  {
+    "id": 7305,
+    "pointId": 7105,
+    "passage": "foot",
+    "direction": "right",
+    "priority": 4
+  },
+  {
+    "id": 7306,
+    "pointId": 7106,
+    "passage": "foot",
+    "direction": "down",
+    "priority": 3
+  },
+  {
+    "id": 7307,
+    "pointId": 7107,
+    "passage": "door",
+    "direction": null,
+    "priority": 9
+  },
+  {
+    "id": 7308,
+    "pointId": 7109,
+    "passage": "foot",
+    "direction": "down",
+    "priority": 1
+  },
+  {
+    "id": 7309,
+    "pointId": 7113,
+    "passage": "foot",
+    "direction": "down",
+    "priority": 1
+  },
+  {
+    "id": 7310,
+    "pointId": 7118,
+    "passage": "foot",
+    "direction": "up",
+    "priority": 1
+  },
+  {
+    "id": 7311,
+    "pointId": 7127,
+    "passage": "foot",
+    "direction": "left",
+    "priority": 1
+  },
+  {
+    "id": 7312,
+    "pointId": 7131,
+    "passage": "bus",
+    "direction": null,
+    "priority": 9
+  },
+  {
+    "id": 7313,
+    "pointId": 7135,
+    "passage": "foot",
+    "direction": "right",
+    "priority": 1
+  },
+  {
+    "id": 7314,
+    "pointId": 7136,
+    "passage": "foot",
+    "direction": "down",
+    "priority": 2
+  },
+  {
+    "id": 7315,
+    "pointId": 7137,
+    "passage": "foot",
+    "direction": "left",
+    "priority": 1
+  },
+  {
+    "id": 7316,
+    "pointId": 7138,
+    "passage": "foot",
+    "direction": "down",
+    "priority": 2
+  },
+  {
+    "id": 7317,
+    "pointId": 7142,
+    "passage": "foot",
+    "direction": "up",
+    "priority": 2
+  },
+  {
+    "id": 7318,
+    "pointId": 7143,
+    "passage": "foot",
+    "direction": "right",
+    "priority": 1
+  },
+  {
+    "id": 7319,
+    "pointId": 7147,
+    "passage": "foot",
+    "direction": "up",
+    "priority": 1
+  },
+  {
+    "id": 7320,
+    "pointId": 7148,
+    "passage": "foot",
+    "direction": "left",
+    "priority": 2
+  }
+]

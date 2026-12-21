@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "cropId": null,
+    "label": "蛋炒饭",
+    "tile": 0,
+    "method": "stir",
+    "bowl": null,
+    "desc": "切点葱花，把蛋炒香，再下白饭。"
+  },
+  {
+    "id": 2,
+    "cropId": 1001,
+    "label": "清炒{主料}",
+    "tile": 1,
+    "method": "stir",
+    "bowl": null,
+    "desc": "把菜梗切成小段，趁着锅热快炒。"
+  },
+  {
+    "id": 3,
+    "cropId": 1002,
+    "label": "{主料}汤",
+    "tile": 7,
+    "method": "simmer",
+    "bowl": "萝卜",
+    "desc": "将{主料}切块，慢慢煮到透亮。"
+  },
+  {
+    "id": 4,
+    "cropId": 1003,
+    "label": "{主料}粥",
+    "tile": 8,
+    "method": "simmer",
+    "bowl": "南瓜",
+    "desc": "切下几块{主料}，熬出一碗金黄的稠粥。"
+  }
+]

@@ -1,0 +1,680 @@
+[
+  {
+    "id": 1,
+    "key": "repairReady",
+    "category": "回村",
+    "text": "材料齐了，回门前修窗吧。"
+  },
+  {
+    "id": 2,
+    "key": "repairHint",
+    "category": "回村",
+    "text": "去老屋上方的后山找木板和藤条。"
+  },
+  {
+    "id": 3,
+    "key": "villageOpen",
+    "category": "回村",
+    "text": "全村都能去了。老屋右边是村中心。"
+  },
+  {
+    "id": 4,
+    "key": "boatPacked",
+    "category": "回村",
+    "text": "纸船收进行囊了。"
+  },
+  {
+    "id": 5,
+    "key": "townLocked",
+    "category": "回村",
+    "text": "先取回行李，点亮老屋的灯，下次再来逛吧。"
+  },
+  {
+    "id": 6,
+    "key": "repairFirst",
+    "category": "回村",
+    "text": "先修缮房屋吧。"
+  },
+  {
+    "id": 7,
+    "key": "nightCook",
+    "category": "回村",
+    "text": "天黑了，先去灶台做晚饭吧。"
+  },
+  {
+    "id": 8,
+    "key": "nightSleep",
+    "category": "回村",
+    "text": "今晚先好好睡一觉。"
+  },
+  {
+    "id": 9,
+    "key": "chiefFirst",
+    "category": "回村",
+    "text": "先跟门口的村长说说话。"
+  },
+  {
+    "id": 10,
+    "key": "boardsShort",
+    "category": "回村",
+    "text": "窗板没凑齐，去后山再找找。"
+  },
+  {
+    "id": 11,
+    "key": "lessonFirst",
+    "category": "回村",
+    "text": "先跟村长学完种地吧。"
+  },
+  {
+    "id": 12,
+    "key": "repairJournal",
+    "category": "回村",
+    "text": "把三块旧板嵌进窗框。外头起风，窗子没再响。"
+  },
+  {
+    "id": 13,
+    "key": "dinnerJournal",
+    "category": "回村",
+    "text": "回村第一顿晚饭是蛋炒饭。摊开车票，用空碗压住了角。"
+  },
+  {
+    "id": 14,
+    "key": "gatherJournal",
+    "category": "回村",
+    "text": "三块木板和一捆藤条，修窗的材料齐了。"
+  },
+  {
+    "id": 15,
+    "key": "gathered",
+    "category": "回村",
+    "text": "{item} +1"
+  },
+  {
+    "id": 16,
+    "key": "goBack",
+    "category": "回村",
+    "text": "齐了，回老屋吧。"
+  },
+  {
+    "id": 17,
+    "key": "firstPlot",
+    "category": "回村",
+    "text": "在左上角这垄地上{job}。"
+  },
+  {
+    "id": 18,
+    "key": "stoveCold",
+    "category": "回村",
+    "text": "吃得很饱，灶火也熄了。"
+  },
+  {
+    "id": 19,
+    "key": "stoveHint",
+    "category": "回村",
+    "text": "收了菜，带回家就能做饭。"
+  },
+  {
+    "id": 20,
+    "key": "hungry",
+    "category": "回村",
+    "text": "肚子还空着呢，先做饭吧。"
+  },
+  {
+    "id": 21,
+    "key": "wake",
+    "category": "回村",
+    "text": "天亮了，出门看看吧。"
+  },
+  {
+    "id": 22,
+    "key": "finishPlot",
+    "category": "回村",
+    "text": "先跟村长把第一垄种好。"
+  },
+  {
+    "id": 23,
+    "key": "till",
+    "category": "种植",
+    "text": "翻土"
+  },
+  {
+    "id": 24,
+    "key": "sow",
+    "category": "种植",
+    "text": "播种"
+  },
+  {
+    "id": 25,
+    "key": "inspect",
+    "category": "种植",
+    "text": "查看"
+  },
+  {
+    "id": 26,
+    "key": "water",
+    "category": "种植",
+    "text": "浇水"
+  },
+  {
+    "id": 27,
+    "key": "harvest",
+    "category": "种植",
+    "text": "收获"
+  },
+  {
+    "id": 28,
+    "key": "saleJournal",
+    "category": "种植",
+    "text": "清早收到了竹筐里的菜钱，共 {cash} 元。"
+  },
+  {
+    "id": 29,
+    "key": "income",
+    "category": "种植",
+    "text": "昨晚卖菜收入 {cash} 元"
+  },
+  {
+    "id": 30,
+    "key": "ripe",
+    "category": "种植",
+    "text": "{count} 垄菜可以收了"
+  },
+  {
+    "id": 31,
+    "key": "morning",
+    "category": "种植",
+    "text": "新的一天，去田边走走吧。"
+  },
+  {
+    "id": 32,
+    "key": "chiefPlot",
+    "category": "种植",
+    "text": "村长指了指左上角那一垄。"
+  },
+  {
+    "id": 33,
+    "key": "dug",
+    "category": "种植",
+    "text": "土翻松了"
+  },
+  {
+    "id": 34,
+    "key": "plantJournal",
+    "category": "种植",
+    "text": "在第 {plot} 垄种下了{crop}。"
+  },
+  {
+    "id": 35,
+    "key": "planted",
+    "category": "种植",
+    "text": "{crop}种子入土了"
+  },
+  {
+    "id": 36,
+    "key": "wet",
+    "category": "种植",
+    "text": "{crop} · 已浇水，还要 {days} 晚"
+  },
+  {
+    "id": 37,
+    "key": "stakeReady",
+    "category": "种植",
+    "text": "已搭架"
+  },
+  {
+    "id": 38,
+    "key": "watered",
+    "category": "种植",
+    "text": "泥土浸透了"
+  },
+  {
+    "id": 39,
+    "key": "harvestJournal",
+    "category": "种植",
+    "text": "收了 {amount} 份{crop}"
+  },
+  {
+    "id": 40,
+    "key": "saveJournal",
+    "category": "种植",
+    "text": "，留了{count}份种子。"
+  },
+  {
+    "id": 41,
+    "key": "picked",
+    "category": "种植",
+    "text": "{crop} +{amount}"
+  },
+  {
+    "id": 42,
+    "key": "saved",
+    "category": "种植",
+    "text": "留种 +{count}"
+  },
+  {
+    "id": 43,
+    "key": "addStake",
+    "category": "行囊",
+    "text": "搭好了竹架，收成会多{amount}份。"
+  },
+  {
+    "id": 44,
+    "key": "nextSeed",
+    "category": "行囊",
+    "text": "下一垄种{crop}"
+  },
+  {
+    "id": 45,
+    "key": "unpack",
+    "category": "行囊",
+    "text": "拿回一份{crop}"
+  },
+  {
+    "id": 46,
+    "key": "pack",
+    "category": "行囊",
+    "text": "装进一份{crop}"
+  },
+  {
+    "id": 47,
+    "key": "giftJournal",
+    "category": "行囊",
+    "text": "送了一份自家种的{crop}给许老师。"
+  },
+  {
+    "id": 48,
+    "key": "gift",
+    "category": "行囊",
+    "text": "送出一份{crop}"
+  },
+  {
+    "id": 49,
+    "key": "mealJournal",
+    "category": "行囊",
+    "text": "用自家的{crop}做了一顿饭。"
+  },
+  {
+    "id": 50,
+    "key": "ate",
+    "category": "行囊",
+    "text": "吃了一碗{dish}，浑身都暖了。"
+  },
+  {
+    "id": 51,
+    "key": "dishUnavailable",
+    "category": "灶台",
+    "text": "这道菜不在今天的灶台上。"
+  },
+  {
+    "id": 52,
+    "key": "full",
+    "category": "灶台",
+    "text": "今天已经吃饱了，明天再来吧。"
+  },
+  {
+    "id": 53,
+    "key": "atHome",
+    "category": "灶台",
+    "text": "回到老屋的灶台旁再下厨。"
+  },
+  {
+    "id": 54,
+    "key": "busy",
+    "category": "灶台",
+    "text": "先把眼前的事忙完吧。"
+  },
+  {
+    "id": 55,
+    "key": "short",
+    "category": "灶台",
+    "text": "还缺{items}。"
+  },
+  {
+    "id": 56,
+    "key": "firstDinner",
+    "category": "灶台",
+    "text": "今晚先做蛋炒饭。"
+  },
+  {
+    "id": 57,
+    "key": "noStorage",
+    "category": "操作",
+    "text": "此浏览器无法保存，请从地图导出存档。"
+  },
+  {
+    "id": 58,
+    "key": "loading",
+    "category": "操作",
+    "text": "画卷还在加载，请稍后再试。"
+  },
+  {
+    "id": 59,
+    "key": "badSave",
+    "category": "操作",
+    "text": "这份存档不完整，或属于其他版本。"
+  },
+  {
+    "id": 60,
+    "key": "bikeLocked",
+    "category": "操作",
+    "text": "学完种地就能骑车了。"
+  },
+  {
+    "id": 61,
+    "key": "bikeOutside",
+    "category": "操作",
+    "text": "到外面再骑车吧。"
+  },
+  {
+    "id": 62,
+    "key": "mount",
+    "category": "操作",
+    "text": "骑上自行车"
+  },
+  {
+    "id": 63,
+    "key": "dismount",
+    "category": "操作",
+    "text": "下车步行"
+  },
+  {
+    "id": 64,
+    "key": "beforeBed",
+    "category": "操作",
+    "text": "先到灶台做顿饭，再上床吧。"
+  },
+  {
+    "id": 65,
+    "key": "inside",
+    "category": "操作",
+    "text": "已经到家了。"
+  },
+  {
+    "id": 66,
+    "key": "atDoor",
+    "category": "操作",
+    "text": "已经在老屋门前了。"
+  },
+  {
+    "id": 67,
+    "key": "stay",
+    "category": "操作",
+    "text": "今晚就待在屋里吧。"
+  },
+  {
+    "id": 68,
+    "key": "run",
+    "category": "操作",
+    "text": "切换为奔跑"
+  },
+  {
+    "id": 69,
+    "key": "walk",
+    "category": "操作",
+    "text": "切换为步行"
+  },
+  {
+    "id": 70,
+    "key": "waitDusk",
+    "category": "邀约",
+    "text": "等到傍晚，和许老师喝粥"
+  },
+  {
+    "id": 71,
+    "key": "returnTonight",
+    "category": "邀约",
+    "text": "也可以先去忙别的，今晚再回来。"
+  },
+  {
+    "id": 72,
+    "key": "mealDone",
+    "category": "灶台",
+    "text": "吃过饭了，看看明天做什么。"
+  },
+  {
+    "id": 73,
+    "key": "dinnerReady",
+    "category": "灶台",
+    "text": "白饭和鸡蛋都在，先做一碗蛋炒饭。"
+  },
+  {
+    "id": 74,
+    "key": "homeCooking",
+    "category": "灶台",
+    "text": "用自家的菜，做一顿家常饭。"
+  },
+  {
+    "id": 75,
+    "key": "stoveTitle",
+    "category": "灶台",
+    "text": "灶台上的烟火"
+  },
+  {
+    "id": 76,
+    "key": "bagLesson",
+    "category": "行囊",
+    "text": "先跟村长种完第一垄。"
+  },
+  {
+    "id": 77,
+    "key": "bagFull",
+    "category": "行囊",
+    "text": "今天已经吃过饭了。"
+  },
+  {
+    "id": 78,
+    "key": "bagRepair",
+    "category": "行囊",
+    "text": "先把老屋修好，晚上再下厨。"
+  },
+  {
+    "id": 79,
+    "key": "bagGift",
+    "category": "行囊",
+    "text": "送给许老师"
+  },
+  {
+    "id": 80,
+    "key": "stakeNear",
+    "category": "行囊",
+    "text": "走到正在长的菜旁，打开行囊。"
+  },
+  {
+    "id": 81,
+    "key": "stakeDone",
+    "category": "行囊",
+    "text": "这一垄已经搭好架了。"
+  },
+  {
+    "id": 82,
+    "key": "woodFull",
+    "category": "行囊",
+    "text": "都凑齐了。"
+  },
+  {
+    "id": 83,
+    "key": "boatEcho",
+    "category": "行囊",
+    "text": "那天和许老师折的船，真的漂到了对岸。"
+  },
+  {
+    "id": 84,
+    "key": "noSeeds",
+    "category": "行囊",
+    "text": "种子袋还是空的。"
+  },
+  {
+    "id": 85,
+    "key": "seedIntro",
+    "category": "行囊",
+    "text": "袋口缝得很牢，拿到种子就收在这里。"
+  },
+  {
+    "id": 86,
+    "key": "seedLesson",
+    "category": "行囊",
+    "text": "跟村长学完种地，就能自己挑种子。"
+  },
+  {
+    "id": 87,
+    "key": "seedConsume",
+    "category": "行囊",
+    "text": "播种时用掉一份。"
+  },
+  {
+    "id": 88,
+    "key": "seedSwitch",
+    "category": "行囊",
+    "text": "点一包种子换种。播种时用掉一份，收菜时会留种。"
+  },
+  {
+    "id": 89,
+    "key": "seedWait",
+    "category": "行囊",
+    "text": "种子都在地里，等菜熟了就能留种。"
+  },
+  {
+    "id": 90,
+    "key": "bagInspect",
+    "category": "行囊",
+    "text": "点一样东西，拿起来看看。"
+  },
+  {
+    "id": 91,
+    "key": "bagSeeds",
+    "category": "行囊",
+    "text": "种子袋一直缝在包口。"
+  },
+  {
+    "id": 92,
+    "key": "helpTitle",
+    "category": "帮助",
+    "text": "在柳溪村走走"
+  },
+  {
+    "id": 93,
+    "key": "helpMove",
+    "category": "帮助",
+    "text": "点地面行走，点路牌或指引前往目标。靠近人物或物件就能互动。点击指引旁的小叉收起，再点图钉展开。"
+  },
+  {
+    "id": 94,
+    "key": "helpRide",
+    "category": "帮助",
+    "text": "学完种地后就可以骑车。触屏模式和摇杆位置都可以在设置里调整。"
+  },
+  {
+    "id": 95,
+    "key": "slow",
+    "category": "烹饪",
+    "text": "小火慢煨，别把清汤滚浑了。\n按住添火，松开降温，保持在绿区。"
+  },
+  {
+    "id": 96,
+    "key": "plate",
+    "category": "烹饪",
+    "text": "香气刚刚好，装盘上桌。"
+  },
+  {
+    "id": 97,
+    "key": "tooHot",
+    "category": "烹饪",
+    "text": "火太大了，试试早点松手。没有消耗时间和物品。"
+  },
+  {
+    "id": 98,
+    "key": "knifeWait",
+    "category": "烹饪",
+    "text": "等指针到绿色再切"
+  },
+  {
+    "id": 99,
+    "key": "niceCut",
+    "category": "烹饪",
+    "text": "切得漂亮！"
+  },
+  {
+    "id": 100,
+    "key": "cutNow",
+    "category": "烹饪",
+    "text": "现在切！"
+  },
+  {
+    "id": 101,
+    "key": "waitGreen",
+    "category": "烹饪",
+    "text": "等指针进绿区"
+  },
+  {
+    "id": 102,
+    "key": "cutAction",
+    "category": "烹饪",
+    "text": "下刀"
+  },
+  {
+    "id": 103,
+    "key": "cookDone",
+    "category": "烹饪",
+    "text": "完成"
+  },
+  {
+    "id": 104,
+    "key": "cookResult",
+    "category": "烹饪",
+    "text": "收获满满"
+  },
+  {
+    "id": 105,
+    "key": "cookPlate",
+    "category": "烹饪",
+    "text": "出锅了！"
+  },
+  {
+    "id": 106,
+    "key": "cookMiss",
+    "category": "烹饪",
+    "text": "这次差一点"
+  },
+  {
+    "id": 107,
+    "key": "freeRetry",
+    "category": "烹饪",
+    "text": "重试免费"
+  },
+  {
+    "id": 108,
+    "key": "tryAgain",
+    "category": "烹饪",
+    "text": "再来一次"
+  },
+  {
+    "id": 109,
+    "key": "release",
+    "category": "烹饪",
+    "text": "快松手"
+  },
+  {
+    "id": 110,
+    "key": "hold",
+    "category": "烹饪",
+    "text": "按住添火"
+  },
+  {
+    "id": 111,
+    "key": "releaseSlow",
+    "category": "烹饪",
+    "text": "慢慢松手"
+  },
+  {
+    "id": 112,
+    "key": "leftHold",
+    "category": "烹饪",
+    "text": "靠左时按住"
+  },
+  {
+    "id": 113,
+    "key": "cool",
+    "category": "烹饪",
+    "text": "松开降温"
+  }
+]

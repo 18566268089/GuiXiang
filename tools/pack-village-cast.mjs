@@ -2,13 +2,10 @@
 import sharp from 'sharp'
 import {writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {portraitNames,portraitColumns} from '../src/render/cast-portraits.mjs'
+import {portraitColumns} from '../src/render/cast-portraits.mjs'
 
-const sources={
-  xiaoman:[5,3],homeward:[4,4],journey:[4,3],fieldwork:[4,3],steps:[4,3],
-  stationfolk:[4,4],platform:[4,3],villagefolk:[4,4],
-  neighbors:[4,4],riverfolk:[4,4],streetlife:[4,4],homecoming:[4,2]
-}
+import {rows,get} from '../src/data/tables.mjs'
+const sources=Object.fromEntries(rows('castSheet').map(row=>[row.key,[row.columns,row.rows]]))
 const path=name=>'art-source/village-cast/'+name+'.png'
 const empty=(width,height)=>sharp({create:{width,height,channels:4,background:'#00000000'}})
 
@@ -88,16 +85,15 @@ await writeFile('src/render/cast-frames.mjs','// 由 tools/pack-village-cast.mjs
   Object.entries(coords).map(([id,q])=>'  '+id+':'+JSON.stringify(q)).join(',\n')+'\n}\n')
 
 // 从同一套场景人物截取头肩。原画坐标表示头顶中心、截取边长。
-const portraits={
-  陈川:['platform',831,30,164],司机:['platform',782,415,154],收菜人:['platform',503,824,196],
-  村长:['villagefolk',159,10,145],许知书:['neighbors',943,375,151],
-  五金铺师傅:['neighbors',670,739,153],裁缝:['neighbors',673,1101,154],
-  船工:['riverfolk',748,8,173],货栈小哥:['riverfolk',476,374,137],
-  书摊摊主:['riverfolk',439,680,146],茶摊阿伯:['riverfolk',174,1030,159],我:['xiaoman',201,14,127]
+// 格序与“人物基础”的 portrait 对应，重命名角色无需重做图集。
+const portraits=[]
+for(const {actorId,sheetId,cx,top,size} of rows('portraitCrop')){
+  const index=get('actor',actorId).portrait
+  portraits[index]=[get('castSheet',sheetId).key,cx,top,size]
 }
 const faces=[],side=192
-for(const [i,key] of portraitNames.entries()){
-  const [name,cx,top,d]=portraits[key],rect={left:cx-Math.floor(d/2),top,width:d,height:d}
+for(const [i,slot] of portraits.entries()){
+  const [name,cx,top,d]=slot,rect={left:cx-Math.floor(d/2),top,width:d,height:d}
   const raw=await sharp(path(name)).extract(rect).resize(side,side).extract({left:0,top:0,width:side,height:side-12}).png().toBuffer()
   const input=await sharp({create:{width:side,height:side,channels:3,background:['#f6dfb5','#d9e4cc','#f7dec8','#d8e3df'][i%4]}})
     .composite([{input:raw,left:0,top:12}]).png().toBuffer()

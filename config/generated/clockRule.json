@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "dayStart": 420,
+    "freeStart": 540,
+    "dusk": 1120,
+    "dinner": 1200,
+    "dayEnd": 1320,
+    "dayRate": 0.82,
+    "walk": 186.0,
+    "run": 296.0,
+    "ride": 398.0
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "mode": "stick",
+    "stick": "fixed",
+    "side": "left",
+    "music": 0.38,
+    "effects": 0.6
+  }
+]

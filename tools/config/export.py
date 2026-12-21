@@ -15,6 +15,11 @@ from zipfile import BadZipFile
 sys.dont_write_bytecode = True
 from xlsx import column, read_book
 from rules import validate, validate_save_ids
+import dialogue_rules
+import map_rules
+import task_rules
+import content_rules
+import media_rules
 
 
 def parse(value, kind, enums):
@@ -42,7 +47,7 @@ def parse(value, kind, enums):
     raise ValueError('需要 '+kind+' 类型的值')
 
 
-def collect(schema, source, snapshot):
+def collect(schema, source, snapshot, feedback):
     books = defaultdict(dict)
     specs = schema['tables']
     db = {key: {} for key in specs}
@@ -125,7 +130,13 @@ def collect(schema, source, snapshot):
               columns.get(key, {}).get(field, 1), code, message)
 
     validate(db, schema, invalid)
-    validate_save_ids(db, snapshot, invalid)
+    for version in snapshot:
+        validate_save_ids(db, version, invalid)
+    # 类型和外键错误会造成残缺记录。依赖完整数据的业务检查应在它们修正后再执行。
+    if not errors:
+        content_rules.validate(db, feedback, invalid)
+        for rules in (dialogue_rules, map_rules, task_rules, media_rules):
+            rules.validate(db, schema, invalid)
     if errors:
         raise ValueError('\n'.join(f'{code}  {book}  {sheet}  {column(c)}{r}  {msg}'
                                    for book, sheet, r, c, code, msg in sorted(errors)))
@@ -145,6 +156,14 @@ def batch(schema, tables):
     version = schema['schemaVersion']
     content = hashlib.sha256(encode([version, index])).hexdigest()
     files['manifest.json'] = encode(dict(schemaVersion=version, contentVersion=content, tables=index))
+    # 表键只允许字母数字。静态导入同一批 JSON，开发服、Node 测试和单文件包共用。
+    imports = ["// 由 tools/config/export.py 生成，表结构见 config/schema/tables.json。"]
+    for i, name in enumerate(index):
+        imports.append(f"import table{i} from './{name}.json' with {{type:'json'}}")
+    bindings = [f"  {name}:table{i}" for i, name in enumerate(index)]
+    imports.append('export const sources={\n'+',\n'.join(bindings)+'\n}')
+    imports.append(f"export const batchId='{content}'")
+    files['sources.mjs'] = ('\n'.join(imports)+'\n').encode('utf-8')
     return files
 
 
@@ -189,8 +208,10 @@ def main():
     schema = json.loads((root/'schema/tables.json').read_text(encoding='utf-8-sig'))
     if type(schema.get('schemaVersion')) is not int or schema['schemaVersion'] <= 0:
         raise ValueError('E_SCHEMA  schemaVersion 必须是正整数')
-    snapshot = json.loads((root/'schema/village-1.json').read_text(encoding='utf-8-sig'))
-    tables = collect(schema, root/'excel', snapshot)
+    snapshot = [json.loads((root/'schema'/name).read_text(encoding='utf-8-sig'))
+                for name in ('village-1.json','village-2.json')]
+    feedback = json.loads((root/'schema/feedback.json').read_text(encoding='utf-8-sig'))
+    tables = collect(schema, root/'excel', snapshot, feedback)
     files = batch(schema, tables)
     target = root/'generated'
     if not matches(target, files):

@@ -1,0 +1,212 @@
+[
+  {
+    "id": 32501,
+    "sceneId": 32202,
+    "key": "waybill",
+    "text": "行 李 托 运 单"
+  },
+  {
+    "id": 32502,
+    "sceneId": 32202,
+    "key": "destination",
+    "text": "{player}　→　柳溪镇"
+  },
+  {
+    "id": 32503,
+    "sceneId": 32203,
+    "key": "arrival",
+    "text": "到 站 信 息"
+  },
+  {
+    "id": 32504,
+    "sceneId": 32203,
+    "key": "hotel",
+    "text": "顺 安 旅 店"
+  },
+  {
+    "id": 32505,
+    "sceneId": 32203,
+    "key": "station",
+    "text": "云州南站"
+  },
+  {
+    "id": 32506,
+    "sceneId": 32203,
+    "key": "branch",
+    "text": "云州站南广场店"
+  },
+  {
+    "id": 32507,
+    "sceneId": 32203,
+    "key": "arrivalTime",
+    "text": "22:40"
+  },
+  {
+    "id": 32508,
+    "sceneId": 32203,
+    "key": "walk",
+    "text": "步行约五分钟"
+  },
+  {
+    "id": 32509,
+    "sceneId": 32203,
+    "key": "return",
+    "text": "先还给他"
+  },
+  {
+    "id": 32510,
+    "sceneId": 32204,
+    "key": "empty",
+    "text": "还没存下谁的号码"
+  },
+  {
+    "id": 32511,
+    "sceneId": 32204,
+    "key": "pocket",
+    "text": "揣回口袋"
+  },
+  {
+    "id": 32512,
+    "sceneId": 32205,
+    "key": "book",
+    "text": "文 选"
+  },
+  {
+    "id": 32513,
+    "sceneId": 32206,
+    "key": "ticketTitle",
+    "text": "客 运 车 票"
+  },
+  {
+    "id": 32514,
+    "sceneId": 32206,
+    "key": "route",
+    "text": "云州 → 柳溪村"
+  },
+  {
+    "id": 32515,
+    "sceneId": 32206,
+    "key": "ticket",
+    "text": "旧车票"
+  },
+  {
+    "id": 32516,
+    "sceneId": 32206,
+    "key": "paper",
+    "text": "硬纸片"
+  },
+  {
+    "id": 32517,
+    "sceneId": 32202,
+    "key": "cargoNumber",
+    "text": "07"
+  },
+  {
+    "id": 32518,
+    "sceneId": 32202,
+    "key": "leafNumber",
+    "text": "09"
+  },
+  {
+    "id": 32519,
+    "sceneId": 32202,
+    "key": "umbrellaNumber",
+    "text": "04"
+  },
+  {
+    "id": 32520,
+    "sceneId": null,
+    "key": "ledgerPage",
+    "text": "菜市过秤簿"
+  },
+  {
+    "id": 32521,
+    "sceneId": null,
+    "key": "ledgerBook",
+    "text": "过秤簿"
+  },
+  {
+    "id": 32522,
+    "sceneId": null,
+    "key": "morning",
+    "text": "第 {day} 天　清早"
+  },
+  {
+    "id": 32523,
+    "sceneId": null,
+    "key": "sum",
+    "text": "合计　{amount} 元"
+  },
+  {
+    "id": 32524,
+    "sceneId": null,
+    "key": "paid",
+    "text": "已付"
+  },
+  {
+    "id": 32525,
+    "sceneId": null,
+    "key": "receipt",
+    "text": "收菜小票"
+  },
+  {
+    "id": 32526,
+    "sceneId": null,
+    "key": "day",
+    "text": "第 {day} 天"
+  },
+  {
+    "id": 32527,
+    "sceneId": null,
+    "key": "amount",
+    "text": "{amount} 元"
+  },
+  {
+    "id": 32528,
+    "sceneId": null,
+    "key": "closeBook",
+    "text": "先合上"
+  },
+  {
+    "id": 32529,
+    "sceneId": null,
+    "key": "goods",
+    "text": "{item} ×{count}"
+  },
+  {
+    "id": 32530,
+    "sceneId": null,
+    "key": "separator",
+    "text": "、"
+  },
+  {
+    "id": 32531,
+    "sceneId": null,
+    "key": "lamp",
+    "text": "窗边的台灯"
+  },
+  {
+    "id": 32532,
+    "sceneId": null,
+    "key": "putDown",
+    "text": "放下"
+  },
+  {
+    "id": 32533,
+    "sceneId": null,
+    "key": "toggle",
+    "text": "开关灯"
+  },
+  {
+    "id": 32534,
+    "sceneId": null,
+    "key": "lightOff",
+    "text": "按一下，关灯"
+  },
+  {
+    "id": 32535,
+    "sceneId": null,
+    "key": "lightOn",
+    "text": "按一下，开灯"
+  }
+]

@@ -1,6 +1,8 @@
 // 《回来的车》只用已有绘本图集与 Canvas 笔触。纸箱、灯、车票和小推车共用场景坐标。
 // 班车、邮筒和晒布架来源见 docs/design/绘本-远行.md 中 districtProps 登记。
 import {resident,passer,pavilion,companion} from './cast.mjs'
+import {stageAt} from '../data/maps.mjs'
+import {hasCue} from '../systems/story/conversations.mjs'
 import {drawCrop,sprite} from '../shared/artwork.mjs'
 import {stroke as dab} from '../shared/landscape.mjs'
 import {lamp} from './trip-object-art.mjs'
@@ -159,7 +161,8 @@ export function tripLayers(c,s,p,t,add){
    sprite(c,'districtProps',0,267,460,209,133)
    c.restore()
   })
-  add(471,()=>resident(c,s,p,{x:385,y:471},'driver',t))
+  const driver=stageAt('station','driver','outward')
+  add(driver.y,()=>resident(c,s,p,driver,'driver',t))
  }
  if(s.zone==='farm'&&s.harvests>0)add(393,()=>wateringCan(c,335,393,t))
  if(trip.stage==='back'&&['home','station'].includes(s.zone)&&trip.pickup&&trip.pickup!=='self'){
@@ -189,7 +192,7 @@ export function litWindow(c,t,glow){
 export function desk(c,s,t,glow){
  const trip=s.trip
  if(trip.stage==='home'&&!trip.opened){parcel(c,284,316,1.03);return}
- const on=trip.light||trip.pending==='fold'||s.talk==='light'&&s.line>=3
+ const on=trip.light||trip.pending==='fold'||s.talk==='light'&&hasCue(s,'lightOn')
  c.save();c.translate(278,307)
  // 缺少垫脚时有很轻的摇晃。车票夹在底座和桌面之间。
  if(on){

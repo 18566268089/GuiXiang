@@ -22,5 +22,11 @@
     "rewardId": 3001,
     "itemId": 2201,
     "amount": 2
+  },
+  {
+    "id": 3105,
+    "rewardId": 3002,
+    "itemId": 2103,
+    "amount": 1
   }
 ]

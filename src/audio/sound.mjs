@@ -1,70 +1,21 @@
 // 《过桥》及四季变奏。乐谱、拨弦音色、气声与动作音均由本项目的合成代码生成，不加载样本。
 // 以 D3 为宫，每小节八格。旋律条目依次为起点、五声音阶位置、持续格数。
 // 前八小节由笛子领奏，后八小节以拨弦回应，留白处可以听见环境声。
-const tunes = {
-  标题: {
-    bpm: 72, bass: [0, 3, 1, 0, -1, 2, -2, 0],
-    lead: [
-      [[1, 5, 1], [2, 6, 1], [3, 7, 2], [5, 8, 3]],
-      [[0, 9, 3], [3, 8, 1], [4, 7, 3]],
-      [[1, 6, 2], [3, 5, 1], [4, 4, 3]], [],
-      [[0, 7, 3], [4, 9, 2], [6, 10, 2]],
-      [[0, 8, 2], [3, 7, 2], [5, 6, 2]],
-      [[1, 4, 1], [2, 6, 3], [6, 5, 2]], [[0, 5, 5]],
-    ],
-  },
-  春: {
-    bpm: 78, bass: [0, -1, 1, 3, 0, 2, 3, 0],
-    lead: [
-      [[1, 5, 1], [2, 6, 1], [3, 7, 2], [6, 8, 2]],
-      [[0, 9, 3], [4, 7, 2], [6, 5, 1]], [],
-      [[2, 6, 2], [4, 8, 3]], [[0, 10, 3], [4, 9, 1], [5, 8, 2]],
-      [[2, 7, 3], [6, 9, 2]], [[0, 8, 3], [4, 6, 2]], [[0, 5, 4]],
-    ],
-  },
-  夏: {
-    bpm: 82, bass: [3, 0, 1, 3, 2, -1, 3, 0],
-    lead: [
-      [[0, 8, 2], [3, 6, 1], [5, 8, 2]],
-      [[0, 7, 3], [4, 5, 1], [6, 4, 2]], [], [[1, 6, 1], [2, 8, 3], [5, 9, 2]],
-      [[0, 7, 3], [4, 6, 1], [5, 7, 1]], [[1, 9, 2], [4, 10, 3]],
-      [[0, 8, 2], [3, 6, 1], [4, 5, 4]], [],
-    ],
-  },
-  秋: {
-    bpm: 68, bass: [-1, 0, 2, 3, -1, 1, 3, 0],
-    lead: [
-      [[0, 9, 4], [5, 7, 2]], [[0, 8, 3], [4, 5, 3]],
-      [[1, 4, 1], [2, 5, 1], [3, 7, 3]], [],
-      [[1, 9, 2], [4, 7, 3]], [[1, 6, 3], [5, 4, 2]],
-      [[0, 3, 3], [4, 6, 2], [6, 5, 2]], [[0, 5, 5]],
-    ],
-  },
-  冬: {
-    bpm: 61, bass: [0, -2, -1, 0, 1, -1, -2, 0],
-    lead: [
-      [[2, 5, 3], [6, 6, 2]], [[0, 8, 5]], [],
-      [[0, 7, 3], [4, 5, 3]], [[0, 6, 3], [5, 4, 2]], [],
-      [[2, 3, 2], [4, 4, 3]], [[0, 5, 5]],
-    ],
-  },
-}
-
+import {rows,get,related} from '../data/tables.mjs'
+const tunes=Object.fromEntries(rows('melody').map(m=>{
+  const bars=[...related('bar','melodyId',m.id)].sort((a,b)=>a.position-b.position)
+  const bass=bars.map(b=>b.bass)
+  const lead=bars.map(b=>related('note','barId',b.id).map(n=>[n.step,n.tone,n.duration]))
+  return [m.key,{bpm:m.bpm,bass,lead}]
+}))
 const scale = [0, 2, 4, 7, 9]
 const pitch = n => 440 * 2 ** ((50 + 12 * Math.floor(n / 5) + scale[(n % 5 + 5) % 5] - 69) / 12)
-const patterns = [
-  [[0, 0], [2, 1], [3, 2], [6, 3]],
-  [[0, 0], [2, 1], [4, 3], [5, 2]],
-  [[0, 0], [3, 2], [5, 3]],
-  [[0, 0], [2, 2], [5, 1]],
-]
-// 和声中各音按宫、商、角、徵、羽映射，非平均音程平移。
-const chords = {
-  '-2': [-2, 1, 3, 6], '-1': [-1, 2, 4, 7], 0: [0, 3, 5, 7],
-  1: [1, 4, 6, 8], 2: [2, 4, 7, 9], 3: [3, 6, 8, 10],
-}
+const patterns=[]
+for(const row of rows('rhythm'))(patterns[row.group]??=[]).push([row.step,row.tone])
+const chords=Object.fromEntries(rows('chord').map(c=>[c.bass,[c.first,c.second,c.third,c.fourth]]))
 const clampVolume = v => Math.max(0, Math.min(v, 1))
-const volume = { music: 0.55, effects: 0.6 }
+const {music,effects}=get('controlPreset',1)
+const volume={music,effects}
 const scene = { season: '标题', weather: '晴', room: '', night: false, area: '' }
 let player
 
@@ -286,37 +237,15 @@ function synthesizer(ctx) {
     const channel = walk ? 'foot' : key
     if ((limit.get(channel) ?? -1) > t) return
     limit.set(channel, t + (walk ? 0.2 : 0.071))
-    const chime = (notes, interval = 0.1, amp = 0.11) =>
-      notes.forEach((n, i) => pluck(n, t + interval * i, amp, 0, effects))
-    if(/^string[1-5]$/.test(key))return chime([4+Number(key.at(-1))],.1,.16)
-    switch (key) {
-      case 'tap': slide(t, 460, 335, 0.082, 0.08); break
-      case 'confirm': chime([6, 8], 0.064); break
-      case 'door':
-        slide(t, 159, 104, 0.22, 0.17)
-        rustle(t + 0.03, 0.5, 0.16, 526)
-        slide(t + 0.18, 305, 250, 0.12, 0.09)
-        break
-      case 'foot':
-      case 'step':
-        rustle(t, 0.18, 0.13, (scene.room ? 393 : 690) + Math.random() * 155)
-        slide(t + 0.018, 139, 77, 0.15, 0.069)
-        break
-      case 'harvest': rustle(t, 0.32, 0.16, 1200); chime([7, 9, 10], 0.076); break
-      case 'water':
-        rustle(t, 0.8, 0.09, 1380, 0.16)
-        slide(t + 0.07, 395, 660, 0.17, 0.059)
-        slide(t + 0.19, 550, 900, 0.15, 0.045)
-        break
-      case 'hoe': rustle(t, 0.41, 0.23, 580); slide(t + 0.06, 154, 79, 0.2, 0.15); break
-      case 'cast': rustle(t, 0.49, 0.095, 1040, 0.1); slide(t + 0.35, 275, 695, 0.23, 0.098); break
-      case 'coin': chime([10, 13], 0.073, 0.086); break
-      case 'sleep': chime([8, 7, 5, 3, 0], 0.216, 0.118); break
-      case 'story': chime([5, 6, 7, 8], 0.143, 0.091); break
-      case 'letter': rustle(t, 0.18, 0.115, 1470); rustle(t + 0.086, 0.32, 0.066, 1730); break
-      case 'wood': slide(t, 318, 245, 0.195, 0.16); rustle(t, 0.17, 0.081, 760); break
-      case 'heart': chime([4, 7, 9, 10], 0.135); break
-      case 'success': chime([3, 5, 8, 10], 0.109, 0.13); break
+    if(/^string[1-5]$/.test(key))return pluck(4+Number(key.at(-1)),t,.16,0,effects)
+    for(const row of related('effect','event',channel)){
+      const at=t+row.delay
+      if(row.type==='pluck')pluck(row.note,at,row.volume,0,effects)
+      else if(row.type==='slide')slide(at,row.hz1,row.hz2,row.duration,row.volume)
+      else{
+        const hz=walk?(scene.room?393:row.hz1)+Math.random()*155:row.hz1
+        rustle(at,row.duration,row.volume,hz,row.attack)
+      }
     }
   }
 

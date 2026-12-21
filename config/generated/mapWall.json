@@ -1,0 +1,26 @@
+[
+  {
+    "id": 8601,
+    "zoneId": 7009,
+    "left": 1160,
+    "top": 352,
+    "right": 1248,
+    "bottom": 381
+  },
+  {
+    "id": 8602,
+    "zoneId": 7010,
+    "left": 89,
+    "top": 377,
+    "right": 246,
+    "bottom": 403
+  },
+  {
+    "id": 8603,
+    "zoneId": 7010,
+    "left": 576,
+    "top": 374,
+    "right": 730,
+    "bottom": 400
+  }
+]

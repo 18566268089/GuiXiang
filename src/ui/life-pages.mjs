@@ -1,4 +1,7 @@
-import {cropCatalog,pumpkin} from '../data/catalog.mjs'
+import {actor} from '../data/actors.mjs'
+import {farmRule} from '../data/catalog.mjs'
+import {note,newsTip,neighbors} from '../data/goals.mjs'
+import {phrase} from '../data/travel.mjs'
 import {inTown} from '../systems/travel/town-walk.mjs'
 import {icon,blossom} from '../shared/icons.mjs'
 import {portraitStyle} from '../render/cast-portraits.mjs'
@@ -6,7 +9,7 @@ import {drawing} from '../shared/satchel.mjs'
 import {clock,full,quote} from '../core/state.mjs'
 import {locations,crops,initialCash} from '../data/data.mjs'
 
-const titles={calendar:'柳溪岁时',profile:'小满的手账',social:'街坊邻里',business:'我的产业',journal:'柳溪日记',news:'柳溪村报'}
+const titles={calendar:'柳溪岁时',profile:actor('player').fullName+'的手账',social:'街坊邻里',business:'我的产业',journal:'柳溪日记',news:'柳溪村报'}
 const dateLine=d=>`第${d.year}年 · ${d.season}${d.day}日　${d.weather}`
 const text=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const link=(action,label,glyph,key='')=>`<button data-do="${action}" data-key="${key}">${icon(glyph)}${label}</button>`
@@ -14,7 +17,7 @@ const links=(...buttons)=>`<div class="lp-links">${buttons.join('')}</div>`
 const free=s=>s.phase==='free'
 const farming=s=>s.phase==='lesson'||free(s)
 const newlyHome=s=>s.phase==='door'||s.phase==='arrival'
-const stage=s=>newlyHome(s)?'回村路上':s.day===1?s.night?'老屋第一晚':'修缮老屋':!free(s)?'学着种地':inTown(s.zone)?'镇上走走':['start','done'].includes(s.trip.stage)?'村里生活':'回来的车'
+const stage=s=>note('stage',newlyHome(s)?'road':s.day===1?s.night?'first':'gather':!free(s)?'learn':inTown(s.zone)?'town':['start','done'].includes(s.trip.stage)?'village':'trip')
 
 function calendar(s,d){
   const strip=d.seasons.map((name,k)=>{
@@ -24,8 +27,7 @@ function calendar(s,d){
     }).join('')
     return `<div><strong>${name}</strong>${days}<small>${d.titles[k]}</small></div>`
   }).join('')
-  const rhythm=s.phase==='gather'||newlyHome(s)?'慢慢走，修好老屋才会入夜。':
-    s.day===1?'屋里亮了灯，睡醒就是明天。':free(s)?'去床边睡一觉，日历才会翻页。':'学完种地，钟才开始走。'
+  const rhythm=note('rhythm',s.phase==='gather'||newlyHome(s)?'road':s.day===1?'first':free(s)?'free':'learn')
   return `<p class="lp-caption">回村第 ${s.day} 天　·　${stage(s)}</p>
     <div class="lp-calendar">${strip}</div>
     <p>每季 ${d.seasonDays} 天，第 ${d.fairDay} 天过节。${rhythm}</p>
@@ -43,35 +45,41 @@ function profile(s){
     <p class="lp-caption">${farming(s)?`收获 ${s.harvests} 垄　·　`:''}拍照 ${s.photos} 张　·　回村 ${s.day} 天</p>
     <div class="lp-condition">
       <b>${icon('energy')}精力 ${s.energy}　${icon('smile')}心情 ${s.mood}</b>
-      <p>吃饭和睡觉能补充精力。即使累了或心情低落，也能照常行动。</p>
+      <p>${note('profile','condition')}</p>
     </div>
     ${links(link('business','我的产业','work'),link('social','街坊邻里','heart'))}`
 }
 function social(s){
   if(newlyHome(s))return `<div class="lp-alone">${drawing('明信片')}
-    <p>回村的事，我没告诉任何人。<br>还是先去老屋看看吧。</p></div>
+    <p>${note('profile','alone')}<br>${note('profile','home')}</p></div>
     ${links(link('guide','回老屋','home'))}`
-  function neighbor(name,place,words){
-    const path=!place?'':s.zone===place?link('close','就在附近','pin'):link('route','去'+locations[place],'pin',place)
-    return `<section><i class="lp-face" style="${portraitStyle(name)}"></i><b>${name}</b>
-      <p>${words}</p>${path}</section>`
+  const t=s.trip
+  const chen=['box','met','back','home','done'].includes(t.stage)
+  const gates={
+    chiefPhone:t.chiefPhone,kettle:t.kettle,free:free(s),teaching:farming(s),metChief:true,
+    xuPhone:s.met&&t.xuPhone,rod:s.met&&s.echo&&(!s.giftDay||s.replied),
+    sent:s.met&&s.giftDay===s.day,meetToday:s.met&&!s.echo&&s.meetDay===s.day,
+    echo:s.met&&!s.echo,pending:s.met&&s.giftDay&&!s.replied,replied:s.met&&s.replied,metTeacher:s.met,
+    away:chen&&t.city==='away',truth:chen&&t.city==='truth',metChen:chen
   }
-  const elder=farming(s)?'白天在田边转悠。'+(free(s)?'教我种下了第一垄菜。':'送了种子和竹材。'):'在老屋门口认出了我。他帮我扶着窗，没问放几天假。'
-  const teacher=s.giftDay===s.day?`今天送去一份${s.lastGift}，她收下了。`:
-    !s.echo?s.meetDay===s.day?'住在池塘边。约好明天再去看纸船。':'池塘边的纸船，漂过岸了吗？':
-    s.giftDay&&!s.replied?'她好像有东西想捎给我。':s.replied?'收下了她回赠的'+cropCatalog[pumpkin].seedName+'。':'就住在池塘边。下次给她带点自家菜。'
-  return `<div class="lp-neighbors">
-    ${neighbor('村长',farming(s)?'farm':'',s.trip.chiefPhone?'留了电话。说好有事就给他打。':s.trip.kettle?'他在地头，过去跟他留个电话吧。':elder)}
-    ${s.met?neighbor('许知书','center',s.trip.xuPhone?'留了电话。她家的推车往左偏。':s.echo&&(!s.giftDay||s.replied)?'窗台上夹着纸船，去晾衣竿前搭把手。':teacher):''}
-    ${['box','met','back','home','done'].includes(s.trip.stage)?neighbor('陈川','town',s.trip.city==='away'?'以前坐我后排。他还以为我只是回来小住。':s.trip.city==='truth'?'在车站对面开面馆。我告诉他，我搬回村了。':'老同学，约我去镇客运站对面的面馆。'):''}
-    </div>${!s.met&&free(s)?links(link('route','去村中心逛逛','pin','center')):''}`
+  const seen=new Set(),profiles=[]
+  for(const row of neighbors){
+    if(seen.has(row.actorId)||!gates[row.gate])continue
+    seen.add(row.actorId)
+    const {name,zone}=row
+    const path=!zone?'':s.zone===zone?link('close','就在附近','pin'):link('route','去'+locations[zone],'pin',zone)
+    profiles.push(`<section><i class="lp-face" style="${portraitStyle(name)}"></i><b>${text(name)}</b>
+      <p>${text(phrase(row.text,{gift:s.lastGift}))}</p>${path}</section>`)
+  }
+  return `<div class="lp-neighbors">${profiles.join('')}</div>${!s.met&&free(s)?links(link('route','去村中心逛逛','pin','center')):''}`
 }
 function plotNote(p){
-  if(p.stage==='wild')return '杂草还在，先用锄头翻土。'
-  if(p.stage==='dug')return '土已经翻好，选一包种子就能播种。'
-  if(p.stage==='ripe')return p.crop+'熟了，收菜时会自动留下一份种子。'
-  return `${p.wet?'今天浇过了':'今天还没浇水'}，${p.crop}还要长 ${crops[p.crop].nights-p.age} 晚。${p.stake?'竹架已搭好。':''}`
+  const {seedReturn}=farmRule
+  if(p.stage==='wild'||p.stage==='dug')return note('farm',p.stage)
+  if(p.stage==='ripe')return note('farm',seedReturn?'ripe':'ripeNoSeed',{crop:p.crop,seeds:seedReturn===1?'一':seedReturn})
+  return note('farm','growing',{crop:p.crop,water:note('farm',p.wet?'wet':'dry'),nights:crops[p.crop].nights-p.age})+(p.stake?note('farm','stake'):'')
 }
+
 function business(s,selected){
   const field=Number(selected)
   const active=selected!==''&&s.plots[field]?field:Math.max(0,s.plots.findIndex(p=>p.stage!=='wild'))
@@ -86,22 +94,16 @@ function business(s,selected){
     s.zone==='farm'?link('close','回到田边','leaf'):link('route','去田垄','pin','farm')
   return `<p class="lp-caption">老屋下面的田　·　${farming(s)?'收获过 '+s.harvests+' 垄':'还荒着'}</p>
     <div class="lp-beds">${beds}</div>
-    <p><b>第 ${active+1} 垄　</b>${farming(s)?plotNote(s.plots[active]):'草都长高了。等安顿下来再来看看。'}</p>
+    <p><b>第 ${active+1} 垄　</b>${farming(s)?plotNote(s.plots[active]):note('farm','locked')}</p>
     ${free(s)?`<p class="lp-whisper">随身有菜 ${full(s.produce)} 份，竹筐装了 ${full(s.crate)} 份，待收 ${quote(s.crate)} 元。</p>`:''}
     ${links(travel,link('profile','查看账本','coin'))}`
 }
 // 早期回村存档还没有逐条手记，仅按已发生的阶段展示一行近况。
 function currentNote(s){
-  if(newlyHome(s))return '我把那张车票夹进了日记。'
-  if(s.phase==='gather')return '村长让我去后山捡几块木板，先把窗户补好。'
-  if(s.day===1)return '窗子终于不漏风了。'
-  if(s.phase==='morning')return '门槛上多了一道影子。出去看看吧。'
-  if(s.phase==='lesson')return '接过村长的种子，得学着打理自家的地了。'
-  if(s.paid)return '今早收到了卖菜钱。'
-  if(s.giftDay===s.day)return '送了许老师一份自己种的菜。'
-  if(s.echo)return '许老师说，那只纸船漂到了对岸。'
-  if(s.met)return '和许知书在池边折了一只纸船。'
-  return '屋下的田已经开了第一垄。'
+  const key=newlyHome(s)?'road':s.phase==='gather'?'gather':s.day===1?'first':
+    s.phase==='morning'?'morning':s.phase==='lesson'?'lesson':s.paid?'paid':
+    s.giftDay===s.day?'sent':s.echo?'echo':s.met?'met':'farm'
+  return note('journal',key)
 }
 function journal(s,g,selected){
   const logs=s.entries, index=Number(selected)
@@ -111,19 +113,17 @@ function journal(s,g,selected){
   return `<div class="lp-entry"><div class="lp-turn">${arrow(i-1,'上一篇','back')}
     <b>第 ${line.day} 天${logs.length?'　·　'+(i+1)+' / '+logs.length:''}</b>${arrow(i+1,'下一篇','arrow')}</div>
     <p>${text(line.text)}</p></div>
-    <button class="lp-motive" data-do="guide">${icon('pin')}<span><strong>${g.title}</strong><small>${g.detail}</small></span>${icon('arrow')}</button>
+    <button class="lp-motive" data-do="guide">${icon('pin')}<span><strong>${text(g.title)}</strong><small>${text(g.detail)}</small></span>${icon('arrow')}</button>
     ${links(link('map',inTown(s.zone)?'镇上地图':'村子地图','map'),link('help','玩法帮助','info'))}`
 }
 function news(s,d){
   const field=Object.entries(crops).map(([n,c])=>`<div>${drawing(c.art)}<b>${n}</b><small>${c.price} 元一份</small></div>`).join('')
-  const tips=['风从池面上过，岸边的树影一晃一晃。','日头照到屋檐下，几只燕子在衔泥。','沿着田埂走，小心别踩坏新长的苗。']
-  const text=newlyHome(s)?'车站外的花开了。风一吹，花瓣从站台一路飘进村里。':
-    s.day===1?'后山有几块拆下来的木板。谁家要修窗，尽管拿去用。':
-    s.met&&!s.echo?'池塘边多了一只纸船。风往哪边吹，它就往哪边去。':tips[s.day%tips.length]
+  const key=newlyHome(s)?'road':s.day===1?'first':s.met&&!s.echo?'boat':null
+  const report=key?note('report',key):newsTip(s.day)
   return `<div class="lp-scene">${d.fair?`<strong>${icon('star')}今日 · ${d.fair}</strong>`:''}</div>
-    <p>${text}</p>
+    <p>${text(report)}</p>
     ${farming(s)?`<h3>田边收菜价</h3><div class="lp-prices">${field}</div>
-    <p class="lp-whisper">装进地头竹筐，明早结账。</p>`:''}
+    <p class="lp-whisper">${note('farm','sale')}</p>`:''}
     ${links(link('calendar','翻日历','sun'),link('leisure','拍一张照','camera'))}`
 }
 

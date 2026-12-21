@@ -1,32 +1,4 @@
-export const pockets=[
-  {id:'all',label:'随身'},
-  {id:'food',label:'吃食'},
-  {id:'plants',label:'花草'},
-  {id:'supply',label:'用料'},
-  {id:'craft',label:'手作'},
-]
-
-// 每张图按行读 20 格。画稿位置固定，不能随存档、分袋或商店排序改变。
-const atlas=[
-  '时蔬','鲜鱼','莲藕','山菇','茶叶',
-  '竹材','野花','山果','鸡蛋','面粉',
-  '糯米糕','鱼汤','花束','竹篮','桂花酥',
-  '明信片','木雕','青梅酒','河石','风筝',
-
-  '稻米','小麦','豆角','黄豆','青椒',
-  '茄子','番茄','南瓜','红薯','萝卜',
-  '玉米','草莓','梅子','菊花','桂花',
-  '荷花','芦苇','桑叶','蓝靛','虾仁',
-
-  '豆腐','咸肉','红糖','糯米','竹纸',
-  '棉线','麻布','陶土','木料','松脂',
-  '旧铜件','箬叶扇','竹茶盘','乌篷船模','花窗书签',
-  '竹笼灯','苇编席','青布钱袋','蓝印围裙','布老虎',
-
-  '油纸伞','陶茶盏','荷叶碟','青瓷花瓶','雨铃',
-  '木凳','提梁食盒','相框','榫卯书架','戏台模型',
-  '干花书签','香囊','花冠','盆景','手捧花',
-  '花灯','门环花饰','桌花','seed','bike',
-]
-const indices=new Map(atlas.map((name,i)=>[name,i]))
+import {rows} from '../data/tables.mjs'
+export const pockets=rows('pocket').map(row=>({id:row.key,label:row.label}))
+const indices=new Map(rows('iconTile').map(row=>[row.key,row.tile]))
 export const artIndex=name=>indices.get(name)??-1

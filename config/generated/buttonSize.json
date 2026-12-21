@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "key": "normal",
+    "stick": 112,
+    "action": 78,
+    "bike": 57,
+    "maxWidth": null,
+    "maxHeight": null
+  },
+  {
+    "id": 2,
+    "key": "narrow",
+    "stick": 96,
+    "action": 72,
+    "bike": 54,
+    "maxWidth": 375,
+    "maxHeight": 639
+  },
+  {
+    "id": 3,
+    "key": "low",
+    "stick": 92,
+    "action": 72,
+    "bike": 52,
+    "maxWidth": null,
+    "maxHeight": 540
+  },
+  {
+    "id": 4,
+    "key": "compact",
+    "stick": 80,
+    "action": 64,
+    "bike": 48,
+    "maxWidth": 330,
+    "maxHeight": 360
+  }
+]

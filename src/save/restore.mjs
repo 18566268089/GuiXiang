@@ -5,6 +5,7 @@ import {loadLife} from '../systems/life/life.mjs'
 import {loadTrip} from './trip-save.mjs'
 import {loadWalk} from '../systems/travel/town-walk.mjs'
 import {loadConfigState} from './config-save.mjs'
+import {restoreDialogue} from './dialogue-save.mjs'
 
 export function restore(json){
   try{
@@ -20,7 +21,7 @@ export function restore(json){
     const zones={arrival:['station'],door:['station','home','hill'],gather:['station','home','hill'],dinner:['room'],sleep:['room'],morning:['room','home'],lesson:['room','home','farm']}
     if(zones[s.phase]&&!zones[s.phase].includes(s.zone))return
     if(s.day===1&&s.night!==(s.zone==='room')||s.phase==='arrival'&&s.talk!=='arrival'||s.phase==='morning'&&s.zone==='home'&&s.talk!=='morning')return
-    if(!integer(s.line)||!loadConfigState(s))return
+    if(!integer(s.line)||!loadConfigState(s)||!restoreDialogue(s))return
     if(!Array.isArray(s.plots)||s.plots.length!==plotCount||s.plots.some(p=>!['wild','dug','growing','ripe'].includes(p.stage)||typeof p.wet!=='boolean'||typeof p.stake!=='boolean'||!integer(p.age)||(['growing','ripe'].includes(p.stage)?!Object.hasOwn(crops,p.crop):p.crop!==null)))return
     if(!Object.hasOwn(crops,s.seed)||s.lastGift!==''&&!Object.hasOwn(crops,s.lastGift))return
     if(![s.bamboo,s.harvests,s.meetDay,s.giftDay,s.paid,s.lastMeal].every(integer))return

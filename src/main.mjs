@@ -1,4 +1,6 @@
+import {feedback} from './data/feedback.mjs'
 import {source,load,art} from './render/assets.mjs'
+import {castTiming} from './data/animation.mjs'
 import {icon} from './shared/icons.mjs'
 import {sound} from './audio/sound.mjs'
 import {createControls} from './input/controls.mjs'
@@ -77,10 +79,10 @@ function toast(message,delay=2350){
 function persist(){
   if(!s)return
   lastSave=performance.now()
-  if(!slots.write(s,gmActive)&&!warning){warning=true;toast('此浏览器无法保存，请从地图导出存档。',5500)}
+  if(!slots.write(s,gmActive)&&!warning){warning=true;toast(feedback('noStorage'),5500)}
 }
 function openGM(){
-  if(!loaded)return toast('画卷还在加载，请稍后再试。')
+  if(!loaded)return toast(feedback('loading'))
   if(mode||busy||gm.opened||controls.opened)return
   returning='';scene.stop();controls.clear()
   persist()
@@ -91,7 +93,7 @@ $('file').onchange=async e=>{
   e.target.value=''
   if(!file)return
   pending=await slots.importFile(file)
-  if(!pending)return toast('这份存档不完整，或属于其他版本。')
+  if(!pending)return toast(feedback('badSave'))
   if(slots.hasSave)open('import')
   else begin(pending)
 }
@@ -133,10 +135,10 @@ function begin(state){
 }
 function bike(){
   if(paused())return
-  if(s.phase!=='free')return toast('学完种地就能骑车了。')
-  if(s.zone==='room')return toast('到外面再骑车吧。')
+  if(s.phase!=='free')return toast(feedback('bikeLocked'))
+  if(s.zone==='room')return toast(feedback('bikeOutside'))
   scene.p.ride=!scene.p.ride
-  toast(scene.p.ride?'骑上自行车':'下车步行',1250)
+  toast(scene.p.ride?feedback('mount'):feedback('dismount'),1250)
   sound.fx('coin')
 }
 function date(){bar.update(s,run,scene.p.ride,gmActive?(gmFrozen?'GM Ⅱ':'GM'):'')}
@@ -213,8 +215,8 @@ function showPanel(){
   }
   if(mode==='invite'){
     sheet.innerHTML=`<article class="trip-light" aria-label="${pumpkin}粥之约"><button class="round" data-do="close" aria-label="待会儿再来">${icon('close')}</button>
-      <button class="drawlamp" data-do="meet"><canvas width="800" height="480"></canvas><span>等到傍晚，和许老师喝粥</span></button>
-      <p>也可以先去忙别的，今晚再回来。</p></article>`
+      <button class="drawlamp" data-do="meet"><canvas width="800" height="480"></canvas><span>${feedback('waitDusk')}</span></button>
+      <p>${feedback('returnTonight')}</p></article>`
     drawBowl(sheet.querySelector('canvas').getContext('2d'),'南瓜',400,245,455,420)
     sheet.querySelector('[data-do=meet]').focus({preventScroll:true})
     return
@@ -303,16 +305,16 @@ function photograph(){
 function goBack(action){
   if(mode)close()
   if(action==='sleep'&&!['sleep','free'].includes(s.phase)){
-    const text=s.phase==='dinner'?'先到灶台做顿饭，再上床吧。':s.day===1?'先修缮房屋吧。':'先跟村长学完种地吧。'
+    const text=s.phase==='dinner'?feedback('beforeBed'):s.day===1?feedback('repairFirst'):feedback('lessonFirst')
     return toast(text)
   }
-  if(s.zone==='room'&&action==='home')return toast('已经到家了。')
+  if(s.zone==='room'&&action==='home')return toast(feedback('inside'))
   returning=action
   if(s.zone==='home'&&s.day===1){
     returning=''
     if(s.phase==='door')scene.walk('chief')
     else if(ready(s))scene.walk('go-room')
-    else toast('已经在老屋门前了。')
+    else toast(feedback('atDoor'))
   }else scene.walk(s.zone==='room'?'bed':'go-'+hop('room'))
 }
 function perform(id){
@@ -331,8 +333,8 @@ function perform(id){
   if(result.animation){
     scene.animate(result.animation,result.crop)
     if(!controls.prefs.reduced){
-      deferUntil=performance.now()+520
-      if(s.talk)setTimeout(()=>{if(s?.talk&&!busy)talk.hidden=false},530)
+      deferUntil=performance.now()+castTiming.inputDelay
+      if(s.talk)setTimeout(()=>{if(s?.talk&&!busy)talk.hidden=false},castTiming.captionDelay)
     }
   }
   if(s.zone!==before||result.sound==='sleep'){
@@ -358,7 +360,7 @@ function hop(zone){
 }
 function route(zone){
   if(zone===s.zone||s.zone==='room'&&zone==='home')return close()
-  if(s.zone==='room'&&s.day===1)return toast('今晚就待在屋里吧。')
+  if(s.zone==='room'&&s.day===1)return toast(feedback('stay'))
   const message=block(s,zone)
   if(message)return toast(message)
   close()
@@ -485,7 +487,7 @@ addEventListener('keydown',e=>{
   if(directions.includes(key)){returning='';e.preventDefault();scene.keys.add(key);return}
   if(e.repeat)return
   if(ok){returning='';e.preventDefault();scene.interact()}
-  else if(key==='shift'){run=!run;toast(run?'切换为奔跑':'切换为步行',900)}
+  else if(key==='shift'){run=!run;toast(run?feedback('run'):feedback('walk'),900)}
   else if(key==='escape')dispatch('settings')
   else if(key==='b')bike()
   else if(shortcuts[key])dispatch(shortcuts[key])

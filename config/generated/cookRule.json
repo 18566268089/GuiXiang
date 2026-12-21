@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "key": "stir",
+    "heatTime": 2.55,
+    "safeMin": 0.28,
+    "safeMax": 0.73,
+    "cuts": 4,
+    "bladeMin": 0.27,
+    "bladeMax": 0.73,
+    "slash": 18.0,
+    "warming": 0.54,
+    "cooling": 0.29,
+    "warning": 0.88,
+    "breakAfter": 1.15,
+    "display": 1.15,
+    "swing": 3.25,
+    "bladeCooldown": 0.18
+  },
+  {
+    "id": 2,
+    "key": "simmer",
+    "heatTime": 3.1,
+    "safeMin": 0.21,
+    "safeMax": 0.61,
+    "cuts": 4,
+    "bladeMin": 0.27,
+    "bladeMax": 0.73,
+    "slash": 18.0,
+    "warming": 0.4428,
+    "cooling": 0.29,
+    "warning": 0.88,
+    "breakAfter": 1.15,
+    "display": 1.15,
+    "swing": 3.25,
+    "bladeCooldown": 0.18
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "id": 8901,
+    "key": "title",
+    "text": "柳溪镇"
+  },
+  {
+    "id": 8902,
+    "key": "here",
+    "text": "你在这里"
+  },
+  {
+    "id": 8903,
+    "key": "locked",
+    "text": "亮灯后开放"
+  },
+  {
+    "id": 8904,
+    "key": "visited",
+    "text": "已到访"
+  },
+  {
+    "id": 8905,
+    "key": "openGuide",
+    "text": "选个地方，沿街走去"
+  },
+  {
+    "id": 8906,
+    "key": "lockedGuide",
+    "text": "老屋亮灯后再逛别处"
+  },
+  {
+    "id": 8907,
+    "key": "busLabel",
+    "text": "回村末班车"
+  },
+  {
+    "id": 8908,
+    "key": "continue",
+    "text": "继续走"
+  },
+  {
+    "id": 8909,
+    "key": "exportSave",
+    "text": "导出存档"
+  },
+  {
+    "id": 8910,
+    "key": "returnGuide",
+    "text": "去客运站坐车"
+  },
+  {
+    "id": 8911,
+    "key": "returnDetail",
+    "text": "回柳溪村 · 末班 {time}"
+  },
+  {
+    "id": 8912,
+    "key": "exploreGuide",
+    "text": "去{place}看看"
+  },
+  {
+    "id": 8913,
+    "key": "progress",
+    "text": "{zone} · {seen}/{count} 处见闻"
+  },
+  {
+    "id": 8914,
+    "key": "firstVisit",
+    "text": "头一回来{zone}。{note}"
+  },
+  {
+    "id": 8915,
+    "key": "allSeen",
+    "text": "从车站走了一大圈。现在不看路牌，也知道哪条巷子通到河边了。"
+  },
+  {
+    "id": 8916,
+    "key": "allNotice",
+    "text": "九处见闻都记进了柳溪日记。"
+  },
+  {
+    "id": 8917,
+    "key": "approach",
+    "text": "再靠近一点，或点画面上的路牌。"
+  }
+]

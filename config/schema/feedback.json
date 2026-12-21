@@ -1,0 +1,161 @@
+{
+  "repairReady": [],
+  "repairHint": [],
+  "villageOpen": [],
+  "boatPacked": [],
+  "townLocked": [],
+  "repairFirst": [],
+  "nightCook": [],
+  "nightSleep": [],
+  "chiefFirst": [],
+  "boardsShort": [],
+  "lessonFirst": [],
+  "repairJournal": [],
+  "dinnerJournal": [],
+  "gatherJournal": [],
+  "gathered": [
+    "item"
+  ],
+  "goBack": [],
+  "firstPlot": [
+    "job"
+  ],
+  "stoveCold": [],
+  "stoveHint": [],
+  "hungry": [],
+  "wake": [],
+  "finishPlot": [],
+  "till": [],
+  "sow": [],
+  "inspect": [],
+  "water": [],
+  "harvest": [],
+  "saleJournal": [
+    "cash"
+  ],
+  "income": [
+    "cash"
+  ],
+  "ripe": [
+    "count"
+  ],
+  "morning": [],
+  "chiefPlot": [],
+  "dug": [],
+  "plantJournal": [
+    "plot",
+    "crop"
+  ],
+  "planted": [
+    "crop"
+  ],
+  "wet": [
+    "crop",
+    "days"
+  ],
+  "stakeReady": [],
+  "watered": [],
+  "harvestJournal": [
+    "amount",
+    "crop"
+  ],
+  "saveJournal": [
+    "count"
+  ],
+  "picked": [
+    "crop",
+    "amount"
+  ],
+  "saved": [
+    "count"
+  ],
+  "addStake": [
+    "amount"
+  ],
+  "nextSeed": [
+    "crop"
+  ],
+  "unpack": [
+    "crop"
+  ],
+  "pack": [
+    "crop"
+  ],
+  "giftJournal": [
+    "crop"
+  ],
+  "gift": [
+    "crop"
+  ],
+  "mealJournal": [
+    "crop"
+  ],
+  "ate": [
+    "dish"
+  ],
+  "dishUnavailable": [],
+  "full": [],
+  "atHome": [],
+  "busy": [],
+  "short": [
+    "items"
+  ],
+  "firstDinner": [],
+  "noStorage": [],
+  "loading": [],
+  "badSave": [],
+  "bikeLocked": [],
+  "bikeOutside": [],
+  "mount": [],
+  "dismount": [],
+  "beforeBed": [],
+  "inside": [],
+  "atDoor": [],
+  "stay": [],
+  "run": [],
+  "walk": [],
+  "waitDusk": [],
+  "returnTonight": [],
+  "mealDone": [],
+  "dinnerReady": [],
+  "homeCooking": [],
+  "stoveTitle": [],
+  "bagLesson": [],
+  "bagFull": [],
+  "bagRepair": [],
+  "bagGift": [],
+  "stakeNear": [],
+  "stakeDone": [],
+  "woodFull": [],
+  "boatEcho": [],
+  "noSeeds": [],
+  "seedIntro": [],
+  "seedLesson": [],
+  "seedConsume": [],
+  "seedSwitch": [],
+  "seedWait": [],
+  "bagInspect": [],
+  "bagSeeds": [],
+  "helpTitle": [],
+  "helpMove": [],
+  "helpRide": [],
+  "slow": [],
+  "plate": [],
+  "tooHot": [],
+  "knifeWait": [],
+  "niceCut": [],
+  "cutNow": [],
+  "waitGreen": [],
+  "cutAction": [],
+  "cookDone": [],
+  "cookResult": [],
+  "cookPlate": [],
+  "cookMiss": [],
+  "freeRetry": [],
+  "tryAgain": [],
+  "release": [],
+  "hold": [],
+  "releaseSlow": [],
+  "leftHold": [],
+  "cool": []
+}

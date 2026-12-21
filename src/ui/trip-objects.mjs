@@ -1,80 +1,45 @@
 import {sound} from '../audio/sound.mjs'
 import {portraitStyle} from '../render/cast-portraits.mjs'
 import {drawJourney} from '../render/trip-object-art.mjs'
+import {propRule,propScenes} from '../data/trip-objects.mjs'
+
+// 联系人档案和热区共用同一组中心坐标。只有一人时居中。
+function contactsFor(trip,targets){
+  const known={chief:trip.chiefPhone,xu:trip.xuPhone}
+  const contacts=targets.filter(t=>t.face&&known[t.id])
+  return contacts.map(t=>({id:t.id,label:t.face,x:contacts.length===1?400:t.x+t.w/2}))
+}
+function pieces(step,v){
+  const alt=step.variant==='paper'&&v.choice==='paper'||step.variant==='alone'&&!v.contacts.length
+  const options=[]
+  for(const b of step.targets){
+    if(v.removed.has(b.id))continue
+    if(!b.face)options.push(b)
+    else{
+      const contact=v.contacts.find(c=>c.id===b.id)
+      if(contact)options.push({...b,x:contact.x-b.w/2})
+    }
+  }
+  return {options,hint:alt&&step.altHint||step.hint,progress:alt&&step.altProgress||step.progress}
+}
 
 // 对话结束后只在本地摆弄东西。完成回调前既不决定路线，也不动玩家的行囊。
-const titles={
-  pole:['村中心 · 池塘边','搭把手'],
-  cargo:['镇客运站 · 行包房','认领行李'],
-  slips:['小面馆 · 窗边','两个站名'],
-  phone:['回村的班车','有人来接吗？'],
-  unbox:['老屋 · 窗边','最后一箱行李'],
-  fold:['老屋 · 窗边','晃动的灯脚']
-}
-const item=(id,label,x,y,w,h,dx=0,dy=0,face)=>({id,label,x,y,w,h,dx,dy,face})
-const pole=[
-  ['把竿尖伸到荷叶底下。按住竹竿，往纸船那边推。','伸出竿子',item('push','伸出晾衣竿',16,132,681,348,161,-86)],
-  ['勾住了！把竹竿往左下方拉，带纸船回岸边。','拉回纸船',item('pull','拉回纸船',68,154,648,326,-188,108)]
-]
-const slips=[
-  ['把右边的订房单往上挪，和车票并排比一比。','挪到一起',
-    item('slide','对齐两张截图',309,126,448,343,44,-128),item('skip','直接递回手机',55,334,247,132)],
-  ['云州南站，云州站南广场店。差一个字的位置，竟是两个站。','递回手机',item('return','把手机推还给陈川',8,97,784,292)]
-]
-const folds=[
-  ['从行囊里拿出旧车票，或是捡一片包灯的硬纸。','用车票',
-    item('ticket','旧车票',34,190,368,268),item('paper','硬纸片',441,183,313,283)],
-  ['第一折。把左边的票角顺着折痕合到右边。','向右折',item('crease','从左往右折',100,85,590,357,209,0)],
-  ['第二折。从上往下，压住那道旧印子。','向下折',item('crease','从上往下折',235,73,330,321,0,132)],
-  ['还差最后一折。再从左边合上一次。','合起来',item('crease','把车票合好',221,132,359,194,129,0)],
-  ['把叠好的纸往右推，垫在缺了一角的灯脚下。','垫稳灯脚',item('shim','垫在灯脚下',56,259,285,209,320,0)],
-  ['再按一下开关。听听，桌面还响吗？','试试开关',item('switch','按下台灯开关',476,238,227,171)]
-]
-function pieces(v){
-  const i=v.step
-  switch(v.kind){
-    case 'pole':return pole[i]
-    case 'cargo':return ['找找看，哪只箱子上画着托运单上的歪灯泡？','提起纸箱',
-      item('cargo','画着灯泡的纸箱',542,70,226,248,0,-75),
-      item('umbrella','画着雨伞的纸箱',26,70,230,248,0,-75),
-      item('leaf','画着叶子的纸箱',288,70,230,248,0,-75)]
-    case 'slips':return slips[i]
-    case 'phone':return [v.contacts.length?'点头像拨电话，或者收起手机，自己把行李搬回家。':'手机里还没存下谁的号码。把书分装进包里，一个人也能搬。','自己回去',
-      item('self','揣回口袋，自己回家',224,335,352,97),
-      ...v.contacts.map(k=>item(k.id,'打给'+k.label,k.x-115,79,230,239,0,0,k.label))]
-    case 'unbox':
-      if(i<2){
-        const books=[item('left','左边的书',97,44,196,334,0,-146),item('right','右边的书',493,44,208,334,0,-146)]
-        return [i?'还有一摞，压得真紧。':'两摞旧书，先一摞一摞地从箱子里拿出来吧。','拿出一摞',...books.filter(b=>!v.removed.has(b.id))]
-      }
-      if(i===2)return ['把洗得发灰的旧毛衣轻轻揭起来。','掀开毛衣',item('wool','揭开旧毛衣',264,31,270,362,0,-135)]
-      if(i===3)return ['原来是那盏小台灯！把它放到窗边的桌子上。','放在桌上',item('lamp','把台灯搬到窗前',257,135,482,251,157,0)]
-      return ['按一按底座的小开关，看看还能不能亮。','按下开关',item('switch','打开台灯',405,239,234,195)]
-    case 'fold':
-      if(i===4&&v.choice==='paper')return ['把硬纸片往右推，垫在短了一截的灯脚下。',...folds[4].slice(1)]
-      return folds[i]
-  }
-}
-function contactsFor(trip){
-  const list=[]
-  if(trip.chiefPhone)list.push({id:'chief',label:'村长'})
-  if(trip.xuPhone)list.push({id:'xu',label:'许知书'})
-  list.forEach((o,i)=>o.x=list.length===1?400:268+264*i)
-  return list
-}
 export function mountTripObject(layer,kind,s,{done,close,reduced=false}){
-  const [place,title]=titles[kind]
-  const v={kind,step:0,removed:new Set(),choice:'',contacts:contactsFor(s.trip),progress:0,active:''}
+  const {place,title,steps}=propScenes[kind]
+  const v={kind,step:0,removed:new Set(),choice:'',contacts:contactsFor(s.trip,steps[0].targets),progress:0,active:''}
   layer.hidden=false
   layer.innerHTML=`<article id="trip-object" data-kind="${kind}" role="dialog" aria-modal="true" aria-labelledby="trip-heading">
-    <header><div><small>${place}</small><h2 id="trip-heading">${title}</h2></div>
-      <button class="trip-close" type="button" aria-label="暂时收起">×</button></header>
+    <header><div><small></small><h2 id="trip-heading"></h2></div>
+      <button class="trip-close" type="button">×</button></header>
     <div class="trip-view"><canvas aria-hidden="true"></canvas><div class="trip-pieces"></div></div>
     <footer><div><small></small><p id="trip-note" role="status"></p></div>
       <button class="trip-advance" type="button" aria-describedby="trip-note"><span></span><kbd>E</kbd></button></footer>
   </article>`
   const card=layer.firstElementChild,query=q=>card.querySelector(q)
   const board=query('.trip-view'),targets=query('.trip-pieces'),helper=query('.trip-advance'),exit=query('.trip-close')
+  query('header small').textContent=place
+  query('#trip-heading').textContent=title
+  exit.setAttribute('aria-label',propRule.closeLabel)
   const ctx=query('canvas').getContext('2d')
   const scale=globalThis.ART_SCALE===.5?1.5:2
   ctx.canvas.width=800*scale;ctx.canvas.height=480*scale
@@ -96,13 +61,14 @@ export function mountTripObject(layer,kind,s,{done,close,reduced=false}){
     else close()
   }
   function show(){
-    const [hint,label,...options]=pieces(v)
+    const step=steps[v.step]
+    const {options,hint,progress:status}=pieces(step,v)
     current=options
     card.dataset.step=v.step
-    const sizes={pole:2,cargo:1,slips:2,unbox:5,phone:1,fold:6}
-    progress.textContent=kind==='phone'?'我的通讯录':kind==='cargo'?'对照托运单':kind==='fold'&&v.choice==='paper'?(v.step===4?'硬纸片':'试灯'):'第 '+(v.step+1)+' / '+sizes[kind]+' 步'
+    progress.textContent=status
     message.textContent=hint
-    query('.trip-advance span').textContent=label
+    query('.trip-advance span').textContent=step.label
+    if(step.reminder)reading=setTimeout(()=>{message.textContent=step.reminder},step.delayMs)
     targets.replaceChildren(...options.map(b=>{
       const btn=document.createElement('button')
       btn.type='button';btn.dataset.piece=b.id
@@ -122,8 +88,7 @@ export function mountTripObject(layer,kind,s,{done,close,reduced=false}){
     if(kind==='phone')v.choice=id
     if(kind==='fold'&&!v.step)v.choice=id
     if(kind==='unbox')v.removed.add(id)
-    const last={phone:0,cargo:0,pole:1,slips:1,unbox:4,fold:5}
-    if(v.step===last[kind]||id==='skip'){
+    if(v.step===steps.length-1||id==='skip'){
       v.finished=true
       if(id!=='switch')return leave(true)
       v.switching=kind==='fold'&&!reduced
@@ -131,30 +96,29 @@ export function mountTripObject(layer,kind,s,{done,close,reduced=false}){
       const restore=()=>{
         v.switching=false
         paint()
-        timer=setTimeout(()=>leave(true),reduced?70:220)
+        timer=setTimeout(()=>leave(true),reduced?propRule.reducedMs:propRule.finishMs)
       }
-      if(v.switching)timer=setTimeout(restore,130)
+      if(v.switching)timer=setTimeout(restore,propRule.switchMs)
       else restore()
       return
     }
-    v.step=id==='paper'?4:v.step+1
+    v.step=id==='paper'?steps.findIndex(step=>step.targets.some(t=>t.id==='shim')):v.step+1
     animating=false;v.progress=0;v.active=''
     show()
   }
   function apply(b){
     if(animating||!b||abort.signal.aborted)return
-    if(kind==='cargo'&&b.id!=='cargo'){
-      message.textContent=b.id==='leaf'?'这箱画的是树叶。再找找，歪灯泡在哪儿？':'伞下面有只弯钩。再看看另外两个箱子。'
-      sound.fx('tap')
+    sound.fx(b.effect)
+    if(b.retry){
+      message.textContent=b.retry
       v.active='';v.progress=0;paint();return
     }
     clearTimeout(reading)
-    sound.fx(kind==='pole'?'water':b.id==='switch'?'tap':kind==='phone'?'confirm':kind==='unbox'?'wood':'letter')
     animating=true;v.active=b.id
     if(reduced||!b.dx&&!b.dy)return next(b.id)
     const start=performance.now(),from=v.progress
     function settle(now){
-      const t=Math.min(1,Math.max(0,(now-start)/225))
+      const t=Math.min(1,Math.max(0,(now-start)/propRule.settleMs))
       v.progress=1-(1-from)*(1-t)**2
       paint()
       if(t<1)frame=requestAnimationFrame(settle)
@@ -193,7 +157,7 @@ export function mountTripObject(layer,kind,s,{done,close,reduced=false}){
   listen(board,'pointerup',e=>{
     if(drag?.id!==e.pointerId)return
     const {b}=drag
-    if(move(e)>25&&v.progress<.43){clearDrag();return}
+    if(move(e)>propRule.tapRadius&&v.progress<propRule.dragRatio){clearDrag();return}
     drag=null
     apply(b)
   })
@@ -224,8 +188,5 @@ export function mountTripObject(layer,kind,s,{done,close,reduced=false}){
     else apply(current.find(b=>b.id===focus?.dataset.piece)||current[0])
   },true)
   show()
-  if(kind==='slips')reading=setTimeout(()=>{
-    message.textContent='云州南站……云州站南广场？把两张图挪到一起看看。'
-  },7000)
   return destroy
 }

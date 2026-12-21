@@ -1,0 +1,3062 @@
+[
+  {
+    "id": 130001,
+    "segmentId": 12001,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "{chief}把一只旧铁皮壶浸进水沟。刚提起来，壶底就漏出一条细细的水线。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130002,
+    "segmentId": 12001,
+    "step": 20,
+    "condition": null,
+    "actorId": 9003,
+    "text": "{playerName}，你回去之前，记得把那把好的给我捎过来啊。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130003,
+    "segmentId": 12001,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "回哪儿？",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130004,
+    "segmentId": 12001,
+    "step": 40,
+    "condition": null,
+    "actorId": 9003,
+    "text": "城里啊。你不说就放几天假吗？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130005,
+    "segmentId": 12001,
+    "step": 50,
+    "condition": null,
+    "actorId": null,
+    "text": "我低下头，把已经洗干净的菜又在水里涮了两遍。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130006,
+    "segmentId": 12001,
+    "step": 60,
+    "condition": null,
+    "actorId": 9001,
+    "text": "……您要是急用，我这就给您拿去。",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130007,
+    "segmentId": 12001,
+    "step": 70,
+    "condition": null,
+    "actorId": 9003,
+    "text": "这壶也能使。你看，走快点儿就行。",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130008,
+    "segmentId": 12001,
+    "step": 80,
+    "condition": null,
+    "actorId": null,
+    "text": "他提着漏壶，真就一路小跑过去了。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130009,
+    "segmentId": 12001,
+    "step": 90,
+    "condition": null,
+    "actorId": 9002,
+    "text": "我差点儿笑出声来。等他跑远了，才想起我还没回答他。",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130010,
+    "segmentId": 12002,
+    "step": 10,
+    "condition": null,
+    "actorId": 9001,
+    "text": "{chief}，回头我怎么找您啊？有时候您也不在地里。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130011,
+    "segmentId": 12002,
+    "step": 20,
+    "condition": null,
+    "actorId": 9003,
+    "text": "你把我电话记一下。先打一个过来，省得我当成卖化肥的。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130012,
+    "segmentId": 12002,
+    "step": 30,
+    "condition": null,
+    "actorId": null,
+    "text": "电话才响了一声，{chief}就挂了。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130013,
+    "segmentId": 12002,
+    "step": 40,
+    "condition": null,
+    "actorId": 9003,
+    "text": "成了。往后你有事，打这个就行。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130014,
+    "segmentId": 12003,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "桌上的手机震了两下。我刚洗过手，拿手背蹭亮了屏幕。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130015,
+    "segmentId": 12003,
+    "step": 20,
+    "condition": null,
+    "actorId": 9009,
+    "text": "您的托运行李已到。按寄件人要求，留站自取。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130016,
+    "segmentId": 12003,
+    "step": 30,
+    "condition": null,
+    "actorId": null,
+    "text": "我翻开日记。那张对折过三次的车票底下，还夹着一张薄薄的托运单。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130017,
+    "segmentId": 12003,
+    "step": 40,
+    "condition": null,
+    "actorId": 9002,
+    "text": "走那天，房东在门外等钥匙。铺盖已经塞进包里了。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130018,
+    "segmentId": 12003,
+    "step": 50,
+    "condition": null,
+    "actorId": 9002,
+    "text": "我坐在地上，想着还有什么非带走不可。等我站起来，屋里就剩了这一箱。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130019,
+    "segmentId": 12003,
+    "step": 60,
+    "condition": null,
+    "actorId": null,
+    "text": "我还记得封箱时，胶带扯开，哗啦一声。",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130020,
+    "segmentId": 12003,
+    "step": 70,
+    "condition": null,
+    "actorId": 9008,
+    "text": "柳溪村？我们车能送到村口。到了喊你一声。",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130021,
+    "segmentId": 12003,
+    "step": 80,
+    "condition": null,
+    "actorId": 9001,
+    "text": "不用。搁镇上就行。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130022,
+    "segmentId": 12003,
+    "step": 90,
+    "condition": null,
+    "actorId": 9008,
+    "text": "不多收钱。",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130023,
+    "segmentId": 12003,
+    "step": 100,
+    "condition": null,
+    "actorId": 9001,
+    "text": "……别在村口喊我名字。",
+    "cue": null,
+    "legacyLine": 9
+  },
+  {
+    "id": 130024,
+    "segmentId": 12003,
+    "step": 110,
+    "condition": null,
+    "actorId": null,
+    "text": "灯底下，托运单上「寄件人」和「收件人」两栏，都写着我的名字。",
+    "cue": null,
+    "legacyLine": 10
+  },
+  {
+    "id": 130025,
+    "segmentId": 12003,
+    "step": 120,
+    "condition": null,
+    "actorId": 9001,
+    "text": "这下好。还得自己跑一趟。",
+    "cue": null,
+    "legacyLine": 11
+  },
+  {
+    "id": 130026,
+    "segmentId": 12003,
+    "step": 130,
+    "condition": null,
+    "actorId": 9002,
+    "text": "明早去村西车站问问，到镇上取箱子，当天能不能回来。",
+    "cue": null,
+    "legacyLine": 12
+  },
+  {
+    "id": 130027,
+    "segmentId": 12004,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "窗台上夹着一只纸船。{teacher}正拿晾衣竿往水里够东西，袖口一直湿到手肘。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130028,
+    "segmentId": 12004,
+    "step": 20,
+    "condition": null,
+    "actorId": 9004,
+    "text": "来得正好。帮我拽一下后头。看见那片荷叶没？就在底下。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130029,
+    "segmentId": 12005,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "竿尖挑起一只泡得发白的纸船。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130030,
+    "segmentId": 12005,
+    "step": 20,
+    "condition": null,
+    "actorId": 9001,
+    "text": "这回又是谁的？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130031,
+    "segmentId": 12005,
+    "step": 30,
+    "condition": null,
+    "actorId": 9004,
+    "text": "我的。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130032,
+    "segmentId": 12005,
+    "step": 40,
+    "condition": null,
+    "actorId": 9001,
+    "text": "你不是说都会折了吗？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130033,
+    "segmentId": 12005,
+    "step": 50,
+    "condition": null,
+    "actorId": 9004,
+    "text": "会折。也确实漂到对岸了。我跟他们说，谁的船谁自己捞回来。说早了。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130034,
+    "segmentId": 12005,
+    "step": 60,
+    "condition": null,
+    "actorId": null,
+    "text": "我们蹲在台阶上拧袖子。她把纸一寸寸揭开，背面密密麻麻，全是重写过的字。",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130035,
+    "segmentId": 12005,
+    "step": 70,
+    "condition": null,
+    "actorId": 9001,
+    "text": "你拿什么折的？",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130036,
+    "segmentId": 12005,
+    "step": 80,
+    "condition": null,
+    "actorId": 9004,
+    "text": "以前的同事约我吃饭。我在纸上打个草稿，想想怎么回她。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130037,
+    "segmentId": 12005,
+    "step": 90,
+    "condition": null,
+    "actorId": 9001,
+    "text": "吃个饭还得打草稿？",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130038,
+    "segmentId": 12005,
+    "step": 100,
+    "condition": null,
+    "actorId": 9004,
+    "text": "她们还在原来的地方干着呢。我怕一桌人坐下来，头一句就问我，回来以后还习不习惯。",
+    "cue": null,
+    "legacyLine": 9
+  },
+  {
+    "id": 130039,
+    "segmentId": 12005,
+    "step": 110,
+    "condition": null,
+    "actorId": 9001,
+    "text": "……那你最后怎么回的？",
+    "cue": null,
+    "legacyLine": 10
+  },
+  {
+    "id": 130040,
+    "segmentId": 12005,
+    "step": 120,
+    "condition": null,
+    "actorId": 9004,
+    "text": "我问她，能不能就咱俩吃。",
+    "cue": null,
+    "legacyLine": 11
+  },
+  {
+    "id": 130041,
+    "segmentId": 12005,
+    "step": 130,
+    "condition": null,
+    "actorId": 9001,
+    "text": "她说什么？",
+    "cue": null,
+    "legacyLine": 12
+  },
+  {
+    "id": 130042,
+    "segmentId": 12005,
+    "step": 140,
+    "condition": null,
+    "actorId": 9004,
+    "text": "她说太好了，她也不想请一桌。",
+    "cue": null,
+    "legacyLine": 13
+  },
+  {
+    "id": 130043,
+    "segmentId": 12005,
+    "step": 150,
+    "condition": null,
+    "actorId": null,
+    "text": "{teacher}先笑了。我这才敢跟着笑。",
+    "cue": null,
+    "legacyLine": 14
+  },
+  {
+    "id": 130044,
+    "segmentId": 12005,
+    "step": 160,
+    "condition": "待取件",
+    "actorId": 9001,
+    "text": "改天我也得进趟镇子。还有箱东西，托运过来的。",
+    "cue": null,
+    "legacyLine": 15
+  },
+  {
+    "id": 130045,
+    "segmentId": 12005,
+    "step": 160,
+    "condition": "非待取件",
+    "actorId": 9004,
+    "text": "对了，改天帮我瞅瞅咱家那辆小推车吧。",
+    "cue": null,
+    "legacyLine": 15
+  },
+  {
+    "id": 130046,
+    "segmentId": 12005,
+    "step": 170,
+    "condition": "待取件",
+    "actorId": 9004,
+    "text": "那箱子有多沉？我家有辆小推车。回来要用就给我打电话，别拿肩膀硬扛。",
+    "cue": null,
+    "legacyLine": 16
+  },
+  {
+    "id": 130047,
+    "segmentId": 12005,
+    "step": 170,
+    "condition": "非待取件",
+    "actorId": 9001,
+    "text": "怎么了？",
+    "cue": null,
+    "legacyLine": 16
+  },
+  {
+    "id": 130048,
+    "segmentId": 12005,
+    "step": 180,
+    "condition": null,
+    "actorId": 9004,
+    "text": "车轮有点往左偏。上回让我给坐歪了。",
+    "cue": null,
+    "legacyLine": 17
+  },
+  {
+    "id": 130049,
+    "segmentId": 12005,
+    "step": 190,
+    "condition": null,
+    "actorId": 9001,
+    "text": "……你坐上头了？",
+    "cue": null,
+    "legacyLine": 18
+  },
+  {
+    "id": 130050,
+    "segmentId": 12005,
+    "step": 200,
+    "condition": null,
+    "actorId": 9004,
+    "text": "下坡那段。你可别学。",
+    "cue": null,
+    "legacyLine": 19
+  },
+  {
+    "id": 130051,
+    "segmentId": 12005,
+    "step": 210,
+    "condition": null,
+    "actorId": null,
+    "text": "我们互留了电话。她把湿漉漉的纸摊在石阶上，拿两颗小石子压住了角。",
+    "cue": null,
+    "legacyLine": 20
+  },
+  {
+    "id": 130052,
+    "segmentId": 12006,
+    "step": 10,
+    "condition": "已吃晚饭",
+    "actorId": 9004,
+    "text": "来啦？锅里还热着呢。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130053,
+    "segmentId": 12006,
+    "step": 10,
+    "condition": "没吃晚饭",
+    "actorId": 9004,
+    "text": "哎，{playerName}！带碗没？你那个{pumpkin}甜得很，一点儿糖都没搁。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130054,
+    "segmentId": 12006,
+    "step": 20,
+    "condition": "已吃晚饭",
+    "actorId": 9001,
+    "text": "我吃过了。说好了今晚来，总得来坐一会儿。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130055,
+    "segmentId": 12006,
+    "step": 20,
+    "condition": "没吃晚饭",
+    "actorId": null,
+    "text": "{teacher}揭起锅盖。两只碗搁在窗台上，一只缺了个小口，缺口朝着她。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130056,
+    "segmentId": 12006,
+    "step": 30,
+    "condition": "已吃晚饭",
+    "actorId": 9004,
+    "text": "那你帮我瞧着点儿火。就一会儿啊，我去把我娘那碗端进去。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130057,
+    "segmentId": 12006,
+    "step": 30,
+    "condition": "没吃晚饭",
+    "actorId": 9001,
+    "text": "怎么我这碗净是{pumpkin}？",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130058,
+    "segmentId": 12006,
+    "step": 40,
+    "condition": "已吃晚饭",
+    "actorId": null,
+    "text": "等她出来，我们倚在窗边说了好一会儿话，锅里的粥都快熬成饭了。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130059,
+    "segmentId": 12006,
+    "step": 40,
+    "condition": "没吃晚饭",
+    "actorId": 9004,
+    "text": "我娘盛的。你去问她，说好了对半分的。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130060,
+    "segmentId": 12006,
+    "step": 50,
+    "condition": "没吃晚饭",
+    "actorId": null,
+    "text": "我把最大的一块拨进她碗里。两把瓷勺碰了一下。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130061,
+    "segmentId": 12007,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "车门开着。和回来那天站在同一个地方，这回我身边没了那一大卷铺盖。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130062,
+    "segmentId": 12007,
+    "step": 20,
+    "condition": null,
+    "actorId": 9006,
+    "text": "去镇上？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130063,
+    "segmentId": 12007,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "师傅，最后一趟回村的车几点？",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130064,
+    "segmentId": 12007,
+    "step": 40,
+    "condition": null,
+    "actorId": 9006,
+    "text": "还没去呢，就问回来？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130065,
+    "segmentId": 12007,
+    "step": 50,
+    "condition": null,
+    "actorId": 9001,
+    "text": "嗯。我家在这儿。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130066,
+    "segmentId": 12007,
+    "step": 60,
+    "condition": null,
+    "actorId": null,
+    "text": "司机抬头指了指车窗里的时刻表。我凑上去，把回村那一行单独拍了下来。",
+    "cue": "timetable",
+    "legacyLine": 5
+  },
+  {
+    "id": 130067,
+    "segmentId": 12008,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "箱子刚一提起来，底下的胶带就绷开了。一只手从下面托住了箱角。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130068,
+    "segmentId": 12008,
+    "step": 20,
+    "condition": null,
+    "actorId": 9005,
+    "text": "你往上一点儿。底要掉了。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130069,
+    "segmentId": 12008,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "谢谢，麻烦你帮我搁那边凳子上……",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130070,
+    "segmentId": 12008,
+    "step": 40,
+    "condition": null,
+    "actorId": 9005,
+    "text": "{playerName}？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130071,
+    "segmentId": 12008,
+    "step": 50,
+    "condition": null,
+    "actorId": 9002,
+    "text": "{noodles}！坐我后排，天天拿尺子够我书包带的那个。胖了点儿，左边那颗虎牙倒还在。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130072,
+    "segmentId": 12008,
+    "step": 60,
+    "condition": null,
+    "actorId": 9005,
+    "text": "还真是你！什么时候回来的？",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130073,
+    "segmentId": 12008,
+    "step": 70,
+    "condition": null,
+    "actorId": 9001,
+    "text": "回来有几天了。回来放……",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130074,
+    "segmentId": 12008,
+    "step": 80,
+    "condition": null,
+    "actorId": 9005,
+    "text": "等会儿！你先别动。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130075,
+    "segmentId": 12008,
+    "step": 90,
+    "condition": null,
+    "actorId": null,
+    "text": "他用沾着白面的围裙蹭了蹭手，摸出一卷宽胶带，先把翘起的箱角贴住。",
+    "cue": "bindBox",
+    "legacyLine": 8
+  },
+  {
+    "id": 130076,
+    "segmentId": 12008,
+    "step": 100,
+    "condition": null,
+    "actorId": 9005,
+    "text": "我正愁找不着你。上回给你发消息，还是你换号以前。",
+    "cue": null,
+    "legacyLine": 9
+  },
+  {
+    "id": 130077,
+    "segmentId": 12008,
+    "step": 110,
+    "condition": null,
+    "actorId": 9005,
+    "text": "来，我那面馆就在车站对面。咱俩过去坐坐，我有件事想问你。",
+    "cue": null,
+    "legacyLine": 10
+  },
+  {
+    "id": 130078,
+    "segmentId": 12009,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "{noodles}挪开装碗的塑料筐，把箱底缠牢。有人喊加面，他应了一声，在菜单背面写下「22:40」。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130079,
+    "segmentId": 12009,
+    "step": 20,
+    "condition": null,
+    "actorId": 9005,
+    "text": "我妹找了份实习，过两天头一回去你那边。车到得晚，我妈这两天翻来覆去地问。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130080,
+    "segmentId": 12009,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "嗯。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130081,
+    "segmentId": 12009,
+    "step": 40,
+    "condition": null,
+    "actorId": 9005,
+    "text": "你离车站还近吗？那天能不能帮忙接她一下？送到住的地方就行。打车钱我给你。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130082,
+    "segmentId": 12009,
+    "step": 50,
+    "condition": null,
+    "actorId": 9002,
+    "text": "我连那趟夜班公交的末班时间都还记得。「行啊」两个字，已经说出去一半了。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130083,
+    "segmentId": 12009,
+    "step": 60,
+    "condition": null,
+    "actorId": 9001,
+    "text": null,
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130084,
+    "segmentId": 12009,
+    "step": 70,
+    "condition": "向陈川坦白",
+    "actorId": 9005,
+    "text": "啊？那你工作也……",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130085,
+    "segmentId": 12009,
+    "step": 70,
+    "condition": "向陈川回避",
+    "actorId": 9005,
+    "text": "哦。也是，都这个点了。那我跟她说一声。",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130086,
+    "segmentId": 12009,
+    "step": 80,
+    "condition": "向陈川坦白",
+    "actorId": null,
+    "text": "我抠住胶带边，黏起一小片纸皮。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130087,
+    "segmentId": 12009,
+    "step": 80,
+    "condition": "向陈川回避",
+    "actorId": null,
+    "text": "他低头按住语音键。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130088,
+    "segmentId": 12009,
+    "step": 90,
+    "condition": "向陈川坦白",
+    "actorId": 9001,
+    "text": "川子，今天先别问这个，行不行？",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130089,
+    "segmentId": 12009,
+    "step": 90,
+    "condition": "向陈川回避",
+    "actorId": 9005,
+    "text": "{playerName}那天也不在，你别指望……",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130090,
+    "segmentId": 12009,
+    "step": 100,
+    "condition": "向陈川坦白",
+    "actorId": 9005,
+    "text": "……行。",
+    "cue": null,
+    "legacyLine": 9
+  },
+  {
+    "id": 130091,
+    "segmentId": 12009,
+    "step": 100,
+    "condition": "向陈川回避",
+    "actorId": null,
+    "text": "他说到一半，把语音划掉了。",
+    "cue": null,
+    "legacyLine": 9
+  },
+  {
+    "id": 130092,
+    "segmentId": 12009,
+    "step": 110,
+    "condition": "向陈川坦白",
+    "actorId": null,
+    "text": "灶上烧的水溢了。{noodles}背过身去关小火，过了一会儿才开口。",
+    "cue": null,
+    "legacyLine": 10
+  },
+  {
+    "id": 130093,
+    "segmentId": 12009,
+    "step": 110,
+    "condition": "向陈川回避",
+    "actorId": 9005,
+    "text": "算了，我这么一说，她又得说我背着她到处托人。",
+    "cue": null,
+    "legacyLine": 10
+  },
+  {
+    "id": 130094,
+    "segmentId": 12009,
+    "step": 120,
+    "condition": "向陈川坦白",
+    "actorId": 9005,
+    "text": "那你现在的号码给我一个吧。就在这儿写。我还真以为你把我删了。",
+    "cue": null,
+    "legacyLine": 11
+  },
+  {
+    "id": 130095,
+    "segmentId": 12009,
+    "step": 120,
+    "condition": "向陈川回避",
+    "actorId": 9001,
+    "text": "你还没跟她商量过啊？",
+    "cue": null,
+    "legacyLine": 11
+  },
+  {
+    "id": 130096,
+    "segmentId": 12009,
+    "step": 130,
+    "condition": "向陈川坦白",
+    "actorId": 9002,
+    "text": "我接过笔。这一路上排练过的那些话，一句也没用上。",
+    "cue": null,
+    "legacyLine": 12
+  },
+  {
+    "id": 130097,
+    "segmentId": 12009,
+    "step": 130,
+    "condition": "向陈川回避",
+    "actorId": 9005,
+    "text": "你小点儿声。",
+    "cue": null,
+    "legacyLine": 12
+  },
+  {
+    "id": 130098,
+    "segmentId": 12009,
+    "step": 140,
+    "condition": null,
+    "actorId": 9001,
+    "text": "她住哪儿？我看看，从站里出来怎么走。",
+    "cue": null,
+    "legacyLine": 13
+  },
+  {
+    "id": 130099,
+    "segmentId": 12009,
+    "step": 150,
+    "condition": null,
+    "actorId": null,
+    "text": "{noodles}把手机推过来。屏幕上是两张截图，他的手指正好挡住了车票上的站名。",
+    "cue": null,
+    "legacyLine": 14
+  },
+  {
+    "id": 130100,
+    "segmentId": 12010,
+    "step": 10,
+    "condition": null,
+    "actorId": 9001,
+    "text": "她订这间，是不是图下车走几步就能睡？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130101,
+    "segmentId": 12010,
+    "step": 20,
+    "condition": null,
+    "actorId": 9005,
+    "text": "对啊。还特意多花了二十。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130102,
+    "segmentId": 12010,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "她到的是云州南站。这家店在云州站南广场。两个站！快看看还能不能退。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130103,
+    "segmentId": 12010,
+    "step": 40,
+    "condition": null,
+    "actorId": null,
+    "text": "{noodles}这回直接拨了电话。没说两句，听筒里就传来一声响亮的「哥！我让你订的南站！」",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130104,
+    "segmentId": 12010,
+    "step": 50,
+    "condition": null,
+    "actorId": 9005,
+    "text": "……嗯。是我订的。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130105,
+    "segmentId": 12010,
+    "step": 60,
+    "condition": null,
+    "actorId": 9001,
+    "text": "你刚还说她订的。",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130106,
+    "segmentId": 12010,
+    "step": 70,
+    "condition": null,
+    "actorId": 9005,
+    "text": "吃面吗？给你下碗面吧。",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130107,
+    "segmentId": 12010,
+    "step": 80,
+    "condition": null,
+    "actorId": null,
+    "text": "电话那头又喊了一声。{noodles}把剩下的半卷胶带塞给我，拿着手机跑到门外去了。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130108,
+    "segmentId": 12010,
+    "step": 90,
+    "condition": null,
+    "actorId": 9002,
+    "text": "我头回去云州，也下错过站。拖着箱子走了老远，舍不得打车。给家里打电话还说，到了，挺近的。",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130109,
+    "segmentId": 12011,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "{noodles}一边拌面，一边把两筐{choy}分开。先拆了扎红绳的那筐。",
+    "cue": "divideChoy",
+    "legacyLine": 0
+  },
+  {
+    "id": 130110,
+    "segmentId": 12011,
+    "step": 20,
+    "condition": "炒过菜心",
+    "actorId": 9001,
+    "text": "这筐放了一宿了吧？我自己炒过，放久了切口就发黄。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130111,
+    "segmentId": 12011,
+    "step": 20,
+    "condition": "未炒菜心",
+    "actorId": 9001,
+    "text": "这两筐不是一样的吗？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130112,
+    "segmentId": 12011,
+    "step": 30,
+    "condition": "炒过菜心",
+    "actorId": 9005,
+    "text": "眼力不错。就是昨天的。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130113,
+    "segmentId": 12011,
+    "step": 30,
+    "condition": "未炒菜心",
+    "actorId": 9005,
+    "text": "这筐是昨天的。你看这切口。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130114,
+    "segmentId": 12011,
+    "step": 40,
+    "condition": null,
+    "actorId": 9005,
+    "text": "今天要是再剩一半，明早我自己都不乐意吃。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130115,
+    "segmentId": 12011,
+    "step": 50,
+    "condition": null,
+    "actorId": null,
+    "text": "他伸头看了眼空了大半的街，又把抓起来的一把面搁回去一半。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130116,
+    "segmentId": 12012,
+    "step": 10,
+    "condition": "向陈川坦白",
+    "actorId": 9005,
+    "text": "哎，老同学。往后你从村里上来，进门前先看看门边那块小黑板。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130117,
+    "segmentId": 12012,
+    "step": 10,
+    "condition": "向陈川回避",
+    "actorId": 9005,
+    "text": "你哪天回城，要是赶上我在店里，进来打个招呼。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130118,
+    "segmentId": 12012,
+    "step": 20,
+    "condition": "向陈川坦白",
+    "actorId": 9001,
+    "text": "写着今天吃什么？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130119,
+    "segmentId": 12012,
+    "step": 20,
+    "condition": "向陈川回避",
+    "actorId": 9001,
+    "text": "怎么，还要我捎东西？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130120,
+    "segmentId": 12012,
+    "step": 30,
+    "condition": "向陈川坦白",
+    "actorId": 9005,
+    "text": "写着我几点能歇。咱俩找个清静时候坐坐。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130121,
+    "segmentId": 12012,
+    "step": 30,
+    "condition": "向陈川回避",
+    "actorId": 9005,
+    "text": "给你煮俩鸡蛋，路上吃啊。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130122,
+    "segmentId": 12013,
+    "step": 10,
+    "condition": "只卖一把菜心",
+    "actorId": 9001,
+    "text": "就一把，也给我单记一行啊？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130123,
+    "segmentId": 12013,
+    "step": 10,
+    "condition": "其他交易",
+    "actorId": 9001,
+    "text": "每一户都给单记一行啊？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130124,
+    "segmentId": 12013,
+    "step": 20,
+    "condition": null,
+    "actorId": 9007,
+    "text": "要不我上哪儿记得把钱给谁？你是老屋那家的？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130125,
+    "segmentId": 12013,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "嗯。我种的。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130126,
+    "segmentId": 12013,
+    "step": 40,
+    "condition": null,
+    "actorId": null,
+    "text": "走出两步，我又把小票掏出来看了一眼。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130127,
+    "segmentId": 12013,
+    "step": 50,
+    "condition": "取件后重游",
+    "actorId": 9002,
+    "text": "这回进镇，又跟自家地里出来的菜碰上了。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130128,
+    "segmentId": 12013,
+    "step": 50,
+    "condition": "初次进镇",
+    "actorId": 9002,
+    "text": "我还在家琢磨来不来呢。我的菜倒先来了。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130129,
+    "segmentId": 12014,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "收菜人把空筐一个个叠起来。最底下那只筐沿上，烙着「柳溪」两个字。",
+    "cue": "stackBaskets",
+    "legacyLine": 0
+  },
+  {
+    "id": 130130,
+    "segmentId": 12014,
+    "step": 20,
+    "condition": null,
+    "actorId": 9001,
+    "text": "这些是从我们村里收来的？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130131,
+    "segmentId": 12014,
+    "step": 30,
+    "condition": null,
+    "actorId": 9007,
+    "text": "是啊。天一亮就得去。去晚了，头拨来买菜的人都散了。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130132,
+    "segmentId": 12014,
+    "step": 40,
+    "condition": null,
+    "actorId": 9002,
+    "text": "原来地头竹筐里的菜，早上都到了这儿。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130133,
+    "segmentId": 12015,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "箱子不好下手，光送上第一级台阶就磕了一下膝盖。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130134,
+    "segmentId": 12015,
+    "step": 20,
+    "condition": null,
+    "actorId": 9006,
+    "text": "到村口有人来接你吗？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130135,
+    "segmentId": 12015,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "没……",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130136,
+    "segmentId": 12015,
+    "step": 40,
+    "condition": null,
+    "actorId": null,
+    "text": "司机已经弯下腰去搬第二件行李了。我在靠窗的位置坐下，掏出手机。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130137,
+    "segmentId": 12016,
+    "step": 10,
+    "condition": "村长接站",
+    "actorId": 9001,
+    "text": "{chief}，您那边有没有小车？我有一箱东西，一个人不太好拿。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130138,
+    "segmentId": 12016,
+    "step": 10,
+    "condition": "老师接站",
+    "actorId": 9001,
+    "text": "你家那辆车，今天还往左偏吗？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130139,
+    "segmentId": 12016,
+    "step": 10,
+    "condition": "自己回去",
+    "actorId": 9002,
+    "text": "站边有条长凳。下了车把书往包里分一点，剩下的我就拿得动了。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130140,
+    "segmentId": 12016,
+    "step": 20,
+    "condition": "村长接站",
+    "actorId": 9003,
+    "text": "有。你坐哪一班？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130141,
+    "segmentId": 12016,
+    "step": 20,
+    "condition": "老师接站",
+    "actorId": 9004,
+    "text": "偏。怎么了？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130142,
+    "segmentId": 12016,
+    "step": 20,
+    "condition": "自己回去",
+    "actorId": null,
+    "text": "我把手机揣回口袋。车窗外，卖菜的摊子慢慢往后退。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130143,
+    "segmentId": 12016,
+    "step": 30,
+    "condition": "村长接站",
+    "actorId": 9001,
+    "text": "就要开的这班。您别来早了。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130144,
+    "segmentId": 12016,
+    "step": 30,
+    "condition": "老师接站",
+    "actorId": 9001,
+    "text": "我坐上回村的车了。你要是有空，能不能来接我一下？",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130145,
+    "segmentId": 12016,
+    "step": 40,
+    "condition": "村长接站",
+    "actorId": 9003,
+    "text": "行。你也别下了车就自己先扛着走。我找不着人还得往回追。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130146,
+    "segmentId": 12016,
+    "step": 40,
+    "condition": "老师接站",
+    "actorId": 9004,
+    "text": "我手上全是面粉。等我洗个手。你下车先别急着走。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130147,
+    "segmentId": 12017,
+    "step": 10,
+    "condition": "村长接站",
+    "actorId": null,
+    "text": "{chief}正坐在小推车上，脚边搁着那把漏水的壶。一见我来，他就腾出了地方。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130148,
+    "segmentId": 12017,
+    "step": 10,
+    "condition": "老师接站",
+    "actorId": null,
+    "text": "{teacher}推着小车在站边等我，耳朵边还蹭着一点面粉。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130149,
+    "segmentId": 12017,
+    "step": 10,
+    "condition": "自己回去",
+    "actorId": null,
+    "text": "司机帮我把箱子搁在长凳上。我揭开一头胶带，把几本最沉的书分进行囊。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130150,
+    "segmentId": 12017,
+    "step": 20,
+    "condition": "村长接站",
+    "actorId": 9003,
+    "text": "这边，搁这边。走，给你推到门口。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130151,
+    "segmentId": 12017,
+    "step": 20,
+    "condition": "老师接站",
+    "actorId": 9004,
+    "text": "你扶右边，我扶左边。这车拐不拐弯，得咱俩说了算。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130152,
+    "segmentId": 12017,
+    "step": 20,
+    "condition": "自己回去",
+    "actorId": 9002,
+    "text": "这下轻了。过了前头的弯，就能看见家门了。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130153,
+    "segmentId": 12018,
+    "step": 10,
+    "condition": "村长接站",
+    "actorId": 9001,
+    "text": "那把好壶，您明天拿回去吧。我下回到镇上，得买把自己的了。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130154,
+    "segmentId": 12018,
+    "step": 10,
+    "condition": "老师接站",
+    "actorId": null,
+    "text": "车轮往左一偏，{teacher}熟门熟路地拿膝盖顶了一下。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130155,
+    "segmentId": 12018,
+    "step": 10,
+    "condition": "自己回去",
+    "actorId": null,
+    "text": "快到门前，身后有人远远喊了声「{playerName}！」我停下来，回过头。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130156,
+    "segmentId": 12018,
+    "step": 20,
+    "condition": "村长接站",
+    "actorId": 9003,
+    "text": "你早说呀。镇上哪家卖的底厚，我都知道。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130157,
+    "segmentId": 12018,
+    "step": 20,
+    "condition": "老师接站",
+    "actorId": 9004,
+    "text": "这么沉，里头装的什么？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130158,
+    "segmentId": 12018,
+    "step": 20,
+    "condition": "自己回去",
+    "actorId": 9006,
+    "text": "你那卷胶带！",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130159,
+    "segmentId": 12018,
+    "step": 30,
+    "condition": "村长接站",
+    "actorId": null,
+    "text": "走了两步，他又停下了。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130160,
+    "segmentId": 12018,
+    "step": 30,
+    "condition": "老师接站",
+    "actorId": 9001,
+    "text": "一盏灯。还有几本书。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130161,
+    "segmentId": 12018,
+    "step": 30,
+    "condition": "自己回去",
+    "actorId": 9001,
+    "text": "放凳子上吧，师傅。我等会儿来拿。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130162,
+    "segmentId": 12018,
+    "step": 40,
+    "condition": "村长接站",
+    "actorId": 9003,
+    "text": "你是说，明儿还在家？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130163,
+    "segmentId": 12018,
+    "step": 40,
+    "condition": "老师接站",
+    "actorId": 9004,
+    "text": "几本？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130164,
+    "segmentId": 12018,
+    "step": 50,
+    "condition": "村长接站",
+    "actorId": 9001,
+    "text": "嗯。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130165,
+    "segmentId": 12018,
+    "step": 50,
+    "condition": "老师接站",
+    "actorId": 9001,
+    "text": "……两摞。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130166,
+    "segmentId": 12018,
+    "step": 60,
+    "condition": "老师接站",
+    "actorId": 9004,
+    "text": "怪不得你在电话里那么客气。",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130167,
+    "segmentId": 12019,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "旧毛衣里裹着的，是一盏米黄色的台灯。灯罩里还贴着一张褪色的退换货标签。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130168,
+    "segmentId": 12019,
+    "step": 20,
+    "condition": null,
+    "actorId": 9002,
+    "text": "刚租下第一间房的时候，屋里只吊着一只灯泡。关灯要下床，摸着墙走到门边。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130169,
+    "segmentId": 12019,
+    "step": 30,
+    "condition": null,
+    "actorId": 9002,
+    "text": "发了头一笔工资，我就去买了这盏灯。那天躺在床上，伸手开了关，关了开，折腾了好几回。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130170,
+    "segmentId": 12019,
+    "step": 40,
+    "condition": null,
+    "actorId": null,
+    "text": "咔嗒。灯亮了，底座轻轻磕了一下桌面。少了一只橡胶脚。",
+    "cue": "lightOn",
+    "legacyLine": 3
+  },
+  {
+    "id": 130171,
+    "segmentId": 12019,
+    "step": 50,
+    "condition": null,
+    "actorId": 9002,
+    "text": "找张纸折一折，垫在底下吧。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130172,
+    "segmentId": 12020,
+    "step": 10,
+    "condition": "车票垫灯",
+    "actorId": null,
+    "text": "车票顺着原先的三道折痕，刚好垫住了灯脚。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130173,
+    "segmentId": 12020,
+    "step": 10,
+    "condition": "纸片垫灯",
+    "actorId": null,
+    "text": "包灯的硬纸片刚好垫住了灯脚。我把车票夹回日记里。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130174,
+    "segmentId": 12020,
+    "step": 20,
+    "condition": null,
+    "actorId": null,
+    "text": "关了，开了。这回，桌面上静悄悄的。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130175,
+    "segmentId": 12020,
+    "step": 30,
+    "condition": null,
+    "actorId": 9002,
+    "text": "原来在那间屋里，我也有过这么高兴的时候。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130176,
+    "segmentId": 12020,
+    "step": 40,
+    "condition": null,
+    "actorId": null,
+    "text": "窗外有人经过。灯光把我的影子投在窗纸上。我伸手去拉窗帘，手停在半道。",
+    "cue": "windowLit",
+    "legacyLine": 3
+  },
+  {
+    "id": 130177,
+    "segmentId": 12020,
+    "step": 50,
+    "condition": null,
+    "actorId": null,
+    "text": "回来那天，{chief}替我扶过的那扇窗，亮了一半。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130178,
+    "segmentId": 12021,
+    "step": 10,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "师傅，有这么大一小块橡胶皮吗？台灯少了只脚。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130179,
+    "segmentId": 12021,
+    "step": 10,
+    "condition": "重访",
+    "actorId": 9010,
+    "text": "上回那块，厚薄合适吗？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130180,
+    "segmentId": 12021,
+    "step": 20,
+    "condition": "初访",
+    "actorId": null,
+    "text": "我用拇指和食指比了个圈。他拿剪子在一截旧内胎上剪了两下。",
+    "cue": "cutRubber",
+    "legacyLine": 1
+  },
+  {
+    "id": 130181,
+    "segmentId": 12021,
+    "step": 20,
+    "condition": "重访带橡胶皮",
+    "actorId": 9001,
+    "text": "还揣兜里呢。回去就试。",
+    "cue": "cutRubber",
+    "legacyLine": 1
+  },
+  {
+    "id": 130182,
+    "segmentId": 12021,
+    "step": 20,
+    "condition": "重访已用橡胶皮",
+    "actorId": 9001,
+    "text": "正好。开关按下去，桌上那杯水都没动。",
+    "cue": "cutRubber",
+    "legacyLine": 1
+  },
+  {
+    "id": 130183,
+    "segmentId": 12021,
+    "step": 30,
+    "condition": "初访",
+    "actorId": 9010,
+    "text": "拿着。回去先试，矮了再叠一层。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130184,
+    "segmentId": 12021,
+    "step": 30,
+    "condition": "重访已用橡胶皮",
+    "actorId": 9010,
+    "text": "瞧，我就说这东西扔了可惜。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130185,
+    "segmentId": 12021,
+    "step": 40,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "多少钱？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130186,
+    "segmentId": 12021,
+    "step": 50,
+    "condition": "初访",
+    "actorId": 9010,
+    "text": "这点儿？你帮我踩着门，我把这卷铁丝搬进去。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130187,
+    "segmentId": 12021,
+    "step": 60,
+    "condition": "初访",
+    "actorId": null,
+    "text": "铁丝刚落地，我一松脚，门咣当合上了。他隔着玻璃冲我摆摆手。",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130188,
+    "segmentId": 12022,
+    "step": 10,
+    "condition": "初访",
+    "actorId": null,
+    "text": "一溜小布片夹在檐下，最边上那块还带着颗扣子。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130189,
+    "segmentId": 12022,
+    "step": 10,
+    "condition": "重访",
+    "actorId": 9011,
+    "text": "你帮我看一眼，这排布头，少了个什么颜色？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130190,
+    "segmentId": 12022,
+    "step": 20,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "这条巷子要过节了？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130191,
+    "segmentId": 12022,
+    "step": 20,
+    "condition": "重访",
+    "actorId": 9001,
+    "text": "少了……哎，蓝的让风吹到背面去了。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130192,
+    "segmentId": 12022,
+    "step": 30,
+    "condition": "初访",
+    "actorId": 9011,
+    "text": "哪儿呀。小孙女叫我给她攒一道彩虹。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130193,
+    "segmentId": 12022,
+    "step": 40,
+    "condition": "初访",
+    "actorId": 9011,
+    "text": "前天有人来改紫裙子，可把我高兴坏了。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130194,
+    "segmentId": 12023,
+    "step": 10,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "这壶怎么盖了块棉袄？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130195,
+    "segmentId": 12023,
+    "step": 10,
+    "condition": "重访未到傍晚",
+    "actorId": 9012,
+    "text": "杯子自己拿。当心烫。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130196,
+    "segmentId": 12023,
+    "step": 10,
+    "condition": "重访已到傍晚",
+    "actorId": 9012,
+    "text": "末班车还没来，喝完这口再走。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130197,
+    "segmentId": 12023,
+    "step": 20,
+    "condition": "初访",
+    "actorId": 9012,
+    "text": "给赶车的人留的。摊一收，他们倒来齐了。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130198,
+    "segmentId": 12023,
+    "step": 20,
+    "condition": "重访",
+    "actorId": null,
+    "text": "碗底有两片茶叶打着转。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130199,
+    "segmentId": 12023,
+    "step": 30,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "不怕有人连壶一起拎走？",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130200,
+    "segmentId": 12023,
+    "step": 40,
+    "condition": "初访",
+    "actorId": 9012,
+    "text": "拎过。第二天送回来的时候，还给我把壶嘴修好了。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130201,
+    "segmentId": 12024,
+    "step": 10,
+    "condition": "初访",
+    "actorId": null,
+    "text": "叮铃铃。脚刚迈出去，又收了回来。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130202,
+    "segmentId": 12024,
+    "step": 10,
+    "condition": "重访",
+    "actorId": null,
+    "text": "墙那头传来一声“踩线啦”。粉笔头骨碌碌滚过来，我拿鞋尖挡住了。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130203,
+    "segmentId": 12024,
+    "step": 20,
+    "condition": "初访",
+    "actorId": 9002,
+    "text": "怎么听见这个声儿，还想跑两步。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130204,
+    "segmentId": 12024,
+    "step": 30,
+    "condition": "初访",
+    "actorId": null,
+    "text": "有个孩子单脚跳完最后一格，弯下腰，把“家”字又描白了一遍。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130205,
+    "segmentId": 12025,
+    "step": 10,
+    "condition": "初访",
+    "actorId": null,
+    "text": "一本旧地理书里夹着张借书卡。最后一个还书日期，还是我念小学那年。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130206,
+    "segmentId": 12025,
+    "step": 10,
+    "condition": "重访",
+    "actorId": 9013,
+    "text": "看书站那么远干吗？这张小板凳空着呢。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130207,
+    "segmentId": 12025,
+    "step": 20,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "这本在这儿摆了多久？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130208,
+    "segmentId": 12025,
+    "step": 20,
+    "condition": "重访",
+    "actorId": null,
+    "text": "凳面晒得热乎乎的。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130209,
+    "segmentId": 12025,
+    "step": 30,
+    "condition": "初访",
+    "actorId": 9013,
+    "text": "我头发还没白，它就在了。有人订了，放学来拿。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130210,
+    "segmentId": 12025,
+    "step": 40,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "小学生还看这个？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130211,
+    "segmentId": 12025,
+    "step": 50,
+    "condition": "初访",
+    "actorId": 9013,
+    "text": "说里头有条河叫柳溪。要找找他家。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130212,
+    "segmentId": 12026,
+    "step": 10,
+    "condition": "初访",
+    "actorId": null,
+    "text": "邮筒矮得出奇。我弯下腰，投信口边上歪歪扭扭刻着两个字。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130213,
+    "segmentId": 12026,
+    "step": 10,
+    "condition": "重访",
+    "actorId": null,
+    "text": "绿漆边上有个小小的手印。我把手掌覆上去，大出了半个指节。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130214,
+    "segmentId": 12026,
+    "step": 20,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "“够了”。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130215,
+    "segmentId": 12026,
+    "step": 30,
+    "condition": "初访",
+    "actorId": 9002,
+    "text": "小时候得踮着脚才能把信推进去。原来刻这两个字的人，也是一年一年长到这儿的。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130216,
+    "segmentId": 12027,
+    "step": 10,
+    "condition": "初访",
+    "actorId": null,
+    "text": "船离岸还差一截，船工就收了篙。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130217,
+    "segmentId": 12027,
+    "step": 10,
+    "condition": "重访",
+    "actorId": 9014,
+    "text": "站岸上吹风，跟坐船差不多吧？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130218,
+    "segmentId": 12027,
+    "step": 20,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "够不着吧？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130219,
+    "segmentId": 12027,
+    "step": 20,
+    "condition": "重访",
+    "actorId": 9001,
+    "text": "还省了晕船。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130220,
+    "segmentId": 12027,
+    "step": 30,
+    "condition": "初访",
+    "actorId": 9014,
+    "text": "你看那片水。花瓣漂到那儿就不打转了。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130221,
+    "segmentId": 12027,
+    "step": 40,
+    "condition": "初访",
+    "actorId": null,
+    "text": "话音刚落，船身轻轻贴上石阶。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130222,
+    "segmentId": 12028,
+    "step": 10,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "这几个空箱子放上去就行？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130223,
+    "segmentId": 12028,
+    "step": 10,
+    "condition": "重访",
+    "actorId": 9015,
+    "text": "借过，借过。底下那口箱子又忘了写地名。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130224,
+    "segmentId": 12028,
+    "step": 20,
+    "condition": "初访",
+    "actorId": 9015,
+    "text": "哎，近的放上头，远的压底下。等装上了菜，就照这个次序搬上船。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130225,
+    "segmentId": 12028,
+    "step": 30,
+    "condition": "初访",
+    "actorId": 9001,
+    "text": "放反了呢？",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130226,
+    "segmentId": 12028,
+    "step": 40,
+    "condition": "初访",
+    "actorId": 9015,
+    "text": "你看我这件衣裳，后背湿透了吧？今早就放反了。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130227,
+    "segmentId": 12029,
+    "step": 10,
+    "condition": "初访",
+    "actorId": null,
+    "text": "咚。咚。栈桥底下像是有人敲了两下门。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130228,
+    "segmentId": 12029,
+    "step": 10,
+    "condition": "重访",
+    "actorId": null,
+    "text": "我跺了一下脚。水底下也有人跺了一下。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130229,
+    "segmentId": 12029,
+    "step": 20,
+    "condition": "初访",
+    "actorId": null,
+    "text": "蹲下来才看清，是一截树枝，卡在两根木桩中间。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130230,
+    "segmentId": 12029,
+    "step": 30,
+    "condition": "初访纸船到岸",
+    "actorId": 9002,
+    "text": "许老师那只纸船要是漂到这儿，大概也得在这儿歇一歇。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130231,
+    "segmentId": 12029,
+    "step": 30,
+    "condition": "初访纸船未到岸",
+    "actorId": 9002,
+    "text": "再坐一会儿吧。等那片叶子漂过桥底。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130232,
+    "segmentId": 12030,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "班车开走了。站台上只剩下我，和一只拉链快绷开的包。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130233,
+    "segmentId": 12030,
+    "step": 20,
+    "condition": null,
+    "actorId": 9002,
+    "text": "出站前，我把车票对折了三次。真奇怪，明明谁也没告诉，还是怕有人来接。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130234,
+    "segmentId": 12030,
+    "step": 30,
+    "condition": null,
+    "actorId": 9002,
+    "text": "走的时候说，等混出点名堂再回来。这么多年，退了租，算上押金，卡里就剩这么点钱。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130235,
+    "segmentId": 12030,
+    "step": 40,
+    "condition": null,
+    "actorId": 9002,
+    "text": "要是有人问，在城里干得怎么样？怎么连铺盖都背回来了？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130236,
+    "segmentId": 12030,
+    "step": 50,
+    "condition": null,
+    "actorId": 9002,
+    "text": "……就说放几天假。先沿着右边这条路，回老屋看看。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130237,
+    "segmentId": 12031,
+    "step": 10,
+    "condition": null,
+    "actorId": 9003,
+    "text": "哎，等一下。你……{playerName}？",
+    "cue": "surprise",
+    "legacyLine": 0
+  },
+  {
+    "id": 130238,
+    "segmentId": 12031,
+    "step": 20,
+    "condition": null,
+    "actorId": 9001,
+    "text": "{chief}。您还认得我啊。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130239,
+    "segmentId": 12031,
+    "step": 30,
+    "condition": null,
+    "actorId": 9003,
+    "text": "怎么认不得！上回见你，门前这棵树才到我肩膀。怎么这会儿回来了？",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130240,
+    "segmentId": 12031,
+    "step": 40,
+    "condition": null,
+    "actorId": 9001,
+    "text": "那边放几天假。我回来透透气，顺道看看房子。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130241,
+    "segmentId": 12031,
+    "step": 50,
+    "condition": null,
+    "actorId": null,
+    "text": "背包里卷起的被褥滑了出来。我伸手去塞，越塞越往外冒。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130242,
+    "segmentId": 12031,
+    "step": 60,
+    "condition": null,
+    "actorId": 9003,
+    "text": "来，先搁这儿。你搭把手，我扶着窗，你听听。",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130243,
+    "segmentId": 12031,
+    "step": 70,
+    "condition": null,
+    "actorId": null,
+    "text": "他一松手，半扇窗就撞在墙上。",
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130244,
+    "segmentId": 12031,
+    "step": 80,
+    "condition": null,
+    "actorId": 9003,
+    "text": "屋子空太久，窗板都朽了。后山有拆下来的干木板，捡三块，再割一捆藤条。今晚先把这间屋修好。",
+    "cue": "showRoof",
+    "legacyLine": 7
+  },
+  {
+    "id": 130245,
+    "segmentId": 12031,
+    "step": 90,
+    "condition": null,
+    "actorId": 9001,
+    "text": "嗯。后山……还从屋后那条路走？",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130246,
+    "segmentId": 12031,
+    "step": 100,
+    "condition": null,
+    "actorId": 9003,
+    "text": "对，往上走。门槛边那把锤子还能使。",
+    "cue": "showRoof",
+    "legacyLine": 9
+  },
+  {
+    "id": 130247,
+    "segmentId": 12032,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "最后一根藤条勒紧时，外头已经黑了。风还在吹，窗不响了。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130248,
+    "segmentId": 12032,
+    "step": 20,
+    "condition": null,
+    "actorId": 9002,
+    "text": "咕——",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130249,
+    "segmentId": 12032,
+    "step": 30,
+    "condition": null,
+    "actorId": 9002,
+    "text": "早上赶车，到现在还没吃饭。包里那盒白饭还在，搭上鸡蛋，去灶台炒一碗吧。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130250,
+    "segmentId": 12033,
+    "step": 10,
+    "condition": null,
+    "actorId": 9002,
+    "text": "一大碗，连锅巴都刮干净了。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130251,
+    "segmentId": 12033,
+    "step": 20,
+    "condition": null,
+    "actorId": 9002,
+    "text": "刚才{chief}替我扶着窗。我在心里编了一路的话，他一句也没往下问。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130252,
+    "segmentId": 12033,
+    "step": 30,
+    "condition": null,
+    "actorId": null,
+    "text": "我把揉皱的车票铺在桌上，用空碗压住翘起的角。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130253,
+    "segmentId": 12033,
+    "step": 40,
+    "condition": null,
+    "actorId": 9002,
+    "text": "放几天假……那几天以后呢？",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130254,
+    "segmentId": 12033,
+    "step": 50,
+    "condition": null,
+    "actorId": 9002,
+    "text": "明天再想吧。今晚能睡个不漏风的觉了。",
+    "cue": null,
+    "legacyLine": 4
+  },
+  {
+    "id": 130255,
+    "segmentId": 12034,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "天刚亮。昨晚还空着的门槛上，多了一道斜斜的影子。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130256,
+    "segmentId": 12034,
+    "step": 20,
+    "condition": null,
+    "actorId": 9002,
+    "text": "外头有人？出去看看。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130257,
+    "segmentId": 12035,
+    "step": 10,
+    "condition": null,
+    "actorId": 9003,
+    "text": "瞧这土，底下还是润的。先站在我旁边这垄地前，锄头朝下，把草根一块儿翻出来。",
+    "cue": "pointToSoil",
+    "legacyLine": 0
+  },
+  {
+    "id": 130258,
+    "segmentId": 12036,
+    "step": 10,
+    "condition": null,
+    "actorId": 9003,
+    "text": "好，把大土块敲散。先种{lessonCrop}，籽放浅点儿，上面薄薄盖层土。",
+    "cue": "pointToSoil",
+    "legacyLine": 0
+  },
+  {
+    "id": 130259,
+    "segmentId": 12037,
+    "step": 10,
+    "condition": null,
+    "actorId": 9003,
+    "text": "对了。最后一道，壶嘴压低，沿着垄慢慢浇，别把籽冲走。",
+    "cue": "pointToSoil",
+    "legacyLine": 0
+  },
+  {
+    "id": 130260,
+    "segmentId": 12038,
+    "step": 10,
+    "condition": "一晚成熟",
+    "actorId": 9003,
+    "text": "成了。浇过水，睡一晚就能看见变化。{lessonCrop}长得快，明早来掐一把。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130261,
+    "segmentId": 12038,
+    "step": 10,
+    "condition": "多晚成熟",
+    "actorId": 9003,
+    "text": "成了。每天浇一遍水，过 {lessonNights} 晚就能收{lessonCrop}了。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130262,
+    "segmentId": 12038,
+    "step": 20,
+    "condition": null,
+    "actorId": 9001,
+    "text": "明早……您还过来吗？",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130263,
+    "segmentId": 12038,
+    "step": 30,
+    "condition": null,
+    "actorId": 9003,
+    "text": "我在田边转悠，你喊我就是。吃不完就放进地头的竹筐，每天有人顺路来收。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130264,
+    "segmentId": 12038,
+    "step": 40,
+    "condition": null,
+    "actorId": 9003,
+    "text": "这么多年没回来，去村里逛逛吧。从老屋往右走，池塘边那几户人家都还在。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130265,
+    "segmentId": 12039,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "池边有人蹲着捞一只湿透的纸船。她抬起头，手里的水滴在鞋尖上。",
+    "cue": "reachBoat",
+    "legacyLine": 0
+  },
+  {
+    "id": 130266,
+    "segmentId": 12039,
+    "step": 20,
+    "condition": null,
+    "actorId": 9004,
+    "text": "{playerName}？你怎么在这儿！",
+    "cue": "raiseBoat",
+    "legacyLine": 1
+  },
+  {
+    "id": 130267,
+    "segmentId": 12039,
+    "step": 30,
+    "condition": null,
+    "actorId": 9001,
+    "text": "{teacher}……许老师。你还住在池塘边？",
+    "cue": "paperBoat",
+    "legacyLine": 2
+  },
+  {
+    "id": 130268,
+    "segmentId": 12039,
+    "step": 40,
+    "condition": null,
+    "actorId": 9004,
+    "text": "嗯，还是那间。今天孩子们折了船，偏要比谁的能漂到对岸。这只刚出发就翻了。",
+    "cue": "paperBoat",
+    "legacyLine": 3
+  },
+  {
+    "id": 130269,
+    "segmentId": 12039,
+    "step": 50,
+    "condition": null,
+    "actorId": 9002,
+    "text": "她也要问我什么时候回去吧。",
+    "cue": "paperBoat",
+    "legacyLine": 4
+  },
+  {
+    "id": 130270,
+    "segmentId": 12039,
+    "step": 60,
+    "condition": null,
+    "actorId": 9004,
+    "text": "你呢？回来住多久呀？",
+    "cue": null,
+    "legacyLine": 5
+  },
+  {
+    "id": 130271,
+    "segmentId": 12039,
+    "step": 70,
+    "condition": null,
+    "actorId": 9001,
+    "text": null,
+    "cue": null,
+    "legacyLine": 6
+  },
+  {
+    "id": 130272,
+    "segmentId": 12039,
+    "step": 80,
+    "condition": "答假期",
+    "actorId": 9004,
+    "text": "那这几天可得慢点过。你还记得纸船的船头怎么折吗？",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130273,
+    "segmentId": 12039,
+    "step": 80,
+    "condition": "答迷茫",
+    "actorId": 9004,
+    "text": "那就等想好了再说。我刚搬回来的时候，行李放了两个月才拆。",
+    "cue": null,
+    "legacyLine": 7
+  },
+  {
+    "id": 130274,
+    "segmentId": 12039,
+    "step": 90,
+    "condition": null,
+    "actorId": 9001,
+    "text": "船头折进去一点。得留一条缝，不然一沾水就沉。",
+    "cue": null,
+    "legacyLine": 8
+  },
+  {
+    "id": 130275,
+    "segmentId": 12039,
+    "step": 100,
+    "condition": null,
+    "actorId": 9004,
+    "text": "你来。明天我还得教他们呢。",
+    "cue": null,
+    "legacyLine": 9
+  },
+  {
+    "id": 130276,
+    "segmentId": 12039,
+    "step": 110,
+    "condition": null,
+    "actorId": null,
+    "text": "她撕下一张备课纸。我们靠在塘边，一人捏住纸的一头。",
+    "cue": "paperBoat",
+    "legacyLine": 10
+  },
+  {
+    "id": 130277,
+    "segmentId": 12039,
+    "step": 120,
+    "condition": null,
+    "actorId": 9004,
+    "text": "明天再来看看？要是能漂过去，我就说是住在老屋的那位教的。",
+    "cue": null,
+    "legacyLine": 11
+  },
+  {
+    "id": 130278,
+    "segmentId": 12039,
+    "step": 130,
+    "condition": null,
+    "actorId": 9001,
+    "text": "好。明天见。",
+    "cue": null,
+    "legacyLine": 12
+  },
+  {
+    "id": 130279,
+    "segmentId": 12040,
+    "step": 10,
+    "condition": "隔天再见",
+    "actorId": 9004,
+    "text": "你来啦！今早第一只船就到了对岸，孩子们在船肚里写了你的名字。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130280,
+    "segmentId": 12040,
+    "step": 10,
+    "condition": "多日再见",
+    "actorId": 9004,
+    "text": "你来啦！那天早上第一只船就到了对岸，孩子们在船肚里写了你的名字。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130281,
+    "segmentId": 12040,
+    "step": 20,
+    "condition": "答假期",
+    "actorId": 9001,
+    "text": "{lastMeeting}我说放假……其实，我暂时不回城了。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130282,
+    "segmentId": 12040,
+    "step": 20,
+    "condition": "答迷茫",
+    "actorId": 9001,
+    "text": "我{lastMeeting}说还没想好。今天好像也没那么着急了。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130283,
+    "segmentId": 12040,
+    "step": 30,
+    "condition": null,
+    "actorId": 9004,
+    "text": "那以后看见窗台上夹着纸船，就知道我在家。进来坐，别总站在院门外头。",
+    "cue": null,
+    "legacyLine": 2
+  },
+  {
+    "id": 130284,
+    "segmentId": 12040,
+    "step": 40,
+    "condition": "向陈川坦白",
+    "actorId": 9002,
+    "text": "这一回，说出口倒比在川子面前容易了些。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130285,
+    "segmentId": 12040,
+    "step": 40,
+    "condition": "向陈川回避",
+    "actorId": 9002,
+    "text": "第一次跟人说起这件事。原来，开口以后，天也没塌。",
+    "cue": null,
+    "legacyLine": 3
+  },
+  {
+    "id": 130286,
+    "segmentId": 12041,
+    "step": 10,
+    "condition": null,
+    "actorId": 9001,
+    "text": "这份{lastGift}是自家地里刚收的。你拿回去尝尝。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130287,
+    "segmentId": 12041,
+    "step": 20,
+    "condition": "赠南瓜",
+    "actorId": 9004,
+    "text": "这么沉！今晚我来煮{pumpkin}粥，你记得带碗过来。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130288,
+    "segmentId": 12041,
+    "step": 20,
+    "condition": "赠萝卜",
+    "actorId": 9004,
+    "text": "上面还沾着泥呢。正好，我娘昨天还说想腌一小坛{radish}。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130289,
+    "segmentId": 12041,
+    "step": 20,
+    "condition": "赠其他菜",
+    "actorId": 9004,
+    "text": "这{lastGift}好嫩。今天晚饭有着落啦。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130290,
+    "segmentId": 12042,
+    "step": 10,
+    "condition": null,
+    "actorId": 9004,
+    "text": "上次你送的{lastGift}，我娘吃了直说好。她从柜子里翻出一包种子，托我捎给你。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130291,
+    "segmentId": 12042,
+    "step": 20,
+    "condition": null,
+    "actorId": null,
+    "text": "{teacher}把一小包{pumpkinSeed}放在我手里。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130292,
+    "segmentId": 12043,
+    "step": 10,
+    "condition": "纸船未到岸",
+    "actorId": 9004,
+    "text": "刚才那只纸船，我晾在窗台上了。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130293,
+    "segmentId": 12043,
+    "step": 10,
+    "condition": "闲谈甲",
+    "actorId": 9004,
+    "text": "你看，水里那片云走得比天上还快。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130294,
+    "segmentId": 12043,
+    "step": 10,
+    "condition": "闲谈乙",
+    "actorId": 9004,
+    "text": "今天窗子还漏风吗？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130295,
+    "segmentId": 12043,
+    "step": 10,
+    "condition": "闲谈丙",
+    "actorId": 9004,
+    "text": "这两天怎么没见你背那个大包？",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130296,
+    "segmentId": 12043,
+    "step": 20,
+    "condition": "纸船未到岸",
+    "actorId": 9001,
+    "text": "明天我来试试。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130297,
+    "segmentId": 12043,
+    "step": 20,
+    "condition": "闲谈甲",
+    "actorId": 9001,
+    "text": "是鱼在推它。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130298,
+    "segmentId": 12043,
+    "step": 20,
+    "condition": "闲谈乙",
+    "actorId": 9001,
+    "text": "不漏了。现在我倒爱听起风的声音。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130299,
+    "segmentId": 12043,
+    "step": 20,
+    "condition": "闲谈丙",
+    "actorId": 9001,
+    "text": "拆开了。东西都放回柜子了。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130300,
+    "segmentId": 12044,
+    "step": 10,
+    "condition": "日序甲",
+    "actorId": 9003,
+    "text": "在你家地头削两截竹子，做个记号。种下去的菜，别忘了浇水。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130301,
+    "segmentId": 12044,
+    "step": 10,
+    "condition": "日序乙",
+    "actorId": 9003,
+    "text": "早上泥发白，就是缺水。收了菜自己留点种，明年也不愁。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130302,
+    "segmentId": 12044,
+    "step": 10,
+    "condition": "日序丙",
+    "actorId": 9003,
+    "text": "筐放这儿就好。人家来过，菜钱就送到你家。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130303,
+    "segmentId": 12045,
+    "step": 10,
+    "condition": "第三天",
+    "actorId": 9002,
+    "text": "根上还挂着一小撮泥。昨天{chief}说能吃上自己的菜，我还以为他哄我。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130304,
+    "segmentId": 12045,
+    "step": 10,
+    "condition": "第三天后",
+    "actorId": 9002,
+    "text": "根上还挂着一小撮泥。那天{chief}说能吃上自己的菜，我还以为他哄我。",
+    "cue": null,
+    "legacyLine": 0
+  },
+  {
+    "id": 130305,
+    "segmentId": 12045,
+    "step": 20,
+    "condition": "遇见老师",
+    "actorId": 9002,
+    "text": "留了种，剩下的可以装筐换点钱。也可以带一份给池塘边的许老师。",
+    "cue": null,
+    "legacyLine": 1
+  },
+  {
+    "id": 130306,
+    "segmentId": 12045,
+    "step": 20,
+    "condition": "未遇老师",
+    "actorId": 9002,
+    "text": "留了种，剩下的可以装筐换点钱。也可以留着，晚上回屋做个菜。",
+    "cue": null,
+    "legacyLine": 1
+  }
+]

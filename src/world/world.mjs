@@ -1,11 +1,14 @@
 import {drawScene,scenes,passable} from '../render/scenes.mjs'
 import {moveTo,setFacing} from '../core/commands.mjs'
+import {hasCue} from '../systems/story/conversations.mjs'
+import {castTiming} from '../data/animation.mjs'
 import {path,distance} from '../shared/terrain.mjs'
 import {sound} from '../audio/sound.mjs'
 import {icon} from '../shared/icons.mjs'
 import {locations,pace} from '../data/data.mjs'
 import {block,visible,nextJob,ready} from '../core/state.mjs'
-import {lanes,places} from '../systems/travel/town-walk.mjs'
+import {footways,isTown,mapText,pointLabel} from '../data/maps.mjs'
+import {actorName} from '../data/actors.mjs'
 const clamp=(a,m,M)=>Math.max(m,Math.min(M,a))
 // 标签可以绕过顶栏、底栏和人物，在窄屏上也要保留独立的点击区域。
 function labelPosition(sx,sy,w,h,half,boxes){
@@ -28,18 +31,14 @@ function labelPosition(sx,sy,w,h,half,boxes){
   }
   return best
 }
-const label={chief:'村长',teacher:'许知书',vine:'藤条',bed:'床铺',stove:'灶台',crate:'竹筐',pond:'池塘',rod:'晾衣竿',parcel:'行包房',noodles:'面馆',market:'菜市'}
 export function nameOf(s,id){
   if(!id)return ''
-  if(id==='lamp')return s.trip.stage==='done'?'台灯':s.trip.opened?'垫灯脚':s.night?'拆箱':'入夜拆箱'
-  if(id==='go-station'&&s.zone==='town')return '回村班车'
-  if(id==='go-town'&&s.zone==='station')return '进镇班车'
-  if(id==='go-room')return s.day>1?'进屋':ready(s)?'修窗':'老屋'
-  if(id==='go-home'&&s.zone==='room')return '出门'
-  if(id.startsWith('go-'))return locations[id.slice(3)]
   if(id.startsWith('plot'))return nextJob(s.plots[Number(id.slice(4))])
-  if(id.startsWith('wood'))return '木板'
-  return places[id]?.[1]||label[id]
+  if(id==='chief'||id==='teacher')return actorName(id)
+  let when=''
+  if(id==='lamp')when=s.trip.stage==='done'?'done':s.trip.opened?'opened':s.night?'night':''
+  if(id==='go-room')when=s.day>1?'day':ready(s)?'ready':''
+  return pointLabel(s.zone,id,when)??(id.startsWith('go-')?locations[id.slice(3)]:undefined)
 }
 export function world(canvas,layer,{act,toast}){
   const ctx=canvas.getContext('2d',{alpha:false})
@@ -68,7 +67,7 @@ export function world(canvas,layer,{act,toast}){
     setFacing(s,p.dir)
   }
   function interact(id=closest()){
-    if(!id)return toast('再靠近一点，或点画面上的路牌。')
+    if(!id)return toast(mapText('approach'))
     stop()
     const a=point(id)
     if(!a)return
@@ -123,15 +122,11 @@ export function world(canvas,layer,{act,toast}){
       moveTo(s,p)
     }else p.phase=-1
     if(s.zone==='home'&&s.phase==='door'&&distance(point('chief'),p)<=80)return interact('chief')
-    if(manual){
-      const directions={home:{station:-x,hill:-y,farm:y,center:x},station:{home:x},center:{home:-x},farm:{home:-y},hill:{home:y},room:{home:y}}[s.zone]||{}
-      if(s.trip.stage==='done'&&lanes[s.zone]){
-        const vector={up:-y,down:y,left:-x,right:x}
-        for(const [zone,dir] of Object.entries(lanes[s.zone]))directions[zone]=vector[dir]
-      }
-      for(const [zone,toward] of Object.entries(directions)){
+    if(manual&&(!isTown(s.zone)||s.trip.stage==='done')){
+      const vector={up:-y,down:y,left:-x,right:x}
+      for(const [zone,dir] of Object.entries(footways[s.zone])){
         const exit=point('go-'+zone)
-        if(toward>.35&&distance(exit,p)<39)return interact(exit.id)
+        if(vector[dir]>.35&&distance(exit,p)<39)return interact(exit.id)
       }
     }
     if(route.length&&distance(route[0],p)<.65){
@@ -201,13 +196,13 @@ export function world(canvas,layer,{act,toast}){
   }
   function draw(t,dt,reduced,mobile,goal){
     focus=goal
-    if(p.action){p.elapsed+=dt;if(p.elapsed>.57)p.action=''}
+    if(p.action){p.elapsed+=dt;if(p.elapsed>castTiming.motion)p.action=''}
     const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,mobile?1.6:2)
     if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
       canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
     }
     // 最后两句把视线移到门外，回看当初修好的那扇窗。实际角色仍在桌前。
-    if(s.talk==='lit'&&s.line>=3){
+    if(s.talk==='lit'&&hasCue(s,'windowLit')){
       const scale=Math.max(w/890,h/585)
       ctx.setTransform(scale*dpr,0,0,scale*dpr,(w*.5-455*scale)*dpr,(h*.39-321*scale)*dpr)
       drawScene(ctx,{...s,zone:'home',night:true},{...p,x:-200,y:-200},t,reduced)

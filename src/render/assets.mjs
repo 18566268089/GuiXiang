@@ -1,7 +1,8 @@
+import {rows} from '../data/tables.mjs'
 // 新篇只加载用到的图集。离线包的图片与脚本都在同一份文件里。
 import {img} from '../shared/artwork.mjs'
-export const atlas='materials stones fields trees houses cottages banks details rooms district districtProps furniture supper crops kitchen meals activities castHome castTown'.split(' ')
-export const art=[...atlas,'cover','logo','props','satchel','goods1','goods2','goods3','goods4','castFaces']
+export const atlas=rows('atlas').filter(r=>r.preload).map(r=>r.key)
+export const art=rows('atlas').map(r=>r.key)
 export function source(name){return globalThis.ART?.[name]||'/art/'+name+'.webp'}
 function read(src){
   return new Promise((resolve,reject)=>{

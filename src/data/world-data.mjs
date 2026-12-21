@@ -1,13 +1,9 @@
-// 只维护回村篇使用的日历和角色初值。
-export const world = {
-  seasons: ['春', '夏', '秋', '冬'], seasonDays: 3, fairDay: 2,
-  opening: { energy: 100, mood: 75 },
-  maxMood: 100, nightlyRecovery: 5, journalLimit: 360,
-}
-
-export const seasons = {
-  春: { weather: '晴晴晴晴阴阴雨雨雨雨', fair: { title: '纸鸢会' } },
-  夏: { weather: '晴晴晴晴晴晴阴雨雨雨', fair: { title: '露天电影' } },
-  秋: { weather: '晴晴晴晴晴晴阴阴阴雨', fair: { title: '长桌宴' } },
-  冬: { weather: '晴晴晴阴阴阴雨雨雪雪', fair: { title: '迎春灯市' } },
-}
+import {rows,get} from './tables.mjs'
+const {energy,mood,maxMood,recovery,seasonDays,fairDay,journalLimit}=get('opening',1)
+export const seasons=Object.freeze(Object.fromEntries(rows('season').map(row=>[
+  row.key,{weather:row.weather,fair:{title:row.fair}}
+])))
+export const world=Object.freeze({
+  seasons:Object.keys(seasons),seasonDays,fairDay,opening:{energy,mood},maxMood,
+  nightlyRecovery:recovery,journalLimit
+})

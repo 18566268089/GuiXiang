@@ -1,5 +1,6 @@
+import {feedback} from '../data/feedback.mjs'
 import {configDefaults} from '../save/config-save.mjs'
-import {lessonCrop,basket,pumpkin} from '../data/catalog.mjs'
+import {lessonCrop,basket} from '../data/catalog.mjs'
 import {morning,morningNodes} from '../systems/story/morning.mjs'
 import {grant} from '../systems/reward/rewards.mjs'
 import {emptyPlot,full,nextJob,settleFarm,farm} from '../systems/farming/farming.mjs'
@@ -8,7 +9,8 @@ export {useItem} from '../systems/inventory/inventory.mjs'
 export {restore} from '../save/restore.mjs'
 import {scenes} from '../world/geography.mjs'
 import {dialogue} from '../systems/story/story.mjs'
-import {materials,pace,plotCount,initialCash,pondText} from '../data/data.mjs'
+import {selectedEffect} from '../systems/story/conversations.mjs'
+import {materials,pace,plotCount,initialCash,pondText,gatherItems,opening} from '../data/data.mjs'
 import {lifeDefaults,reflect,rise} from '../systems/life/life.mjs'
 import {tripDefaults,tripBlock,tripAction,tripMove,canScoop,reenter,afterTripLine,evening,bus} from '../systems/travel/trip.mjs'
 import {walkDefaults,visitArea,walkAction,places,finishWalk,inTown,onBus} from '../systems/travel/town-walk.mjs'
@@ -44,9 +46,10 @@ export function advance(s,choice){
   if(!s.talk)return
   const name=s.talk, lines=dialogue[name](s)
   if(lines[s.line][2]){
-    if(choice!==0&&choice!==1)return
-    if(name==='request')s.trip.city=choice===0?'truth':'away'
-    else s.answer=choice
+    const result=selectedEffect(s,choice)
+    if(result==='truth'||result==='away')s.trip.city=result
+    else if(result==='holiday'||result==='unsure')s.answer=result==='holiday'?0:1
+    else return
   }
   if(s.line+1<lines.length){
     if(name==='morning')return enterMorning(s,s.line+1)
@@ -58,25 +61,25 @@ export function advance(s,choice){
   reflect(s,name,name==='morning'?morning.journal:undefined)
   switch(name){
     case 'arrival':s.phase='door';break
-    case 'door':s.phase='gather';return ready(s)?'材料齐了，回门前修窗吧。':'去老屋上方的后山找木板和藤条。'
+    case 'door':s.phase='gather';return ready(s)?feedback('repairReady'):feedback('repairHint')
     case 'morning':s.phase=morning.finishPhase;return morning.hint
-    case 'taught':s.phase='free';s.minute=pace.freeStart;return '全村都能去了。老屋右边是村中心。'
-    case 'teacher':s.met=true;s.meetDay=s.day;return '纸船收进行囊了。'
+    case 'taught':s.phase='free';s.minute=pace.freeStart;return feedback('villageOpen')
+    case 'teacher':s.met=true;s.meetDay=s.day;return feedback('boatPacked')
     case 'echo':s.echo=true;break
     default:return afterTripLine(s,name,enter,sleep)
   }
 }
 export function block(s,to){
-  if(inTown(s.zone)&&inTown(to))return s.trip.stage==='done'||to===s.zone?'':'先取回行李，点亮老屋的灯，下次再来逛吧。'
+  if(inTown(s.zone)&&inTown(to))return s.trip.stage==='done'||to===s.zone?'':feedback('townLocked')
   if(inTown(to))return tripBlock(s,'town')
   if(inTown(s.zone))return tripBlock(s,'station')
   if(s.day===1){
-    if(to==='farm'||to==='center')return '先修缮房屋吧。'
-    if(s.night)return s.phase==='dinner'?'天黑了，先去灶台做晚饭吧。':'今晚先好好睡一觉。'
-    if(to==='room'&&s.phase!=='gather')return '先跟门口的村长说说话。'
-    if(to==='room'&&!ready(s))return '窗板没凑齐，去后山再找找。'
+    if(to==='farm'||to==='center')return feedback('repairFirst')
+    if(s.night)return s.phase==='dinner'?feedback('nightCook'):feedback('nightSleep')
+    if(to==='room'&&s.phase!=='gather')return feedback('chiefFirst')
+    if(to==='room'&&!ready(s))return feedback('boardsShort')
   }
-  if(s.day>=2&&s.phase!=='free'&&['station','center','hill'].includes(to))return '先跟村长学完种地吧。'
+  if(s.day>=2&&s.phase!=='free'&&['station','center','hill'].includes(to))return feedback('lessonFirst')
   return ''
 }
 export function visible(s,id){
@@ -108,11 +111,11 @@ function cross(s,to){
 export function doWork(s,kind){
   if(s.talk)return
   if(kind==='repair'&&s.phase==='gather'&&s.zone==='home'&&ready(s)){
-    s.phase='dinner';s.night=true;s.minute=1200;enter(s,'room','start');say(s,'hungry')
-    reflect(s,'repair','把三块旧板嵌进窗框。外头起风，窗子没再响。')
+    s.phase='dinner';s.night=true;s.minute=pace.dinner;enter(s,'room','start');say(s,'hungry')
+    reflect(s,'repair',feedback('repairJournal'))
   }else if(kind==='cook'&&s.phase==='dinner'&&s.zone==='room'){
     s.phase='sleep';s.lastMeal=1;say(s,'night')
-    reflect(s,'meal','回村第一顿晚饭是蛋炒饭。摊开车票，用空碗压住了角。')
+    reflect(s,'meal',feedback('dinnerJournal'))
   }
 }
 export function tick(s,seconds){
@@ -136,31 +139,31 @@ export function act(s,id){
   if(id.startsWith('plot'))return farm(s,Number(id.slice(4)))
   if(materials.includes(id)){
     s.picked.push(id)
-    reflect(s,'gather',ready(s)?'三块木板和一捆藤条，修窗的材料齐了。':'')
-    return {message:(id==='vine'?'藤条':'木板')+' +1'+(ready(s)?'  ·  齐了，回老屋吧。':''),sound:'wood',animation:'gather'}
+    reflect(s,'gather',ready(s)?feedback('gatherJournal'):'')
+    return {message:feedback('gathered',{item:gatherItems[id].name})+(ready(s)?'  ·  '+feedback('goBack'):''),sound:'wood',animation:'gather'}
   }
   const trip=walkAction(s,id)||tripAction(s,id)
   if(trip)return trip
   switch(id){
     case 'chief':
-      if(s.phase==='lesson')return {message:'在左上角这垄地上'+nextJob(s.plots[0])+'。'}
+      if(s.phase==='lesson')return {message:feedback('firstPlot',{job:nextJob(s.plots[0])})}
       say(s,s.zone==='farm'?'farmer':'door');break
     case 'stove':
       if(s.phase==='dinner')return {open:'cook'}
-      if(s.lastMeal===s.day)return {open:'meal',message:'吃得很饱，灶火也熄了。'}
-      return full(s.produce)?{open:'meal'}:{open:'meal',message:'收了菜，带回家就能做饭。'}
+      if(s.lastMeal===s.day)return {open:'meal',message:feedback('stoveCold')}
+      return full(s.produce)?{open:'meal'}:{open:'meal',message:feedback('stoveHint')}
     case 'bed':
       if(s.phase==='sleep'){sleep(s);return {sound:'sleep'}}
       if(s.phase==='free')return {open:'sleep'}
-      return {message:s.phase==='dinner'?'肚子还空着呢，先做饭吧。':'天亮了，出门看看吧。'}
+      return {message:s.phase==='dinner'?feedback('hungry'):feedback('wake')}
     case 'teacher':
       if(!s.met)say(s,'teacher')
       else if(!s.echo&&s.day>s.meetDay)say(s,'echo')
-      else if(s.giftDay>0&&s.giftDay<s.day&&!s.replied){s.seeds[pumpkin]++;s.replied=true;say(s,'reply')}
+      else if(s.giftDay>0&&s.giftDay<s.day&&!s.replied){grant(s,opening.replyId);s.replied=true;say(s,'reply')}
       else if(full(s.produce)&&s.giftDay!==s.day)return {open:'gift'}
       else say(s,'chat')
       break
-    case 'crate':return s.phase==='free'?{open:'crate'}:{message:'先跟村长把第一垄种好。'}
+    case 'crate':return s.phase==='free'?{open:'crate'}:{message:feedback('finishPlot')}
     case 'pond':return {message:pondText[s.day%pondText.length],sound:'water'}
   }
   return {}

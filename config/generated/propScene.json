@@ -1,0 +1,44 @@
+[
+  {
+    "id": 32201,
+    "actionId": 21301,
+    "place": "村中心 · 池塘边",
+    "title": "搭把手",
+    "progress": "第 {step} / {total} 步"
+  },
+  {
+    "id": 32202,
+    "actionId": 21302,
+    "place": "镇客运站 · 行包房",
+    "title": "认领行李",
+    "progress": "对照托运单"
+  },
+  {
+    "id": 32203,
+    "actionId": 21303,
+    "place": "小面馆 · 窗边",
+    "title": "两个站名",
+    "progress": "第 {step} / {total} 步"
+  },
+  {
+    "id": 32204,
+    "actionId": 21304,
+    "place": "回村的班车",
+    "title": "有人来接吗？",
+    "progress": "我的通讯录"
+  },
+  {
+    "id": 32205,
+    "actionId": 21305,
+    "place": "老屋 · 窗边",
+    "title": "最后一箱行李",
+    "progress": "第 {step} / {total} 步"
+  },
+  {
+    "id": 32206,
+    "actionId": 21306,
+    "place": "老屋 · 窗边",
+    "title": "晃动的灯脚",
+    "progress": "第 {step} / {total} 步"
+  }
+]

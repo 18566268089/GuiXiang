@@ -1,0 +1,80 @@
+[
+  {
+    "id": 8701,
+    "pointId": 7132,
+    "label": "行包房",
+    "priority": 1
+  },
+  {
+    "id": 8702,
+    "pointId": 7133,
+    "label": "陈记面馆",
+    "priority": 2
+  },
+  {
+    "id": 8703,
+    "pointId": 7134,
+    "label": "菜市",
+    "priority": 3
+  },
+  {
+    "id": 8704,
+    "pointId": 7131,
+    "label": "回村班车",
+    "priority": 4
+  },
+  {
+    "id": 8705,
+    "pointId": 7139,
+    "label": "五金铺",
+    "priority": 1
+  },
+  {
+    "id": 8706,
+    "pointId": 7140,
+    "label": "裁缝铺",
+    "priority": 2
+  },
+  {
+    "id": 8707,
+    "pointId": 7141,
+    "label": "茶摊",
+    "priority": 3
+  },
+  {
+    "id": 8708,
+    "pointId": 7144,
+    "label": "渡口",
+    "priority": 1
+  },
+  {
+    "id": 8709,
+    "pointId": 7145,
+    "label": "栈桥",
+    "priority": 2
+  },
+  {
+    "id": 8710,
+    "pointId": 7146,
+    "label": "货栈",
+    "priority": 3
+  },
+  {
+    "id": 8711,
+    "pointId": 7149,
+    "label": "旧校舍",
+    "priority": 1
+  },
+  {
+    "id": 8712,
+    "pointId": 7151,
+    "label": "书摊",
+    "priority": 2
+  },
+  {
+    "id": 8713,
+    "pointId": 7150,
+    "label": "邮筒",
+    "priority": 3
+  }
+]

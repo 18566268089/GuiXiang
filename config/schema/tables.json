@@ -2,21 +2,375 @@
   "schemaVersion": 1,
   "mapPlotCount": 6,
   "enums": {
-    "itemKind": ["produce","seed","material"],
-    "bagIcon": ["greens","radish","pumpkin","packet","bamboo"],
-    "grantMode": ["set","add"],
-    "fieldStyle": ["choy","radish","pumpkin"],
-    "harvestAction": ["pickChoy","pullRadish","liftPumpkin"],
-    "trigger": ["morningAtDoor"],
-    "phase": ["lesson"],
-    "role": ["chief","player"],
-    "action": ["offerSeeds","pointToSoil"]
+    "itemKind": [
+      "produce",
+      "seed",
+      "material"
+    ],
+    "bagIcon": [
+      "greens",
+      "radish",
+      "pumpkin",
+      "packet",
+      "bamboo"
+    ],
+    "grantMode": [
+      "set",
+      "add"
+    ],
+    "fieldStyle": [
+      "choy",
+      "radish",
+      "pumpkin"
+    ],
+    "harvestAction": [
+      "pickChoy",
+      "pullRadish",
+      "liftPumpkin"
+    ],
+    "trigger": [
+      "morningAtDoor"
+    ],
+    "phase": [
+      "lesson"
+    ],
+    "role": [
+      "chief",
+      "player"
+    ],
+    "action": [
+      "offerSeeds",
+      "pointToSoil"
+    ],
+    "cookMethod": [
+      "stir",
+      "simmer"
+    ],
+    "dialogueChapter": [
+      "village",
+      "trip",
+      "walk"
+    ],
+    "dialogueCondition": [
+      "待取件",
+      "非待取件",
+      "已吃晚饭",
+      "没吃晚饭",
+      "向陈川坦白",
+      "向陈川回避",
+      "炒过菜心",
+      "未炒菜心",
+      "只卖一把菜心",
+      "其他交易",
+      "取件后重游",
+      "初次进镇",
+      "村长接站",
+      "老师接站",
+      "自己回去",
+      "车票垫灯",
+      "纸片垫灯",
+      "初访",
+      "重访",
+      "重访带橡胶皮",
+      "重访已用橡胶皮",
+      "重访未到傍晚",
+      "重访已到傍晚",
+      "初访纸船到岸",
+      "初访纸船未到岸",
+      "一晚成熟",
+      "多晚成熟",
+      "答假期",
+      "答迷茫",
+      "隔天再见",
+      "多日再见",
+      "赠南瓜",
+      "赠萝卜",
+      "赠其他菜",
+      "纸船未到岸",
+      "闲谈甲",
+      "闲谈乙",
+      "闲谈丙",
+      "日序甲",
+      "日序乙",
+      "日序丙",
+      "第三天",
+      "第三天后",
+      "遇见老师",
+      "未遇老师"
+    ],
+    "dialogueCue": [
+      "timetable",
+      "bindBox",
+      "divideChoy",
+      "stackBaskets",
+      "lightOn",
+      "windowLit",
+      "cutRubber",
+      "surprise",
+      "showRoof",
+      "pointToSoil",
+      "reachBoat",
+      "raiseBoat",
+      "paperBoat"
+    ],
+    "dialogueEffect": [
+      "holiday",
+      "unsure",
+      "truth",
+      "away"
+    ],
+    "mapRegion": [
+      "village",
+      "town"
+    ],
+    "mapPassage": [
+      "foot",
+      "door",
+      "bus"
+    ],
+    "mapBearing": [
+      "up",
+      "down",
+      "left",
+      "right"
+    ],
+    "mapLayer": [
+      "building",
+      "prop"
+    ],
+    "mapTone": [
+      "confirm",
+      "water",
+      "letter",
+      "wood",
+      "tap"
+    ],
+    "mapSign": [
+      "day",
+      "ready",
+      "done",
+      "opened",
+      "night"
+    ],
+    "tripPhase": [
+      "start",
+      "notice",
+      "out",
+      "box",
+      "met",
+      "back",
+      "home",
+      "done"
+    ],
+    "guideGate": [
+      "takeParcel",
+      "readTickets",
+      "requestHelp",
+      "visitChen",
+      "checkSale",
+      "returnBus",
+      "carryBox",
+      "stabilize",
+      "unbox",
+      "untilNight",
+      "porridge",
+      "invite",
+      "tomorrow",
+      "depart",
+      "rubber",
+      "revisit",
+      "nightNotice",
+      "boatHelp",
+      "dayNotice",
+      "emptyHands",
+      "doorNearby",
+      "door",
+      "repair",
+      "gather",
+      "dinner",
+      "sleep",
+      "morning",
+      "lesson",
+      "hoe",
+      "sow",
+      "water",
+      "teacher",
+      "harvestSeed",
+      "harvest",
+      "dry",
+      "echo",
+      "reply",
+      "crate",
+      "plant",
+      "sold",
+      "rest"
+    ],
+    "villageIcon": [
+      "tree",
+      "home",
+      "leaf",
+      "paper",
+      "flower"
+    ],
+    "tripObject": [
+      "pole",
+      "cargo",
+      "slips",
+      "phone",
+      "unbox",
+      "fold",
+      "ledger"
+    ],
+    "tripNoteKey": [
+      "repair",
+      "lesson",
+      "pending",
+      "ripe",
+      "early",
+      "lamp",
+      "notice",
+      "late",
+      "parcel",
+      "box",
+      "home",
+      "counter",
+      "empty",
+      "out",
+      "bed",
+      "switchOn",
+      "switchOff",
+      "ticketRecord",
+      "rubberRecord",
+      "ticket",
+      "rubber",
+      "take",
+      "pad",
+      "company",
+      "away",
+      "pickupChief",
+      "pickupXu",
+      "pickupSelf",
+      "ledgerTitle",
+      "ledgerHome",
+      "ledgerAction",
+      "rubberFoot",
+      "paperFoot",
+      "ticketTake",
+      "ticketPad",
+      "rubberPad"
+    ],
+    "lifeEventKey": [
+      "arrival",
+      "door",
+      "gather",
+      "repair",
+      "meal",
+      "hoe",
+      "sow",
+      "water",
+      "harvest",
+      "gift",
+      "taught",
+      "teacher",
+      "echo",
+      "reply",
+      "photo"
+    ],
+    "lifeNoteGroup": [
+      "map",
+      "journal",
+      "report",
+      "rhythm",
+      "stage",
+      "profile",
+      "farm"
+    ],
+    "neighborGate": [
+      "chiefPhone",
+      "kettle",
+      "free",
+      "teaching",
+      "metChief",
+      "xuPhone",
+      "rod",
+      "sent",
+      "meetToday",
+      "echo",
+      "pending",
+      "replied",
+      "metTeacher",
+      "away",
+      "truth",
+      "metChen"
+    ],
+    "toneType": [
+      "slide",
+      "rustle",
+      "pluck"
+    ],
+    "castMotion": [
+      "work",
+      "listen",
+      "speak",
+      "surprise",
+      "showRoof",
+      "offerSeeds",
+      "pointToSoil",
+      "reachBoat",
+      "raiseBoat",
+      "paperBoat",
+      "timetable",
+      "bindBox",
+      "cutRubber",
+      "divideChoy",
+      "stackBaskets",
+      "pavilion",
+      "passer",
+      "chiefCart",
+      "teacherCart",
+      "children",
+      "playground",
+      "idleup",
+      "walkup",
+      "runup",
+      "rideup",
+      "idledown",
+      "walkdown",
+      "rundown",
+      "ridedown",
+      "idleside",
+      "walkside",
+      "runside",
+      "rideside",
+      "bagside",
+      "bagup",
+      "bagdown",
+      "boxside",
+      "boxup",
+      "boxdown",
+      "thought",
+      "hoe",
+      "water",
+      "sow",
+      "gather",
+      "pickChoy",
+      "pullRadish",
+      "liftPumpkin"
+    ],
+    "propAlternative": [
+      "alone",
+      "paper"
+    ]
   },
   "tables": {
     "item": {
       "workbook": "物品配置.xlsx",
       "sheet": "物品基础",
-      "unique": [["name"]],
+      "unique": [
+        [
+          "name"
+        ]
+      ],
       "fields": {
         "id": "int",
         "name": "tstr",
@@ -48,7 +402,10 @@
         "note": "comment"
       },
       "unique": [
-        ["rewardId","itemId"]
+        [
+          "rewardId",
+          "itemId"
+        ]
       ]
     },
     "crop": {
@@ -65,8 +422,12 @@
         "note": "comment"
       },
       "unique": [
-        ["seedId"],
-        ["produceId"]
+        [
+          "seedId"
+        ],
+        [
+          "produceId"
+        ]
       ]
     },
     "farmRule": {
@@ -94,7 +455,9 @@
         "hint": "tstr"
       },
       "unique": [
-        ["trigger"]
+        [
+          "trigger"
+        ]
       ]
     },
     "node": {
@@ -120,7 +483,1213 @@
         "note": "comment"
       },
       "unique": [
-        ["nodeId","actor"]
+        [
+          "nodeId",
+          "actor"
+        ]
+      ]
+    },
+    "opening": {
+      "workbook": "全局配置.xlsx",
+      "sheet": "开局与生活",
+      "fields": {
+        "id": "int",
+        "cash": "int",
+        "energy": "int",
+        "mood": "int",
+        "maxMood": "int",
+        "recovery": "int",
+        "journalLimit": "int",
+        "seasonDays": "int",
+        "fairDay": "int",
+        "replyId": "ref<reward>"
+      }
+    },
+    "clockRule": {
+      "workbook": "全局配置.xlsx",
+      "sheet": "时钟与移动",
+      "fields": {
+        "id": "int",
+        "dayStart": "int",
+        "freeStart": "int",
+        "dusk": "int",
+        "dinner": "int",
+        "dayEnd": "int",
+        "dayRate": "float",
+        "walk": "float",
+        "run": "float",
+        "ride": "float"
+      }
+    },
+    "season": {
+      "workbook": "全局配置.xlsx",
+      "sheet": "季节",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "weather": "str",
+        "fair": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "pond": {
+      "workbook": "全局配置.xlsx",
+      "sheet": "池塘见闻",
+      "fields": {
+        "id": "int",
+        "text": "tstr"
+      }
+    },
+    "gmRule": {
+      "workbook": "全局配置.xlsx",
+      "sheet": "调试面板",
+      "fields": {
+        "id": "int",
+        "cashMax": "int",
+        "bundle": "int",
+        "firstHarvestDay": "int"
+      }
+    },
+    "chapter": {
+      "workbook": "全局配置.xlsx",
+      "sheet": "调试章节",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "detail": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "pocket": {
+      "workbook": "行囊配置.xlsx",
+      "sheet": "行囊布袋",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "empty": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "belonging": {
+      "workbook": "行囊配置.xlsx",
+      "sheet": "随身物件",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "name": "tstr",
+        "pocketId": "ref<pocket>",
+        "art": "str?",
+        "desc": "tstr?"
+      },
+      "unique": [
+        [
+          "key"
+        ],
+        [
+          "name"
+        ]
+      ]
+    },
+    "itemHint": {
+      "workbook": "行囊配置.xlsx",
+      "sheet": "基础物品说明",
+      "fields": {
+        "id": "int",
+        "itemId": "ref<item>",
+        "desc": "tstr"
+      },
+      "unique": [
+        [
+          "itemId"
+        ]
+      ]
+    },
+    "recipe": {
+      "workbook": "烹饪配置.xlsx",
+      "sheet": "菜谱",
+      "fields": {
+        "id": "int",
+        "cropId": "ref<crop>?",
+        "label": "tstr",
+        "tile": "int",
+        "method": "enum<cookMethod>",
+        "bowl": "str?",
+        "desc": "tstr"
+      }
+    },
+    "ingredient": {
+      "workbook": "烹饪配置.xlsx",
+      "sheet": "用料",
+      "fields": {
+        "id": "int",
+        "recipeId": "ref<recipe>",
+        "itemId": "ref<item>?",
+        "belongingId": "ref<belonging>?",
+        "amount": "int"
+      }
+    },
+    "cookRule": {
+      "workbook": "烹饪配置.xlsx",
+      "sheet": "火候参数",
+      "fields": {
+        "id": "int",
+        "key": "enum<cookMethod>",
+        "heatTime": "float",
+        "safeMin": "float",
+        "safeMax": "float",
+        "cuts": "int",
+        "bladeMin": "float",
+        "bladeMax": "float",
+        "slash": "float",
+        "warming": "float",
+        "cooling": "float",
+        "warning": "float",
+        "breakAfter": "float",
+        "display": "float",
+        "swing": "float",
+        "bladeCooldown": "float"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "cookStep": {
+      "workbook": "烹饪配置.xlsx",
+      "sheet": "操作提示",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "badge": "tstr",
+        "tip": "tstr?"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "controlPreset": {
+      "workbook": "操作配置.xlsx",
+      "sheet": "默认操作",
+      "fields": {
+        "id": "int",
+        "mode": "str",
+        "stick": "str",
+        "side": "str",
+        "music": "float",
+        "effects": "float"
+      }
+    },
+    "buttonSize": {
+      "workbook": "操作配置.xlsx",
+      "sheet": "按钮尺寸",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "stick": "int",
+        "action": "int",
+        "bike": "int",
+        "maxWidth": "int?",
+        "maxHeight": "int?"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "mobileLabel": {
+      "workbook": "操作配置.xlsx",
+      "sheet": "触屏说明",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "hotkey": {
+      "workbook": "操作配置.xlsx",
+      "sheet": "工具栏",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "shortcut": "str?",
+        "tile": "int?"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "repairRule": {
+      "workbook": "操作配置.xlsx",
+      "sheet": "修窗",
+      "fields": {
+        "id": "int",
+        "place": "tstr",
+        "result": "tstr",
+        "detail": "tstr"
+      }
+    },
+    "repairStep": {
+      "workbook": "操作配置.xlsx",
+      "sheet": "修窗手势",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "title": "tstr",
+        "action": "tstr",
+        "sound": "str",
+        "tip": "tstr",
+        "help": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "gather": {
+      "workbook": "操作配置.xlsx",
+      "sheet": "后山材料",
+      "fields": {
+        "id": "int",
+        "point": "str",
+        "belongingId": "ref<belonging>",
+        "stepId": "ref<repairStep>",
+        "order": "int"
+      },
+      "unique": [
+        [
+          "point"
+        ],
+        [
+          "order"
+        ]
+      ]
+    },
+    "atlas": {
+      "workbook": "资源配置.xlsx",
+      "sheet": "图集",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "preload": "bool",
+        "count": "int"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "sprite": {
+      "workbook": "资源配置.xlsx",
+      "sheet": "裁剪坐标",
+      "fields": {
+        "id": "int",
+        "atlasId": "ref<atlas>",
+        "frame": "int",
+        "x": "int",
+        "y": "int",
+        "width": "int",
+        "height": "int"
+      },
+      "unique": [
+        [
+          "atlasId",
+          "frame"
+        ]
+      ]
+    },
+    "iconTile": {
+      "workbook": "资源配置.xlsx",
+      "sheet": "行囊图标",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "tile": "int"
+      },
+      "unique": [
+        [
+          "key"
+        ],
+        [
+          "tile"
+        ]
+      ]
+    },
+    "iconBinding": {
+      "workbook": "资源配置.xlsx",
+      "sheet": "物品图标关联",
+      "fields": {
+        "id": "int",
+        "key": "enum<bagIcon>",
+        "tileId": "ref<iconTile>"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "melody": {
+      "workbook": "声音配置.xlsx",
+      "sheet": "配乐",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "bpm": "int"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "bar": {
+      "workbook": "声音配置.xlsx",
+      "sheet": "小节",
+      "fields": {
+        "id": "int",
+        "melodyId": "ref<melody>",
+        "position": "int",
+        "bass": "int"
+      },
+      "unique": [
+        [
+          "melodyId",
+          "position"
+        ]
+      ]
+    },
+    "note": {
+      "workbook": "声音配置.xlsx",
+      "sheet": "旋律",
+      "fields": {
+        "id": "int",
+        "barId": "ref<bar>",
+        "step": "int",
+        "tone": "int",
+        "duration": "int"
+      }
+    },
+    "chord": {
+      "workbook": "声音配置.xlsx",
+      "sheet": "和声",
+      "fields": {
+        "id": "int",
+        "bass": "int",
+        "first": "int",
+        "second": "int",
+        "third": "int",
+        "fourth": "int"
+      },
+      "unique": [
+        [
+          "bass"
+        ]
+      ]
+    },
+    "rhythm": {
+      "workbook": "声音配置.xlsx",
+      "sheet": "拨弦",
+      "fields": {
+        "id": "int",
+        "group": "int",
+        "step": "int",
+        "tone": "int"
+      }
+    },
+    "actor": {
+      "workbook": "人物配置.xlsx",
+      "sheet": "人物基础",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "name": "tstr",
+        "fullName": "tstr?",
+        "age": "int?",
+        "portrait": "int?"
+      },
+      "unique": [
+        [
+          "key"
+        ],
+        [
+          "name"
+        ]
+      ]
+    },
+    "dialogueSegment": {
+      "workbook": "剧情配置.xlsx",
+      "sheet": "剧情段落",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "chapter": "enum<dialogueChapter>",
+        "title": "tstr",
+        "partnerId": "ref<actor>?"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "dialogueLine": {
+      "workbook": "剧情配置.xlsx",
+      "sheet": "对白",
+      "fields": {
+        "id": "int",
+        "segmentId": "ref<dialogueSegment>",
+        "step": "int",
+        "condition": "enum<dialogueCondition>?",
+        "actorId": "ref<actor>?",
+        "text": "tstr?",
+        "cue": "enum<dialogueCue>?",
+        "legacyLine": "int?"
+      },
+      "unique": [
+        [
+          "segmentId",
+          "step",
+          "condition"
+        ]
+      ]
+    },
+    "dialogueChoice": {
+      "workbook": "剧情配置.xlsx",
+      "sheet": "回答",
+      "fields": {
+        "id": "int",
+        "lineId": "ref<dialogueLine>",
+        "position": "int",
+        "label": "tstr",
+        "effect": "enum<dialogueEffect>"
+      },
+      "unique": [
+        [
+          "lineId",
+          "position"
+        ],
+        [
+          "lineId",
+          "effect"
+        ]
+      ]
+    },
+    "zone": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "区域",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "name": "tstr",
+        "region": "enum<mapRegion>",
+        "width": "int",
+        "height": "int",
+        "seed": "int?",
+        "side": "int",
+        "top": "int",
+        "bottom": "int",
+        "firstVisit": "tstr?"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "mapSpawn": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "落脚点",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "fromId": "ref<zone>?",
+        "origin": "str?",
+        "x": "int",
+        "y": "int"
+      }
+    },
+    "mapPoint": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "交互点",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "key": "str",
+        "toId": "ref<zone>?",
+        "label": "tstr?",
+        "x": "int",
+        "y": "int",
+        "tx": "int",
+        "ty": "int",
+        "radius": "int"
+      },
+      "unique": [
+        [
+          "zoneId",
+          "key"
+        ]
+      ]
+    },
+    "mapExit": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "出口",
+      "fields": {
+        "id": "int",
+        "pointId": "ref<mapPoint>",
+        "passage": "enum<mapPassage>",
+        "direction": "enum<mapBearing>?",
+        "priority": "int"
+      },
+      "unique": [
+        [
+          "pointId"
+        ]
+      ]
+    },
+    "mapResident": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "常驻站位",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "actorId": "ref<actor>",
+        "x": "int",
+        "y": "int",
+        "solid": "bool"
+      },
+      "unique": [
+        [
+          "zoneId",
+          "actorId"
+        ]
+      ]
+    },
+    "mapStage": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "剧情站位",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "actorId": "ref<actor>",
+        "talk": "str",
+        "x": "int",
+        "y": "int"
+      },
+      "unique": [
+        [
+          "zoneId",
+          "actorId",
+          "talk"
+        ]
+      ]
+    },
+    "mapSign": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "动态标记",
+      "fields": {
+        "id": "int",
+        "pointId": "ref<mapPoint>",
+        "when": "enum<mapSign>",
+        "label": "tstr"
+      },
+      "unique": [
+        [
+          "pointId",
+          "when"
+        ]
+      ]
+    },
+    "mapObject": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "建筑摆件",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "layer": "enum<mapLayer>",
+        "atlas": "str",
+        "tile": "int",
+        "x": "int",
+        "y": "int",
+        "width": "float",
+        "height": "float",
+        "tag": "str?"
+      }
+    },
+    "mapTree": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "树木",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "x": "int",
+        "y": "int",
+        "tile": "int",
+        "size": "int"
+      }
+    },
+    "mapLane": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "街巷",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "path": "int",
+        "step": "int",
+        "x": "int",
+        "y": "int"
+      },
+      "unique": [
+        [
+          "zoneId",
+          "path",
+          "step"
+        ]
+      ]
+    },
+    "mapWall": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "附加挡墙",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "left": "int",
+        "top": "int",
+        "right": "int",
+        "bottom": "int"
+      }
+    },
+    "mapPond": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "池塘",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "x": "int",
+        "y": "int",
+        "rx": "int",
+        "ry": "int"
+      },
+      "unique": [
+        [
+          "zoneId"
+        ]
+      ]
+    },
+    "mapBank": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "河岸",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "baseline": "int",
+        "ampA": "int",
+        "periodA": "int",
+        "ampB": "int",
+        "periodB": "int",
+        "margin": "int"
+      },
+      "unique": [
+        [
+          "zoneId"
+        ]
+      ]
+    },
+    "mapDeck": {
+      "workbook": "地图配置.xlsx",
+      "sheet": "栈桥",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "left": "int",
+        "top": "int",
+        "right": "int",
+        "bottom": "int",
+        "margin": "int",
+        "topInset": "int",
+        "bottomInset": "int"
+      }
+    },
+    "townStop": {
+      "workbook": "镇区探索.xlsx",
+      "sheet": "镇图目的地",
+      "fields": {
+        "id": "int",
+        "pointId": "ref<mapPoint>",
+        "label": "tstr",
+        "priority": "int"
+      },
+      "unique": [
+        [
+          "pointId"
+        ]
+      ]
+    },
+    "townVisit": {
+      "workbook": "镇区探索.xlsx",
+      "sheet": "街区见闻",
+      "fields": {
+        "id": "int",
+        "pointId": "ref<mapPoint>",
+        "priority": "int",
+        "sound": "enum<mapTone>",
+        "journal": "tstr",
+        "guide": "tstr?",
+        "notice": "tstr?",
+        "lastNotice": "tstr?"
+      },
+      "unique": [
+        [
+          "pointId"
+        ],
+        [
+          "priority"
+        ]
+      ]
+    },
+    "townCopy": {
+      "workbook": "镇区探索.xlsx",
+      "sheet": "镇图与指引",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "guide": {
+      "workbook": "任务配置.xlsx",
+      "sheet": "目标指引",
+      "fields": {
+        "id": "int",
+        "rank": "int",
+        "tripPhase": "enum<tripPhase>?",
+        "gate": "enum<guideGate>",
+        "zoneId": "ref<zone>",
+        "point": "str",
+        "title": "tstr",
+        "detail": "tstr"
+      },
+      "unique": [
+        [
+          "rank"
+        ],
+        [
+          "gate"
+        ]
+      ]
+    },
+    "villagePin": {
+      "workbook": "任务配置.xlsx",
+      "sheet": "村内导航",
+      "fields": {
+        "id": "int",
+        "zoneId": "ref<zone>",
+        "x": "int",
+        "y": "int",
+        "icon": "enum<villageIcon>"
+      },
+      "unique": [
+        [
+          "zoneId"
+        ]
+      ]
+    },
+    "coach": {
+      "workbook": "出行配置.xlsx",
+      "sheet": "班车时刻",
+      "fields": {
+        "id": "int",
+        "lastOut": "int",
+        "lastBack": "int",
+        "ride": "int",
+        "warn": "int",
+        "teaWarn": "int"
+      }
+    },
+    "tripAction": {
+      "workbook": "出行配置.xlsx",
+      "sheet": "随身互动",
+      "fields": {
+        "id": "int",
+        "key": "enum<tripObject>",
+        "zoneId": "ref<zone>",
+        "stage": "enum<tripPhase>?",
+        "nextId": "ref<dialogueSegment>"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "tripStep": {
+      "workbook": "出行配置.xlsx",
+      "sheet": "行程节点",
+      "fields": {
+        "id": "int",
+        "segmentId": "ref<dialogueSegment>",
+        "zoneId": "ref<zone>",
+        "stage": "enum<tripPhase>?",
+        "nextStage": "enum<tripPhase>?",
+        "actionId": "ref<tripAction>?",
+        "journal": "tstr?",
+        "hint": "tstr?"
+      },
+      "unique": [
+        [
+          "segmentId"
+        ]
+      ]
+    },
+    "tripNote": {
+      "workbook": "出行配置.xlsx",
+      "sheet": "行程消息",
+      "fields": {
+        "id": "int",
+        "key": "enum<tripNoteKey>",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "lifeEvent": {
+      "workbook": "生活配置.xlsx",
+      "sheet": "日常影响",
+      "fields": {
+        "id": "int",
+        "key": "enum<lifeEventKey>",
+        "energy": "int",
+        "mood": "int",
+        "journal": "tstr?"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "lifeRule": {
+      "workbook": "生活配置.xlsx",
+      "sheet": "起居规则",
+      "fields": {
+        "id": "int",
+        "clearDays": "int",
+        "openingWeather": "str",
+        "entryLength": "int"
+      }
+    },
+    "lifeNote": {
+      "workbook": "生活配置.xlsx",
+      "sheet": "生活手记",
+      "fields": {
+        "id": "int",
+        "category": "enum<lifeNoteGroup>",
+        "key": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "category",
+          "key"
+        ]
+      ]
+    },
+    "newsTip": {
+      "workbook": "生活配置.xlsx",
+      "sheet": "村报轮播",
+      "fields": {
+        "id": "int",
+        "rank": "int",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "rank"
+        ]
+      ]
+    },
+    "neighbor": {
+      "workbook": "人物配置.xlsx",
+      "sheet": "街坊档案",
+      "fields": {
+        "id": "int",
+        "actorId": "ref<actor>",
+        "rank": "int",
+        "gate": "enum<neighborGate>",
+        "zoneId": "ref<zone>?",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "actorId",
+          "rank"
+        ],
+        [
+          "gate"
+        ]
+      ]
+    },
+    "effect": {
+      "workbook": "声音配置.xlsx",
+      "sheet": "互动音效",
+      "fields": {
+        "id": "int",
+        "event": "str",
+        "type": "enum<toneType>",
+        "delay": "float",
+        "volume": "float",
+        "hz1": "float?",
+        "hz2": "float?",
+        "duration": "float?",
+        "note": "int?",
+        "attack": "float?"
+      }
+    },
+    "photoRule": {
+      "workbook": "生活配置.xlsx",
+      "sheet": "本机相册",
+      "fields": {
+        "id": "int",
+        "capacity": "int",
+        "startZoom": "int",
+        "maxZoom": "int",
+        "zoomStep": "int",
+        "quality": "float",
+        "penSize": "float",
+        "pressure": "float"
+      }
+    },
+    "ink": {
+      "workbook": "生活配置.xlsx",
+      "sheet": "写生颜料",
+      "fields": {
+        "id": "int",
+        "name": "tstr",
+        "color": "str"
+      },
+      "unique": [
+        [
+          "name"
+        ]
+      ]
+    },
+    "castSheet": {
+      "workbook": "角色动作配置.xlsx",
+      "sheet": "原画帧组",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "columns": "int",
+        "rows": "int"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "castPose": {
+      "workbook": "角色动作配置.xlsx",
+      "sheet": "动作序列",
+      "fields": {
+        "id": "int",
+        "actorId": "ref<actor>?",
+        "key": "enum<castMotion>",
+        "order": "int",
+        "seconds": "float?",
+        "until": "float?",
+        "sheetId": "ref<castSheet>",
+        "frame": "int",
+        "anchor": "int",
+        "height": "int"
+      },
+      "unique": [
+        [
+          "actorId",
+          "key",
+          "order"
+        ]
+      ]
+    },
+    "castTiming": {
+      "workbook": "角色动作配置.xlsx",
+      "sheet": "动作节奏",
+      "fields": {
+        "id": "int",
+        "motion": "float",
+        "inputDelay": "int",
+        "captionDelay": "int",
+        "nearRadius": "int",
+        "listenEnd": "float",
+        "speakEnd": "float",
+        "nearCycle": "float",
+        "sprayStart": "float",
+        "sprayEnd": "float"
+      }
+    },
+    "portraitCrop": {
+      "workbook": "角色动作配置.xlsx",
+      "sheet": "头像取景",
+      "fields": {
+        "id": "int",
+        "actorId": "ref<actor>",
+        "sheetId": "ref<castSheet>",
+        "cx": "int",
+        "top": "int",
+        "size": "int"
+      },
+      "unique": [
+        [
+          "actorId"
+        ]
+      ]
+    },
+    "feedback": {
+      "workbook": "反馈配置.xlsx",
+      "sheet": "操作反馈",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "category": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "propRule": {
+      "workbook": "道具互动配置.xlsx",
+      "sheet": "操作规则",
+      "fields": {
+        "id": "int",
+        "tapRadius": "int",
+        "dragRatio": "float",
+        "settleMs": "int",
+        "switchMs": "int",
+        "finishMs": "int",
+        "reducedMs": "int",
+        "closeLabel": "tstr"
+      }
+    },
+    "propScene": {
+      "workbook": "道具互动配置.xlsx",
+      "sheet": "互动场景",
+      "fields": {
+        "id": "int",
+        "actionId": "ref<tripAction>",
+        "place": "tstr",
+        "title": "tstr",
+        "progress": "tstr"
+      },
+      "unique": [
+        [
+          "actionId"
+        ]
+      ]
+    },
+    "propStep": {
+      "workbook": "道具互动配置.xlsx",
+      "sheet": "引导步骤",
+      "fields": {
+        "id": "int",
+        "sceneId": "ref<propScene>",
+        "rank": "int",
+        "hint": "tstr",
+        "label": "tstr",
+        "variant": "enum<propAlternative>?",
+        "altHint": "tstr?",
+        "altProgress": "tstr?",
+        "delayMs": "int?",
+        "reminder": "tstr?"
+      },
+      "unique": [
+        [
+          "sceneId",
+          "rank"
+        ]
+      ]
+    },
+    "propTarget": {
+      "workbook": "道具互动配置.xlsx",
+      "sheet": "操作热区",
+      "fields": {
+        "id": "int",
+        "stepId": "ref<propStep>",
+        "rank": "int",
+        "key": "str",
+        "label": "tstr",
+        "actorId": "ref<actor>?",
+        "x": "int",
+        "y": "int",
+        "w": "int",
+        "h": "int",
+        "dx": "int",
+        "dy": "int",
+        "effect": "str",
+        "retry": "tstr?"
+      },
+      "unique": [
+        [
+          "stepId",
+          "rank"
+        ],
+        [
+          "stepId",
+          "key"
+        ]
+      ]
+    },
+    "propCaption": {
+      "workbook": "道具互动配置.xlsx",
+      "sheet": "道具题签",
+      "fields": {
+        "id": "int",
+        "sceneId": "ref<propScene>?",
+        "key": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
       ]
     }
   }

@@ -1,3 +1,4 @@
+import {get} from '../data/tables.mjs'
 import {world} from '../data/world-data.mjs'
 import {crops,locations,materials,pace} from '../data/data.mjs'
 import {act,ready,restore,sleep,tick} from '../core/state.mjs'
@@ -5,8 +6,8 @@ import {bus,showTime} from '../systems/travel/trip.mjs'
 import {inTown,nextHop,onBus} from '../systems/travel/town-walk.mjs'
 
 // 只供调试面板使用，不限制正常游戏里的收入和背包容量。
-export const cashMax=999999
-const bundle=10,firstHarvestDay=3
+const {cashMax,bundle,firstHarvestDay}=get('gmRule',1)
+export {cashMax}
 const freeOnly='请先学完种地，或在「剧情」里选自由行动后的节点。'
 const invalid='进度校验失败，请重新选择剧情节点或读入存档。'
 const ok=(state,message)=>({state,message})
@@ -72,7 +73,7 @@ function field(s,command){
     return ok(s,'已浇水 '+dry.length+' 垄。')
   }
   // trip-save 规定首张取件通知最早在第三天，不能让第二天的收获提前触发它。
-  if(s.day<firstHarvestDay)return fail('第三天起才能催熟。先过一晚，或在「剧情」里选第一茬菜。')
+  if(s.day<firstHarvestDay)return fail('第'+(firstHarvestDay===3?'三':firstHarvestDay)+'天起才能催熟。先过一晚，或在「剧情」里选第一茬菜。')
   for(const p of growing){
     p.age=crops[p.crop].nights
     p.wet=false

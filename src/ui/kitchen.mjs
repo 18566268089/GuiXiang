@@ -1,3 +1,5 @@
+import {feedback} from '../data/feedback.mjs'
+import {belongings} from '../data/data.mjs'
 import {cropCatalog} from '../data/catalog.mjs'
 import {renderField} from '../shared/field-ui.mjs'
 import {icon} from '../shared/icons.mjs'
@@ -9,7 +11,7 @@ import {recipes,ingredients,available} from '../systems/cooking/recipes.mjs'
 
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const time=minute=>[Math.floor(minute/60),Math.floor(minute%60)].map(n=>String(n).padStart(2,'0')).join(':')
-const artName={白饭:'稻米',...Object.fromEntries(Object.entries(cropCatalog).map(([name,crop])=>[name,crop.art]))}
+const artName={[belongings.egg.name]:belongings.egg.art,[belongings.rice.name]:belongings.rice.art,...Object.fromEntries(Object.entries(cropCatalog).map(([name,crop])=>[name,crop.art]))}
 
 function dish(recipe){
   const canvas=document.createElement('canvas')
@@ -29,9 +31,9 @@ function dish(recipe){
 export function mountKitchen(layer,s,selected=''){
   const items=recipes.filter(r=>r.id!=='egg'||s.day===1)
   const chosen=items.find(r=>r.id===selected)||(s.day===1?items[0]:null)
-  const sub=s.lastMeal===s.day?'吃过饭了，看看明天做什么。':
-    s.day===1?'白饭和鸡蛋都在，先做一碗蛋炒饭。':'用自家的菜，做一顿家常饭。'
-  const sp={title:'灶台上的烟火',sub,held:chosen?.label,items}
+  const sub=s.lastMeal===s.day?feedback('mealDone'):
+    s.day===1?feedback('dinnerReady'):feedback('homeCooking')
+  const sp={title:feedback('stoveTitle'),sub,held:chosen?.label,items}
   const inventory={minute:s.minute,energy:s.energy,mood:s.mood,money:s.cash,bag:ingredients(s)}
   layer.hidden=false
   renderField({layer,sp,s:inventory,esc:escapeText,icon,

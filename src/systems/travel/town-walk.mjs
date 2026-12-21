@@ -1,40 +1,31 @@
 import {bus,showTime} from './trip.mjs'
 import {record} from '../life/life.mjs'
-import {locations} from '../../data/data.mjs'
+import {exits,footways,isTown,locations,mapText,visits,zones} from '../../data/maps.mjs'
 
-// 手绘地图上的邻接关系也用于指引和跨街区步行。只有站前街能乘车。
-export const lanes={
-  town:{street:'right',wharf:'down'},
-  street:{town:'left',school:'down'},
-  school:{street:'up',wharf:'left'},
-  wharf:{school:'right',town:'up'}
-}
-export const inTown=zone=>Object.hasOwn(lanes,zone)
-export const onBus=(from,to)=>from==='station'&&to==='town'||from==='town'&&to==='station'
-export const places={
-  hardware:['street','五金铺','拿到一小块橡胶皮，回老屋能给台灯换个脚。'],
-  tailor:['street','裁缝铺','裁缝铺的小布头在檐下排成了一道彩虹。'],
-  tea:['street','茶摊','东门老街的茶摊，收摊前还会给赶车的人留壶水。'],
-  bell:['school','旧校舍','老校舍的铃声没变，变的是我已经不用赶着进教室了。'],
-  books:['school','旧书摊','一本书在书摊等了好些年，才等到下一位读者。'],
-  mail:['school','绿邮筒','书院巷有个绿邮筒。开口矮，是给孩子留的。'],
-  ferry:['wharf','渡口','船靠岸前，船工先找水面上那一小片平静的地方。'],
-  cargoShed:['wharf','货栈','原来货栈的空箱要按远近码，最先下船的装在最上面。'],
-  pier:['wharf','木栈桥','在柳溪河上听见木板响了两声，像有人在脚底下敲门。']
-}
+export const lanes=Object.fromEntries(Object.keys(footways).filter(isTown).map(key=>[key,footways[key]]))
+export const inTown=isTown
+export const onBus=(from,to)=>exits[from]?.some(route=>route.to===to&&route.passage==='bus')??false
+export const places=Object.fromEntries(Object.entries(visits).map(([id,v])=>[id,[v.area,v.label,v.journal]]))
 export const pointArea=id=>places[id]?.[0]||'town'
+
+// 每次只走到最近的出口。距离相同时按出口表优先级选择，班车能否乘坐仍由剧情与时间决定。
 export function nextHop(from,to){
   if(from===to)return from
-  if(inTown(from)){
-    if(from==='town'&&!inTown(to))return 'station'
-    const dest=inTown(to)?to:'town'
-    if(lanes[from][dest])return dest
-    return Object.keys(lanes[from]).find(n=>lanes[n][dest])
+  const queue=[{zone:from}],seen=new Set([from])
+  for(let i=0;i<queue.length;i++){
+    const {zone,first}=queue[i]
+    for(const route of exits[zone]??[]){
+      if(seen.has(route.to))continue
+      if(route.to===to)return first??to
+      queue.push({zone:route.to,first:first??route.to})
+      seen.add(route.to)
+    }
   }
-  if(inTown(to))return from==='station'?'town':from==='home'?'station':'home'
-  return from==='home'?to:'home'
 }
 export const placeCount=Object.keys(places).length
+function progress(zone,walks){
+  return mapText('progress',{zone:locations[zone],seen:walks.seen.length,count:placeCount})
+}
 export function townGuide(s){
   const returnSoon=s.minute>=bus.warn
   const {zone,walks}=s
@@ -42,9 +33,9 @@ export function townGuide(s){
   const target=returnSoon?'go-station':explore.find(k=>pointArea(k)===zone)||explore[0]||'go-station'
   const dest=pointArea(target)
   const id=zone===dest?target:'go-'+nextHop(zone,dest)
-  if(target==='go-station')return {id,zone:dest,target,title:'去客运站坐车',detail:'回柳溪村 · 末班 '+showTime(bus.lastBack)}
-  return {id,zone:dest,target,title:target==='hardware'?'去五金铺找橡胶皮':'去'+places[target][1]+'看看',
-    detail:locations[dest]+' · '+walks.seen.length+'/'+placeCount+' 处见闻'}
+  if(target==='go-station')return {id,zone:dest,target,title:mapText('returnGuide'),detail:mapText('returnDetail',{time:showTime(bus.lastBack)})}
+  return {id,zone:dest,target,title:visits[target].guide??mapText('exploreGuide',{place:visits[target].label}),
+    detail:progress(dest,walks)}
 }
 export const walkDefaults=()=>({visited:[],seen:[],rubber:false})
 export function visitArea(s,from){
@@ -52,26 +43,25 @@ export function visitArea(s,from){
   if(lanes[from]?.[s.zone])s.dir=lanes[from][s.zone]
   if(!s.walks.visited.includes(s.zone)){
     s.walks.visited.push(s.zone)
-    if(s.zone!=='town')record(s,'头一回来'+locations[s.zone]+'。'+({
-      street:'好几家的招牌都晒褪色了。',school:'从巷口就听见翻书声。',wharf:'远远就闻到了河水的味道。'
-    })[s.zone])
+    const {name,firstVisit}=zones[s.zone]
+    if(firstVisit)record(s,mapText('firstVisit',{zone:name,note:firstVisit}))
   }
 }
 export function walkAction(s,id){
   if(!Object.hasOwn(places,id)||s.zone!==pointArea(id)||s.trip.stage!=='done')return
   s.talk=id;s.line=0
-  return {sound:({bell:'confirm',pier:'water',ferry:'water',books:'letter',mail:'letter',hardware:'wood'})[id]||'tap'}
+  return {sound:visits[id].sound}
 }
 export function finishWalk(s,id){
   if(s.walks.seen.includes(id))return
   s.walks.seen.push(id)
   if(id==='hardware')s.walks.rubber=true
-  record(s,places[id][2])
+  record(s,visits[id].journal)
   if(s.walks.seen.length===placeCount){
-    record(s,'从车站走了一大圈。现在不看路牌，也知道哪条巷子通到河边了。')
-    return id==='hardware'?'收好橡胶皮。九处见闻都记进了日记。':'九处见闻都记进了柳溪日记。'
+    record(s,mapText('allSeen'))
+    return visits[id].lastNotice??mapText('allNotice')
   }
-  return id==='hardware'?'收好橡胶皮，回屋点台灯垫上。':locations[s.zone]+' · '+s.walks.seen.length+'/'+placeCount+' 处见闻'
+  return visits[id].notice??progress(s.zone,s.walks)
 }
 
 export function loadWalk(s){

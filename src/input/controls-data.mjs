@@ -1,7 +1,9 @@
+import {rows,get} from '../data/tables.mjs'
+export const preset=get('controlPreset',1)
 // 仅保存移动偏好，不随某个角色的进度变化。无此字段的旧档沿用固定摇杆。
 export const controlKeys=['stick','action','bike']
-export const defaultLayout=()=>({side:'left',positions:{}})
-export const defaultControls=()=>({mode:'stick',stick:'fixed',portrait:defaultLayout(),landscape:defaultLayout()})
+export const defaultLayout=()=>({side:preset.side,positions:{}})
+export const defaultControls=()=>({mode:preset.mode,stick:preset.stick,portrait:defaultLayout(),landscape:defaultLayout()})
 const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 const coordinate=v=>Number.isFinite(v)&&v>=0&&v<=1
 export function validControls(c){
@@ -19,20 +21,10 @@ export function normalizeButtons(points,width,height){
  const relative=(value,total)=>Math.max(0,Math.min(1,value/total))
  return Object.fromEntries(controlKeys.map(k=>[k,{x:relative(points[k].x,width),y:relative(points[k].y,height)}]))
 }
-export const mobileLabels={
- portrait:'竖屏',landscape:'横屏',
- touch:'轻点地面行走。点人物或物件靠近，再点互动键。',
- fixed:'轻推摇杆慢走，推到底跑步。也可点地行走。',
-}
-export const sizeRules={
- normal:{stick:112,action:78,bike:57},
- narrow:{stick:96,action:72,bike:54},
- low:{stick:92,action:72,bike:52},
- compact:{stick:80,action:64,bike:48},
-}
+export const mobileLabels=Object.fromEntries(rows('mobileLabel').map(r=>[r.key,r.text]))
+export const sizeRules=Object.fromEntries(rows('buttonSize').map(({key,stick,action,bike})=>[key,{stick,action,bike}]))
+const profiles=[...rows('buttonSize')].reverse()
 export function buttonSizes(w,h){
- if(h<=360||w<=330)return sizeRules.compact
- if(h<=540)return sizeRules.low
- if(w<=375||h<640)return sizeRules.narrow
- return sizeRules.normal
+  const rule=profiles.find(r=>(r.maxWidth!==null&&w<=r.maxWidth)||(r.maxHeight!==null&&h<=r.maxHeight))
+  return sizeRules[rule?.key??'normal']
 }

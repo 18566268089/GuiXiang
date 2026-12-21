@@ -1,0 +1,30 @@
+[
+  {
+    "id": 140001,
+    "lineId": 130083,
+    "position": 1,
+    "label": "我房子退了，回来住了。",
+    "effect": "truth"
+  },
+  {
+    "id": 140002,
+    "lineId": 130083,
+    "position": 2,
+    "label": "那天我不在，你们别等我。",
+    "effect": "away"
+  },
+  {
+    "id": 140003,
+    "lineId": 130271,
+    "position": 1,
+    "label": "就几天，放个假。",
+    "effect": "holiday"
+  },
+  {
+    "id": 140004,
+    "lineId": 130271,
+    "position": 2,
+    "label": "其实，我还没想好。",
+    "effect": "unsure"
+  }
+]

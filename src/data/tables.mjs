@@ -1,19 +1,11 @@
 // 静态导入允许 esbuild 将同一批数据放进离线 HTML，无需从 file:// 发请求。
 import manifest from '../../config/generated/manifest.json' with {type:'json'}
-import item from '../../config/generated/item.json' with {type:'json'}
-import reward from '../../config/generated/reward.json' with {type:'json'}
-import rewardLine from '../../config/generated/rewardLine.json' with {type:'json'}
-import crop from '../../config/generated/crop.json' with {type:'json'}
-import farmRule from '../../config/generated/farmRule.json' with {type:'json'}
-import story from '../../config/generated/story.json' with {type:'json'}
-import node from '../../config/generated/node.json' with {type:'json'}
-import cue from '../../config/generated/cue.json' with {type:'json'}
+import {sources,batchId} from '../../config/generated/sources.mjs'
 
-const sources={item,reward,rewardLine,crop,farmRule,story,node,cue}
 const indexes=new Map()
 const empty=Object.freeze([])
 export const contentVersion=manifest.contentVersion
-if(manifest.schemaVersion!==1||!contentVersion||Object.keys(manifest.tables).length!==Object.keys(sources).length)
+if(manifest.schemaVersion!==1||!contentVersion||contentVersion!==batchId||Object.keys(manifest.tables).length!==Object.keys(sources).length)
   throw new Error('配置版本或表清单不匹配，请重新导表')
 
 for(const [name,list] of Object.entries(sources)){
@@ -38,18 +30,26 @@ export function get(name,id){
   if(!record)throw new Error('缺少配置 '+name+'/'+id)
   return record
 }
-for(const [name,key] of [['rewardLine','rewardId'],['rewardLine','itemId'],['cue','nodeId'],['node','storyId'],['story','trigger']]){
+// 只为实际查过的字段建索引，避免启动时为所有关联分配内存。
+function indexBy(name,key){
+  const list=rows(name)
+  if(list.length&&!Object.hasOwn(list[0],key))throw new Error('未登记配置关联 '+name+'.'+key)
   const groups=new Map()
-  for(const row of rows(name)){
+  for(const row of list){
     const id=row[key]
     if(!groups.has(id))groups.set(id,[])
     groups.get(id).push(row)
   }
   for(const group of groups.values())Object.freeze(group)
   table(name).relations.set(key,groups)
+  return groups
 }
 export function related(name,key,id){
-  const groups=table(name).relations.get(key)
-  if(!groups)throw new Error('未登记配置关联 '+name+'.'+key)
+  const groups=table(name).relations.get(key)??indexBy(name,key)
   return groups.get(id)??empty
+}
+export function byKey(name,key){
+  const group=related(name,'key',key)
+  if(group.length!==1)throw new Error('配置键不存在或重复 '+name+'/'+key)
+  return group[0]
 }

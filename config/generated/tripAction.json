@@ -1,0 +1,51 @@
+[
+  {
+    "id": 21301,
+    "key": "pole",
+    "zoneId": 7006,
+    "stage": null,
+    "nextId": 12005
+  },
+  {
+    "id": 21302,
+    "key": "cargo",
+    "zoneId": 7007,
+    "stage": "out",
+    "nextId": 12008
+  },
+  {
+    "id": 21303,
+    "key": "slips",
+    "zoneId": 7007,
+    "stage": "box",
+    "nextId": 12010
+  },
+  {
+    "id": 21304,
+    "key": "phone",
+    "zoneId": 7007,
+    "stage": "met",
+    "nextId": 12016
+  },
+  {
+    "id": 21305,
+    "key": "unbox",
+    "zoneId": 7003,
+    "stage": "home",
+    "nextId": 12019
+  },
+  {
+    "id": 21306,
+    "key": "fold",
+    "zoneId": 7003,
+    "stage": "home",
+    "nextId": 12020
+  },
+  {
+    "id": 21307,
+    "key": "ledger",
+    "zoneId": 7007,
+    "stage": null,
+    "nextId": 12013
+  }
+]

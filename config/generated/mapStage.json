@@ -1,0 +1,26 @@
+[
+  {
+    "id": 7501,
+    "zoneId": 7001,
+    "actorId": 9006,
+    "talk": "outward",
+    "x": 385,
+    "y": 471
+  },
+  {
+    "id": 7502,
+    "zoneId": 7007,
+    "actorId": 9005,
+    "talk": "parcel",
+    "x": 540,
+    "y": 442
+  },
+  {
+    "id": 7503,
+    "zoneId": 7006,
+    "actorId": 9004,
+    "talk": "teacher",
+    "x": 550,
+    "y": 574
+  }
+]

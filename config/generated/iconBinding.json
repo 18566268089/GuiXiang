@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "key": "greens",
+    "tileId": 1
+  },
+  {
+    "id": 2,
+    "key": "radish",
+    "tileId": 30
+  },
+  {
+    "id": 3,
+    "key": "pumpkin",
+    "tileId": 28
+  },
+  {
+    "id": 4,
+    "key": "packet",
+    "tileId": 79
+  },
+  {
+    "id": 5,
+    "key": "bamboo",
+    "tileId": 6
+  }
+]

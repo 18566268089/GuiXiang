@@ -1,6 +1,6 @@
 import { bindStick } from './stick.mjs'
 import { layoutButtons } from './control-layout.mjs'
-import { controlKeys, defaultControls, defaultLayout, validControls, buttonSizes, orientation, mirrorLayout, normalizeButtons, mobileLabels } from './controls-data.mjs'
+import { preset, controlKeys, defaultControls, defaultLayout, validControls, buttonSizes, orientation, mirrorLayout, normalizeButtons, mobileLabels } from './controls-data.mjs'
 import { icon, blossom } from '../shared/icons.mjs'
 
 // 操作偏好属于这台设备。换存档也保留，且与旧版的进度完全分开。
@@ -13,7 +13,7 @@ const keys = { stick: '摇杆', action: '互动', bike: '骑车' }
 const channels = { music: '音乐', effects: '音效' }
 
 function load() {
-  const prefs = { music: .38, effects: .6, reduced: matchMedia('(prefers-reduced-motion:reduce)').matches, muted: false, controls: defaultControls() }
+  const prefs = { music: preset.music, effects: preset.effects, reduced: matchMedia('(prefers-reduced-motion:reduce)').matches, muted: false, controls: defaultControls() }
   try {
     const data = JSON.parse(localStorage.getItem(storeKey))
     if (data?.controls && validControls(data.controls)) prefs.controls = data.controls

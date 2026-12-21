@@ -1,0 +1,14 @@
+[
+  {
+    "id": 16501,
+    "motion": 0.57,
+    "inputDelay": 520,
+    "captionDelay": 530,
+    "nearRadius": 105,
+    "listenEnd": 4.2,
+    "speakEnd": 5.4,
+    "nearCycle": 7.0,
+    "sprayStart": 0.11,
+    "sprayEnd": 0.49
+  }
+]

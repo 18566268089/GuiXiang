@@ -4,7 +4,7 @@ from decimal import Decimal as D
 from io import StringIO
 import json
 from pathlib import Path
-from shutil import copytree
+from shutil import copytree, ignore_patterns
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -22,7 +22,7 @@ class ExportTests(unittest.TestCase):
         self.base = Path(temp.name)
         root = Path(__file__).resolve().parents[2]/'config'
         for folder in ('excel', 'schema'):
-            copytree(root/folder, self.base/folder)
+            copytree(root/folder, self.base/folder, ignore=ignore_patterns('~$*'))
         self.output = self.base/'generated'
 
     def run_export(self, *flags, edit=None):
@@ -90,6 +90,36 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'E_UNREACHABLE'):
             self.run_export(edit=orphan)
         self.assertEqual(previous, self.snapshot())
+
+    def test_new_content_guards(self):
+        self.run_export()
+        previous = self.snapshot()
+        for title, rid, field, value, code in [
+            ('开局与生活', 1, 'fairDay', D(0), 'E_RANGE'),
+            ('开局与生活', 1, 'replyId', D(3001), 'E_REPLY'),
+            ('时钟与移动', 1, 'dinner', D(100), 'E_CLOCK'),
+            ('季节', 1, 'weather', '晴雷', 'E_WEATHER'),
+            ('操作反馈', 1, 'text', '{不存在的参数}', 'E_PARAM'),
+            ('操作反馈', 1, 'text', '<b>内容</b>', 'E_TEXT'),
+            ('后山材料', 1, 'stepId', D(2), 'E_GATHER'),
+            ('用料', 2, 'amount', D(0), 'E_INGREDIENT'),
+            ('用料', 2, 'itemId', D(2001), 'E_INGREDIENT'),
+            ('用料', 3, 'itemId', D(2002), 'E_RECIPE'),
+            ('火候参数', 2, 'bladeMax', D('0.01'), 'E_COOK'),
+            ('本机相册', 1, 'zoomStep', D(0), 'E_PHOTO'),
+            ('写生颜料', 1, 'color', '#333;display:none', 'E_PHOTO'),
+            ('按钮尺寸', 2, 'bike', D(-1), 'E_CONTROL'),
+            ('默认操作', 1, 'music', D('1.2'), 'E_CONTROL'),
+            ('工具栏', 1, 'shortcut', 'W', 'E_CONTROL')
+        ]:
+            def change(sheet, rows):
+                if sheet == title:
+                    col = next(c for c, f in rows[2].items() if f == field)
+                    next(r for n, r in rows.items() if n >= 4 and r.get(1) == rid)[col] = value
+            with self.subTest(sheet=title, rid=rid, field=field):
+                with self.assertRaisesRegex(ValueError, code):
+                    self.run_export(edit=change)
+                self.assertEqual(previous, self.snapshot())
 
     def test_reordered_columns_and_rows(self):
         def reorder(sheet, rows):

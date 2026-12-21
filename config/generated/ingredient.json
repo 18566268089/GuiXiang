@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "recipeId": 1,
+    "itemId": null,
+    "belongingId": 2302,
+    "amount": 1
+  },
+  {
+    "id": 2,
+    "recipeId": 1,
+    "itemId": null,
+    "belongingId": 2303,
+    "amount": 1
+  },
+  {
+    "id": 3,
+    "recipeId": 2,
+    "itemId": 2001,
+    "belongingId": null,
+    "amount": 1
+  },
+  {
+    "id": 4,
+    "recipeId": 3,
+    "itemId": 2002,
+    "belongingId": null,
+    "amount": 1
+  },
+  {
+    "id": 5,
+    "recipeId": 4,
+    "itemId": 2003,
+    "belongingId": null,
+    "amount": 1
+  }
+]

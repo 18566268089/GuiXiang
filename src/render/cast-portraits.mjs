@@ -1,16 +1,14 @@
-// 制作 castFaces.webp 和显示头像共用行序。每格正方形，按说话人取图。
+import {rows} from '../data/tables.mjs'
+
+// 图集格序与工作表行序无关。角色改名时仍按原格号取头像。
 export const portraitColumns=4
-export const portraitNames=[
-  '陈川','司机','收菜人','村长',
-  '许知书','五金铺师傅','裁缝','船工',
-  '货栈小哥','书摊摊主','茶摊阿伯','我'
-]
-const rows=portraitNames.length/portraitColumns
+const grid=new Map(rows('actor').filter(a=>a.portrait!==null).map(a=>[a.name,a.portrait]))
+const portraitRows=Math.ceil((Math.max(...grid.values())+1)/portraitColumns)
 
 export function portraitStyle(name){
-  const i=portraitNames.indexOf(name)
-  if(i<0)return ''
+  const i=grid.get(name)
+  if(i===undefined)return ''
   const x=i%portraitColumns*100/(portraitColumns-1)
-  const y=Math.floor(i/portraitColumns)*100/(rows-1)
-  return `background-image:var(--castFaces);background-size:${portraitColumns*100}% ${rows*100}%;background-position:${x}% ${y}%;background-repeat:no-repeat;background-clip:padding-box`
+  const y=Math.floor(i/portraitColumns)*100/(portraitRows-1)
+  return `background-image:var(--castFaces);background-size:${portraitColumns*100}% ${portraitRows*100}%;background-position:${x}% ${y}%;background-repeat:no-repeat;background-clip:padding-box`
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "key": "arrival",
+    "label": "回村车站",
+    "detail": "第 1 天 · 开场独白"
+  },
+  {
+    "id": 2,
+    "key": "gather",
+    "label": "后山拾料",
+    "detail": "第 1 天 · 修窗前"
+  },
+  {
+    "id": 3,
+    "key": "cook",
+    "label": "老屋晚饭",
+    "detail": "第 1 夜 · 灶台教学"
+  },
+  {
+    "id": 4,
+    "key": "lesson",
+    "label": "学种菜",
+    "detail": "第 2 天 · 第一垄地"
+  },
+  {
+    "id": 5,
+    "key": "free",
+    "label": "村里走走",
+    "detail": "第 2 天 · 初见许知书前"
+  },
+  {
+    "id": 6,
+    "key": "harvest",
+    "label": "第一茬菜",
+    "detail": "第 {收成日} 天 · {教学作物}待收"
+  },
+  {
+    "id": 7,
+    "key": "out",
+    "label": "初到镇上",
+    "detail": "第 {收成后1日} 天 · 行包房取件前"
+  },
+  {
+    "id": 8,
+    "key": "chen",
+    "label": "陈记面馆",
+    "detail": "第 {收成后1日} 天 · 回答陈川前"
+  },
+  {
+    "id": 9,
+    "key": "light",
+    "label": "拆箱点灯",
+    "detail": "第 {收成后1日} 夜 · 窗边的箱子"
+  },
+  {
+    "id": 10,
+    "key": "town",
+    "label": "重游柳溪镇",
+    "detail": "第 {收成后2日} 天 · 四个街区全开"
+  }
+]

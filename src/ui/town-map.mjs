@@ -1,13 +1,6 @@
 import {icon} from '../shared/icons.mjs'
 import {bus,showTime} from '../systems/travel/trip.mjs'
-import {locations} from '../data/data.mjs'
-
-const districts={
-  town:[['parcel','行包房'],['noodles','陈记面馆'],['market','菜市'],['go-station','回村班车']],
-  street:[['hardware','五金铺'],['tailor','裁缝铺'],['tea','茶摊']],
-  wharf:[['ferry','渡口'],['pier','栈桥'],['cargoShed','货栈']],
-  school:[['bell','旧校舍'],['books','书摊'],['mail','邮筒']]
-}
+import {districts,locations,mapText} from '../data/maps.mjs'
 
 // 小图章也用在镇图上，沿着屋顶和路边认出各处。
 const drawings={
@@ -125,7 +118,7 @@ export function townAtlas(s,selected=''){
     const locked=!open&&id!=='town'
     const visited=s.walks?.visited?.includes(id)
     const mark=here?'pin':locked?'lock':visited?'check':''
-    const status=here?'你在这里':locked?'亮灯后开放':visited?'已到访':''
+    const status=here?mapText('here'):locked?mapText('locked'):visited?mapText('visited'):''
     return `<button class="lx-area lx-${id}" data-do="area" data-key="${id}" aria-label="${name} ${status}"
       aria-pressed="${area===id}" ${locked?'disabled':''} ${here?'aria-current="location"':''}>
       <span>${mark?icon(mark):''}${name}</span>
@@ -134,20 +127,20 @@ export function townAtlas(s,selected=''){
   const name=locations[area]
   const stops=districts[area].map(([id,label])=>{
     const seen=s.walks?.seen?.includes(id)
-    return `<button data-do="local" data-key="${id}" aria-label="走到${label}${seen?'，已到访':''}">
+    return `<button data-do="local" data-key="${id}" aria-label="走到${label}${seen?'，'+mapText('visited'):''}">
       <svg class="lx-stamp" viewBox="0 0 64 50" fill="none" stroke="#754f36" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${drawings[id]}</svg>
       <span>${label}${seen?icon('check'):''}</span>
     </button>`
   }).join('')
-  return `<section class="town-atlas" aria-label="柳溪镇地图">
-    <header><strong>柳溪镇</strong><span>${icon('pin')}你在${locations[s.zone]}</span></header>
+  return `<section class="town-atlas" aria-label="${mapText('title')}地图">
+    <header><strong>${mapText('title')}</strong><span>${icon('pin')}你在${locations[s.zone]}</span></header>
     <div class="lx-sheet">${landscape}${labels}</div>
-    <div class="lx-key" aria-live="polite"><b>${name}</b><span>${open?'选个地方，沿街走去':'老屋亮灯后再逛别处'}</span></div>
+    <div class="lx-key" aria-live="polite"><b>${name}</b><span>${mapText(open?'openGuide':'lockedGuide')}</span></div>
     <nav class="lx-stops" aria-label="${name}的去处">${stops}</nav>
     <div class="lx-tools">
-      <button class="lx-bus${s.minute>=bus.warn?' due':''}" data-do="local" data-key="go-station" aria-label="去客运站，回村末班车 ${showTime(bus.lastBack)}">${icon('clock')}回村末班车 <b>${showTime(bus.lastBack)}</b></button>
-      <button data-do="guide">${icon('pin')}继续走</button>
-      <button data-do="save">${icon('save')}导出存档</button>
+      <button class="lx-bus${s.minute>=bus.warn?' due':''}" data-do="local" data-key="go-station" aria-label="去客运站，${mapText('busLabel')} ${showTime(bus.lastBack)}">${icon('clock')}${mapText('busLabel')} <b>${showTime(bus.lastBack)}</b></button>
+      <button data-do="guide">${icon('pin')}${mapText('continue')}</button>
+      <button data-do="save">${icon('save')}${mapText('exportSave')}</button>
     </div>
   </section>`
 }

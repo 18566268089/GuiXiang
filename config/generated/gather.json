@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "point": "wood0",
+    "belongingId": 2304,
+    "stepId": 1,
+    "order": 1
+  },
+  {
+    "id": 2,
+    "point": "vine",
+    "belongingId": 2305,
+    "stepId": 2,
+    "order": 4
+  },
+  {
+    "id": 3,
+    "point": "wood1",
+    "belongingId": 2304,
+    "stepId": 1,
+    "order": 2
+  },
+  {
+    "id": 4,
+    "point": "wood2",
+    "belongingId": 2304,
+    "stepId": 1,
+    "order": 3
+  }
+]

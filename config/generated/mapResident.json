@@ -1,0 +1,98 @@
+[
+  {
+    "id": 7401,
+    "zoneId": 7002,
+    "actorId": 9003,
+    "x": 436,
+    "y": 511,
+    "solid": false
+  },
+  {
+    "id": 7402,
+    "zoneId": 7005,
+    "actorId": 9003,
+    "x": 385,
+    "y": 385,
+    "solid": true
+  },
+  {
+    "id": 7403,
+    "zoneId": 7006,
+    "actorId": 9004,
+    "x": 518,
+    "y": 507,
+    "solid": true
+  },
+  {
+    "id": 7404,
+    "zoneId": 7007,
+    "actorId": 9006,
+    "x": 298,
+    "y": 514,
+    "solid": true
+  },
+  {
+    "id": 7405,
+    "zoneId": 7007,
+    "actorId": 9005,
+    "x": 847,
+    "y": 461,
+    "solid": true
+  },
+  {
+    "id": 7406,
+    "zoneId": 7007,
+    "actorId": 9007,
+    "x": 1195,
+    "y": 793,
+    "solid": true
+  },
+  {
+    "id": 7407,
+    "zoneId": 7008,
+    "actorId": 9010,
+    "x": 462,
+    "y": 442,
+    "solid": true
+  },
+  {
+    "id": 7408,
+    "zoneId": 7008,
+    "actorId": 9011,
+    "x": 1042,
+    "y": 429,
+    "solid": true
+  },
+  {
+    "id": 7409,
+    "zoneId": 7008,
+    "actorId": 9012,
+    "x": 392,
+    "y": 813,
+    "solid": true
+  },
+  {
+    "id": 7410,
+    "zoneId": 7009,
+    "actorId": 9014,
+    "x": 658,
+    "y": 565,
+    "solid": true
+  },
+  {
+    "id": 7411,
+    "zoneId": 7009,
+    "actorId": 9015,
+    "x": 1055,
+    "y": 416,
+    "solid": true
+  },
+  {
+    "id": 7412,
+    "zoneId": 7010,
+    "actorId": 9013,
+    "x": 1195,
+    "y": 787,
+    "solid": true
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "id": 21801,
+    "category": "map",
+    "key": "road",
+    "text": "怕在路上碰见熟人，我特意坐了最早那班车。"
+  },
+  {
+    "id": 21802,
+    "category": "map",
+    "key": "gather",
+    "text": "我说回来放几天假。{chief}没多问，只帮我扶住了窗。"
+  },
+  {
+    "id": 21803,
+    "category": "map",
+    "key": "first",
+    "text": "窗子安静了，屋里终于有了点家的样子。"
+  },
+  {
+    "id": 21804,
+    "category": "map",
+    "key": "learn",
+    "text": "一大早，门口就有了脚步声。"
+  },
+  {
+    "id": 21805,
+    "category": "map",
+    "key": "echo",
+    "text": "总算告诉了一个人，我想留在这里。"
+  },
+  {
+    "id": 21806,
+    "category": "map",
+    "key": "met",
+    "text": "今天跟人约好了明天见。上一次是什么时候呢？"
+  },
+  {
+    "id": 21807,
+    "category": "map",
+    "key": "farm",
+    "text": "老屋下面的地，真叫我种出一垄菜来了。"
+  },
+  {
+    "id": 21808,
+    "category": "journal",
+    "key": "road",
+    "text": "我把那张车票夹进了日记。"
+  },
+  {
+    "id": 21809,
+    "category": "journal",
+    "key": "gather",
+    "text": "{chief}让我去后山捡几块木板，先把窗户补好。"
+  },
+  {
+    "id": 21810,
+    "category": "journal",
+    "key": "first",
+    "text": "窗子终于不漏风了。"
+  },
+  {
+    "id": 21811,
+    "category": "journal",
+    "key": "morning",
+    "text": "门槛上多了一道影子。出去看看吧。"
+  },
+  {
+    "id": 21812,
+    "category": "journal",
+    "key": "lesson",
+    "text": "接过{chief}的种子，得学着打理自家的地了。"
+  },
+  {
+    "id": 21813,
+    "category": "journal",
+    "key": "paid",
+    "text": "今早收到了卖菜钱。"
+  },
+  {
+    "id": 21814,
+    "category": "journal",
+    "key": "sent",
+    "text": "送了许老师一份自己种的菜。"
+  },
+  {
+    "id": 21815,
+    "category": "journal",
+    "key": "echo",
+    "text": "许老师说，那只纸船漂到了对岸。"
+  },
+  {
+    "id": 21816,
+    "category": "journal",
+    "key": "met",
+    "text": "和{teacher}在池边折了一只纸船。"
+  },
+  {
+    "id": 21817,
+    "category": "journal",
+    "key": "farm",
+    "text": "屋下的田已经开了第一垄。"
+  },
+  {
+    "id": 21818,
+    "category": "report",
+    "key": "road",
+    "text": "车站外的花开了。风一吹，花瓣从站台一路飘进村里。"
+  },
+  {
+    "id": 21819,
+    "category": "report",
+    "key": "first",
+    "text": "后山有几块拆下来的木板。谁家要修窗，尽管拿去用。"
+  },
+  {
+    "id": 21820,
+    "category": "report",
+    "key": "boat",
+    "text": "池塘边多了一只纸船。风往哪边吹，它就往哪边去。"
+  },
+  {
+    "id": 21821,
+    "category": "rhythm",
+    "key": "road",
+    "text": "慢慢走，修好老屋才会入夜。"
+  },
+  {
+    "id": 21822,
+    "category": "rhythm",
+    "key": "first",
+    "text": "屋里亮了灯，睡醒就是明天。"
+  },
+  {
+    "id": 21823,
+    "category": "rhythm",
+    "key": "free",
+    "text": "去床边睡一觉，日历才会翻页。"
+  },
+  {
+    "id": 21824,
+    "category": "rhythm",
+    "key": "learn",
+    "text": "学完种地，钟才开始走。"
+  },
+  {
+    "id": 21825,
+    "category": "stage",
+    "key": "road",
+    "text": "回村路上"
+  },
+  {
+    "id": 21826,
+    "category": "stage",
+    "key": "first",
+    "text": "老屋第一晚"
+  },
+  {
+    "id": 21827,
+    "category": "stage",
+    "key": "gather",
+    "text": "修缮老屋"
+  },
+  {
+    "id": 21828,
+    "category": "stage",
+    "key": "learn",
+    "text": "学着种地"
+  },
+  {
+    "id": 21829,
+    "category": "stage",
+    "key": "town",
+    "text": "镇上走走"
+  },
+  {
+    "id": 21830,
+    "category": "stage",
+    "key": "village",
+    "text": "村里生活"
+  },
+  {
+    "id": 21831,
+    "category": "stage",
+    "key": "trip",
+    "text": "回来的车"
+  },
+  {
+    "id": 21832,
+    "category": "profile",
+    "key": "alone",
+    "text": "回村的事，我没告诉任何人。"
+  },
+  {
+    "id": 21833,
+    "category": "profile",
+    "key": "home",
+    "text": "还是先去老屋看看吧。"
+  },
+  {
+    "id": 21834,
+    "category": "profile",
+    "key": "condition",
+    "text": "吃饭和睡觉能补充精力。即使累了或心情低落，也能照常行动。"
+  },
+  {
+    "id": 21835,
+    "category": "farm",
+    "key": "wild",
+    "text": "杂草还在，先用锄头翻土。"
+  },
+  {
+    "id": 21836,
+    "category": "farm",
+    "key": "dug",
+    "text": "土已经翻好，选一包种子就能播种。"
+  },
+  {
+    "id": 21837,
+    "category": "farm",
+    "key": "ripe",
+    "text": "{crop}熟了，收菜时会自动留下{seeds}份种子。"
+  },
+  {
+    "id": 21838,
+    "category": "farm",
+    "key": "ripeNoSeed",
+    "text": "{crop}熟了，可以收菜了。"
+  },
+  {
+    "id": 21839,
+    "category": "farm",
+    "key": "wet",
+    "text": "今天浇过了"
+  },
+  {
+    "id": 21840,
+    "category": "farm",
+    "key": "dry",
+    "text": "今天还没浇水"
+  },
+  {
+    "id": 21841,
+    "category": "farm",
+    "key": "growing",
+    "text": "{water}，{crop}还要长 {nights} 晚。"
+  },
+  {
+    "id": 21842,
+    "category": "farm",
+    "key": "stake",
+    "text": "竹架已搭好。"
+  },
+  {
+    "id": 21843,
+    "category": "farm",
+    "key": "locked",
+    "text": "草都长高了。等安顿下来再来看看。"
+  },
+  {
+    "id": 21844,
+    "category": "farm",
+    "key": "sale",
+    "text": "装进地头竹筐，明早结账。"
+  }
+]

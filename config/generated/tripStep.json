@@ -1,0 +1,202 @@
+[
+  {
+    "id": 21401,
+    "segmentId": 12001,
+    "zoneId": 7005,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": "{chief}以为我还会回城。他提着漏水的壶，一路小跑。",
+    "hint": "去田边找{chief}，能留个电话。"
+  },
+  {
+    "id": 21402,
+    "segmentId": 12002,
+    "zoneId": 7005,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": "留了{chief}的号码。他说不认识的来电，他一概当成卖化肥的。",
+    "hint": "记下了{chief}的电话"
+  },
+  {
+    "id": 21403,
+    "segmentId": 12003,
+    "zoneId": 7003,
+    "stage": "start",
+    "nextStage": "notice",
+    "actionId": null,
+    "journal": "镇客运站有我一箱行李。明早往西去车站，先问回村的末班车。",
+    "hint": "托运单夹进了行囊。明早可以进镇。"
+  },
+  {
+    "id": 21404,
+    "segmentId": 12004,
+    "zoneId": 7006,
+    "stage": null,
+    "nextStage": null,
+    "actionId": 21301,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21405,
+    "segmentId": 12005,
+    "zoneId": 7006,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": "跟{teacher}捞起一只泡软的纸船。她给我留了电话。",
+    "hint": "记下了{teacher}的电话"
+  },
+  {
+    "id": 21406,
+    "segmentId": 12006,
+    "zoneId": 7006,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": "和{teacher}一起喝了{pumpkin}粥。",
+    "hint": null
+  },
+  {
+    "id": 21407,
+    "segmentId": 12007,
+    "zoneId": 7001,
+    "stage": "notice",
+    "nextStage": "out",
+    "actionId": null,
+    "journal": "去取最后一箱行李。回村末班车 {lastBack}，在镇客运站坐。",
+    "hint": "到了镇上。行包房就在客运站旁。"
+  },
+  {
+    "id": 21408,
+    "segmentId": 12008,
+    "zoneId": 7007,
+    "stage": "out",
+    "nextStage": "box",
+    "actionId": null,
+    "journal": "箱底坏了，遇到了老同学{noodles}。他在车站对面开面馆。",
+    "hint": null
+  },
+  {
+    "id": 21409,
+    "segmentId": 12009,
+    "zoneId": 7007,
+    "stage": "box",
+    "nextStage": null,
+    "actionId": 21303,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21410,
+    "segmentId": 12010,
+    "zoneId": 7007,
+    "stage": "box",
+    "nextStage": "met",
+    "actionId": null,
+    "journal": "我告诉川子，我回来住了。他没接着往下问。",
+    "hint": "可以逛逛菜市，也可以去客运站坐回村的车。"
+  },
+  {
+    "id": 21411,
+    "segmentId": 12011,
+    "zoneId": 7007,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21412,
+    "segmentId": 12012,
+    "zoneId": 7007,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21413,
+    "segmentId": 12013,
+    "zoneId": 7007,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": "过秤簿里有一行写着老屋。我的菜比我先到了镇上。",
+    "hint": null
+  },
+  {
+    "id": 21414,
+    "segmentId": 12014,
+    "zoneId": 7007,
+    "stage": null,
+    "nextStage": null,
+    "actionId": null,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21415,
+    "segmentId": 12015,
+    "zoneId": 7007,
+    "stage": "met",
+    "nextStage": null,
+    "actionId": 21304,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21416,
+    "segmentId": 12016,
+    "zoneId": 7007,
+    "stage": "met",
+    "nextStage": "back",
+    "actionId": null,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21417,
+    "segmentId": 12017,
+    "zoneId": 7001,
+    "stage": "back",
+    "nextStage": null,
+    "actionId": null,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21418,
+    "segmentId": 12018,
+    "zoneId": 7002,
+    "stage": "back",
+    "nextStage": null,
+    "actionId": null,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21419,
+    "segmentId": 12019,
+    "zoneId": 7003,
+    "stage": "home",
+    "nextStage": null,
+    "actionId": 21306,
+    "journal": null,
+    "hint": null
+  },
+  {
+    "id": 21420,
+    "segmentId": 12020,
+    "zoneId": 7003,
+    "stage": "home",
+    "nextStage": "done",
+    "actionId": null,
+    "journal": "去镇上把最后一箱东西取回来了。原来川子也有办不明白的事。明天得给灯找块橡胶皮。",
+    "hint": "《回来的车》 · 灯亮了。往后可以自由往返村镇。"
+  }
+]

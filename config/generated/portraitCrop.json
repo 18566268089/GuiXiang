@@ -1,0 +1,98 @@
+[
+  {
+    "id": 16101,
+    "actorId": 9005,
+    "sheetId": 16007,
+    "cx": 831,
+    "top": 30,
+    "size": 164
+  },
+  {
+    "id": 16102,
+    "actorId": 9006,
+    "sheetId": 16007,
+    "cx": 782,
+    "top": 415,
+    "size": 154
+  },
+  {
+    "id": 16103,
+    "actorId": 9007,
+    "sheetId": 16007,
+    "cx": 503,
+    "top": 824,
+    "size": 196
+  },
+  {
+    "id": 16104,
+    "actorId": 9003,
+    "sheetId": 16008,
+    "cx": 159,
+    "top": 10,
+    "size": 145
+  },
+  {
+    "id": 16105,
+    "actorId": 9004,
+    "sheetId": 16009,
+    "cx": 943,
+    "top": 375,
+    "size": 151
+  },
+  {
+    "id": 16106,
+    "actorId": 9010,
+    "sheetId": 16009,
+    "cx": 670,
+    "top": 739,
+    "size": 153
+  },
+  {
+    "id": 16107,
+    "actorId": 9011,
+    "sheetId": 16009,
+    "cx": 673,
+    "top": 1101,
+    "size": 154
+  },
+  {
+    "id": 16108,
+    "actorId": 9014,
+    "sheetId": 16010,
+    "cx": 748,
+    "top": 8,
+    "size": 173
+  },
+  {
+    "id": 16109,
+    "actorId": 9015,
+    "sheetId": 16010,
+    "cx": 476,
+    "top": 374,
+    "size": 137
+  },
+  {
+    "id": 16110,
+    "actorId": 9013,
+    "sheetId": 16010,
+    "cx": 439,
+    "top": 680,
+    "size": 146
+  },
+  {
+    "id": 16111,
+    "actorId": 9012,
+    "sheetId": 16010,
+    "cx": 174,
+    "top": 1030,
+    "size": 159
+  },
+  {
+    "id": 16112,
+    "actorId": 9001,
+    "sheetId": 16001,
+    "cx": 201,
+    "top": 14,
+    "size": 127
+  }
+]

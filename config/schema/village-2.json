@@ -1,0 +1,1849 @@
+{
+  "saveVersion": "village-2",
+  "required": {
+    "actor": [
+      {
+        "id": 9001,
+        "key": "player"
+      },
+      {
+        "id": 9002,
+        "key": "thought"
+      },
+      {
+        "id": 9003,
+        "key": "chief"
+      },
+      {
+        "id": 9004,
+        "key": "teacher"
+      },
+      {
+        "id": 9005,
+        "key": "noodles"
+      },
+      {
+        "id": 9006,
+        "key": "driver"
+      },
+      {
+        "id": 9007,
+        "key": "market"
+      },
+      {
+        "id": 9008,
+        "key": "agent"
+      },
+      {
+        "id": 9009,
+        "key": "terminal"
+      },
+      {
+        "id": 9010,
+        "key": "hardware"
+      },
+      {
+        "id": 9011,
+        "key": "tailor"
+      },
+      {
+        "id": 9012,
+        "key": "tea"
+      },
+      {
+        "id": 9013,
+        "key": "books"
+      },
+      {
+        "id": 9014,
+        "key": "ferry"
+      },
+      {
+        "id": 9015,
+        "key": "cargoShed"
+      }
+    ],
+    "dialogueSegment": [
+      {
+        "id": 12001,
+        "key": "kettle",
+        "chapter": "trip"
+      },
+      {
+        "id": 12002,
+        "key": "chiefCall",
+        "chapter": "trip"
+      },
+      {
+        "id": 12003,
+        "key": "notice",
+        "chapter": "trip"
+      },
+      {
+        "id": 12004,
+        "key": "rod",
+        "chapter": "trip"
+      },
+      {
+        "id": 12005,
+        "key": "wet",
+        "chapter": "trip"
+      },
+      {
+        "id": 12006,
+        "key": "porridge",
+        "chapter": "trip"
+      },
+      {
+        "id": 12007,
+        "key": "outward",
+        "chapter": "trip"
+      },
+      {
+        "id": 12008,
+        "key": "parcel",
+        "chapter": "trip"
+      },
+      {
+        "id": 12009,
+        "key": "request",
+        "chapter": "trip"
+      },
+      {
+        "id": 12010,
+        "key": "address",
+        "chapter": "trip"
+      },
+      {
+        "id": 12011,
+        "key": "kitchenVisit",
+        "chapter": "trip"
+      },
+      {
+        "id": 12012,
+        "key": "chenChat",
+        "chapter": "trip"
+      },
+      {
+        "id": 12013,
+        "key": "ledger",
+        "chapter": "trip"
+      },
+      {
+        "id": 12014,
+        "key": "bazaar",
+        "chapter": "trip"
+      },
+      {
+        "id": 12015,
+        "key": "returning",
+        "chapter": "trip"
+      },
+      {
+        "id": 12016,
+        "key": "call",
+        "chapter": "trip"
+      },
+      {
+        "id": 12017,
+        "key": "reunion",
+        "chapter": "trip"
+      },
+      {
+        "id": 12018,
+        "key": "walkHome",
+        "chapter": "trip"
+      },
+      {
+        "id": 12019,
+        "key": "light",
+        "chapter": "trip"
+      },
+      {
+        "id": 12020,
+        "key": "lit",
+        "chapter": "trip"
+      },
+      {
+        "id": 12021,
+        "key": "hardware",
+        "chapter": "walk"
+      },
+      {
+        "id": 12022,
+        "key": "tailor",
+        "chapter": "walk"
+      },
+      {
+        "id": 12023,
+        "key": "tea",
+        "chapter": "walk"
+      },
+      {
+        "id": 12024,
+        "key": "bell",
+        "chapter": "walk"
+      },
+      {
+        "id": 12025,
+        "key": "books",
+        "chapter": "walk"
+      },
+      {
+        "id": 12026,
+        "key": "mail",
+        "chapter": "walk"
+      },
+      {
+        "id": 12027,
+        "key": "ferry",
+        "chapter": "walk"
+      },
+      {
+        "id": 12028,
+        "key": "cargoShed",
+        "chapter": "walk"
+      },
+      {
+        "id": 12029,
+        "key": "pier",
+        "chapter": "walk"
+      },
+      {
+        "id": 12030,
+        "key": "arrival",
+        "chapter": "village"
+      },
+      {
+        "id": 12031,
+        "key": "door",
+        "chapter": "village"
+      },
+      {
+        "id": 12032,
+        "key": "hungry",
+        "chapter": "village"
+      },
+      {
+        "id": 12033,
+        "key": "night",
+        "chapter": "village"
+      },
+      {
+        "id": 12034,
+        "key": "dawn",
+        "chapter": "village"
+      },
+      {
+        "id": 12035,
+        "key": "field",
+        "chapter": "village"
+      },
+      {
+        "id": 12036,
+        "key": "seed",
+        "chapter": "village"
+      },
+      {
+        "id": 12037,
+        "key": "water",
+        "chapter": "village"
+      },
+      {
+        "id": 12038,
+        "key": "taught",
+        "chapter": "village"
+      },
+      {
+        "id": 12039,
+        "key": "teacher",
+        "chapter": "village"
+      },
+      {
+        "id": 12040,
+        "key": "echo",
+        "chapter": "village"
+      },
+      {
+        "id": 12041,
+        "key": "gift",
+        "chapter": "village"
+      },
+      {
+        "id": 12042,
+        "key": "reply",
+        "chapter": "village"
+      },
+      {
+        "id": 12043,
+        "key": "chat",
+        "chapter": "village"
+      },
+      {
+        "id": 12044,
+        "key": "farmer",
+        "chapter": "village"
+      },
+      {
+        "id": 12045,
+        "key": "first",
+        "chapter": "village"
+      }
+    ],
+    "dialogueLine": [
+      {
+        "id": 130001,
+        "segmentId": 12001,
+        "legacyLine": 0
+      },
+      {
+        "id": 130002,
+        "segmentId": 12001,
+        "legacyLine": 1
+      },
+      {
+        "id": 130003,
+        "segmentId": 12001,
+        "legacyLine": 2
+      },
+      {
+        "id": 130004,
+        "segmentId": 12001,
+        "legacyLine": 3
+      },
+      {
+        "id": 130005,
+        "segmentId": 12001,
+        "legacyLine": 4
+      },
+      {
+        "id": 130006,
+        "segmentId": 12001,
+        "legacyLine": 5
+      },
+      {
+        "id": 130007,
+        "segmentId": 12001,
+        "legacyLine": 6
+      },
+      {
+        "id": 130008,
+        "segmentId": 12001,
+        "legacyLine": 7
+      },
+      {
+        "id": 130009,
+        "segmentId": 12001,
+        "legacyLine": 8
+      },
+      {
+        "id": 130010,
+        "segmentId": 12002,
+        "legacyLine": 0
+      },
+      {
+        "id": 130011,
+        "segmentId": 12002,
+        "legacyLine": 1
+      },
+      {
+        "id": 130012,
+        "segmentId": 12002,
+        "legacyLine": 2
+      },
+      {
+        "id": 130013,
+        "segmentId": 12002,
+        "legacyLine": 3
+      },
+      {
+        "id": 130014,
+        "segmentId": 12003,
+        "legacyLine": 0
+      },
+      {
+        "id": 130015,
+        "segmentId": 12003,
+        "legacyLine": 1
+      },
+      {
+        "id": 130016,
+        "segmentId": 12003,
+        "legacyLine": 2
+      },
+      {
+        "id": 130017,
+        "segmentId": 12003,
+        "legacyLine": 3
+      },
+      {
+        "id": 130018,
+        "segmentId": 12003,
+        "legacyLine": 4
+      },
+      {
+        "id": 130019,
+        "segmentId": 12003,
+        "legacyLine": 5
+      },
+      {
+        "id": 130020,
+        "segmentId": 12003,
+        "legacyLine": 6
+      },
+      {
+        "id": 130021,
+        "segmentId": 12003,
+        "legacyLine": 7
+      },
+      {
+        "id": 130022,
+        "segmentId": 12003,
+        "legacyLine": 8
+      },
+      {
+        "id": 130023,
+        "segmentId": 12003,
+        "legacyLine": 9
+      },
+      {
+        "id": 130024,
+        "segmentId": 12003,
+        "legacyLine": 10
+      },
+      {
+        "id": 130025,
+        "segmentId": 12003,
+        "legacyLine": 11
+      },
+      {
+        "id": 130026,
+        "segmentId": 12003,
+        "legacyLine": 12
+      },
+      {
+        "id": 130027,
+        "segmentId": 12004,
+        "legacyLine": 0
+      },
+      {
+        "id": 130028,
+        "segmentId": 12004,
+        "legacyLine": 1
+      },
+      {
+        "id": 130029,
+        "segmentId": 12005,
+        "legacyLine": 0
+      },
+      {
+        "id": 130030,
+        "segmentId": 12005,
+        "legacyLine": 1
+      },
+      {
+        "id": 130031,
+        "segmentId": 12005,
+        "legacyLine": 2
+      },
+      {
+        "id": 130032,
+        "segmentId": 12005,
+        "legacyLine": 3
+      },
+      {
+        "id": 130033,
+        "segmentId": 12005,
+        "legacyLine": 4
+      },
+      {
+        "id": 130034,
+        "segmentId": 12005,
+        "legacyLine": 5
+      },
+      {
+        "id": 130035,
+        "segmentId": 12005,
+        "legacyLine": 6
+      },
+      {
+        "id": 130036,
+        "segmentId": 12005,
+        "legacyLine": 7
+      },
+      {
+        "id": 130037,
+        "segmentId": 12005,
+        "legacyLine": 8
+      },
+      {
+        "id": 130038,
+        "segmentId": 12005,
+        "legacyLine": 9
+      },
+      {
+        "id": 130039,
+        "segmentId": 12005,
+        "legacyLine": 10
+      },
+      {
+        "id": 130040,
+        "segmentId": 12005,
+        "legacyLine": 11
+      },
+      {
+        "id": 130041,
+        "segmentId": 12005,
+        "legacyLine": 12
+      },
+      {
+        "id": 130042,
+        "segmentId": 12005,
+        "legacyLine": 13
+      },
+      {
+        "id": 130043,
+        "segmentId": 12005,
+        "legacyLine": 14
+      },
+      {
+        "id": 130044,
+        "segmentId": 12005,
+        "legacyLine": 15
+      },
+      {
+        "id": 130045,
+        "segmentId": 12005,
+        "legacyLine": 15
+      },
+      {
+        "id": 130046,
+        "segmentId": 12005,
+        "legacyLine": 16
+      },
+      {
+        "id": 130047,
+        "segmentId": 12005,
+        "legacyLine": 16
+      },
+      {
+        "id": 130048,
+        "segmentId": 12005,
+        "legacyLine": 17
+      },
+      {
+        "id": 130049,
+        "segmentId": 12005,
+        "legacyLine": 18
+      },
+      {
+        "id": 130050,
+        "segmentId": 12005,
+        "legacyLine": 19
+      },
+      {
+        "id": 130051,
+        "segmentId": 12005,
+        "legacyLine": 20
+      },
+      {
+        "id": 130052,
+        "segmentId": 12006,
+        "legacyLine": 0
+      },
+      {
+        "id": 130053,
+        "segmentId": 12006,
+        "legacyLine": 0
+      },
+      {
+        "id": 130054,
+        "segmentId": 12006,
+        "legacyLine": 1
+      },
+      {
+        "id": 130055,
+        "segmentId": 12006,
+        "legacyLine": 1
+      },
+      {
+        "id": 130056,
+        "segmentId": 12006,
+        "legacyLine": 2
+      },
+      {
+        "id": 130057,
+        "segmentId": 12006,
+        "legacyLine": 2
+      },
+      {
+        "id": 130058,
+        "segmentId": 12006,
+        "legacyLine": 3
+      },
+      {
+        "id": 130059,
+        "segmentId": 12006,
+        "legacyLine": 3
+      },
+      {
+        "id": 130060,
+        "segmentId": 12006,
+        "legacyLine": 4
+      },
+      {
+        "id": 130061,
+        "segmentId": 12007,
+        "legacyLine": 0
+      },
+      {
+        "id": 130062,
+        "segmentId": 12007,
+        "legacyLine": 1
+      },
+      {
+        "id": 130063,
+        "segmentId": 12007,
+        "legacyLine": 2
+      },
+      {
+        "id": 130064,
+        "segmentId": 12007,
+        "legacyLine": 3
+      },
+      {
+        "id": 130065,
+        "segmentId": 12007,
+        "legacyLine": 4
+      },
+      {
+        "id": 130066,
+        "segmentId": 12007,
+        "legacyLine": 5
+      },
+      {
+        "id": 130067,
+        "segmentId": 12008,
+        "legacyLine": 0
+      },
+      {
+        "id": 130068,
+        "segmentId": 12008,
+        "legacyLine": 1
+      },
+      {
+        "id": 130069,
+        "segmentId": 12008,
+        "legacyLine": 2
+      },
+      {
+        "id": 130070,
+        "segmentId": 12008,
+        "legacyLine": 3
+      },
+      {
+        "id": 130071,
+        "segmentId": 12008,
+        "legacyLine": 4
+      },
+      {
+        "id": 130072,
+        "segmentId": 12008,
+        "legacyLine": 5
+      },
+      {
+        "id": 130073,
+        "segmentId": 12008,
+        "legacyLine": 6
+      },
+      {
+        "id": 130074,
+        "segmentId": 12008,
+        "legacyLine": 7
+      },
+      {
+        "id": 130075,
+        "segmentId": 12008,
+        "legacyLine": 8
+      },
+      {
+        "id": 130076,
+        "segmentId": 12008,
+        "legacyLine": 9
+      },
+      {
+        "id": 130077,
+        "segmentId": 12008,
+        "legacyLine": 10
+      },
+      {
+        "id": 130078,
+        "segmentId": 12009,
+        "legacyLine": 0
+      },
+      {
+        "id": 130079,
+        "segmentId": 12009,
+        "legacyLine": 1
+      },
+      {
+        "id": 130080,
+        "segmentId": 12009,
+        "legacyLine": 2
+      },
+      {
+        "id": 130081,
+        "segmentId": 12009,
+        "legacyLine": 3
+      },
+      {
+        "id": 130082,
+        "segmentId": 12009,
+        "legacyLine": 4
+      },
+      {
+        "id": 130083,
+        "segmentId": 12009,
+        "legacyLine": 5
+      },
+      {
+        "id": 130084,
+        "segmentId": 12009,
+        "legacyLine": 6
+      },
+      {
+        "id": 130085,
+        "segmentId": 12009,
+        "legacyLine": 6
+      },
+      {
+        "id": 130086,
+        "segmentId": 12009,
+        "legacyLine": 7
+      },
+      {
+        "id": 130087,
+        "segmentId": 12009,
+        "legacyLine": 7
+      },
+      {
+        "id": 130088,
+        "segmentId": 12009,
+        "legacyLine": 8
+      },
+      {
+        "id": 130089,
+        "segmentId": 12009,
+        "legacyLine": 8
+      },
+      {
+        "id": 130090,
+        "segmentId": 12009,
+        "legacyLine": 9
+      },
+      {
+        "id": 130091,
+        "segmentId": 12009,
+        "legacyLine": 9
+      },
+      {
+        "id": 130092,
+        "segmentId": 12009,
+        "legacyLine": 10
+      },
+      {
+        "id": 130093,
+        "segmentId": 12009,
+        "legacyLine": 10
+      },
+      {
+        "id": 130094,
+        "segmentId": 12009,
+        "legacyLine": 11
+      },
+      {
+        "id": 130095,
+        "segmentId": 12009,
+        "legacyLine": 11
+      },
+      {
+        "id": 130096,
+        "segmentId": 12009,
+        "legacyLine": 12
+      },
+      {
+        "id": 130097,
+        "segmentId": 12009,
+        "legacyLine": 12
+      },
+      {
+        "id": 130098,
+        "segmentId": 12009,
+        "legacyLine": 13
+      },
+      {
+        "id": 130099,
+        "segmentId": 12009,
+        "legacyLine": 14
+      },
+      {
+        "id": 130100,
+        "segmentId": 12010,
+        "legacyLine": 0
+      },
+      {
+        "id": 130101,
+        "segmentId": 12010,
+        "legacyLine": 1
+      },
+      {
+        "id": 130102,
+        "segmentId": 12010,
+        "legacyLine": 2
+      },
+      {
+        "id": 130103,
+        "segmentId": 12010,
+        "legacyLine": 3
+      },
+      {
+        "id": 130104,
+        "segmentId": 12010,
+        "legacyLine": 4
+      },
+      {
+        "id": 130105,
+        "segmentId": 12010,
+        "legacyLine": 5
+      },
+      {
+        "id": 130106,
+        "segmentId": 12010,
+        "legacyLine": 6
+      },
+      {
+        "id": 130107,
+        "segmentId": 12010,
+        "legacyLine": 7
+      },
+      {
+        "id": 130108,
+        "segmentId": 12010,
+        "legacyLine": 8
+      },
+      {
+        "id": 130109,
+        "segmentId": 12011,
+        "legacyLine": 0
+      },
+      {
+        "id": 130110,
+        "segmentId": 12011,
+        "legacyLine": 1
+      },
+      {
+        "id": 130111,
+        "segmentId": 12011,
+        "legacyLine": 1
+      },
+      {
+        "id": 130112,
+        "segmentId": 12011,
+        "legacyLine": 2
+      },
+      {
+        "id": 130113,
+        "segmentId": 12011,
+        "legacyLine": 2
+      },
+      {
+        "id": 130114,
+        "segmentId": 12011,
+        "legacyLine": 3
+      },
+      {
+        "id": 130115,
+        "segmentId": 12011,
+        "legacyLine": 4
+      },
+      {
+        "id": 130116,
+        "segmentId": 12012,
+        "legacyLine": 0
+      },
+      {
+        "id": 130117,
+        "segmentId": 12012,
+        "legacyLine": 0
+      },
+      {
+        "id": 130118,
+        "segmentId": 12012,
+        "legacyLine": 1
+      },
+      {
+        "id": 130119,
+        "segmentId": 12012,
+        "legacyLine": 1
+      },
+      {
+        "id": 130120,
+        "segmentId": 12012,
+        "legacyLine": 2
+      },
+      {
+        "id": 130121,
+        "segmentId": 12012,
+        "legacyLine": 2
+      },
+      {
+        "id": 130122,
+        "segmentId": 12013,
+        "legacyLine": 0
+      },
+      {
+        "id": 130123,
+        "segmentId": 12013,
+        "legacyLine": 0
+      },
+      {
+        "id": 130124,
+        "segmentId": 12013,
+        "legacyLine": 1
+      },
+      {
+        "id": 130125,
+        "segmentId": 12013,
+        "legacyLine": 2
+      },
+      {
+        "id": 130126,
+        "segmentId": 12013,
+        "legacyLine": 3
+      },
+      {
+        "id": 130127,
+        "segmentId": 12013,
+        "legacyLine": 4
+      },
+      {
+        "id": 130128,
+        "segmentId": 12013,
+        "legacyLine": 4
+      },
+      {
+        "id": 130129,
+        "segmentId": 12014,
+        "legacyLine": 0
+      },
+      {
+        "id": 130130,
+        "segmentId": 12014,
+        "legacyLine": 1
+      },
+      {
+        "id": 130131,
+        "segmentId": 12014,
+        "legacyLine": 2
+      },
+      {
+        "id": 130132,
+        "segmentId": 12014,
+        "legacyLine": 3
+      },
+      {
+        "id": 130133,
+        "segmentId": 12015,
+        "legacyLine": 0
+      },
+      {
+        "id": 130134,
+        "segmentId": 12015,
+        "legacyLine": 1
+      },
+      {
+        "id": 130135,
+        "segmentId": 12015,
+        "legacyLine": 2
+      },
+      {
+        "id": 130136,
+        "segmentId": 12015,
+        "legacyLine": 3
+      },
+      {
+        "id": 130137,
+        "segmentId": 12016,
+        "legacyLine": 0
+      },
+      {
+        "id": 130138,
+        "segmentId": 12016,
+        "legacyLine": 0
+      },
+      {
+        "id": 130139,
+        "segmentId": 12016,
+        "legacyLine": 0
+      },
+      {
+        "id": 130140,
+        "segmentId": 12016,
+        "legacyLine": 1
+      },
+      {
+        "id": 130141,
+        "segmentId": 12016,
+        "legacyLine": 1
+      },
+      {
+        "id": 130142,
+        "segmentId": 12016,
+        "legacyLine": 1
+      },
+      {
+        "id": 130143,
+        "segmentId": 12016,
+        "legacyLine": 2
+      },
+      {
+        "id": 130144,
+        "segmentId": 12016,
+        "legacyLine": 2
+      },
+      {
+        "id": 130145,
+        "segmentId": 12016,
+        "legacyLine": 3
+      },
+      {
+        "id": 130146,
+        "segmentId": 12016,
+        "legacyLine": 3
+      },
+      {
+        "id": 130147,
+        "segmentId": 12017,
+        "legacyLine": 0
+      },
+      {
+        "id": 130148,
+        "segmentId": 12017,
+        "legacyLine": 0
+      },
+      {
+        "id": 130149,
+        "segmentId": 12017,
+        "legacyLine": 0
+      },
+      {
+        "id": 130150,
+        "segmentId": 12017,
+        "legacyLine": 1
+      },
+      {
+        "id": 130151,
+        "segmentId": 12017,
+        "legacyLine": 1
+      },
+      {
+        "id": 130152,
+        "segmentId": 12017,
+        "legacyLine": 1
+      },
+      {
+        "id": 130153,
+        "segmentId": 12018,
+        "legacyLine": 0
+      },
+      {
+        "id": 130154,
+        "segmentId": 12018,
+        "legacyLine": 0
+      },
+      {
+        "id": 130155,
+        "segmentId": 12018,
+        "legacyLine": 0
+      },
+      {
+        "id": 130156,
+        "segmentId": 12018,
+        "legacyLine": 1
+      },
+      {
+        "id": 130157,
+        "segmentId": 12018,
+        "legacyLine": 1
+      },
+      {
+        "id": 130158,
+        "segmentId": 12018,
+        "legacyLine": 1
+      },
+      {
+        "id": 130159,
+        "segmentId": 12018,
+        "legacyLine": 2
+      },
+      {
+        "id": 130160,
+        "segmentId": 12018,
+        "legacyLine": 2
+      },
+      {
+        "id": 130161,
+        "segmentId": 12018,
+        "legacyLine": 2
+      },
+      {
+        "id": 130162,
+        "segmentId": 12018,
+        "legacyLine": 3
+      },
+      {
+        "id": 130163,
+        "segmentId": 12018,
+        "legacyLine": 3
+      },
+      {
+        "id": 130164,
+        "segmentId": 12018,
+        "legacyLine": 4
+      },
+      {
+        "id": 130165,
+        "segmentId": 12018,
+        "legacyLine": 4
+      },
+      {
+        "id": 130166,
+        "segmentId": 12018,
+        "legacyLine": 5
+      },
+      {
+        "id": 130167,
+        "segmentId": 12019,
+        "legacyLine": 0
+      },
+      {
+        "id": 130168,
+        "segmentId": 12019,
+        "legacyLine": 1
+      },
+      {
+        "id": 130169,
+        "segmentId": 12019,
+        "legacyLine": 2
+      },
+      {
+        "id": 130170,
+        "segmentId": 12019,
+        "legacyLine": 3
+      },
+      {
+        "id": 130171,
+        "segmentId": 12019,
+        "legacyLine": 4
+      },
+      {
+        "id": 130172,
+        "segmentId": 12020,
+        "legacyLine": 0
+      },
+      {
+        "id": 130173,
+        "segmentId": 12020,
+        "legacyLine": 0
+      },
+      {
+        "id": 130174,
+        "segmentId": 12020,
+        "legacyLine": 1
+      },
+      {
+        "id": 130175,
+        "segmentId": 12020,
+        "legacyLine": 2
+      },
+      {
+        "id": 130176,
+        "segmentId": 12020,
+        "legacyLine": 3
+      },
+      {
+        "id": 130177,
+        "segmentId": 12020,
+        "legacyLine": 4
+      },
+      {
+        "id": 130178,
+        "segmentId": 12021,
+        "legacyLine": 0
+      },
+      {
+        "id": 130179,
+        "segmentId": 12021,
+        "legacyLine": 0
+      },
+      {
+        "id": 130180,
+        "segmentId": 12021,
+        "legacyLine": 1
+      },
+      {
+        "id": 130181,
+        "segmentId": 12021,
+        "legacyLine": 1
+      },
+      {
+        "id": 130182,
+        "segmentId": 12021,
+        "legacyLine": 1
+      },
+      {
+        "id": 130183,
+        "segmentId": 12021,
+        "legacyLine": 2
+      },
+      {
+        "id": 130184,
+        "segmentId": 12021,
+        "legacyLine": 2
+      },
+      {
+        "id": 130185,
+        "segmentId": 12021,
+        "legacyLine": 3
+      },
+      {
+        "id": 130186,
+        "segmentId": 12021,
+        "legacyLine": 4
+      },
+      {
+        "id": 130187,
+        "segmentId": 12021,
+        "legacyLine": 5
+      },
+      {
+        "id": 130188,
+        "segmentId": 12022,
+        "legacyLine": 0
+      },
+      {
+        "id": 130189,
+        "segmentId": 12022,
+        "legacyLine": 0
+      },
+      {
+        "id": 130190,
+        "segmentId": 12022,
+        "legacyLine": 1
+      },
+      {
+        "id": 130191,
+        "segmentId": 12022,
+        "legacyLine": 1
+      },
+      {
+        "id": 130192,
+        "segmentId": 12022,
+        "legacyLine": 2
+      },
+      {
+        "id": 130193,
+        "segmentId": 12022,
+        "legacyLine": 3
+      },
+      {
+        "id": 130194,
+        "segmentId": 12023,
+        "legacyLine": 0
+      },
+      {
+        "id": 130195,
+        "segmentId": 12023,
+        "legacyLine": 0
+      },
+      {
+        "id": 130196,
+        "segmentId": 12023,
+        "legacyLine": 0
+      },
+      {
+        "id": 130197,
+        "segmentId": 12023,
+        "legacyLine": 1
+      },
+      {
+        "id": 130198,
+        "segmentId": 12023,
+        "legacyLine": 1
+      },
+      {
+        "id": 130199,
+        "segmentId": 12023,
+        "legacyLine": 2
+      },
+      {
+        "id": 130200,
+        "segmentId": 12023,
+        "legacyLine": 3
+      },
+      {
+        "id": 130201,
+        "segmentId": 12024,
+        "legacyLine": 0
+      },
+      {
+        "id": 130202,
+        "segmentId": 12024,
+        "legacyLine": 0
+      },
+      {
+        "id": 130203,
+        "segmentId": 12024,
+        "legacyLine": 1
+      },
+      {
+        "id": 130204,
+        "segmentId": 12024,
+        "legacyLine": 2
+      },
+      {
+        "id": 130205,
+        "segmentId": 12025,
+        "legacyLine": 0
+      },
+      {
+        "id": 130206,
+        "segmentId": 12025,
+        "legacyLine": 0
+      },
+      {
+        "id": 130207,
+        "segmentId": 12025,
+        "legacyLine": 1
+      },
+      {
+        "id": 130208,
+        "segmentId": 12025,
+        "legacyLine": 1
+      },
+      {
+        "id": 130209,
+        "segmentId": 12025,
+        "legacyLine": 2
+      },
+      {
+        "id": 130210,
+        "segmentId": 12025,
+        "legacyLine": 3
+      },
+      {
+        "id": 130211,
+        "segmentId": 12025,
+        "legacyLine": 4
+      },
+      {
+        "id": 130212,
+        "segmentId": 12026,
+        "legacyLine": 0
+      },
+      {
+        "id": 130213,
+        "segmentId": 12026,
+        "legacyLine": 0
+      },
+      {
+        "id": 130214,
+        "segmentId": 12026,
+        "legacyLine": 1
+      },
+      {
+        "id": 130215,
+        "segmentId": 12026,
+        "legacyLine": 2
+      },
+      {
+        "id": 130216,
+        "segmentId": 12027,
+        "legacyLine": 0
+      },
+      {
+        "id": 130217,
+        "segmentId": 12027,
+        "legacyLine": 0
+      },
+      {
+        "id": 130218,
+        "segmentId": 12027,
+        "legacyLine": 1
+      },
+      {
+        "id": 130219,
+        "segmentId": 12027,
+        "legacyLine": 1
+      },
+      {
+        "id": 130220,
+        "segmentId": 12027,
+        "legacyLine": 2
+      },
+      {
+        "id": 130221,
+        "segmentId": 12027,
+        "legacyLine": 3
+      },
+      {
+        "id": 130222,
+        "segmentId": 12028,
+        "legacyLine": 0
+      },
+      {
+        "id": 130223,
+        "segmentId": 12028,
+        "legacyLine": 0
+      },
+      {
+        "id": 130224,
+        "segmentId": 12028,
+        "legacyLine": 1
+      },
+      {
+        "id": 130225,
+        "segmentId": 12028,
+        "legacyLine": 2
+      },
+      {
+        "id": 130226,
+        "segmentId": 12028,
+        "legacyLine": 3
+      },
+      {
+        "id": 130227,
+        "segmentId": 12029,
+        "legacyLine": 0
+      },
+      {
+        "id": 130228,
+        "segmentId": 12029,
+        "legacyLine": 0
+      },
+      {
+        "id": 130229,
+        "segmentId": 12029,
+        "legacyLine": 1
+      },
+      {
+        "id": 130230,
+        "segmentId": 12029,
+        "legacyLine": 2
+      },
+      {
+        "id": 130231,
+        "segmentId": 12029,
+        "legacyLine": 2
+      },
+      {
+        "id": 130232,
+        "segmentId": 12030,
+        "legacyLine": 0
+      },
+      {
+        "id": 130233,
+        "segmentId": 12030,
+        "legacyLine": 1
+      },
+      {
+        "id": 130234,
+        "segmentId": 12030,
+        "legacyLine": 2
+      },
+      {
+        "id": 130235,
+        "segmentId": 12030,
+        "legacyLine": 3
+      },
+      {
+        "id": 130236,
+        "segmentId": 12030,
+        "legacyLine": 4
+      },
+      {
+        "id": 130237,
+        "segmentId": 12031,
+        "legacyLine": 0
+      },
+      {
+        "id": 130238,
+        "segmentId": 12031,
+        "legacyLine": 1
+      },
+      {
+        "id": 130239,
+        "segmentId": 12031,
+        "legacyLine": 2
+      },
+      {
+        "id": 130240,
+        "segmentId": 12031,
+        "legacyLine": 3
+      },
+      {
+        "id": 130241,
+        "segmentId": 12031,
+        "legacyLine": 4
+      },
+      {
+        "id": 130242,
+        "segmentId": 12031,
+        "legacyLine": 5
+      },
+      {
+        "id": 130243,
+        "segmentId": 12031,
+        "legacyLine": 6
+      },
+      {
+        "id": 130244,
+        "segmentId": 12031,
+        "legacyLine": 7
+      },
+      {
+        "id": 130245,
+        "segmentId": 12031,
+        "legacyLine": 8
+      },
+      {
+        "id": 130246,
+        "segmentId": 12031,
+        "legacyLine": 9
+      },
+      {
+        "id": 130247,
+        "segmentId": 12032,
+        "legacyLine": 0
+      },
+      {
+        "id": 130248,
+        "segmentId": 12032,
+        "legacyLine": 1
+      },
+      {
+        "id": 130249,
+        "segmentId": 12032,
+        "legacyLine": 2
+      },
+      {
+        "id": 130250,
+        "segmentId": 12033,
+        "legacyLine": 0
+      },
+      {
+        "id": 130251,
+        "segmentId": 12033,
+        "legacyLine": 1
+      },
+      {
+        "id": 130252,
+        "segmentId": 12033,
+        "legacyLine": 2
+      },
+      {
+        "id": 130253,
+        "segmentId": 12033,
+        "legacyLine": 3
+      },
+      {
+        "id": 130254,
+        "segmentId": 12033,
+        "legacyLine": 4
+      },
+      {
+        "id": 130255,
+        "segmentId": 12034,
+        "legacyLine": 0
+      },
+      {
+        "id": 130256,
+        "segmentId": 12034,
+        "legacyLine": 1
+      },
+      {
+        "id": 130257,
+        "segmentId": 12035,
+        "legacyLine": 0
+      },
+      {
+        "id": 130258,
+        "segmentId": 12036,
+        "legacyLine": 0
+      },
+      {
+        "id": 130259,
+        "segmentId": 12037,
+        "legacyLine": 0
+      },
+      {
+        "id": 130260,
+        "segmentId": 12038,
+        "legacyLine": 0
+      },
+      {
+        "id": 130261,
+        "segmentId": 12038,
+        "legacyLine": 0
+      },
+      {
+        "id": 130262,
+        "segmentId": 12038,
+        "legacyLine": 1
+      },
+      {
+        "id": 130263,
+        "segmentId": 12038,
+        "legacyLine": 2
+      },
+      {
+        "id": 130264,
+        "segmentId": 12038,
+        "legacyLine": 3
+      },
+      {
+        "id": 130265,
+        "segmentId": 12039,
+        "legacyLine": 0
+      },
+      {
+        "id": 130266,
+        "segmentId": 12039,
+        "legacyLine": 1
+      },
+      {
+        "id": 130267,
+        "segmentId": 12039,
+        "legacyLine": 2
+      },
+      {
+        "id": 130268,
+        "segmentId": 12039,
+        "legacyLine": 3
+      },
+      {
+        "id": 130269,
+        "segmentId": 12039,
+        "legacyLine": 4
+      },
+      {
+        "id": 130270,
+        "segmentId": 12039,
+        "legacyLine": 5
+      },
+      {
+        "id": 130271,
+        "segmentId": 12039,
+        "legacyLine": 6
+      },
+      {
+        "id": 130272,
+        "segmentId": 12039,
+        "legacyLine": 7
+      },
+      {
+        "id": 130273,
+        "segmentId": 12039,
+        "legacyLine": 7
+      },
+      {
+        "id": 130274,
+        "segmentId": 12039,
+        "legacyLine": 8
+      },
+      {
+        "id": 130275,
+        "segmentId": 12039,
+        "legacyLine": 9
+      },
+      {
+        "id": 130276,
+        "segmentId": 12039,
+        "legacyLine": 10
+      },
+      {
+        "id": 130277,
+        "segmentId": 12039,
+        "legacyLine": 11
+      },
+      {
+        "id": 130278,
+        "segmentId": 12039,
+        "legacyLine": 12
+      },
+      {
+        "id": 130279,
+        "segmentId": 12040,
+        "legacyLine": 0
+      },
+      {
+        "id": 130280,
+        "segmentId": 12040,
+        "legacyLine": 0
+      },
+      {
+        "id": 130281,
+        "segmentId": 12040,
+        "legacyLine": 1
+      },
+      {
+        "id": 130282,
+        "segmentId": 12040,
+        "legacyLine": 1
+      },
+      {
+        "id": 130283,
+        "segmentId": 12040,
+        "legacyLine": 2
+      },
+      {
+        "id": 130284,
+        "segmentId": 12040,
+        "legacyLine": 3
+      },
+      {
+        "id": 130285,
+        "segmentId": 12040,
+        "legacyLine": 3
+      },
+      {
+        "id": 130286,
+        "segmentId": 12041,
+        "legacyLine": 0
+      },
+      {
+        "id": 130287,
+        "segmentId": 12041,
+        "legacyLine": 1
+      },
+      {
+        "id": 130288,
+        "segmentId": 12041,
+        "legacyLine": 1
+      },
+      {
+        "id": 130289,
+        "segmentId": 12041,
+        "legacyLine": 1
+      },
+      {
+        "id": 130290,
+        "segmentId": 12042,
+        "legacyLine": 0
+      },
+      {
+        "id": 130291,
+        "segmentId": 12042,
+        "legacyLine": 1
+      },
+      {
+        "id": 130292,
+        "segmentId": 12043,
+        "legacyLine": 0
+      },
+      {
+        "id": 130293,
+        "segmentId": 12043,
+        "legacyLine": 0
+      },
+      {
+        "id": 130294,
+        "segmentId": 12043,
+        "legacyLine": 0
+      },
+      {
+        "id": 130295,
+        "segmentId": 12043,
+        "legacyLine": 0
+      },
+      {
+        "id": 130296,
+        "segmentId": 12043,
+        "legacyLine": 1
+      },
+      {
+        "id": 130297,
+        "segmentId": 12043,
+        "legacyLine": 1
+      },
+      {
+        "id": 130298,
+        "segmentId": 12043,
+        "legacyLine": 1
+      },
+      {
+        "id": 130299,
+        "segmentId": 12043,
+        "legacyLine": 1
+      },
+      {
+        "id": 130300,
+        "segmentId": 12044,
+        "legacyLine": 0
+      },
+      {
+        "id": 130301,
+        "segmentId": 12044,
+        "legacyLine": 0
+      },
+      {
+        "id": 130302,
+        "segmentId": 12044,
+        "legacyLine": 0
+      },
+      {
+        "id": 130303,
+        "segmentId": 12045,
+        "legacyLine": 0
+      },
+      {
+        "id": 130304,
+        "segmentId": 12045,
+        "legacyLine": 0
+      },
+      {
+        "id": 130305,
+        "segmentId": 12045,
+        "legacyLine": 1
+      },
+      {
+        "id": 130306,
+        "segmentId": 12045,
+        "legacyLine": 1
+      }
+    ],
+    "dialogueChoice": [
+      {
+        "id": 140001,
+        "lineId": 130083,
+        "effect": "truth"
+      },
+      {
+        "id": 140002,
+        "lineId": 130083,
+        "effect": "away"
+      },
+      {
+        "id": 140003,
+        "lineId": 130271,
+        "effect": "holiday"
+      },
+      {
+        "id": 140004,
+        "lineId": 130271,
+        "effect": "unsure"
+      }
+    ]
+  },
+  "requiredGrants": []
+}

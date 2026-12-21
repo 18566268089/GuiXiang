@@ -16,7 +16,7 @@ function python(...args) {
   assert.equal(result.status, 0, result.stdout + result.stderr)
 }
 
-test('配置产物与四本源表一致，清单、排序、记录数、哈希可独立复核', () => {
+test('配置产物与全部源表一致，清单、排序、记录数、哈希可独立复核', () => {
   python('tools/config/export.py', '--check')
   const schema = JSON.parse(readFileSync(new URL('../config/schema/tables.json', import.meta.url)))
   const {schemaVersion, contentVersion, tables} = JSON.parse(read('manifest.json'))

@@ -83,7 +83,7 @@ function servingOptions(s,recipe,start,stock){
 }
 
 // 复用旧灶台的木案、纸签、选中效果和缺料明细。只给它只读的食材快照。
-export function mountKitchen(layer,s,selected=''){
+export function mountKitchen(layer,s,selected='',freeCook){
   const items=knownRecipes(s)
   const chosen=items.find(r=>r.id===selected)||(s.day===1?items[0]:null)
   const meals=enabled(s)
@@ -107,7 +107,11 @@ export function mountKitchen(layer,s,selected=''){
     field.classList.add('learned')
     field.style.setProperty('--learned-width',items.length>=7?'24%':'31%')
   }
-  field.querySelector('[data-cmd="close"]').dataset.do='close'
+  const exit=field.querySelector('[data-cmd="close"]')
+  exit.dataset.do='close'
+  field.querySelector('header i').outerHTML='<button type="button" data-free-cook="practice">自由试菜</button>'
+  exit.insertAdjacentHTML('beforebegin','<button type="button" data-free-cook="meal" hidden>亲手做</button>')
+  const byHand=field.querySelector('[data-free-cook="meal"]')
   choices.forEach((button,i)=>{
     button.dataset.recipe=items[i].id
     if(items[i].learnable)button.classList.add('learnedDish')
@@ -129,11 +133,24 @@ export function mountKitchen(layer,s,selected=''){
       field.querySelector('.fieldSubtitle span').textContent=next===dietRule.practice?mealText('practice'):recipe.learnable?recipe.desc:sub
       servingOptions(s,recipe,start,inventory.bag)
     }
+    byHand.hidden=start.disabled||!['egg','xuDish'].includes(recipe.id)
+    if(!byHand.hidden)byHand.dataset.key=recipe.id
+    else delete byHand.dataset.key
   }
   updateSlip()
   if(chosen?.learnable)choices[items.indexOf(chosen)].scrollIntoView({block:'nearest',inline:'nearest'})
   field.addEventListener('click',e=>{
     if(e.target.closest('[data-inspect]'))updateSlip()
+    const button=e.target.closest('button[data-free-cook]')
+    if(!button||button.hidden)return
+    const meal=button.dataset.key
+    if(meal&&available(s,meal))return
+    sound.fx('tap')
+    freeCook({mode:button.dataset.freeCook,own:false,meal,close(){
+      // 保留原菜签、便当份数和从行囊带来的选材。
+      layer.replaceChildren(field)
+      button.focus({preventScroll:true})
+    }})
   })
   field.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return
@@ -155,7 +172,8 @@ export function mountKitchen(layer,s,selected=''){
       e.preventDefault()
       e.stopPropagation()
       if(e.repeat)return
-      if(e.target.closest('.fieldBox'))field.querySelector('.fieldBox [data-do]')?.click()
+      if(e.target.closest('[data-free-cook]'))e.target.closest('[data-free-cook]').click()
+      else if(e.target.closest('.fieldBox'))field.querySelector('.fieldBox [data-do]')?.click()
       else if(index<0)choices[0].click()
       else field.querySelector('[data-execute]')?.click()
     }

@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "dish": "rice",
+    "who": "春禾",
+    "line": "来份蛋炒饭，想吃点蔬菜，再带点辣。",
+    "want1": "veg",
+    "want2": "chili",
+    "regular": false,
+    "face": 0
+  },
+  {
+    "id": 2,
+    "dish": "cake",
+    "who": "周伯",
+    "line": "给我烙张萝卜丝饼，家常做法就好。",
+    "want1": null,
+    "want2": null,
+    "regular": false,
+    "face": 1
+  },
+  {
+    "id": 3,
+    "dish": "soup",
+    "who": "阿远",
+    "line": "来碗萝卜鲜虾汤，添几颗青豆吧。",
+    "want1": "pea",
+    "want2": null,
+    "regular": false,
+    "face": 2
+  },
+  {
+    "id": 4,
+    "dish": "fry",
+    "who": "小满",
+    "line": "想吃酥炸虾仁，带点咸味再来点辣！",
+    "want1": "salt",
+    "want2": "chili",
+    "regular": false,
+    "face": 3
+  },
+  {
+    "id": 5,
+    "dish": "steam",
+    "who": "林叔",
+    "line": "来份鲜虾蒸蛋，淋点酱油就好。",
+    "want1": "soy",
+    "want2": null,
+    "regular": false,
+    "face": 4
+  },
+  {
+    "id": 6,
+    "dish": "grill",
+    "who": "石头哥",
+    "line": "来份炭烤火腿串，我爱吃辣。",
+    "want1": "chili",
+    "want2": null,
+    "regular": false,
+    "face": 5
+  },
+  {
+    "id": 7,
+    "dish": "bake",
+    "who": "阿梨",
+    "line": "想吃苹果小饼，今天想吃甜些。",
+    "want1": "sugar",
+    "want2": null,
+    "regular": false,
+    "face": 6
+  },
+  {
+    "id": 8,
+    "dish": "rice",
+    "who": "阿琴",
+    "line": "一份蛋炒饭，河鲜海鲜都行，带点辣更好！",
+    "want1": "shrimp",
+    "want2": "chili",
+    "regular": false,
+    "face": 7
+  },
+  {
+    "id": 9,
+    "dish": "cake",
+    "who": "小满",
+    "line": "来张萝卜丝饼，今天还想吃点肉。",
+    "want1": "ham",
+    "want2": null,
+    "regular": false,
+    "face": 8
+  },
+  {
+    "id": 10,
+    "dish": "rice",
+    "who": "林叔",
+    "line": "老样子，一碗蛋炒饭。",
+    "want1": "ham",
+    "want2": "chili",
+    "regular": true,
+    "face": 9
+  },
+  {
+    "id": 11,
+    "dish": "tomatoEgg",
+    "who": "阿梨",
+    "line": "来盘番茄炒蛋，酸里想带点甜。",
+    "want1": "sugar",
+    "want2": null,
+    "regular": false,
+    "face": 6
+  },
+  {
+    "id": 12,
+    "dish": "peaChicken",
+    "who": "石头哥",
+    "line": "青豆鸡丁，来点辣，再添点橙红色的脆菜。",
+    "want1": "chili",
+    "want2": "carrot",
+    "regular": false,
+    "face": 5
+  },
+  {
+    "id": 13,
+    "dish": "eggTofu",
+    "who": "林叔",
+    "line": "蛋煎豆腐，想吃点酱香味。",
+    "want1": "soy",
+    "want2": null,
+    "regular": false,
+    "face": 4
+  },
+  {
+    "id": 14,
+    "dish": "pumpkinPan",
+    "who": "春禾",
+    "line": "香甜南瓜饼，用南瓜本身的甜味就好。",
+    "want1": null,
+    "want2": null,
+    "regular": false,
+    "face": 0
+  },
+  {
+    "id": 15,
+    "dish": "tomatoSoup",
+    "who": "阿琴",
+    "line": "番茄蛋花汤，想添些圆圆的青豆。",
+    "want1": "pea",
+    "want2": null,
+    "regular": false,
+    "face": 7
+  },
+  {
+    "id": 16,
+    "dish": "chickenSoup",
+    "who": "周伯",
+    "line": "来碗香菇鸡汤，加点胡萝卜吧。",
+    "want1": "carrot",
+    "want2": null,
+    "regular": false,
+    "face": 1
+  },
+  {
+    "id": 17,
+    "dish": "fries",
+    "who": "小满",
+    "line": "香酥薯条，撒点盐，微微辣就好。",
+    "want1": "salt",
+    "want2": "chili",
+    "regular": false,
+    "face": 3
+  },
+  {
+    "id": 18,
+    "dish": "nuggets",
+    "who": "阿远",
+    "line": "炸鸡块，想吃原味的。",
+    "want1": null,
+    "want2": null,
+    "regular": false,
+    "face": 2
+  },
+  {
+    "id": 19,
+    "dish": "steamedChicken",
+    "who": "石头哥",
+    "line": "香菇蒸鸡，酱香里再带点辣。",
+    "want1": "soy",
+    "want2": "chili",
+    "regular": false,
+    "face": 5
+  },
+  {
+    "id": 20,
+    "dish": "pumpkinCake",
+    "who": "阿梨",
+    "line": "南瓜蒸糕，想吃到一点果肉。",
+    "want1": "apple",
+    "want2": null,
+    "regular": false,
+    "face": 6
+  },
+  {
+    "id": 21,
+    "dish": "chickenSkewer",
+    "who": "阿琴",
+    "line": "来份香菇鸡肉串，烤得香一点。",
+    "want1": null,
+    "want2": null,
+    "regular": false,
+    "face": 7
+  },
+  {
+    "id": 22,
+    "dish": "shrimpSkewer",
+    "who": "小满",
+    "line": "番茄鲜虾串，刷点酱油，再来点辣！",
+    "want1": "soy",
+    "want2": "chili",
+    "regular": false,
+    "face": 3
+  },
+  {
+    "id": 23,
+    "dish": "pumpkinCookie",
+    "who": "春禾",
+    "line": "想吃南瓜曲奇，甜一点，带点果香。",
+    "want1": "sugar",
+    "want2": "apple",
+    "regular": false,
+    "face": 0
+  },
+  {
+    "id": 24,
+    "dish": "hamPastry",
+    "who": "周伯",
+    "line": "火腿酥饼，想添几颗青豆。",
+    "want1": "pea",
+    "want2": null,
+    "regular": false,
+    "face": 1
+  }
+]

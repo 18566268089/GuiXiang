@@ -26,6 +26,8 @@
 
 **[0.4.0 手艺试玩](docs/design/新版职业与村镇发展.md)**　点「产业 → 翻开手艺簿」，也可以从日记进入。GM 的「手艺」页可直接试许老师回礼、村长的旧水壶、陈记合伙与老街开店。
 
+**[0.5.0 自由烹饪](docs/adr/0034-free-cook.md)**　在老屋灶台或饭铺食材架点「自由试菜」，可以练习七种做法、21 道菜。首晚蛋炒饭和学会后的萝卜丝饼可选「亲手做」，点「开饭」完成用餐。想试营业，在 GM 的「手艺」页选「直达饭铺」并进入 GM，点东门小馆里的「自由营业」。先选菜或集中备货，再开门接单。食材用完或提前打烊，余料留给下次用。
+
 [人物动作与素材记录](docs/adr/0022-village-cast.md) · [陈记面馆实机动图](docs/screens/cast/cast-preview.gif) · [老屋门口](docs/screens/cast/cast-chief.jpg) · [许老师捞纸船](docs/screens/cast/cast-teacher.jpg)。修改动作原图后，先用 `npm run build:cast` 生成图集。
 
 ## 维护新版

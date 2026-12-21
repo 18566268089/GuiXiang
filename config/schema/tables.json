@@ -374,6 +374,29 @@
     "propAlternative": [
       "alone",
       "paper"
+    ],
+    "freeIngredientKind": [
+      "veg",
+      "fruit",
+      "meat",
+      "seafood",
+      "base",
+      "spice"
+    ],
+    "freeMethod": [
+      "rice",
+      "cake",
+      "soup",
+      "fry",
+      "steam",
+      "grill",
+      "bake"
+    ],
+    "freeCut": [
+      "slice",
+      "strip",
+      "dice",
+      "chunk"
     ]
   },
   "tables": {
@@ -1960,6 +1983,69 @@
           "key"
         ]
       ]
+    },
+    "freeIngredient": {
+      "workbook": "自由烹饪配置.xlsx",
+      "sheet": "食材",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "kind": "enum<freeIngredientKind>",
+        "cost": "int"
+      },
+      "unique": [
+        [
+          "key"
+        ],
+        [
+          "label"
+        ]
+      ]
+    },
+    "freeDish": {
+      "workbook": "自由烹饪配置.xlsx",
+      "sheet": "自由菜谱",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "method": "enum<freeMethod>",
+        "label": "tstr",
+        "way": "tstr",
+        "tool": "tstr",
+        "main1": "str",
+        "main2": "str",
+        "board": "str?",
+        "cutFood": "str?",
+        "cut": "enum<freeCut>?",
+        "sweet": "bool",
+        "allowSugar": "bool",
+        "go": "tstr",
+        "how": "tstr",
+        "taste": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ],
+        [
+          "label"
+        ]
+      ]
+    },
+    "freeOrder": {
+      "workbook": "自由烹饪配置.xlsx",
+      "sheet": "街坊点单",
+      "fields": {
+        "id": "int",
+        "dish": "str",
+        "who": "tstr",
+        "line": "tstr",
+        "want1": "str?",
+        "want2": "str?",
+        "regular": "bool",
+        "face": "int"
+      }
     }
   }
 }

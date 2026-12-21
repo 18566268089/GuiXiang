@@ -172,7 +172,21 @@ class ExportTests(unittest.TestCase):
             ('营业规则', 1, 'serviceFee', D(1), 'E_SHOP'),
             ('来客', 1, 'dishKey', 'egg', 'E_REF_MISSING'),
             ('来客', 1, 'actorId', D(9001), 'E_ACTOR'),
-            ('来客', 1, 'wish', '捎一份{label}。', 'E_PARAM')
+            ('来客', 1, 'wish', '捎一份{label}。', 'E_PARAM'),
+            ('食材', 1, 'cost', D(0), 'E_PRICE'),
+            ('食材', 1, 'kind', 'spice', 'E_KIND'),
+            ('自由菜谱', 1, 'main2', 'missing', 'E_REF_MISSING'),
+            ('自由菜谱', 1, 'main2', 'egg', 'E_RECIPE'),
+            ('自由菜谱', 1, 'board', 'rice', 'E_RECIPE'),
+            ('自由菜谱', 2, 'cutFood', None, 'E_RECIPE'),
+            ('自由菜谱', 2, 'cutFood', 'carrot', 'E_RECIPE'),
+            ('自由菜谱', 2, 'method', 'steam', 'E_RECIPE'),
+            ('街坊点单', 1, 'dish', 'missing', 'E_REF_MISSING'),
+            ('街坊点单', 1, 'want1', 'missing', 'E_REF_MISSING'),
+            ('街坊点单', 1, 'want2', 'veg', 'E_ORDER'),
+            ('街坊点单', 1, 'want2', 'sugar', 'E_ORDER'),
+            ('街坊点单', 2, 'want1', 'rice', 'E_ORDER'),
+            ('街坊点单', 1, 'face', D(10), 'E_ART')
         ]:
             def change(sheet, rows):
                 if sheet == title:
@@ -186,7 +200,8 @@ class ExportTests(unittest.TestCase):
     def test_career_required_tables(self):
         self.run_export()
         previous = self.snapshot()
-        required = ('入门规则', '调试起点', '街坊对白', '传授菜谱', '手艺文案', '图纸', '营业规则', '来客')
+        required = ('入门规则', '调试起点', '街坊对白', '传授菜谱', '手艺文案', '图纸', '营业规则', '来客',
+                    '食材', '自由菜谱', '街坊点单')
 
         def drop_records(title, rows):
             if title in required:

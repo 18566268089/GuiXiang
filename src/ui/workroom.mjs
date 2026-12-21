@@ -4,12 +4,13 @@ import {showTime} from '../data/travel.mjs'
 import {get} from '../data/tables.mjs'
 import {studio,improve,specialize} from '../systems/career/workmanship.mjs'
 import {nextGuest,knownDishes,shiftIssue} from '../systems/career/shop.mjs'
+import {freeIssue} from '../systems/career/free-service.mjs'
 import {blueprints} from '../systems/career/craft.mjs'
 import {renderPartnerShop} from './partner-shop.mjs'
 import {renderBench} from './craft-bench.mjs'
 import {sound} from '../audio/sound.mjs'
 
-export function enterRoom(host,s,{mode,close,commit,reduced}){
+export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
   const craft=mode==='bench',own=mode==='lease',trade=craft?'craft':'cook'
   const p={x:.5,y:.78,dir:'up',phase:-1}
   const title=()=>craft?(studio(s,trade).level?'小满的工坊':'老张的五金铺'):own?'东门小馆':'陈记面馆'
@@ -17,6 +18,16 @@ export function enterRoom(host,s,{mode,close,commit,reduced}){
     const options={leave:close,close:room,commit,independent:own,practice:practice===true,reduced}
     if(craft)renderBench(host,s,options)
     else renderPartnerShop(host,s,options)
+  }
+  function cookButton(practice){
+    const button=document.createElement('button')
+    button.dataset.freeCook=practice?'practice':'service'
+    button.textContent=practice?'自由试菜':'自由营业'
+    button.onclick=()=>{
+      sound.fx('tap')
+      freeCook({mode:button.dataset.freeCook,own,close:practice?()=>book(true):room})
+    }
+    return button
   }
   function frame(){
     host.innerHTML=`<section id="workroom" tabindex="-1">
@@ -67,7 +78,7 @@ export function enterRoom(host,s,{mode,close,commit,reduced}){
     if(stock&&!craft){
       const practice=document.createElement('button')
       practice.textContent='试做蛋炒饭';practice.onclick=()=>station(true)
-      footer.append(practice)
+      footer.append(cookButton(true),practice)
     }
     if(!stock&&(craft||own)&&a.level<2){
       const b=document.createElement('button')
@@ -80,17 +91,20 @@ export function enterRoom(host,s,{mode,close,commit,reduced}){
   function room(){
     const root=frame(),floor=root.querySelector('.wrFloor'),footer=root.querySelector('footer')
     const a=studio(s,trade),guest=craft?null:nextGuest(s,own),closed=!craft&&shiftIssue(s,own)
+    const regularsFull=closed&&!freeIssue(s,own)
     const spots=[
       [craft?'图纸架':'食材架',.16,.37,()=>book(true)],
       [craft?'工作台':'灶台',.5,.37,station],
       [a.level===2?'账本':a.n>=a.need&&(craft||own)&&a.last?'账本 · 可升级':'账本',.84,.37,()=>book(false)],
-      [craft?'接委托':closed?'已打烊':guest.name+' · 接单',.18,.85,station]
+      [craft?'接委托':regularsFull?'常客单已满':closed?'已打烊':guest.name+' · 接单',.18,.85,station]
     ]
     floor.innerHTML='<canvas></canvas>'
     const canvas=floor.firstChild,ctx=canvas.getContext('2d')
     footer.innerHTML='<span></span><button data-start></button>'
     const action=footer.lastChild
+    if(!craft)action.before(cookButton(false))
     const help=craft?(s.career.made.wedge?'挑一张图纸，做件趁手的东西。':'老张　先给门配块合适的木楔。'):
+      regularsFull?'今天的常客单已满，还可以自由营业。':
       closed||guest.name+'　'+guest.wish
     footer.firstChild.textContent=help
     let goal,last=0,near=spots[3],keys=new Set(),w,h
@@ -115,7 +129,7 @@ export function enterRoom(host,s,{mode,close,commit,reduced}){
     root.onkeydown=e=>{
       const key=e.key.toLowerCase()
       if(dir[key]){e.preventDefault();keys.add(key);goal=null}
-      if(key==='e'&&!e.repeat)action.click()
+      if(key==='e'&&!e.repeat)(e.target.closest('[data-free-cook]')||action).click()
     }
     root.onkeyup=e=>keys.delete(e.key.toLowerCase())
     root.onfocusout=()=>keys.clear()

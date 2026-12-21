@@ -7,7 +7,8 @@ import re
 # Canvas 直接绘制时依赖的图集和最少帧数。地图摆件的动态帧由 map_rules 校验。
 CANVAS = dict(materials=0, stones=0, fields=0, rooms=0, activities=0, castHome=0, castTown=0,
               trees=6, banks=6, details=8, districtProps=3, furniture=12, crops=8, kitchen=6, meals=9)
-UI = {'cover', 'logo', 'props', 'satchel', 'goods1', 'goods2', 'goods3', 'goods4', 'castFaces'}
+UI = {'cover', 'logo', 'props', 'satchel', 'goods1', 'goods2', 'goods3', 'goods4', 'castFaces',
+      'faces', 'benchTop'}
 
 
 def webp_size(path):

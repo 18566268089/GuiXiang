@@ -26,6 +26,7 @@ import {lifePage} from './ui/life-pages.mjs'
 import {openCamera} from './ui/camera.mjs'
 import {createPack} from './ui/pack.mjs'
 import {mountKitchen} from './ui/kitchen.mjs'
+import {mountFreeCook} from './ui/free-cook/index.mjs'
 import {available,practiced} from './systems/cooking/recipes.mjs'
 import {prepare as cookDish,serve} from './ui/dinner.mjs'
 import {finishObject,adjustLamp,evening,bus,meetAtDusk} from './systems/travel/trip.mjs'
@@ -211,8 +212,23 @@ function showPanel(){
   sheet.hidden=false
   if(mode==='careers')return mountCareerBook(sheet,s,selected)
   const commit=message=>{persist();date();if(typeof message==='string')toast(message,2700)}
+  // 试菜和营业由灶台自行处理。家里只在点「开饭」时走一次原有的单份用餐结算。
+  const freeCook=options=>{
+    let active=true
+    function finish(serve){
+      if(!active)return
+      active=false
+      if(serve&&mode==='kitchen'){
+        const message=eat(s,options.meal)
+        if(message)return finishMeal(message)
+      }
+      options.close()
+    }
+    mountFreeCook(sheet,s,{...options,commit,close:()=>finish(false),
+      done:options.mode==='meal'?()=>finish(true):undefined})
+  }
   if(['bench','lease','partner'].includes(mode))
-    return enterRoom(sheet,s,{mode,close,commit,reduced:controls.prefs.reduced})
+    return enterRoom(sheet,s,{mode,close,commit,freeCook,reduced:controls.prefs.reduced})
   if(mode==='trip'){
     if(selected==='ledger'){
       sheet.innerHTML=ledgerHTML(s)
@@ -237,7 +253,7 @@ function showPanel(){
   if(mode==='bag'||mode==='seeds')return pack.mount(sheet)
   if(mode==='noodle')return mountNoodle(sheet,s,{persist,close,reduced:controls.prefs.reduced})
   if(mode==='seedShop')return mountSeedShop(sheet,s,{persist,close,reduced:controls.prefs.reduced})
-  if(mode==='kitchen')return mountKitchen(sheet,s,selected)
+  if(mode==='kitchen')return mountKitchen(sheet,s,selected,freeCook)
   if(mode==='eat')return serve(sheet,selected)
   sheet.innerHTML=lifeModes.includes(mode)?lifePage(s,mode,selected,{date:dateOf(s),goal:goal(s)}):
     mode==='help'?helpPage():panel(s,mode,selected)
@@ -269,7 +285,13 @@ function submitObject(value){
   sound.fx('success')
   persist();close()
 }
-function back(){
+function back(event){
+  const cook=sheet.querySelector('#freeCook')
+  if(cook){
+    // 选料时按钮会重绘，焦点可能已回到页面。避免同一次 Esc 又关闭刚弹出的离开确认。
+    event?.preventDefault()
+    return cook.dispatchEvent(new Event('back'))
+  }
   const station=sheet.querySelector('#craftBench [data-exit],#partnerShop [data-exit]')
   if(station)return station.click()
   if(sheet.querySelector('#workroom'))return sheet.querySelector('#workroom [data-return]').click()
@@ -522,7 +544,7 @@ addEventListener('keydown',e=>{
     if(mode==='trip'&&key==='e')return submitObject()
     if(mode==='invite'&&key==='e')return dispatch('meet')
     if(mode==='light'&&key==='e')return dispatch('light','switch')
-    if(key==='escape')return back()
+    if(key==='escape')return back(e)
     if(shortcuts[key]===mode||key==='q'&&mode==='seeds')return close()
     if(key==='e'&&mode==='sleep')return yes()
     if(key==='e'&&mode==='eat')return eatDish()

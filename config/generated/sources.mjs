@@ -29,73 +29,76 @@ import table26 from './dietRule.json' with {type:'json'}
 import table27 from './effect.json' with {type:'json'}
 import table28 from './farmRule.json' with {type:'json'}
 import table29 from './feedback.json' with {type:'json'}
-import table30 from './gather.json' with {type:'json'}
-import table31 from './gmRule.json' with {type:'json'}
-import table32 from './guide.json' with {type:'json'}
-import table33 from './hotkey.json' with {type:'json'}
-import table34 from './iconBinding.json' with {type:'json'}
-import table35 from './iconTile.json' with {type:'json'}
-import table36 from './ingredient.json' with {type:'json'}
-import table37 from './ink.json' with {type:'json'}
-import table38 from './item.json' with {type:'json'}
-import table39 from './itemHint.json' with {type:'json'}
-import table40 from './lifeEvent.json' with {type:'json'}
-import table41 from './lifeNote.json' with {type:'json'}
-import table42 from './lifeRule.json' with {type:'json'}
-import table43 from './mapBank.json' with {type:'json'}
-import table44 from './mapDeck.json' with {type:'json'}
-import table45 from './mapExit.json' with {type:'json'}
-import table46 from './mapLane.json' with {type:'json'}
-import table47 from './mapObject.json' with {type:'json'}
-import table48 from './mapPoint.json' with {type:'json'}
-import table49 from './mapPond.json' with {type:'json'}
-import table50 from './mapResident.json' with {type:'json'}
-import table51 from './mapSign.json' with {type:'json'}
-import table52 from './mapSpawn.json' with {type:'json'}
-import table53 from './mapStage.json' with {type:'json'}
-import table54 from './mapTree.json' with {type:'json'}
-import table55 from './mapWall.json' with {type:'json'}
-import table56 from './mealFood.json' with {type:'json'}
-import table57 from './mealText.json' with {type:'json'}
-import table58 from './melody.json' with {type:'json'}
-import table59 from './mobileLabel.json' with {type:'json'}
-import table60 from './neighbor.json' with {type:'json'}
-import table61 from './newsTip.json' with {type:'json'}
-import table62 from './node.json' with {type:'json'}
-import table63 from './note.json' with {type:'json'}
-import table64 from './opening.json' with {type:'json'}
-import table65 from './photoRule.json' with {type:'json'}
-import table66 from './pocket.json' with {type:'json'}
-import table67 from './pond.json' with {type:'json'}
-import table68 from './portraitCrop.json' with {type:'json'}
-import table69 from './propCaption.json' with {type:'json'}
-import table70 from './propRule.json' with {type:'json'}
-import table71 from './propScene.json' with {type:'json'}
-import table72 from './propStep.json' with {type:'json'}
-import table73 from './propTarget.json' with {type:'json'}
-import table74 from './recipe.json' with {type:'json'}
-import table75 from './repairRule.json' with {type:'json'}
-import table76 from './repairStep.json' with {type:'json'}
-import table77 from './reward.json' with {type:'json'}
-import table78 from './rewardLine.json' with {type:'json'}
-import table79 from './rhythm.json' with {type:'json'}
-import table80 from './satietyBand.json' with {type:'json'}
-import table81 from './season.json' with {type:'json'}
-import table82 from './seedOffer.json' with {type:'json'}
-import table83 from './seedRule.json' with {type:'json'}
-import table84 from './seedText.json' with {type:'json'}
-import table85 from './shopGuest.json' with {type:'json'}
-import table86 from './shopRule.json' with {type:'json'}
-import table87 from './sprite.json' with {type:'json'}
-import table88 from './story.json' with {type:'json'}
-import table89 from './townCopy.json' with {type:'json'}
-import table90 from './townStop.json' with {type:'json'}
-import table91 from './townVisit.json' with {type:'json'}
-import table92 from './tripAction.json' with {type:'json'}
-import table93 from './tripNote.json' with {type:'json'}
-import table94 from './tripStep.json' with {type:'json'}
-import table95 from './villagePin.json' with {type:'json'}
-import table96 from './zone.json' with {type:'json'}
+import table30 from './freeDish.json' with {type:'json'}
+import table31 from './freeIngredient.json' with {type:'json'}
+import table32 from './freeOrder.json' with {type:'json'}
+import table33 from './gather.json' with {type:'json'}
+import table34 from './gmRule.json' with {type:'json'}
+import table35 from './guide.json' with {type:'json'}
+import table36 from './hotkey.json' with {type:'json'}
+import table37 from './iconBinding.json' with {type:'json'}
+import table38 from './iconTile.json' with {type:'json'}
+import table39 from './ingredient.json' with {type:'json'}
+import table40 from './ink.json' with {type:'json'}
+import table41 from './item.json' with {type:'json'}
+import table42 from './itemHint.json' with {type:'json'}
+import table43 from './lifeEvent.json' with {type:'json'}
+import table44 from './lifeNote.json' with {type:'json'}
+import table45 from './lifeRule.json' with {type:'json'}
+import table46 from './mapBank.json' with {type:'json'}
+import table47 from './mapDeck.json' with {type:'json'}
+import table48 from './mapExit.json' with {type:'json'}
+import table49 from './mapLane.json' with {type:'json'}
+import table50 from './mapObject.json' with {type:'json'}
+import table51 from './mapPoint.json' with {type:'json'}
+import table52 from './mapPond.json' with {type:'json'}
+import table53 from './mapResident.json' with {type:'json'}
+import table54 from './mapSign.json' with {type:'json'}
+import table55 from './mapSpawn.json' with {type:'json'}
+import table56 from './mapStage.json' with {type:'json'}
+import table57 from './mapTree.json' with {type:'json'}
+import table58 from './mapWall.json' with {type:'json'}
+import table59 from './mealFood.json' with {type:'json'}
+import table60 from './mealText.json' with {type:'json'}
+import table61 from './melody.json' with {type:'json'}
+import table62 from './mobileLabel.json' with {type:'json'}
+import table63 from './neighbor.json' with {type:'json'}
+import table64 from './newsTip.json' with {type:'json'}
+import table65 from './node.json' with {type:'json'}
+import table66 from './note.json' with {type:'json'}
+import table67 from './opening.json' with {type:'json'}
+import table68 from './photoRule.json' with {type:'json'}
+import table69 from './pocket.json' with {type:'json'}
+import table70 from './pond.json' with {type:'json'}
+import table71 from './portraitCrop.json' with {type:'json'}
+import table72 from './propCaption.json' with {type:'json'}
+import table73 from './propRule.json' with {type:'json'}
+import table74 from './propScene.json' with {type:'json'}
+import table75 from './propStep.json' with {type:'json'}
+import table76 from './propTarget.json' with {type:'json'}
+import table77 from './recipe.json' with {type:'json'}
+import table78 from './repairRule.json' with {type:'json'}
+import table79 from './repairStep.json' with {type:'json'}
+import table80 from './reward.json' with {type:'json'}
+import table81 from './rewardLine.json' with {type:'json'}
+import table82 from './rhythm.json' with {type:'json'}
+import table83 from './satietyBand.json' with {type:'json'}
+import table84 from './season.json' with {type:'json'}
+import table85 from './seedOffer.json' with {type:'json'}
+import table86 from './seedRule.json' with {type:'json'}
+import table87 from './seedText.json' with {type:'json'}
+import table88 from './shopGuest.json' with {type:'json'}
+import table89 from './shopRule.json' with {type:'json'}
+import table90 from './sprite.json' with {type:'json'}
+import table91 from './story.json' with {type:'json'}
+import table92 from './townCopy.json' with {type:'json'}
+import table93 from './townStop.json' with {type:'json'}
+import table94 from './townVisit.json' with {type:'json'}
+import table95 from './tripAction.json' with {type:'json'}
+import table96 from './tripNote.json' with {type:'json'}
+import table97 from './tripStep.json' with {type:'json'}
+import table98 from './villagePin.json' with {type:'json'}
+import table99 from './zone.json' with {type:'json'}
 export const sources={
   actor:table0,
   atlas:table1,
@@ -127,72 +130,75 @@ export const sources={
   effect:table27,
   farmRule:table28,
   feedback:table29,
-  gather:table30,
-  gmRule:table31,
-  guide:table32,
-  hotkey:table33,
-  iconBinding:table34,
-  iconTile:table35,
-  ingredient:table36,
-  ink:table37,
-  item:table38,
-  itemHint:table39,
-  lifeEvent:table40,
-  lifeNote:table41,
-  lifeRule:table42,
-  mapBank:table43,
-  mapDeck:table44,
-  mapExit:table45,
-  mapLane:table46,
-  mapObject:table47,
-  mapPoint:table48,
-  mapPond:table49,
-  mapResident:table50,
-  mapSign:table51,
-  mapSpawn:table52,
-  mapStage:table53,
-  mapTree:table54,
-  mapWall:table55,
-  mealFood:table56,
-  mealText:table57,
-  melody:table58,
-  mobileLabel:table59,
-  neighbor:table60,
-  newsTip:table61,
-  node:table62,
-  note:table63,
-  opening:table64,
-  photoRule:table65,
-  pocket:table66,
-  pond:table67,
-  portraitCrop:table68,
-  propCaption:table69,
-  propRule:table70,
-  propScene:table71,
-  propStep:table72,
-  propTarget:table73,
-  recipe:table74,
-  repairRule:table75,
-  repairStep:table76,
-  reward:table77,
-  rewardLine:table78,
-  rhythm:table79,
-  satietyBand:table80,
-  season:table81,
-  seedOffer:table82,
-  seedRule:table83,
-  seedText:table84,
-  shopGuest:table85,
-  shopRule:table86,
-  sprite:table87,
-  story:table88,
-  townCopy:table89,
-  townStop:table90,
-  townVisit:table91,
-  tripAction:table92,
-  tripNote:table93,
-  tripStep:table94,
-  villagePin:table95,
-  zone:table96
+  freeDish:table30,
+  freeIngredient:table31,
+  freeOrder:table32,
+  gather:table33,
+  gmRule:table34,
+  guide:table35,
+  hotkey:table36,
+  iconBinding:table37,
+  iconTile:table38,
+  ingredient:table39,
+  ink:table40,
+  item:table41,
+  itemHint:table42,
+  lifeEvent:table43,
+  lifeNote:table44,
+  lifeRule:table45,
+  mapBank:table46,
+  mapDeck:table47,
+  mapExit:table48,
+  mapLane:table49,
+  mapObject:table50,
+  mapPoint:table51,
+  mapPond:table52,
+  mapResident:table53,
+  mapSign:table54,
+  mapSpawn:table55,
+  mapStage:table56,
+  mapTree:table57,
+  mapWall:table58,
+  mealFood:table59,
+  mealText:table60,
+  melody:table61,
+  mobileLabel:table62,
+  neighbor:table63,
+  newsTip:table64,
+  node:table65,
+  note:table66,
+  opening:table67,
+  photoRule:table68,
+  pocket:table69,
+  pond:table70,
+  portraitCrop:table71,
+  propCaption:table72,
+  propRule:table73,
+  propScene:table74,
+  propStep:table75,
+  propTarget:table76,
+  recipe:table77,
+  repairRule:table78,
+  repairStep:table79,
+  reward:table80,
+  rewardLine:table81,
+  rhythm:table82,
+  satietyBand:table83,
+  season:table84,
+  seedOffer:table85,
+  seedRule:table86,
+  seedText:table87,
+  shopGuest:table88,
+  shopRule:table89,
+  sprite:table90,
+  story:table91,
+  townCopy:table92,
+  townStop:table93,
+  townVisit:table94,
+  tripAction:table95,
+  tripNote:table96,
+  tripStep:table97,
+  villagePin:table98,
+  zone:table99
 }
-export const batchId='c2467587fb62a9160f8fcc930774443fc7bb4371fe4e6fd0e2cc4852e5d91178'
+export const batchId='ca56e551250253eda1a1f73cdb64645b048f08e8f81cf0480666c632d6b5e71d'

@@ -22,6 +22,8 @@
 #workroom [data-spot]::after{content:"";position:absolute;top:100%;border:7px solid transparent;border-top-color:#fff2ce}
 #workroom footer{justify-content:center;font:600 clamp(15px,1.65vw,20px)/1.45 var(--song)}
 #workroom footer button{flex:none}
+#workroom footer [data-free-cook]{background:#914526;min-height:44px}
+#workroom footer:has([data-free-cook]) span{text-align:center}
 .wrBook{overflow:auto;background:#936242;padding:3vh 5vw}
 .wrBook article{max-width:680px;margin:auto;background:var(--grain);padding:4%;border-radius:5px;box-shadow:var(--shade)}
 .wrBook p{padding:10px;border-bottom:1px dashed #c19563}
@@ -47,6 +49,8 @@
 .wrGauge b{background:#fff;width:6px;height:24px;top:-7px;border-radius:4px;box-shadow:0 0 5px #41250b}
 @media(max-width:560px){
   #workroom header,#workroom footer{padding:8px}
+  #workroom footer:has([data-free-cook]){flex-wrap:wrap}
+  #workroom footer:has([data-free-cook]) span{flex-basis:100%}
   #workroom header h2{max-width:5em}
   #workroom header span{max-width:115px}
   #workroom button,#overlay .wrAlt,.wrTools button{padding:6px 9px;font-size:14px}

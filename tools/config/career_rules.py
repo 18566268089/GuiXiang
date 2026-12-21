@@ -13,6 +13,19 @@ CHOICES = {'cookInvite', 'cookAgain', 'mendPay', 'mendTeach', 'mendAgain'}
 QUOTES = {'cookInvite': 'share', 'cookAgain': 'share', 'mendPay': 'fee'}
 TOKEN = re.compile(r'\{([a-zA-Z]\w*)\}')
 
+# 自由灶台的刀切轮廓和成品画法按键分派，菜名、原料搭配和对白由工作簿维护。
+CUTTABLE = {'carrot', 'radish', 'ham', 'apple', 'tomato', 'chicken', 'tofu', 'pumpkin', 'potato', 'mushroom'}
+SEASONINGS = {'salt', 'soy', 'chili', 'sugar'}
+FREE_METHODS = {
+    'rice': ('rice', 'tomatoEgg', 'peaChicken'),
+    'cake': ('cake', 'eggTofu', 'pumpkinPan'),
+    'soup': ('soup', 'tomatoSoup', 'chickenSoup'),
+    'fry': ('fry', 'fries', 'nuggets'),
+    'steam': ('steam', 'steamedChicken', 'pumpkinCake'),
+    'grill': ('grill', 'chickenSkewer', 'shrimpSkewer'),
+    'bake': ('bake', 'pumpkinCookie', 'hamPastry'),
+}
+
 
 def validate(db, parameters, error):
     def keys(name, field, expected):
@@ -29,13 +42,16 @@ def validate(db, parameters, error):
     keys('careerText', 'key', parameters)
     keys('careerDish', 'key', {'xuDish', 'chenDish', 'bookDish', 'homeDish'})
     keys('blueprint', 'key', {'wedge', 'grip', 'basket'})
+    keys('freeIngredient', 'key', CUTTABLE | SEASONINGS | {'egg', 'rice', 'flour', 'shrimp', 'pea'})
+    keys('freeDish', 'key', {k for group in FREE_METHODS.values() for k in group})
     keys('careerLine', 'scene', PARTNERS)
     for name in ('careerRule', 'shopRule'):
         if set(db[name]) != {1}:
             error(name, None, 'id', 'E_REQUIRED', '应且仅应有一条 ID 为 1 的记录')
 
     # 通用纯文本检查已经屏蔽尖括号、引号和空字符。物签和调试入口还会进入 HTML 属性。
-    for name in ('careerStart', 'careerText', 'careerDish', 'careerLine', 'blueprint', 'shopGuest'):
+    for name in ('careerStart', 'careerText', 'careerDish', 'careerLine', 'blueprint', 'shopGuest',
+                 'freeIngredient', 'freeDish', 'freeOrder'):
         for rid, row in db[name].items():
             for field, text in row.items():
                 if not isinstance(text, str):
@@ -55,6 +71,7 @@ def validate(db, parameters, error):
                           (' '.join('{'+p+'}' for p in sorted(allowed)) or '纯文本'))
     validate_lines(db, error)
     validate_dishes(db, error)
+    validate_free_cooking(db, error)
     validate_economy(db, error)
 
 
@@ -114,6 +131,62 @@ def validate_dishes(db, error):
         for field in ('energy', 'mood'):
             if dish[field] < 0:
                 error('careerDish', rid, field, 'E_RECIPE', '精力和心情增量不能为负数')
+
+
+def validate_free_cooking(db, error):
+    food = {r['key']: r for r in db['freeIngredient'].values()}
+    dishes = {r['key']: r for r in db['freeDish'].values()}
+    ordered = {r['dish'] for r in db['freeOrder'].values()}
+    for rid, item in db['freeIngredient'].items():
+        if item['cost'] <= 0:
+            error('freeIngredient', rid, 'cost', 'E_PRICE', '每份食材的购入价须为正数')
+        if (item['key'] in SEASONINGS) != (item['kind'] == 'spice'):
+            error('freeIngredient', rid, 'kind', 'E_KIND', '调料分类与可用调料不符')
+
+    def forbidden(dish, key):
+        return (key == 'chili' if dish['sweet'] else
+                food[key]['kind'] == 'fruit' or key == 'sugar' and not dish['allowSugar'])
+
+    for rid, dish in db['freeDish'].items():
+        if dish['key'] not in FREE_METHODS[dish['method']]:
+            error('freeDish', rid, 'method', 'E_RECIPE', '烹饪方式与菜谱的操作和成品画法不符')
+        for field in ('main1', 'main2', 'board', 'cutFood'):
+            key = dish[field]
+            if key is None:
+                continue
+            if key not in food:
+                error('freeDish', rid, field, 'E_REF_MISSING', '请填写食材表已有的食材键')
+            elif field in ('board', 'cutFood') and key not in CUTTABLE:
+                error('freeDish', rid, field, 'E_RECIPE', '该食材不支持上案板切配')
+            elif field in ('main1', 'main2') and (key in SEASONINGS or forbidden(dish, key)):
+                error('freeDish', rid, field, 'E_RECIPE', '主材不能是调料或本菜禁忌食材')
+        if dish['main1'] == dish['main2']:
+            error('freeDish', rid, 'main2', 'E_RECIPE', '两种主材不能相同')
+        if bool(dish['cutFood']) != bool(dish['cut']):
+            error('freeDish', rid, 'cut', 'E_RECIPE', '指定食材和切法须同时填写或同时留空')
+        if dish['cutFood'] and dish['cutFood'] not in (dish['main1'], dish['main2']):
+            error('freeDish', rid, 'cutFood', 'E_RECIPE', '指定切法的食材须为本菜主材')
+        if dish['key'] not in ordered:
+            error('freeDish', rid, 'key', 'E_REQUIRED', '每道菜至少要有一份街坊点单')
+
+    if not ordered:
+        error('freeOrder', None, 'id', 'E_REQUIRED', '至少保留一份街坊点单')
+    for rid, order in db['freeOrder'].items():
+        dish = dishes.get(order['dish'])
+        if not dish:
+            error('freeOrder', rid, 'dish', 'E_REF_MISSING', '请填写自由菜谱中已有的菜谱键')
+        if not 0 <= order['face'] <= 9:
+            error('freeOrder', rid, 'face', 'E_ART', '头像序号须在 0–9 之间')
+        if order['want2'] and (not order['want1'] or order['want1'] == order['want2']):
+            error('freeOrder', rid, 'want2', 'E_ORDER', '先填第一项，两个要求不能相同')
+        for field in ('want1', 'want2'):
+            key = order[field]
+            if key is None or key == 'veg':
+                continue
+            if key not in food:
+                error('freeOrder', rid, field, 'E_REF_MISSING', '口味请填食材键或蔬菜类别 veg')
+            elif dish and (key in ('rice', 'flour', dish['main1'], dish['main2']) or forbidden(dish, key)):
+                error('freeOrder', rid, field, 'E_ORDER', '额外口味不能要求主材、仅可作主材的米饭或面粉、菜谱禁忌')
 
 
 def validate_economy(db, error):

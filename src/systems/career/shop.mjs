@@ -1,6 +1,7 @@
 import {assess,remember} from './workmanship.mjs'
 import {rows,get} from '../../data/tables.mjs'
 import {ct} from '../../data/career.mjs'
+import {ingredient} from '../../data/free-cook.mjs'
 import {cropName,cropCatalog} from '../../data/catalog.mjs'
 import {bus,showTime} from '../../data/travel.mjs'
 import {record} from '../life/life.mjs'
@@ -15,6 +16,17 @@ export const shopDefaults=()=>({
   served:0,regulars:0,receipts:0,purchases:0,remembered:[]
 })
 
+// 自由烹饪先备货后接单。首桌上菜前也可有采购支出，但此时必须仍有备货。
+function validPantry(s){
+  const {pantry,shop,partner}=s.career
+  if(pantry===undefined)return !!shop.served||!shop.purchases
+  const stock=pantry?.stock
+  if(!stock||typeof stock!=='object'||Array.isArray(stock)||(!shop.opened&&!partner)||s.trip?.stage!=='done')return false
+  const goods=Object.entries(stock)
+  if(!goods.length&&!shop.served)return false
+  return goods.every(([id,count])=>whole(count)&&count>0&&Object.hasOwn(ingredient,id))
+}
+
 // 当日桌次分店保存。累计收入、购料和开店本金按成交时的实际金额记录，不用今天的价格重算。
 export function validShop(s){
   const v=s.career?.shop
@@ -25,7 +37,7 @@ export function validShop(s){
   if(v.opened!==(v.capital>0)||v.regulars>v.served||v.partnerCount+v.ownCount>v.served)return false
   if(new Set(v.remembered).size!==v.remembered.length||v.remembered.length>v.regulars||
      v.remembered.some(id=>!guests.some(g=>g.id===id)))return false
-  if(!v.served&&(v.receipts||v.purchases)||!!v.served!==!!(v.partnerDay||v.ownDay))return false
+  if(!validPantry(s)||!v.served&&v.receipts||!!v.served!==!!(v.partnerDay||v.ownDay))return false
   if((v.opened||v.served)&&s.trip?.stage!=='done')return false
   if(v.ownDay&&!v.opened||v.partnerDay&&!s.career.partner)return false
   return ['partner','own'].every(key=>{
@@ -68,10 +80,10 @@ export function nextGuest(s,own){
   return {guest,name,favorite,regular,wish,taken}
 }
 
-export function shiftIssue(s,own){
+export function shiftIssue(s,own,limited=true){
   const v=s.career.shop
   if(!present(s,own)||!(own?v.opened:s.career.partner))return ct('shopAway')
-  if(nextGuest(s,own).taken>=shopRule.servings)return ct('shopClosed')
+  if(limited&&nextGuest(s,own).taken>=shopRule.servings)return ct('shopClosed')
   if(s.minute+shopRule.minutes+(s.energy<dietRule.low?dietRule.extraMinutes:0)>bus.lastBack)
     return ct('shopTime',{last:showTime(bus.lastBack)})
   if(!s.energy||s.energy<workCost(s,shopRule.labor).energy)return ct('shopTired')

@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "key": "egg",
+    "label": "鸡蛋",
+    "kind": "base",
+    "cost": 5
+  },
+  {
+    "id": 2,
+    "key": "rice",
+    "label": "米饭",
+    "kind": "base",
+    "cost": 3
+  },
+  {
+    "id": 3,
+    "key": "flour",
+    "label": "面粉",
+    "kind": "base",
+    "cost": 3
+  },
+  {
+    "id": 4,
+    "key": "radish",
+    "label": "白萝卜",
+    "kind": "veg",
+    "cost": 9
+  },
+  {
+    "id": 5,
+    "key": "carrot",
+    "label": "胡萝卜",
+    "kind": "veg",
+    "cost": 7
+  },
+  {
+    "id": 6,
+    "key": "ham",
+    "label": "火腿",
+    "kind": "meat",
+    "cost": 9
+  },
+  {
+    "id": 7,
+    "key": "shrimp",
+    "label": "虾仁",
+    "kind": "seafood",
+    "cost": 9
+  },
+  {
+    "id": 8,
+    "key": "pea",
+    "label": "青豆",
+    "kind": "veg",
+    "cost": 4
+  },
+  {
+    "id": 9,
+    "key": "apple",
+    "label": "苹果",
+    "kind": "fruit",
+    "cost": 4
+  },
+  {
+    "id": 10,
+    "key": "tomato",
+    "label": "番茄",
+    "kind": "veg",
+    "cost": 4
+  },
+  {
+    "id": 11,
+    "key": "chicken",
+    "label": "鸡肉",
+    "kind": "meat",
+    "cost": 9
+  },
+  {
+    "id": 12,
+    "key": "tofu",
+    "label": "豆腐",
+    "kind": "base",
+    "cost": 3
+  },
+  {
+    "id": 13,
+    "key": "pumpkin",
+    "label": "南瓜",
+    "kind": "veg",
+    "cost": 16
+  },
+  {
+    "id": 14,
+    "key": "potato",
+    "label": "土豆",
+    "kind": "veg",
+    "cost": 4
+  },
+  {
+    "id": 15,
+    "key": "mushroom",
+    "label": "香菇",
+    "kind": "veg",
+    "cost": 5
+  },
+  {
+    "id": 16,
+    "key": "salt",
+    "label": "盐",
+    "kind": "spice",
+    "cost": 1
+  },
+  {
+    "id": 17,
+    "key": "soy",
+    "label": "酱油",
+    "kind": "spice",
+    "cost": 1
+  },
+  {
+    "id": 18,
+    "key": "chili",
+    "label": "辣椒",
+    "kind": "spice",
+    "cost": 1
+  },
+  {
+    "id": 19,
+    "key": "sugar",
+    "label": "糖",
+    "kind": "spice",
+    "cost": 1
+  }
+]

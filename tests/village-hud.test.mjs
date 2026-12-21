@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {newGame,advance,act,doWork,restore,tick} from '../village/state.mjs'
-import {dateOf,rememberPhoto} from '../village/life.mjs'
-import {materials} from '../village/data.mjs'
-import {world,seasons} from '../world-data.mjs'
+import {newGame,advance,act,doWork,restore,tick} from '../src/core/state.mjs'
+import {dateOf,rememberPhoto} from '../src/systems/life/life.mjs'
+import {materials} from '../src/data/data.mjs'
+import {world,seasons} from '../src/data/world-data.mjs'
 
 function finish(s){while(s.talk)advance(s,0)}
 test('回村篇首包存档补齐栏位，损坏状态不会覆盖正常进度',()=>{

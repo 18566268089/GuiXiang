@@ -1,14 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { scenes, passable } from '../village/geography.mjs'
-import { crops, initialCash, materials, pace, plotCount } from '../village/data.mjs'
-import { inventory } from '../village/pack.mjs'
-import { available, ingredients, recipes } from '../village/recipes.mjs'
-import { eat } from '../village/dinner.mjs'
+import { scenes, passable } from '../src/world/geography.mjs'
+import { crops, initialCash, materials, pace, plotCount } from '../src/data/data.mjs'
+import { inventory } from '../src/ui/pack.mjs'
+import { available, ingredients, recipes } from '../src/systems/cooking/recipes.mjs'
+import { eat } from '../src/core/commands.mjs'
 import {
   act, advance, block, clock, currentLine, doWork, farm, full, newGame, nextJob,
   quote, ready, restore, sleep, tick, useItem, visible
-} from '../village/state.mjs'
+} from '../src/core/state.mjs'
+// 冻结重构前的发放结果，独立于作物数量和运行时奖励实现。
+const openingSeeds = Object.freeze({ 菜心: 3, 萝卜: 2, 南瓜: 1 })
 
 // 路线测试只使用玩家可执行的动作。每一行对白与每次换区都可以是重读点。
 function roundTrip(s) {
@@ -282,7 +284,7 @@ test('修屋直达夜晚，饭未吃完不能上床；饭后独白结束才进�
   assert.equal(s.talk, 'morning')
   assert.equal(full(s.seeds), 0)
   finish(s, 'morning')
-  assert.deepEqual(s.seeds, Object.fromEntries(Object.entries(crops).map(([n, c]) => [n, c.seeds])))
+  assert.deepEqual(s.seeds, openingSeeds)
   assert.equal(s.bamboo, 2)
   for (const zone of ['center', 'hill', 'station']) refuse(s, zone)
 })
@@ -307,7 +309,7 @@ test('村长带种第一垄，翻土、播种、浇水、听完叮嘱后才解�
   assert.equal(s.talk, '')
   act(s, 'plot0')
   finish(s, 'water')
-  assert.equal(s.seeds.菜心, crops.菜心.seeds - 1)
+  assert.equal(s.seeds.菜心, openingSeeds.菜心 - 1)
   assert.equal(p.crop, '菜心')
   assert.equal(nextJob(p), '浇水')
   act(s, 'plot0')
@@ -373,7 +375,7 @@ test('错过第二天仍可认识老师，赠送每天一次，隔天回礼和�
   act(s, 'plot0')
   finish(s, 'first')
   assert.equal(s.produce.菜心, crops.菜心.yield)
-  assert.equal(s.seeds.菜心, crops.菜心.seeds)
+  assert.equal(s.seeds.菜心, openingSeeds.菜心)
   assert.equal(useItem(s, 'gift', '菜心'), undefined)
   go(s, 'home')
   go(s, 'center')
@@ -424,7 +426,7 @@ test('萝卜没浇不长，浇水睡一晚只长一轮；竹材仅搭一次架�
   farm(s, 1)
   finish(s, 'first')
   assert.equal(s.produce.萝卜, crops.萝卜.yield + 1)
-  assert.equal(s.seeds.萝卜, crops.萝卜.seeds)
+  assert.equal(s.seeds.萝卜, openingSeeds.萝卜)
   assert.equal(s.plots[1].stage, 'wild')
   assert.equal(s.plots[1].stake, false)
 })

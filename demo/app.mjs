@@ -1,5 +1,5 @@
-import {sound} from '../sound.mjs'
-import {icon} from '../icons.mjs'
+import {sound} from '../legacy/sound.mjs'
+import {icon} from '../legacy/icons.mjs'
 import {ids,scenes} from './stories.mjs'
 import {places} from './places.mjs'
 import {W,H,clamp,direction,distance,terrain,follow} from './navigation.mjs'

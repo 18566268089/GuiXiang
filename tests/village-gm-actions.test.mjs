@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {world} from '../world-data.mjs'
-import {locations,crops,materials,pace} from '../village/data.mjs'
-import {act,advance,doWork,restore,tick,useItem} from '../village/state.mjs'
-import {bus,finishObject} from '../village/trip.mjs'
-import {cashMax,gmAction} from '../village/gm-actions.mjs'
-import {chapter} from '../village/gm-chapters.mjs'
+import {world} from '../src/data/world-data.mjs'
+import {locations,crops,materials,pace} from '../src/data/data.mjs'
+import {act,advance,doWork,restore,tick,useItem} from '../src/core/state.mjs'
+import {bus,finishObject} from '../src/systems/travel/trip.mjs'
+import {cashMax,gmAction} from '../src/debug/gm-actions.mjs'
+import {chapter} from '../src/debug/gm-chapters.mjs'
 
 function check(s,command,value,success=true){
   const original=structuredClone(s)

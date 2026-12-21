@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {chapters,chapter} from '../village/gm-chapters.mjs'
-import {act,advance,restore} from '../village/state.mjs'
-import {materials,crops,initialCash} from '../village/data.mjs'
-import {goal} from '../village/paper.mjs'
+import {chapters,chapter} from '../src/debug/gm-chapters.mjs'
+import {act,advance,restore} from '../src/core/state.mjs'
+import {materials,crops,initialCash} from '../src/data/data.mjs'
+import {goal} from '../src/ui/paper.mjs'
 
 test('GM 剧情节点均能读档，保留对应的首个互动',()=>{
   const starts={

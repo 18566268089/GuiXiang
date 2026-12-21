@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {basket,crops,materials,pace} from '../village/data.mjs'
-import {act,advance,currentLine,doWork,newGame,restore,sleep,tick,useItem,visible} from '../village/state.mjs'
-import {adjustLamp,bus,finishObject,meetAtDusk} from '../village/trip.mjs'
-import {scenes,passable} from '../village/geography.mjs'
-import {inventory} from '../village/pack.mjs'
-import {goal} from '../village/paper.mjs'
-import {world} from '../village/world.mjs'
+import {basket,crops,materials,pace} from '../src/data/data.mjs'
+import {act,advance,currentLine,doWork,newGame,restore,sleep,tick,useItem,visible} from '../src/core/state.mjs'
+import {adjustLamp,bus,finishObject,meetAtDusk} from '../src/systems/travel/trip.mjs'
+import {scenes,passable} from '../src/world/geography.mjs'
+import {inventory} from '../src/ui/pack.mjs'
+import {goal} from '../src/ui/paper.mjs'
+import {world} from '../src/world/world.mjs'
 
 // 从每一行的存档继续，而非只验证一场对白能否一口气读完。
 function resume(s){

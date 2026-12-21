@@ -1,0 +1,30 @@
+#lx-play{position:fixed;inset:0;z-index:2147483000;background:#39362eb3;display:grid;place-items:center;overflow:auto;overscroll-behavior:none;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));color:#3f503f;font:500 15px/1.45 system-ui,"Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
+#lx-play,#lx-play *{box-sizing:border-box}
+#lx-play .lx-card{background:linear-gradient(155deg,#fffdf2,#f6eed8);width:min(100%,650px);min-width:0;border-radius:24px;border:2px solid #ede1c0;overflow:hidden;box-shadow:0 30px 90px #281f1973,inset 0 0 2px #faf5de}
+#lx-play .lx-head,#lx-play .lx-stats{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lx-play .lx-head{padding:12px 16px 12px 22px}
+#lx-play .lx-name{font:bold clamp(18px,3vw,23px)/1.3 "STKaiti",KaiTi,"Songti SC",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lx-play .lx-stage{display:block;font-size:12px;color:#866131;letter-spacing:.12em;margin-bottom:3px}
+#lx-play button{font:inherit;appearance:none;touch-action:none;cursor:pointer;outline-offset:2px;margin:0;box-shadow:none;letter-spacing:normal;transition:none;min-height:44px}
+#lx-play .lx-exit{width:44px;min-width:44px;border:1px solid #bfb997;background:#fffaf0;color:#305648;border-radius:50%;font-size:25px;line-height:1;padding:0;display:grid;place-content:center}
+#lx-play button:focus-visible{outline:3px solid #cf8640}
+#lx-play .lx-view{position:relative;height:clamp(170px,min(43vh,54vw),312px);overflow:hidden;background:#4a897f;touch-action:none;cursor:pointer}
+#lx-play canvas{position:static;width:100%;height:100%;display:block;pointer-events:auto;touch-action:none;outline:0;opacity:1}
+#lx-play .lx-badge{position:absolute;right:13px;top:12px;background:#3f5747ed;color:#fff7d4;display:flex;align-items:center;gap:9px;border:1px solid #fff6d07a;border-radius:22px;padding:6px 12px;font-size:13px;font-weight:700;pointer-events:none;font-variant-numeric:tabular-nums}
+#lx-play .lx-badge:before{content:'';display:block;background:#ffc579;border-radius:50%;width:7px;height:7px}
+#lx-play .lx-panel{padding:16px clamp(15px,5vw,32px) 22px;display:grid;gap:12px;align-content:center}
+#lx-play .lx-stats{font-size:16px;font-weight:700;line-height:22px}
+#lx-play .lx-hint{font-weight:500;color:#75592d;font-size:13px}
+#lx-play .lx-meter{position:relative;height:17px;background:#d9c9a3;border:1px solid #bfa884;border-radius:20px;box-shadow:inset 0 2px 4px #603f2122;margin:0 4px}
+#lx-play .lx-zone{position:absolute;inset:0 27%;background:repeating-linear-gradient(125deg,#558e60 0 8px,#639a6e 8px 16px);border-left:2px solid #f5ffe2;border-right:2px solid #f5ffe2;border-radius:4px}
+#lx-play .lx-pin{position:absolute;width:12px;top:-7px;height:29px;left:50%;margin-left:-6px;background:#ffcf65;box-shadow:0 2px 3px #42391a77;border:2px solid #533f22;border-radius:7px}
+#lx-play .lx-help{min-height:2.8em;display:grid;place-items:center;text-align:center;font-size:15px;line-height:1.4;white-space:pre-line;letter-spacing:.02em}
+#lx-play .lx-hold{height:52px;display:flex;align-items:center;justify-content:center;gap:12px;background:#49644c;color:#fff8da;border:1px solid #425944;box-shadow:inset 0 1px #709478,0 4px #334f3f;border-radius:14px;font-size:17px;font-weight:700;padding:0 16px}
+#lx-play .lx-hold:before{content:'◆';font-size:12px;color:#f7d577}
+#lx-play .lx-hold.lx-down{background:#377661;transform:translateY(3px);box-shadow:0 1px #113d33}
+#lx-play.lx-warn .lx-meter{background:#d97045}
+#lx-play.lx-warn .lx-hint{color:#ab3819;font-weight:700}
+#lx-play .lx-key{font:500 12px/1.5 system-ui,sans-serif;border:1px solid #ffe08d77;padding:0 6px;border-radius:5px;letter-spacing:1px;color:#ffecb5}
+@media(pointer:coarse){#lx-play .lx-key{display:none}}
+@media(max-height:570px){#lx-play .lx-head{padding:5px 12px}#lx-play .lx-panel{padding:10px 16px 13px;gap:8px}#lx-play .lx-help{font-size:14px}#lx-play .lx-hold{height:44px}#lx-play .lx-view{height:clamp(120px,36vh,216px)}}
+@media(max-height:500px) and (min-width:530px){#lx-play .lx-card{width:min(100%,900px);display:grid;grid-template-columns:1.25fr 1fr}#lx-play .lx-head{grid-column:1/-1}#lx-play .lx-view{height:clamp(175px,calc(100dvh - 96px),320px)}#lx-play .lx-panel{gap:11px}#lx-play .lx-badge{right:7px;top:7px}}

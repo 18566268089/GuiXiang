@@ -2,14 +2,14 @@
 import sharp from 'sharp'
 import {writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {portraitNames,portraitColumns} from '../village/cast-portraits.mjs'
+import {portraitNames,portraitColumns} from '../src/render/cast-portraits.mjs'
 
 const sources={
   xiaoman:[5,3],homeward:[4,4],journey:[4,3],fieldwork:[4,3],steps:[4,3],
   stationfolk:[4,4],platform:[4,3],villagefolk:[4,4],
   neighbors:[4,4],riverfolk:[4,4],streetlife:[4,4],homecoming:[4,2]
 }
-const path=name=>'assets/village-cast/'+name+'.png'
+const path=name=>'art-source/village-cast/'+name+'.png'
 const empty=(width,height)=>sharp({create:{width,height,channels:4,background:'#00000000'}})
 
 // 先按透明通道找连通域，允许伸出的手、车轮、帽沿越过名义上的网格线。
@@ -79,12 +79,12 @@ async function pack(sheet,names){
   }
   const height=y+h+gap
   assert.ok(height<=2048,'人物图集过高')
-  const {size}=await empty(width,height).composite(layers).webp({quality:94,alphaQuality:95,effort:5}).toFile('art/'+sheet+'.webp')
+  const {size}=await empty(width,height).composite(layers).webp({quality:94,alphaQuality:95,effort:5}).toFile('assets/atlas/'+sheet+'.webp')
   console.log(sheet,width,height,layers.length,size)
 }
 await pack('castHome',['xiaoman','homeward','journey','fieldwork','steps','neighbors','homecoming'])
 await pack('castTown',['stationfolk','platform','villagefolk','riverfolk','streetlife'])
-await writeFile('village/cast-frames.mjs','// 由 tools/pack-village-cast.mjs 生成。坐标是原图集上的 x、y、宽、高。\nexport const frames={\n'+
+await writeFile('src/render/cast-frames.mjs','// 由 tools/pack-village-cast.mjs 生成。坐标是原图集上的 x、y、宽、高。\nexport const frames={\n'+
   Object.entries(coords).map(([id,q])=>'  '+id+':'+JSON.stringify(q)).join(',\n')+'\n}\n')
 
 // 从同一套场景人物截取头肩。原画坐标表示头顶中心、截取边长。
@@ -103,4 +103,4 @@ for(const [i,key] of portraitNames.entries()){
     .composite([{input:raw,left:0,top:12}]).png().toBuffer()
   faces.push({input,left:i%portraitColumns*side,top:Math.floor(i/portraitColumns)*side})
 }
-await empty(side*portraitColumns,side*faces.length/portraitColumns).composite(faces).webp({quality:94}).toFile('art/castFaces.webp')
+await empty(side*portraitColumns,side*faces.length/portraitColumns).composite(faces).webp({quality:94}).toFile('assets/atlas/castFaces.webp')

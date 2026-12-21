@@ -5,10 +5,10 @@ import {resolve} from 'node:path'
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import sharp from 'sharp'
-import {atlas} from '../village/assets.mjs'
-import {chapter} from '../village/gm-chapters.mjs'
-import {gmAction} from '../village/gm-actions.mjs'
-import {restore} from '../village/state.mjs'
+import {atlas} from '../src/render/assets.mjs'
+import {chapter} from '../src/debug/gm-chapters.mjs'
+import {gmAction} from '../src/debug/gm-actions.mjs'
+import {restore} from '../src/core/state.mjs'
 
 const state=gmAction(gmAction(chapter('town'),'tomorrow').state,'warp','town').state
 state.pos={x:1154,y:500}
@@ -21,11 +21,11 @@ const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Ap
 assert.ok(executablePath,'需要本机 Chromium 内核浏览器')
 const bundle=await build({
   stdin:{contents:`
-    export {drawScene,scenes} from './village/scenes.mjs'
-    export {world} from './village/world.mjs'
-    export {load} from './village/assets.mjs'
-    export {pace} from './village/data.mjs'
-    export {act,advance,tick,currentLine} from './village/state.mjs'
+    export {drawScene,scenes} from './src/render/scenes.mjs'
+    export {world} from './src/world/world.mjs'
+    export {load} from './src/render/assets.mjs'
+    export {pace} from './src/data/data.mjs'
+    export {act,advance,tick,currentLine} from './src/core/state.mjs'
   `,resolveDir:process.cwd()},
   bundle:true,write:false,format:'iife',globalName:'api'
 })
@@ -38,7 +38,7 @@ try{
     if(pathname==='/village/')return route.fulfill({body:'<canvas></canvas>',contentType:'text/html'})
     const name=pathname.match(/^\/art\/([\w-]+)\.webp$/)?.[1]
     if(!atlas.includes(name))return route.abort()
-    return route.fulfill({path:resolve('art',name+'.webp'),contentType:'image/webp'})
+    return route.fulfill({path:resolve('assets/atlas',name+'.webp'),contentType:'image/webp'})
   })
   await page.goto('http://localhost/village/')
   await page.addScriptTag({content:bundle.outputFiles[0].text})

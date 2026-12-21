@@ -2,6 +2,7 @@ import {scenes,passable} from '../world/geography.mjs'
 import {dialogue} from '../systems/story/story.mjs'
 import {crops,materials,pace,plotCount} from '../data/data.mjs'
 import {loadDining} from '../systems/travel/noodle.mjs'
+import {loadSeedShop,canRepay,canRescue} from '../systems/farming/seed-shop.mjs'
 import {loadLife} from '../systems/life/life.mjs'
 import {loadTrip} from './trip-save.mjs'
 import {loadWalk} from '../systems/travel/town-walk.mjs'
@@ -22,12 +23,14 @@ export function restore(json){
     const zones={arrival:['station'],door:['station','home','hill'],gather:['station','home','hill'],dinner:['room'],sleep:['room'],morning:['room','home'],lesson:['room','home','farm']}
     if(zones[s.phase]&&!zones[s.phase].includes(s.zone))return
     if(s.day===1&&s.night!==(s.zone==='room')||s.phase==='arrival'&&s.talk!=='arrival'||s.phase==='morning'&&s.zone==='home'&&s.talk!=='morning')return
-    if(!integer(s.line)||!loadConfigState(s)||!restoreDialogue(s))return
+    if(!integer(s.line)||!loadConfigState(s)||!loadSeedShop(s)||!restoreDialogue(s))return
     if(!Array.isArray(s.plots)||s.plots.length!==plotCount||s.plots.some(p=>!['wild','dug','growing','ripe'].includes(p.stage)||typeof p.wet!=='boolean'||typeof p.stake!=='boolean'||!integer(p.age)||(['growing','ripe'].includes(p.stage)?!Object.hasOwn(crops,p.crop):p.crop!==null)))return
     if(!Object.hasOwn(crops,s.seed)||s.lastGift!==''&&!Object.hasOwn(crops,s.lastGift))return
     if(![s.bamboo,s.harvests,s.meetDay,s.giftDay,s.paid,s.lastMeal].every(integer))return
     if(!loadTrip(s)||!loadWalk(s)||typeof s.talk!=='string'||s.talk&&(!Object.hasOwn(dialogue,s.talk)||!dialogue[s.talk](s)[s.line]))return
     if(!loadLife(s)||!loadDining(s)||s.lastMeal>s.day)return
+    if(s.talk==='seedReturn'&&!canRepay(s)||s.talk==='seedRescue'&&!canRescue(s))return
+    if(s.talk==='seedThanks'&&(!s.seedShop.repaid||s.seedShop.debt||s.zone!=='farm'))return
     return s
   }catch{return}
 }

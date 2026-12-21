@@ -7,10 +7,11 @@ import {scenes,passable} from '../src/world/geography.mjs'
 import {inventory} from '../src/ui/pack.mjs'
 import {goal} from '../src/ui/paper.mjs'
 import {world} from '../src/world/world.mjs'
+import {encodeProgress} from '../src/save/dialogue-save.mjs'
 
 // 从每一行的存档继续，而非只验证一场对白能否一口气读完。
 function resume(s){
-  const copy=restore(JSON.stringify(s))
+  const copy=restore(encodeProgress(s))
   assert.deepEqual(copy,s,[s.day,s.zone,s.trip.stage,s.trip.pending,s.talk,s.line].join('/'))
   assert.deepEqual(currentLine(copy),currentLine(s))
   Object.assign(s,copy)

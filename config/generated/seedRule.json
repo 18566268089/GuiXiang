@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "loanCount": 3,
+    "lowStock": 1,
+    "rescueCount": 2,
+    "orderLimit": 99
+  }
+]

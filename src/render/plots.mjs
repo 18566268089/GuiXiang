@@ -17,7 +17,7 @@ function stake(c){
  c.fillStyle='#906131';c.fillRect(-31,-34,62,5)
  c.fillStyle='#d2b369';c.fillRect(-31,-34,62,2)
 }
-function ready(c,crop){
+export function drawHarvest(c,crop){
  const style=crops[crop].fieldStyle
  if(style==='choy')sprite(c,'crops',0,0,18,57,55)
  else if(style==='pumpkin'){
@@ -62,7 +62,7 @@ function field(c,p,i,t){
  }else if(p.crop){
   dab(c,0,14,25,7,'#341d1f59')
   if(ripe){
-   ready(c,p.crop)
+   drawHarvest(c,p.crop)
    const d=3+sin(t*4+i)
    dab(c,26,-19,1.4,d*2,'#fff9a7');dab(c,26,-19,d,1,'#fff9a7')
   }else{

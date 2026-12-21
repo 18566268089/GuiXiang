@@ -10,7 +10,7 @@ import {drawPlots} from './plots.mjs'
 import {atmosphere} from '../shared/paint.mjs'
 import {enabled,foragePoint,band} from '../systems/life/diet.mjs'
 import {dateOf} from '../systems/life/life.mjs'
-import {tripLayers,desk,litWindow,shop,pole,noodleTray} from './trip-art.mjs'
+import {tripLayers,desk,litWindow,shop,pole,noodleTray,seedTray} from './trip-art.mjs'
 export {passable} from '../world/geography.mjs'
 
 // 绘制函数只挂到渲染使用的副本，碰撞和存档始终读取纯地图数据。
@@ -298,6 +298,7 @@ export function drawScene(c,s,p,t,reduced){
    if(obscures(x,y,w,h))c.globalAlpha=.5
    sprite(c,sheet,i,x,y,w,h)
    if(prop==='noodles')noodleTray(c,x,y,t)
+   if(prop==='seedShop')seedTray(c,x,y)
    if(s.zone==='room'&&sheet==='supper'&&i===1&&(s.phase==='sleep'||s.day>1)){
      if(['home','done'].includes(s.trip?.stage))desk(c,s,t,glow)
      else oldTicket(c)

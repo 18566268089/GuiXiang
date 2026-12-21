@@ -26,5 +26,19 @@
     "position": 2,
     "label": "其实，我还没想好。",
     "effect": "unsure"
+  },
+  {
+    "id": 140005,
+    "lineId": 130326,
+    "position": 1,
+    "label": "把种子递过去。",
+    "effect": "returnSeed"
+  },
+  {
+    "id": 140006,
+    "lineId": 130326,
+    "position": 2,
+    "label": "先不还，聊两句。",
+    "effect": "waitSeed"
   }
 ]

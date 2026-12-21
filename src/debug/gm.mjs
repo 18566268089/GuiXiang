@@ -4,6 +4,7 @@ import {band,fullness,mealText} from '../systems/life/diet.mjs'
 import {icon} from '../shared/icons.mjs'
 import {saveKey,locations,crops,pace} from '../data/data.mjs'
 import {clock,restore} from '../core/state.mjs'
+import {encodeProgress} from '../save/dialogue-save.mjs'
 import {bus,showTime} from '../systems/travel/trip.mjs'
 import {inTown} from '../systems/travel/town-walk.mjs'
 import {chapters,chapter} from './gm-chapters.mjs'
@@ -94,7 +95,7 @@ export function createGM({apply,leave}){
       input.defaultValue=input.value
     }
     if(op==='apply'){
-      const next=restore(JSON.stringify(draft))
+      const next=restore(encodeProgress(draft))
       if(!next)return paint('当前进度无法载入，请撤销修改或重选剧情。')
       dialog.close();apply(next,frozen);return
     }

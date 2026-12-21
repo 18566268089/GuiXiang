@@ -1,0 +1,144 @@
+/* 种子摊 · 染布棚沿、木板台面和同一张收据 */
+#seedShop{
+  width:min(100%,690px,calc(112vh - 82px));min-width:min(100%,324px);max-height:100%;overflow:auto;
+  background:var(--grain);color:var(--ink);border:2px solid #f9deb2;border-radius:17px;
+  box-shadow:0 12px 38px #36200f66;overscroll-behavior:contain;scrollbar-width:thin;
+  --tag:clamp(17px,3vw,21px);--detail:clamp(13px,2.2vw,15px);--gap:clamp(10px,3vw,22px)
+}
+#seedShop header{
+  display:flex;gap:12px;align-items:center;position:relative;padding:22px var(--gap) 5px
+}
+#seedShop header::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:14px;
+  background:linear-gradient(#78442a2e,#fffaed0d 60%,#74432244),repeating-linear-gradient(90deg,#b96248 0 50%,#f9e9c1 50% 100%);
+  background-size:100% 100%,10% 100%;border-bottom:1px solid #90633d80;box-shadow:0 2px 4px #88572542
+}
+#seedShop h2{font:700 clamp(20px,3.4vw,26px)/1.2 var(--song);letter-spacing:.05em;color:var(--green);margin-right:auto}
+#seedShop header span{display:flex;gap:5px;align-items:center;font-size:var(--detail);color:#825529}
+#seedShop header .ic{width:19px}
+.stallHint{padding:0 var(--gap) 10px;color:#75462b;font:600 clamp(15px,2.6vw,18px)/1.45 var(--song)}
+.stallWood{
+  position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;
+  gap:3%;padding:2% 6% 2.6%;box-shadow:inset 0 4px 7px #5128136b,inset 0 -4px 9px #662f167d;
+  border-block:2px solid #aa6f43
+}
+.stallWood canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.stallSlot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.stallPick{
+  display:flex;flex-direction:column;gap:0;width:100%;border-radius:8px;
+  font:700 var(--tag)/1.25 var(--song);text-align:center
+}
+#seedShop .stallPick:disabled{opacity:1}
+.stallPack{position:relative;width:100%;max-width:min(186px,28vh);aspect-ratio:1.15;rotate:-6deg}
+.stallPack .bagDrawing{position:absolute;filter:drop-shadow(0 4px 3px #582f177a);width:83%;bottom:-1%;left:4%}
+.stallPack .bagDrawing:first-child{rotate:-16deg;translate:-10% 3%;filter:brightness(.87) drop-shadow(1px 3px 3px #562f205c)}
+.stallPack .bagDrawing:last-child{width:69%;bottom:-3%;left:33%;rotate:15deg}
+.stallSlot:nth-child(2) .stallPack{rotate:3deg}
+.stallSlot:nth-child(3) .stallPack{rotate:-10deg}
+.stallTag{
+  position:relative;display:grid;justify-items:center;align-items:center;grid-template-columns:1fr auto;
+  width:100%;margin-top:-3%;gap:6px;padding:10px 6px 10px;border-radius:5px;background:var(--grain);
+  border:1px solid #90592f82;box-shadow:var(--shade);outline:1px solid #ad844b78;outline-offset:-4px
+}
+.stallTag em{font-style:normal;color:#a64625}
+.stallTag small,.stallTag span{font:var(--detail)/1.3 'Microsoft YaHei',sans-serif;color:#755333}
+.stallSlot.chosen .stallTag{background:linear-gradient(125deg,#45694c,#2a543d);outline-color:#f5df98aa}
+.stallSlot.chosen .stallTag,.stallSlot.chosen .stallTag small,.stallSlot.chosen .stallTag span{color:#fffbe3}
+.stallSlot.chosen .stallTag em{color:#ffdd9e}
+.stallCount,.stallParcel{
+  width:min(100%,144px);min-height:44px;display:flex;align-items:center;justify-content:space-between;
+  border-radius:29px;background:#fff6da;border:1px solid #b88754;box-shadow:0 2px 3px #63330d6e
+}
+.stallCount button{min-height:42px;width:42px;border-radius:50%;color:#774f2d;font:bold 22px/1 sans-serif}
+.stallCount button:disabled{opacity:.34}
+.stallCount strong{font:700 18px/1.2 var(--song);min-width:1.1em;text-align:center}
+.stallParcel{justify-content:center;background:#64442fe3;color:#ffefcd;font:700 var(--detail)/1.3 var(--song)}
+#seedShop[data-step=pick] .stallParcel,#seedShop:not([data-step=pick]) .stallCount{display:none}
+#seedShop:not([data-step=pick]) .stallSlot:not(.chosen) .stallPack{filter:saturate(.4);opacity:.72}
+.stallOrder{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:11px var(--gap) 16px}
+.stallLoan,.stallWarning{grid-column:1/-1;font-size:var(--detail)}
+.stallLoan{display:flex;align-items:center;gap:7px;padding-bottom:9px;border-bottom:1px dashed #a6784780;color:#53703d}
+.stallLoan span{flex:1;text-wrap:balance}
+.stallLoan button,.stallActions [data-back]{
+  min-height:44px;white-space:nowrap;padding:5px 13px;font-size:15px;
+  color:#673f22;background:#f8e7bd;border:1px solid #c5935a;border-radius:9px
+}
+.stallWarning{color:#9d3b20}
+.stallWarning:empty{display:none}
+.stallAmount,.stallActions{display:flex;align-items:center;gap:12px}
+.stallAmount{font-size:var(--detail);color:#72482e;flex-wrap:wrap;row-gap:4px}
+.stallAmount b{font:700 var(--tag)/1.35 var(--song);color:#844529}
+#seedShop[data-step=paid] .stallAmount b{color:var(--green)}
+.stallActions [data-next]{min-width:134px}
+#seedShop button:focus-visible{outline:3px solid #825435;outline-offset:1px}
+#seedShop .stallPick:focus-visible{outline:2px dashed #fff5c3;outline-offset:2px}
+@media(max-width:605px),(max-height:625px){
+  #seedShop{--tag:17px;--detail:13px;--gap:12px}
+  #seedShop header{gap:9px;padding:16px var(--gap) 5px}
+  #seedShop header::before{height:9px}
+  #seedShop h2{font-size:20px;letter-spacing:.02em}
+  .stallHint{font-size:15px}
+  .stallWood{padding:4% 2.5%;gap:2.4%}
+  .stallSlot{gap:7px}
+  .stallTag{grid-template-columns:1fr;padding:9px 2px;gap:3px}
+  .stallTag b{font-size:18px}
+  .stallTag em{font-size:16px}
+  .stallCount button{width:40%;min-width:0}
+  .stallCount strong{font-size:16px}
+  .stallOrder{grid-template-columns:1fr;gap:8px}
+  .stallAmount{justify-content:space-between}
+  .stallLoan{gap:5px}
+  .stallLoan button{padding:3px 9px;font-size:14px}
+  .stallActions [data-next]{min-width:0;flex:1}
+}
+@media(max-width:365px),(max-height:365px){
+  #seedShop{--tag:16px;--detail:12px;--gap:9px}
+  #seedShop h2{font-size:18px}
+  #seedShop header .ic{width:16px}
+  .stallHint{font-size:14px}
+  .stallTag b{font-size:16px}
+  .stallOrder{padding-block:8px 10px;gap:6px}
+  .stallLoan .ic{display:none}
+  .stallLoan{padding-bottom:6px}
+  .stallWood{gap:1.8%;padding-inline:1.7%}
+}
+@media(max-height:625px) and (min-width:540px) and (min-aspect-ratio:7/5){
+  #seedShop{
+    display:grid;width:min(100%,840px);grid-template-columns:1fr clamp(228px,39vw,292px);
+    grid-template-rows:auto auto 1fr
+  }
+  #seedShop header{gap:6px}
+  #seedShop h2{font-size:18px}
+  #seedShop header span .ic,.stallLoan .ic{display:none}
+  .stallWood{
+    grid-area:1/1/4/2;border:0;border-right:2px solid #aa6f43;padding-block:9px
+  }
+  .stallPack{max-width:min(42vh,155px)}
+  .stallHint{padding-bottom:2px}
+  .stallOrder{align-content:center;padding-block:8px 12px}
+  .stallLoan,.stallWarning{font-size:13px}
+  .stallActions{gap:5px}
+  .stallActions button{padding-inline:10px}
+}
+@media(max-height:365px) and (min-aspect-ratio:7/5){
+  .stallOrder{gap:5px;padding-block:4px 8px}
+  .stallPack{max-width:33vh}
+  .stallHint{font-size:13px}
+}
+@media(max-height:625px) and (max-aspect-ratio:7/5),(max-height:625px) and (max-width:539px){
+  #seedShop{--tag:16px;--detail:12px;--gap:9px}
+  #seedShop header{padding-block:12px 1px}
+  .stallHint{font-size:14px;padding-bottom:5px}
+  .stallWood{padding-block:6px}
+  .stallPack{max-width:18vh}
+  .stallTag{gap:1px 3px}
+  .stallTag b{font-size:16px}
+  .stallOrder{gap:4px;padding-block:4px 8px}
+  .stallLoan{padding-bottom:4px}
+}
+@media(max-height:530px) and (min-width:460px) and (max-aspect-ratio:7/5){
+  .stallTag{grid-template-columns:1fr 1fr;padding-block:7px}
+  .stallOrder{grid-template-columns:1fr auto}
+  .stallActions{gap:5px}
+  .stallActions button{padding-inline:10px}
+}

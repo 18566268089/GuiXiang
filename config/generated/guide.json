@@ -408,5 +408,45 @@
     "point": "bed",
     "title": "回家歇一晚",
     "detail": "睡醒再去田边看看"
+  },
+  {
+    "id": 21042,
+    "rank": 55,
+    "tripPhase": null,
+    "gate": "seedStall",
+    "zoneId": 7007,
+    "point": "seedShop",
+    "title": "去菜市旁挑种子",
+    "detail": "可顺路买种，别误了 {lastBack} 的车"
+  },
+  {
+    "id": 21043,
+    "rank": 155,
+    "tripPhase": "done",
+    "gate": "paySeed",
+    "zoneId": 7005,
+    "point": "chief",
+    "title": "把{lessonSeed}捎给{chief}",
+    "detail": "带到田边，亲手交给他"
+  },
+  {
+    "id": 21044,
+    "rank": 156,
+    "tripPhase": "done",
+    "gate": "stockSeed",
+    "zoneId": 7007,
+    "point": "seedShop",
+    "title": "进镇添些种子",
+    "detail": "站前街菜市旁 · 留些给自己种"
+  },
+  {
+    "id": 21045,
+    "rank": 151,
+    "tripPhase": null,
+    "gate": "rescueSeed",
+    "zoneId": 7005,
+    "point": "chief",
+    "title": "去田边找{chief}",
+    "detail": "手头紧，可以找他借种应急"
   }
 ]

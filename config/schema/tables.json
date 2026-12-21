@@ -96,9 +96,17 @@
       "第三天",
       "第三天后",
       "遇见老师",
-      "未遇老师"
+      "未遇老师",
+      "需要借种",
+      "自有余种",
+      "种子待还",
+      "没有借种",
+      "买过南瓜籽",
+      "另买种子",
+      "只还种子"
     ],
     "dialogueCue": [
+      "offerSeeds",
       "timetable",
       "bindBox",
       "divideChoy",
@@ -117,7 +125,9 @@
       "holiday",
       "unsure",
       "truth",
-      "away"
+      "away",
+      "returnSeed",
+      "waitSeed"
     ],
     "mapRegion": [
       "village",
@@ -203,7 +213,11 @@
       "crate",
       "plant",
       "sold",
-      "rest"
+      "rest",
+      "seedStall",
+      "paySeed",
+      "stockSeed",
+      "rescueSeed"
     ],
     "villageIcon": [
       "tree",
@@ -1760,6 +1774,45 @@
     "mealText": {
       "workbook": "饮食配置.xlsx",
       "sheet": "饮食文案",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "seedOffer": {
+      "workbook": "种子商店配置.xlsx",
+      "sheet": "种子摊",
+      "fields": {
+        "id": "int",
+        "cropId": "ref<crop>",
+        "price": "int"
+      },
+      "unique": [
+        [
+          "cropId"
+        ]
+      ]
+    },
+    "seedRule": {
+      "workbook": "种子商店配置.xlsx",
+      "sheet": "借种规则",
+      "fields": {
+        "id": "int",
+        "loanCount": "int",
+        "lowStock": "int",
+        "rescueCount": "int",
+        "orderLimit": "int"
+      }
+    },
+    "seedText": {
+      "workbook": "种子商店配置.xlsx",
+      "sheet": "营业文案",
       "fields": {
         "id": "int",
         "key": "str",

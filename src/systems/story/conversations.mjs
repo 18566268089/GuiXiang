@@ -2,6 +2,7 @@ import {rows,get,related} from '../../data/tables.mjs'
 import {actor,actorName} from '../../data/actors.mjs'
 import {lessonCrop,cropCatalog,pumpkin,radish,choy} from '../../data/catalog.mjs'
 import {bus} from '../../data/travel.mjs'
+import {seedRule,canBorrow,loanCrop,boughtSeeds,keptPurchase} from '../farming/seed-shop.mjs'
 
 // 表中只填写条件标识，判断规则留在程序里。一个次序可放多个互斥版本。
 const seen=(s,key)=>s.walks.seen.includes(key)
@@ -10,6 +11,11 @@ const choyOnly=s=>{
   return goods?.[choy]===1&&Object.values(goods).filter(Boolean).length===1
 }
 const conditions={
+  需要借种:canBorrow, 自有余种:s=>!canBorrow(s),
+  种子待还:s=>s.seedShop.debt>0, 没有借种:s=>s.seedShop.debt===0,
+  买过南瓜籽:s=>boughtSeeds(s,pumpkin)>0,
+  另买种子:s=>!boughtSeeds(s,pumpkin)&&keptPurchase(s),
+  只还种子:s=>!boughtSeeds(s,pumpkin)&&!keptPurchase(s),
   待取件:s=>s.trip.stage==='notice', 非待取件:s=>s.trip.stage!=='notice',
   已吃晚饭:s=>s.lastMeal===s.day, 没吃晚饭:s=>s.lastMeal!==s.day,
   向陈川坦白:s=>s.trip?.city==='truth', 向陈川回避:s=>s.trip?.city!=='truth',
@@ -38,6 +44,8 @@ const conditions={
   遇见老师:s=>s.met, 未遇老师:s=>!s.met
 }
 const substitutions={
+  loanCount:()=>seedRule.loanCount,lessonSeed:s=>cropCatalog[loanCrop(s)].seedName,
+  seedDebt:s=>s.seedShop.debt,rescueCount:()=>seedRule.rescueCount,
   playerName:()=>actor('player').fullName,chief:()=>actorName('chief'),
   teacher:()=>actorName('teacher'),noodles:()=>actorName('noodles'),
   lessonCrop:()=>lessonCrop,lessonNights:()=>cropCatalog[lessonCrop].nights,

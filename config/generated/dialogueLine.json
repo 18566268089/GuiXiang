@@ -5,7 +5,7 @@
     "step": 10,
     "condition": null,
     "actorId": null,
-    "text": "{chief}把一只旧铁皮壶浸进水沟。刚提起来，壶底就漏出一条细细的水线。",
+    "text": "我蹲在沟边洗菜。身后滴滴答答的，回头一看，{chief}正拿手指头堵着壶底的窟窿。",
     "cue": null,
     "legacyLine": 0
   },
@@ -15,7 +15,7 @@
     "step": 20,
     "condition": null,
     "actorId": 9003,
-    "text": "{playerName}，你回去之前，记得把那把好的给我捎过来啊。",
+    "text": "对了，{playerName}。等你回去，记得把那把好的还我啊。",
     "cue": null,
     "legacyLine": 1
   },
@@ -35,7 +35,7 @@
     "step": 40,
     "condition": null,
     "actorId": 9003,
-    "text": "城里啊。你不说就放几天假吗？",
+    "text": "回城里呀。你这回的假，还剩几天？",
     "cue": null,
     "legacyLine": 3
   },
@@ -45,7 +45,7 @@
     "step": 50,
     "condition": null,
     "actorId": null,
-    "text": "我低下头，把已经洗干净的菜又在水里涮了两遍。",
+    "text": "菜叶子早洗干净了。我把它按进水里，又涮了一遍。",
     "cue": null,
     "legacyLine": 4
   },
@@ -55,7 +55,7 @@
     "step": 60,
     "condition": null,
     "actorId": 9001,
-    "text": "……您要是急用，我这就给您拿去。",
+    "text": "……还没定。要不我现在就去给您拿壶？",
     "cue": null,
     "legacyLine": 5
   },
@@ -65,7 +65,7 @@
     "step": 70,
     "condition": null,
     "actorId": 9003,
-    "text": "这壶也能使。你看，走快点儿就行。",
+    "text": "不急。你看我这把，走快点儿就行！",
     "cue": null,
     "legacyLine": 6
   },
@@ -75,7 +75,7 @@
     "step": 80,
     "condition": null,
     "actorId": null,
-    "text": "他提着漏壶，真就一路小跑过去了。",
+    "text": "他松了手，提着壶一路小跑。身后留下一条细细的水印，到田头，刚好断了。",
     "cue": null,
     "legacyLine": 7
   },
@@ -85,7 +85,7 @@
     "step": 90,
     "condition": null,
     "actorId": 9002,
-    "text": "我差点儿笑出声来。等他跑远了，才想起我还没回答他。",
+    "text": "我笑了一下。刚才那句“还没定”，说得倒是越来越顺口了。",
     "cue": null,
     "legacyLine": 8
   },
@@ -3045,7 +3045,7 @@
     "step": 20,
     "condition": "遇见老师",
     "actorId": 9002,
-    "text": "留了种，剩下的可以装筐换点钱。也可以带一份给池塘边的许老师。",
+    "text": "这一把，可以带给池塘边的许老师。剩下的装进地头的竹筐，明早就知道能卖多少钱了。",
     "cue": null,
     "legacyLine": 1
   },
@@ -3055,8 +3055,358 @@
     "step": 20,
     "condition": "未遇老师",
     "actorId": 9002,
-    "text": "留了种，剩下的可以装筐换点钱。也可以留着，晚上回屋做个菜。",
+    "text": "留一把晚上炒着吃。剩下的装进地头的竹筐，明早就知道能卖多少钱了。",
     "cue": null,
     "legacyLine": 1
+  },
+  {
+    "id": 130307,
+    "segmentId": 12001,
+    "step": 11,
+    "condition": null,
+    "actorId": 9003,
+    "text": "哟，收上了！这一垄空出来，接着种什么？",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130308,
+    "segmentId": 12001,
+    "step": 12,
+    "condition": "需要借种",
+    "actorId": null,
+    "text": "我把种子袋翻了个遍。指甲缝里还嵌着昨天翻地时的泥。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130309,
+    "segmentId": 12001,
+    "step": 13,
+    "condition": "需要借种",
+    "actorId": 9001,
+    "text": "……这点籽，怕是不够了。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130310,
+    "segmentId": 12001,
+    "step": 14,
+    "condition": "需要借种",
+    "actorId": 9003,
+    "text": "来，我匀你{loanCount}份{lessonSeed}。",
+    "cue": "offerSeeds",
+    "legacyLine": null
+  },
+  {
+    "id": 130311,
+    "segmentId": 12001,
+    "step": 15,
+    "condition": "需要借种",
+    "actorId": 9001,
+    "text": "您连浇水壶都借我了，我哪好再拿您的……",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130312,
+    "segmentId": 12001,
+    "step": 16,
+    "condition": "需要借种",
+    "actorId": 9003,
+    "text": "借的！哪天上镇，去菜市边的种子摊，照样给我捎回来。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130313,
+    "segmentId": 12001,
+    "step": 12,
+    "condition": "自有余种",
+    "actorId": 9001,
+    "text": "手头还剩几包。我想把这垄再种上。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130314,
+    "segmentId": 12001,
+    "step": 14,
+    "condition": "自有余种",
+    "actorId": 9003,
+    "text": "那够了。用完了去镇上买，菜市边上那个种子摊，还在老地方。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130315,
+    "segmentId": 12001,
+    "step": 17,
+    "condition": null,
+    "actorId": 9001,
+    "text": "镇上啊……",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130316,
+    "segmentId": 12001,
+    "step": 18,
+    "condition": null,
+    "actorId": null,
+    "text": "他换了只手堵壶，水顺着袖口淌到胳膊肘。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130317,
+    "segmentId": 12001,
+    "step": 100,
+    "condition": null,
+    "actorId": 9002,
+    "text": "镇上那条街，走不了几步就能碰见个熟人。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130318,
+    "segmentId": 12001,
+    "step": 110,
+    "condition": null,
+    "actorId": 9002,
+    "text": "要是碰见老同学呢？我说回来放几天假，手里却拎着下一茬的种子。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130319,
+    "segmentId": 12001,
+    "step": 120,
+    "condition": null,
+    "actorId": null,
+    "text": "我拿拇指把纸包的折角一点一点抚平。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130320,
+    "segmentId": 12001,
+    "step": 130,
+    "condition": null,
+    "actorId": 9002,
+    "text": "等这茬菜长起来，我还在这儿吗？",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130321,
+    "segmentId": 12001,
+    "step": 140,
+    "condition": null,
+    "actorId": 9002,
+    "text": "先把眼前这垄种上吧。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130322,
+    "segmentId": 12003,
+    "step": 125,
+    "condition": "种子待还",
+    "actorId": null,
+    "text": "我在托运单背面写下“还{chief}，{lessonSeed}{seedDebt}份”。笔停了停，又添了两个字。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130323,
+    "segmentId": 12003,
+    "step": 126,
+    "condition": "种子待还",
+    "actorId": 9002,
+    "text": "“自用”。后面该写多少，我先空着了。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130324,
+    "segmentId": 12003,
+    "step": 125,
+    "condition": "没有借种",
+    "actorId": 9002,
+    "text": "菜市边上……取完箱子，去看看那家种子摊吧。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130325,
+    "segmentId": 12046,
+    "step": 10,
+    "condition": null,
+    "actorId": null,
+    "text": "我摸了摸行囊。给{chief}捎的{lessonSeed}，{seedDebt}份，齐了。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130326,
+    "segmentId": 12046,
+    "step": 20,
+    "condition": null,
+    "actorId": 9001,
+    "text": null,
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130327,
+    "segmentId": 12047,
+    "step": 10,
+    "condition": null,
+    "actorId": 9001,
+    "text": "您看，是这种吧？上回管您借的。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130328,
+    "segmentId": 12047,
+    "step": 20,
+    "condition": null,
+    "actorId": 9003,
+    "text": "还真给我捎来了。那你自己呢？",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130329,
+    "segmentId": 12047,
+    "step": 30,
+    "condition": "买过南瓜籽",
+    "actorId": 9001,
+    "text": "也买了。还有包{pumpkinSeed}。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130330,
+    "segmentId": 12047,
+    "step": 40,
+    "condition": "买过南瓜籽",
+    "actorId": 9003,
+    "text": "{pumpkin}啊……那可得等些日子才能收喽。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130331,
+    "segmentId": 12047,
+    "step": 50,
+    "condition": "买过南瓜籽",
+    "actorId": null,
+    "text": "我愣了一下。这回，他没再问我哪天回城。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130332,
+    "segmentId": 12047,
+    "step": 60,
+    "condition": "买过南瓜籽",
+    "actorId": 9001,
+    "text": "嗯。我知道。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130333,
+    "segmentId": 12047,
+    "step": 30,
+    "condition": "另买种子",
+    "actorId": 9001,
+    "text": "给自己也捎了。还想再种一茬。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130334,
+    "segmentId": 12047,
+    "step": 40,
+    "condition": "另买种子",
+    "actorId": 9003,
+    "text": "那壶你接着用。我这把呀，昨晚拿锡补上了。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130335,
+    "segmentId": 12047,
+    "step": 50,
+    "condition": "另买种子",
+    "actorId": null,
+    "text": "他把壶翻过来给我看。壶底亮着一小块银白。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130336,
+    "segmentId": 12047,
+    "step": 30,
+    "condition": "只还种子",
+    "actorId": 9001,
+    "text": "先把您的带回来。自己的，还没想好种什么。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130337,
+    "segmentId": 12047,
+    "step": 40,
+    "condition": "只还种子",
+    "actorId": 9003,
+    "text": "不着急。空下来的地翻一翻，晒两天也好。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130338,
+    "segmentId": 12048,
+    "step": 10,
+    "condition": null,
+    "actorId": 9001,
+    "text": "村长，能不能……再匀我点种子？我手头有点紧。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130339,
+    "segmentId": 12048,
+    "step": 20,
+    "condition": null,
+    "actorId": 9003,
+    "text": "我这儿有{rescueCount}份{lessonSeed}。先把地种上，等卖了菜再捎给我。",
+    "cue": "offerSeeds",
+    "legacyLine": null
+  },
+  {
+    "id": 130340,
+    "segmentId": 12048,
+    "step": 30,
+    "condition": null,
+    "actorId": null,
+    "text": "他把袋口折了两下，塞进我手里。",
+    "cue": null,
+    "legacyLine": null
+  },
+  {
+    "id": 130341,
+    "segmentId": 12048,
+    "step": 40,
+    "condition": null,
+    "actorId": 9001,
+    "text": "……谢谢您。我记着呢。",
+    "cue": null,
+    "legacyLine": null
   }
 ]

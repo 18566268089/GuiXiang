@@ -51,6 +51,16 @@ export function chapter(id){
   if(id==='lesson')return s
   play('plot0','plot0','plot0')
   if(id==='free')return s
+  if(id==='seedLoan'){
+    let plot=1
+    for(const [name,count] of Object.entries(s.seeds)){
+      for(let n=0;n<count&&plot<s.plots.length;n++){
+        useItem(s,'seed',name)
+        const point='plot'+plot++
+        play(point,point,point)
+      }
+    }
+  }
   play('go-home','go-center','go-home','go-room')
   rest()
   play('go-home','go-farm')
@@ -62,7 +72,7 @@ export function chapter(id){
     if(s.day===day)throw new Error('教学地块无法过夜')
     play('go-home','go-farm')
   }
-  if(id==='harvest')return s
+  if(id==='harvest'||id==='seedLoan')return s
   play('plot0','chief')
   useItem(s,'pack',lessonCrop)
   play('go-home','go-center','teacher','rod')

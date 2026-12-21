@@ -3,7 +3,7 @@
     "id": 12001,
     "key": "kettle",
     "chapter": "trip",
-    "title": "漏水的壶",
+    "title": "漏水的壶和下一茬",
     "partnerId": 9003
   },
   {
@@ -313,5 +313,26 @@
     "chapter": "village",
     "title": "第一茬菜",
     "partnerId": null
+  },
+  {
+    "id": 12046,
+    "key": "seedReturn",
+    "chapter": "village",
+    "title": "给村长捎的种子",
+    "partnerId": 9003
+  },
+  {
+    "id": 12047,
+    "key": "seedThanks",
+    "chapter": "village",
+    "title": "等到南瓜熟",
+    "partnerId": 9003
+  },
+  {
+    "id": 12048,
+    "key": "seedRescue",
+    "chapter": "village",
+    "title": "先把地种上",
+    "partnerId": 9003
   }
 ]

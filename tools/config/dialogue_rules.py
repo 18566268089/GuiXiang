@@ -4,8 +4,8 @@ from itertools import product
 import re
 
 
-TOKENS = set('playerName chief teacher noodles lessonCrop lessonNights lastMeeting lastGift pumpkin radish choy pumpkinSeed'.split())
-CHOICES = {'teacher': {'holiday', 'unsure'}, 'request': {'truth', 'away'}}
+TOKENS = set('playerName chief teacher noodles lessonCrop lessonNights lastMeeting lastGift pumpkin radish choy pumpkinSeed loanCount lessonSeed seedDebt rescueCount'.split())
+CHOICES = {'teacher': {'holiday', 'unsure'}, 'request': {'truth', 'away'}, 'seedReturn': {'returnSeed', 'waitSeed'}}
 CITY = ('向陈川坦白', '向陈川回避')
 TEACHER = ('答假期', '答迷茫')
 PICKUP = ('村长接站', '老师接站', '自己回去')
@@ -18,6 +18,9 @@ POSE_ACTOR = {
 LIGHT_CUES = {'lightOn': 'light', 'windowLit': 'lit'}
 # 每一组由同一判断产生的互斥结果。一段可同时读取多项状态。
 CASES = {
+    'kettle': [('需要借种', '自有余种')],
+    'notice': [('种子待还', '没有借种')],
+    'seedThanks': [('买过南瓜籽', '另买种子', '只还种子')],
     'wet': [('待取件', '非待取件')],
     'porridge': [('已吃晚饭', '没吃晚饭')],
     'request': [CITY], 'chenChat': [CITY],

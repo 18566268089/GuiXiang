@@ -96,6 +96,10 @@ class ExportTests(unittest.TestCase):
         previous = self.snapshot()
         for title, rid, field, value, code in [
             ('日常消耗', 1, 'perWork', D(0), 'E_DIET'),
+            ('借种规则', 1, 'loanCount', D(0), 'E_SEED'),
+            ('借种规则', 1, 'lowStock', D(-1), 'E_SEED'),
+            ('种子摊', 2, 'price', D(-3), 'E_SEED'),
+            ('营业文案', 1, 'text', '花了 {总额} 元。', 'E_PARAM'),
             ('日常消耗', 1, 'foragePointId', D(7113), 'E_DIET'),
             ('饱食状态', 5, 'min', D(42), 'E_DIET'),
             ('饱食状态', 1, 'recovery', D(101), 'E_DIET'),

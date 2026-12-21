@@ -75,7 +75,14 @@ test('三条接站路线、重访和番外分支保留各自的旧对白行号',
       for(const [index,row] of active.entries()){
         assert.ok(!seen.has(row.id)||row===get('dialogueLine',row.id))
         seen.add(row.id)
-        if(row.legacyLine!==null)assert.equal(row.legacyLine,index,key)
+        if(row.legacyLine!==null){
+          const oldIndex=active.slice(0,index).filter(line=>line.legacyLine!==null).length
+          assert.equal(row.legacyLine,oldIndex,key)
+          const old={...s,line:oldIndex}
+          if(key==='teacher'&&index<=active.findIndex(l=>l.text===null))old.answer=-1
+          assert.ok(restoreDialogue(old),key)
+          assert.equal(old.line,index,key)
+        }
         assert.doesNotMatch(rendered[index][1],/\{\w+\}|undefined/)
         if(row.actorId!==null)assert.equal(rendered[index][0],get('actor',row.actorId).name)
       }

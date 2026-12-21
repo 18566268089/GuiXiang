@@ -39,6 +39,14 @@
 .gm-panel .gm-episodes button{flex-direction:column;gap:1px;align-items:start;text-align:left;min-height:60px}
 .gm-panel .gm-episodes b{font:700 18px/1.35 var(--song)}
 .gm-panel .gm-episodes small{font-weight:400}
+.gm-panel .gm-episodes{row-gap:6px}
+@media(min-width:680px){
+ .gm-panel .gm-episodes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:679px){
+ .gm-panel .gm-episodes button:last-child:nth-child(odd){grid-column:1/-1}
+ .gm-panel .gm-episodes button{min-height:56px}
+}
 .gm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gm-grid.gm-four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .gm-panel .gm-grid button{padding-inline:4px}

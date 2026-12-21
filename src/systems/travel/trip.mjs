@@ -1,5 +1,6 @@
 import {bus,tripSteps,tripObjects,travelNote} from '../../data/travel.mjs'
-import {pumpkin} from '../../data/catalog.mjs'
+import {cropCatalog,pumpkin} from '../../data/catalog.mjs'
+import {issueLoan,rescueSeeds,seedRule,seedText,loanCrop,missingForLoan} from '../farming/seed-shop.mjs'
 export {bus,showTime} from '../../data/travel.mjs'
 // 《回来的车》独立于种地教学的进度。读写原存档，所有分支都以玩家实际完成的动作推进。
 import {pace} from '../../data/data.mjs'
@@ -167,6 +168,10 @@ export function adjustLamp(s,action){
 }
 export function afterTripLine(s,name,enter,sleep){
   const t=s.trip
+  if(name==='seedRescue'&&rescueSeeds(s)){
+    return seedText('seedTipRescued',{count:seedRule.rescueCount,seed:cropCatalog[loanCrop(s)].seedName})
+  }
+  if(name==='seedThanks')return seedText('seedTipReturned')
   if(name==='first'){
     if(!t.kettle)say(s,'kettle')
     return
@@ -179,7 +184,15 @@ export function afterTripLine(s,name,enter,sleep){
   // 事件改变存档；阶段、续接的实物、日记和提示由行程表决定。
   let journal=step.journal
   switch(name){
-    case 'kettle':t.kettle=true;break
+    case 'kettle':{
+      const borrowed=issueLoan(s)
+      t.kettle=true
+      if(borrowed){
+        record(s,journal)
+        return seedText('seedTipLoan',{count:seedRule.loanCount,seed:cropCatalog[loanCrop(s)].seedName})
+      }
+      break
+    }
     case 'chiefCall':
       t.chiefPhone=true
       s.food.cake=(s.food.cake||0)+1
@@ -216,6 +229,7 @@ export function afterTripLine(s,name,enter,sleep){
       break
   }
   record(s,journal)
+  if(name==='ledger'&&t.stage==='met'&&s.minute<bus.warn&&missingForLoan(s))return seedText('seedAfter')
   if(name==='notice'&&t.doze){t.doze=false;return sleep(s)}
   return step.hint
 }

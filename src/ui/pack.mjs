@@ -1,5 +1,6 @@
 import {feedback} from '../data/feedback.mjs'
 import {farmRule,stakeItem,iconOf} from '../data/catalog.mjs'
+import {seedHint} from '../systems/farming/seed-shop.mjs'
 import {actor} from '../data/actors.mjs'
 import {get,rows} from '../data/tables.mjs'
 import {icon} from '../shared/icons.mjs'
@@ -135,7 +136,8 @@ export function createPack(s,{nearPlot=-1,ride=false,openSeeds=false}={}){
         if(!acquired)return `<div class="bagWelcome">${drawing('seed')}<div><h2>种子袋</h2><p>${feedback('seedIntro')}</p></div></div>`
         const n=s.seed,c=crops[n]
         const hint=s.phase!=='free'?feedback('seedLesson'):
-          !farmRule.seedReturn?feedback('seedConsume'):seeds.some(k=>s.seeds[k])?feedback('seedSwitch'):feedback('seedWait')
+          !farmRule.seedReturn?(s.seedShop.debt||!seeds.some(k=>s.seeds[k])||s.harvests?seedHint(s):feedback('seedConsume')):
+          seeds.some(k=>s.seeds[k])?feedback('seedSwitch'):feedback('seedWait')
         return `<div class="bagPortrait">${drawing(c.art)}<div><small>种子袋 · ${s.seeds[n]?'正在用':'这包用完了'}</small><h2>${n}</h2></div></div>
           <p>浇水 ${c.nights} 晚成熟，收菜价每份 ${c.price} 元。</p><p class="bagHint">${hint}</p>`
       }

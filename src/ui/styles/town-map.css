@@ -118,6 +118,10 @@
   .lx-tools .lx-bus{grid-column:1/-1;margin:auto}
   .lx-stamp{height:clamp(34px,11vw,49px)}
 }
+@media(max-width:370px) and (min-height:552px){
+  .lx-stops{flex-wrap:wrap}
+  .lx-stops button{width:31%}
+}
 @media(max-height:680px) and (min-width:541px) and (max-aspect-ratio:6/5){
   .folio.map.town-sheet{width:100%}
   .lx-sheet{max-height:50vh}
@@ -145,6 +149,8 @@
   .lx-key:before,.lx-key:after{display:none}
   .lx-stops{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;gap:2px}
   .lx-stops button{width:100%;font-size:15px}
+  .lx-stops button:nth-child(5):last-child{grid-column:1/-1;flex-direction:row;padding:0;min-height:38px}
+  .lx-stops button:nth-child(5) .lx-stamp{width:44px}
   .lx-stamp{height:clamp(32px,10vh,60px)}
   .lx-tools{display:grid;grid-template-columns:auto auto;gap:0 4px;padding:0;margin-top:2px}
   .lx-tools button{font-size:14px;gap:3px}

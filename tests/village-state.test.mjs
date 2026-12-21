@@ -5,6 +5,7 @@ import { crops, initialCash, materials, pace, plotCount } from '../src/data/data
 import { inventory } from '../src/ui/pack.mjs'
 import { available, ingredients, recipes } from '../src/systems/cooking/recipes.mjs'
 import { eat } from '../src/core/commands.mjs'
+import {encodeProgress} from '../src/save/dialogue-save.mjs'
 import {
   act, advance, block, clock, currentLine, doWork, farm, full, newGame, nextJob,
   quote, ready, restore, sleep, tick, useItem, visible
@@ -14,7 +15,7 @@ const openingSeeds = Object.freeze({ 菜心: 3, 萝卜: 2, 南瓜: 1 })
 
 // 路线测试只使用玩家可执行的动作。每一行对白与每次换区都可以是重读点。
 function roundTrip(s) {
-  const loaded = restore(JSON.stringify(s))
+  const loaded = restore(encodeProgress(s))
   assert.deepEqual(loaded, s, [s.day, s.zone, s.phase, s.talk, s.line].join('/'))
   return loaded
 }
@@ -375,7 +376,7 @@ test('错过第二天仍可认识老师，赠送每天一次，隔天回礼和�
   act(s, 'plot0')
   finish(s, 'first')
   assert.equal(s.produce.菜心, crops.菜心.yield)
-  assert.equal(s.seeds.菜心, openingSeeds.菜心)
+  assert.equal(s.seeds.菜心, openingSeeds.菜心 - 1)
   assert.equal(useItem(s, 'gift', '菜心'), undefined)
   go(s, 'home')
   go(s, 'center')
@@ -400,7 +401,7 @@ test('错过第二天仍可认识老师，赠送每天一次，隔天回礼和�
   assert.equal(loaded.talk, '')
 })
 
-test('萝卜没浇不长，浇水睡一晚只长一轮；竹材仅搭一次架，增产后留种', () => {
+test('萝卜没浇不长，浇水睡一晚只长一轮；竹材仅搭一次架，增产不返种', () => {
   const s = free()
   assert.ok(useItem(s, 'seed', '萝卜'))
   farm(s, 1)
@@ -426,7 +427,7 @@ test('萝卜没浇不长，浇水睡一晚只长一轮；竹材仅搭一次架�
   farm(s, 1)
   finish(s, 'first')
   assert.equal(s.produce.萝卜, crops.萝卜.yield + 1)
-  assert.equal(s.seeds.萝卜, openingSeeds.萝卜)
+  assert.equal(s.seeds.萝卜, openingSeeds.萝卜 - 1)
   assert.equal(s.plots[1].stage, 'wild')
   assert.equal(s.plots[1].stake, false)
 })

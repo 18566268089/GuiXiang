@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "ad972c775755b1f9c3839c188512a528efb8d5e5234bc4b125b3b994b9c93577",
+  "contentVersion": "91343cefb9a38b8e65539a5f68980ae9a60235583625469d5040d9de4342a340",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -44,8 +44,8 @@
     },
     "chapter": {
       "file": "chapter.json",
-      "rowCount": 10,
-      "sha256": "413113c37dadcc42155e097c38edc77e326a28ed43799837910d273d3c13d6d2"
+      "rowCount": 11,
+      "sha256": "ddcd2cdf4dad5e2663764a7a855c763ec6d3d83c62d7679c579e57e7d21b5ec5"
     },
     "chord": {
       "file": "chord.json",
@@ -89,18 +89,18 @@
     },
     "dialogueChoice": {
       "file": "dialogueChoice.json",
-      "rowCount": 4,
-      "sha256": "87abecea40a9f6dab8cf123ff2b6b60c10997467cc3a5f60e05dd2d7438c6a10"
+      "rowCount": 6,
+      "sha256": "017ab52546053296e316c5321f5613692f51f4a016f7ef60fe7fe396c3c405f0"
     },
     "dialogueLine": {
       "file": "dialogueLine.json",
-      "rowCount": 306,
-      "sha256": "57ea57e124f82119dead512ba58d80adf09aa0ad9cc35f2e5100cecb11a39adc"
+      "rowCount": 341,
+      "sha256": "8a9452030d71276662a65a39cf6076c28f630cfd43ebda0660b87173e0c12ab4"
     },
     "dialogueSegment": {
       "file": "dialogueSegment.json",
-      "rowCount": 45,
-      "sha256": "6997e3bdc39c5064a0acc559ac75af65b5eb0634414260b83ee579f22de6fc27"
+      "rowCount": 48,
+      "sha256": "53150f92da70ad2c1d2836965d32200c9f01955ee5912460c53d5a504847ee86"
     },
     "dietRule": {
       "file": "dietRule.json",
@@ -115,7 +115,7 @@
     "farmRule": {
       "file": "farmRule.json",
       "rowCount": 1,
-      "sha256": "8ccada345ddd54340731cdd6bd6a071f076fc3bcf7cc02427bff6c98d75f69a1"
+      "sha256": "9495ce3386ef27055a97a026338ddda144d62e2b2c0163814ca63b2458644003"
     },
     "feedback": {
       "file": "feedback.json",
@@ -134,8 +134,8 @@
     },
     "guide": {
       "file": "guide.json",
-      "rowCount": 41,
-      "sha256": "d9ceeaa60b4f380c94ad75a35b3905098e02db9d807724793d81da72fcdcc011"
+      "rowCount": 45,
+      "sha256": "cccb39cb7a95ddd1bdf13cf8474a792e3818ca93e01c5d1d9a79b8920290af27"
     },
     "hotkey": {
       "file": "hotkey.json",
@@ -210,12 +210,12 @@
     "mapObject": {
       "file": "mapObject.json",
       "rowCount": 152,
-      "sha256": "30ac719f92eb2db76eb4144ce6fe106825eda89dcfbc4bb130201089a96b0143"
+      "sha256": "ddccee3848cc18974526c5f5cd0b1183f8ef3ca2af4c4fd8658b43e02cf3b1b9"
     },
     "mapPoint": {
       "file": "mapPoint.json",
-      "rowCount": 51,
-      "sha256": "9278f03123b722ba32b1dcf29d70dcd548ca11c855f9fde9a4796a1585fe6826"
+      "rowCount": 52,
+      "sha256": "fb8fdbe15d353b2ea1be5176c67cdc0d8677fe2878324f0a533411cc57e4b5c9"
     },
     "mapPond": {
       "file": "mapPond.json",
@@ -382,6 +382,21 @@
       "rowCount": 4,
       "sha256": "e5c5fd05a2dfeaa975f04cef0c5273defa8afba7d18b2ab41e2362886fa1f9af"
     },
+    "seedOffer": {
+      "file": "seedOffer.json",
+      "rowCount": 3,
+      "sha256": "b99c5ec580dfa6380ffcd70333d43cd695e005b7df1b8bcc271db340f4ad733d"
+    },
+    "seedRule": {
+      "file": "seedRule.json",
+      "rowCount": 1,
+      "sha256": "98db5cb050c87e78c2e51c5646708b451754e01d78f660113551390886d16ae6"
+    },
+    "seedText": {
+      "file": "seedText.json",
+      "rowCount": 54,
+      "sha256": "00d8bfd5360785d95646b4553acfab6add8725ac654e1c1f3a8aac6d698fb4ed"
+    },
     "sprite": {
       "file": "sprite.json",
       "rowCount": 89,
@@ -399,8 +414,8 @@
     },
     "townStop": {
       "file": "townStop.json",
-      "rowCount": 13,
-      "sha256": "44b7d4efa1a3ab1250e5398bc394e39120880c30d60b13ed00924eff1eea6f73"
+      "rowCount": 14,
+      "sha256": "aa3e5ecbe028c6e2ae11d578ec9a72c82dffed737b29db42b41de300c158f598"
     },
     "townVisit": {
       "file": "townVisit.json",

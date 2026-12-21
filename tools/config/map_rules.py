@@ -227,7 +227,7 @@ def validate_town(db,check_keys,fail):
         tags = re.findall(r'\{(\w+)\}',row['text'])
         if set(tags)!=slots.get(row['key'],set()) or re.search('[{}]',re.sub(r'\{\w+\}','',row['text'])):
             fail('townCopy',rid,'text','文案占位符与用途不匹配')
-    stamps={'town':'parcel noodles market go-station','street':'hardware tailor tea','wharf':'ferry pier cargoShed','school':'bell mail books'}
+    stamps={'town':'parcel noodles market seedShop go-station','street':'hardware tailor tea','wharf':'ferry pier cargoShed','school':'bell mail books'}
     for table in ('townStop','townVisit'):
         actual=set()
         priorities=set()

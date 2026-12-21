@@ -1,0 +1,136 @@
+{
+  "seedCartAway": [],
+  "seedCartEmpty": [],
+  "seedCartChanged": [],
+  "seedCartLimit": [
+    "limit"
+  ],
+  "seedCartFull": [],
+  "seedCartShort": [
+    "gap"
+  ],
+  "seedBuyLog": [
+    "goods",
+    "cost"
+  ],
+  "seedBuyLine": [
+    "seed",
+    "count"
+  ],
+  "seedLoanLog": [
+    "chief",
+    "count",
+    "seed"
+  ],
+  "seedRescueLog": [
+    "chief",
+    "count",
+    "seed",
+    "debt"
+  ],
+  "seedRepaidLog": [
+    "count",
+    "seed",
+    "chief"
+  ],
+  "stallName": [],
+  "stallCash": [
+    "cash"
+  ],
+  "stallLeave": [],
+  "stallHint": [],
+  "stallCheck": [],
+  "stallReceipt": [],
+  "stallPrice": [
+    "price"
+  ],
+  "stallDays": [
+    "days"
+  ],
+  "stallStock": [
+    "count"
+  ],
+  "stallPick": [
+    "seed",
+    "price",
+    "days",
+    "count"
+  ],
+  "stallMore": [
+    "seed"
+  ],
+  "stallLess": [
+    "seed"
+  ],
+  "stallQty": [
+    "seed",
+    "count"
+  ],
+  "stallParcel": [
+    "count",
+    "cost"
+  ],
+  "stallSkip": [],
+  "stallDue": [
+    "count",
+    "seed"
+  ],
+  "stallEnough": [
+    "seed"
+  ],
+  "stallReady": [
+    "seed"
+  ],
+  "stallFill": [],
+  "stallLimit": [
+    "count"
+  ],
+  "stallChanged": [],
+  "stallSum": [
+    "count"
+  ],
+  "stallTotal": [
+    "total"
+  ],
+  "stallBalance": [
+    "cash"
+  ],
+  "stallPaid": [
+    "total"
+  ],
+  "stallReview": [],
+  "stallBack": [],
+  "stallPay": [],
+  "stallDone": [],
+  "seedSpending": [],
+  "seedDebt": [
+    "seed"
+  ],
+  "seedDebtQty": [
+    "count"
+  ],
+  "seedTipEmpty": [],
+  "seedTipVillage": [],
+  "seedTipRescue": [],
+  "seedTipDue": [
+    "debt",
+    "seed",
+    "missing"
+  ],
+  "seedTipReady": [
+    "debt",
+    "seed"
+  ],
+  "seedTipTown": [],
+  "seedTipLoan": [
+    "count",
+    "seed"
+  ],
+  "seedTipRescued": [
+    "count",
+    "seed"
+  ],
+  "seedTipReturned": [],
+  "seedTipLater": [],
+  "seedAfter": []
+}

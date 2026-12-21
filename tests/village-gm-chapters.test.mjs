@@ -16,7 +16,8 @@ test('GM 剧情节点均能读档，保留对应的首个互动',()=>{
     out:[4,'town','free','parcel'],
     chen:[4,'town','free','noodles'],
     light:[4,'room','free','lamp'],
-    town:[5,'town','free','go-street']
+    town:[5,'town','free','go-street'],
+    seedLoan:[3,'farm','free','plot0']
   }
   assert.deepEqual(chapters.map(c=>c.id),Object.keys(starts))
   for(const {id,label,detail} of chapters){
@@ -35,6 +36,10 @@ test('GM 剧情节点均能读档，保留对应的首个互动',()=>{
       case 'cook':assert.equal(result.open,'cook');break
       case 'lesson':assert.equal(s.talk,'seed');break
       case 'harvest':assert.equal(s.talk,'first');break
+      case 'seedLoan':
+        assert.equal(s.talk,'first')
+        assert.ok(Object.values(s.seeds).every(n=>n===0))
+        break
       case 'out':assert.equal(s.trip.pending,'cargo');break
       case 'chen':assert.equal(s.talk,'request');assert.equal(s.trip.city,'');break
       case 'light':assert.ok(s.night);assert.equal(s.trip.pending,'unbox');break

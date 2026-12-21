@@ -11,6 +11,7 @@ import {pumpkin} from './data/catalog.mjs'
 import {chat,dismissTrip,eat,faceSpeaker,readNews} from './core/commands.mjs'
 import {createSlots} from './platform/web-save.mjs'
 import {mountNoodle} from './ui/noodle.mjs'
+import {mountSeedShop} from './ui/seed-shop.mjs'
 import {rest,eatCarried,stateHint,shareLunch,joinFair,foragePoint} from './systems/life/diet.mjs'
 import {cookMeal} from './systems/inventory/inventory.mjs'
 import {restore,newGame,act,advance,currentLine,doWork,sleep,useItem,block,tick,clock,ready} from './core/state.mjs'
@@ -226,6 +227,7 @@ function showPanel(){
   }
   if(mode==='bag'||mode==='seeds')return pack.mount(sheet)
   if(mode==='noodle')return mountNoodle(sheet,s,{persist,close,reduced:controls.prefs.reduced})
+  if(mode==='seedShop')return mountSeedShop(sheet,s,{persist,close,reduced:controls.prefs.reduced})
   if(mode==='kitchen')return mountKitchen(sheet,s,selected)
   if(mode==='eat')return serve(sheet,selected)
   sheet.innerHTML=lifeModes.includes(mode)?lifePage(s,mode,selected,{date:dateOf(s),goal:goal(s)}):
@@ -256,6 +258,7 @@ function submitObject(value){
   persist();close()
 }
 function back(){
+  if(mode==='seedShop'&&sheet.querySelector('#seedShop[data-step=check]'))return sheet.querySelector('[data-back]').click()
   if(mode==='eat')return open('kitchen',selected,kitchenSource)
   if(mode==='kitchen'&&kitchenSource)return open('bag','',kitchenSource)
   if((mode==='bag'||mode==='seeds')&&pack.back())return

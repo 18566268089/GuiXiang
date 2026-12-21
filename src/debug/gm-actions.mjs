@@ -3,6 +3,7 @@ import {byKey,get} from '../data/tables.mjs'
 import {world} from '../data/world-data.mjs'
 import {crops,locations,materials,pace} from '../data/data.mjs'
 import {act,ready,restore,sleep,tick} from '../core/state.mjs'
+import {encodeProgress} from '../save/dialogue-save.mjs'
 import {bus,showTime} from '../systems/travel/trip.mjs'
 import {inTown,nextHop,onBus} from '../systems/travel/town-walk.mjs'
 
@@ -130,9 +131,9 @@ function apply(s,command,value){
 // 先从存档还原一份副本，只把能再次读入的结果交还给调用方。
 export function gmAction(state,command,value){
   let copy
-  try{copy=restore(JSON.stringify(state))}catch{return fail(invalid)}
+  try{copy=restore(encodeProgress(state))}catch{return fail(invalid)}
   if(!copy)return fail(invalid)
   const result=apply(copy,command,value)
-  if(result.state&&!restore(JSON.stringify(copy)))return fail(invalid)
+  if(result.state&&!restore(encodeProgress(copy)))return fail(invalid)
   return result
 }

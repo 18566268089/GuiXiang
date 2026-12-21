@@ -2,6 +2,8 @@
 // 班车、邮筒和晒布架来源见 docs/design/绘本-远行.md 中 districtProps 登记。
 import {resident,passer,pavilion,companion} from './cast.mjs'
 import {stageAt} from '../data/maps.mjs'
+import {seedOffers} from '../systems/farming/seed-shop.mjs'
+import {drawHarvest} from './plots.mjs'
 import {hasCue} from '../systems/story/conversations.mjs'
 import {drawCrop,sprite} from '../shared/artwork.mjs'
 import {stroke as dab} from '../shared/landscape.mjs'
@@ -91,6 +93,35 @@ export function noodleTray(c,x,y,t){
  sprite(c,'kitchen',2,x,y-36,35,20)
  sprite(c,'meals',3,x,y-38,28,21)
  steam(c,x,y-51,t)
+}
+// 沿用田里成熟时的菜样做纸袋图签，让买种和收菜时看到的品种一致。
+const bands=['#728346','#ae5340','#bc792e']
+const packets=seedOffers.slice(0,bands.length)
+export function seedTray(c,x,y){
+ c.save();c.translate(x,y-54)
+ dab(c,0,3,54,6,'#65331865')
+ // 靛青布垂到桌沿，压在木匣下。
+ drawCrop(c,'activities',1053,650,159,134,-36,0,72,35)
+ c.fillStyle='#416862bf';c.fillRect(-36,0,72,35)
+ line(c,[[-35,32],[35,32]],'#f7e7b7',1)
+ sprite(c,'crops',6,0,30,24,20)
+ c.fillStyle='#764428';c.fillRect(-50,-25,100,27)
+ for(const [i,{name}] of packets.entries()){
+  c.save();c.translate((i-1)*31,0);c.rotate((i-1)*.055)
+  c.fillStyle='#7b4d2cb0';c.fillRect(-13,-41,29,44)
+  drawCrop(c,'materials',721+82*i,61,77,125,-14,-42,28,44)
+  c.fillStyle='#ffebb66e';c.fillRect(-14,-42,28,44)
+  c.fillStyle=bands[i];c.fillRect(-14,-37,28,5)
+  line(c,[[-14,-39],[14,-39]],'#fff2c2')
+  line(c,[[-13,-42],[-13,-34],[-10,-31],[-10,-10]],'#fff4ce7a',1.6)
+  dab(c,0,-18,12,12,'#ffedb1')
+  c.translate(0,-14);c.scale(.38,.38);drawHarvest(c,name)
+  c.restore()
+ }
+ drawCrop(c,'materials',798,768,368,44,-51,-6,102,12)
+ line(c,[[-51,-6],[51,-6]],'#976239',1)
+ for(const i of [-1,1])dab(c,i*47,0,1.4,1.4,ink)
+ c.restore()
 }
 function handcart(c,x,y,side,sway){
  c.save();c.translate(x,y);c.scale(side,1);c.rotate(sway*.035)

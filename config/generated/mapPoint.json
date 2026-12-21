@@ -610,5 +610,17 @@
     "tx": 1195,
     "ty": 718,
     "radius": 75
+  },
+  {
+    "id": 7152,
+    "zoneId": 7007,
+    "key": "seedShop",
+    "toId": null,
+    "label": "种子摊",
+    "x": 887,
+    "y": 884,
+    "tx": 840,
+    "ty": 708,
+    "radius": 75
   }
 ]

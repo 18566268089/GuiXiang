@@ -5,7 +5,7 @@ import re
 # 这些键对应现有的交互入口、存档字段或绘制方法。展示名、顺序和数值由表提供。
 REQUIRED = {
     'season': '春 夏 秋 冬',
-    'chapter': 'arrival gather cook lesson free harvest out chen light town',
+    'chapter': 'arrival gather cook lesson free harvest out chen light town seedLoan',
     'pocket': 'all food plants supply craft',
     'belonging': 'ticket rice egg wood vine boat bill receipt rubber',
     'cookStep': 'cut heat win miss',
@@ -17,7 +17,7 @@ REQUIRED = {
 }
 
 
-def validate(db, parameters, meal_text, error):
+def validate(db, parameters, meal_text, seed_text, error):
     for key, table in db.items():
         for rid, row in table.items():
             for field, value in row.items():
@@ -126,6 +126,7 @@ def validate(db, parameters, meal_text, error):
         if (row['order'] == 4) != vine or db['repairStep'][row['stepId']]['key'] != ('tie' if vine else 'board'):
             error('gather', rid, 'stepId', 'E_GATHER', '当前窗框需要先嵌三块板，再系藤条')
     validate_diet(db, meal_text, error, placeholders)
+    validate_seeds(db, seed_text, error, placeholders)
     validate_cooking(db, error, placeholders)
     validate_controls(db, error)
 
@@ -224,6 +225,24 @@ def validate_diet(db, parameters, error, placeholders):
         placeholders('mealText', v, 'text', parameters.get(v['key'], []), True)
     if parameters.keys() - {v['key'] for v in db['mealText'].values()}:
         error('mealText', None, 'key', 'E_DIET', '缺少必需的饮食提示')
+
+
+def validate_seeds(db, parameters, error, placeholders):
+    if set(db['seedRule']) != {1}:
+        error('seedRule', None, 'id', 'E_SEED', '借种规则应有且只有一条 ID 为 1 的记录')
+    for rid, rule in db['seedRule'].items():
+        for field in ('loanCount', 'rescueCount', 'orderLimit', 'lowStock'):
+            if not (0 if field == 'lowStock' else 1) <= rule[field] <= 9999:
+                error('seedRule', rid, field, 'E_SEED', '借种量和订单上限为正数，余种门槛可为零，均不得超过 9999')
+    for rid, offer in db['seedOffer'].items():
+        if offer['price'] <= 0:
+            error('seedOffer', rid, 'price', 'E_SEED', '种子进价须为正数')
+    if set(db['crop']) != {r['cropId'] for r in db['seedOffer'].values()}:
+        error('seedOffer', None, 'cropId', 'E_SEED', '种子摊须覆盖全部可种植作物')
+    for row in db['seedText'].values():
+        placeholders('seedText', row, 'text', parameters.get(row['key'], []), True)
+    if parameters.keys() - {r['key'] for r in db['seedText'].values()}:
+        error('seedText', None, 'key', 'E_SEED', '缺少必需的买种和借还提示')
 
 
 def validate_controls(db, error):

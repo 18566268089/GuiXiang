@@ -76,5 +76,11 @@
     "pointId": 7150,
     "label": "邮筒",
     "priority": 3
+  },
+  {
+    "id": 8714,
+    "pointId": 7152,
+    "label": "种子摊",
+    "priority": 5
   }
 ]

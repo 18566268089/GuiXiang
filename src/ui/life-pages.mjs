@@ -1,5 +1,6 @@
 import {actor} from '../data/actors.mjs'
 import {farmRule} from '../data/catalog.mjs'
+import {seedText,loanCrop} from '../systems/farming/seed-shop.mjs'
 import {note,newsTip,neighbors} from '../data/goals.mjs'
 import {phrase} from '../data/travel.mjs'
 import {inTown} from '../systems/travel/town-walk.mjs'
@@ -41,6 +42,8 @@ function profile(s){
       <div><dt>回村时带的钱</dt><dd>${initialCash} 元</dd></div>
       ${farming(s)?`<div><dt>累计卖菜所得</dt><dd>${s.sales} 元</dd></div>
       ${enabled(s)?`<div><dt>${text(mealText('foodSpending'))}</dt><dd>${s.spent} 元</dd></div>`:''}
+      ${enabled(s)?`<div><dt>${text(seedText('seedSpending'))}</dt><dd>${s.seedShop.spent} 元</dd></div>`:''}
+      ${s.seedShop.debt?`<div><dt>${text(seedText('seedDebt',{seed:crops[loanCrop(s)].seedName}))}</dt><dd>${text(seedText('seedDebtQty',{count:s.seedShop.debt}))}</dd></div>`:''}
       <div><dt>今早到账</dt><dd>${s.paid} 元</dd></div>
       <div><dt>竹筐待收款</dt><dd>${expected} 元</dd></div>`:''}
     </dl>

@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "key": "seedCartAway",
+    "text": "到站前街的种子摊才能买种。"
+  },
+  {
+    "id": 2,
+    "key": "seedCartEmpty",
+    "text": "想买哪样？点点摊上的种子袋。"
+  },
+  {
+    "id": 3,
+    "key": "seedCartChanged",
+    "text": "再看一眼种子和份数吧。"
+  },
+  {
+    "id": 4,
+    "key": "seedCartLimit",
+    "text": "一回最多能买 {limit} 份。"
+  },
+  {
+    "id": 5,
+    "key": "seedCartFull",
+    "text": "袋子装不下了，先少买几份吧。"
+  },
+  {
+    "id": 6,
+    "key": "seedCartShort",
+    "text": "还差 {gap} 元，少拿几份吧。"
+  },
+  {
+    "id": 7,
+    "key": "seedBuyLog",
+    "text": "在镇上买了{goods}，花了 {cost} 元。"
+  },
+  {
+    "id": 8,
+    "key": "seedBuyLine",
+    "text": "{seed} {count} 份"
+  },
+  {
+    "id": 9,
+    "key": "seedLoanLog",
+    "text": "向{chief}借了 {count} 份{seed}。进镇去菜市旁的种子摊，记得给他捎回来。"
+  },
+  {
+    "id": 10,
+    "key": "seedRescueLog",
+    "text": "{chief}借给我 {count} 份{seed}救急。前后共欠他 {debt} 份。"
+  },
+  {
+    "id": 11,
+    "key": "seedRepaidLog",
+    "text": "把 {count} 份{seed}还给了{chief}。这回，手里没攥着空袋子了。"
+  },
+  {
+    "id": 12,
+    "key": "stallName",
+    "text": "柳溪种子摊"
+  },
+  {
+    "id": 13,
+    "key": "stallCash",
+    "text": "{cash} 元"
+  },
+  {
+    "id": 14,
+    "key": "stallLeave",
+    "text": "离开种子摊"
+  },
+  {
+    "id": 15,
+    "key": "stallHint",
+    "text": "点种子袋拿一份，挑好了再算钱。"
+  },
+  {
+    "id": 16,
+    "key": "stallCheck",
+    "text": "数一数，看看有没有拿错的。"
+  },
+  {
+    "id": 17,
+    "key": "stallReceipt",
+    "text": "都包好了，种子放进行囊了。"
+  },
+  {
+    "id": 18,
+    "key": "stallPrice",
+    "text": "{price} 元"
+  },
+  {
+    "id": 19,
+    "key": "stallDays",
+    "text": "{days} 晚成熟"
+  },
+  {
+    "id": 20,
+    "key": "stallStock",
+    "text": "有 {count} 份"
+  },
+  {
+    "id": 21,
+    "key": "stallPick",
+    "text": "拿一份{seed}，每份 {price} 元，{days} 晚成熟，行囊里有 {count} 份"
+  },
+  {
+    "id": 22,
+    "key": "stallMore",
+    "text": "多拿一份{seed}"
+  },
+  {
+    "id": 23,
+    "key": "stallLess",
+    "text": "放回一份{seed}"
+  },
+  {
+    "id": 24,
+    "key": "stallQty",
+    "text": "已拿{seed} {count} 份"
+  },
+  {
+    "id": 25,
+    "key": "stallParcel",
+    "text": "{count} 份 · {cost} 元"
+  },
+  {
+    "id": 26,
+    "key": "stallSkip",
+    "text": "没选这包"
+  },
+  {
+    "id": 27,
+    "key": "stallDue",
+    "text": "还要替村长买 {count} 份{seed}。"
+  },
+  {
+    "id": 28,
+    "key": "stallEnough",
+    "text": "给村长的{seed}选齐了。"
+  },
+  {
+    "id": 29,
+    "key": "stallReady",
+    "text": "{seed}带齐了，回田边还给村长吧。"
+  },
+  {
+    "id": 30,
+    "key": "stallFill",
+    "text": "帮我拿齐"
+  },
+  {
+    "id": 31,
+    "key": "stallLimit",
+    "text": "一回能带 {count} 份，先结这笔吧。"
+  },
+  {
+    "id": 32,
+    "key": "stallChanged",
+    "text": "刚才那笔没结成，再对一遍吧。"
+  },
+  {
+    "id": 33,
+    "key": "stallSum",
+    "text": "共 {count} 份"
+  },
+  {
+    "id": 34,
+    "key": "stallTotal",
+    "text": "合计 {total} 元"
+  },
+  {
+    "id": 35,
+    "key": "stallBalance",
+    "text": "付完还剩 {cash} 元"
+  },
+  {
+    "id": 36,
+    "key": "stallPaid",
+    "text": "已付 {total} 元"
+  },
+  {
+    "id": 37,
+    "key": "stallReview",
+    "text": "算算钱"
+  },
+  {
+    "id": 38,
+    "key": "stallBack",
+    "text": "再挑挑"
+  },
+  {
+    "id": 39,
+    "key": "stallPay",
+    "text": "确认付款"
+  },
+  {
+    "id": 40,
+    "key": "stallDone",
+    "text": "收好离开"
+  },
+  {
+    "id": 41,
+    "key": "seedSpending",
+    "text": "累计买种花费"
+  },
+  {
+    "id": 42,
+    "key": "seedDebt",
+    "text": "欠村长的{seed}"
+  },
+  {
+    "id": 43,
+    "key": "seedDebtQty",
+    "text": "{count} 份"
+  },
+  {
+    "id": 44,
+    "key": "seedTipEmpty",
+    "text": "先收第一茬菜，田边问问村长。"
+  },
+  {
+    "id": 45,
+    "key": "seedTipVillage",
+    "text": "进镇后，在站前街菜市旁买种子。"
+  },
+  {
+    "id": 46,
+    "key": "seedTipRescue",
+    "text": "钱和种子都用完了，可以去田边找村长借种。"
+  },
+  {
+    "id": 47,
+    "key": "seedTipDue",
+    "text": "欠村长 {debt} 份{seed}，还要买 {missing} 份。"
+  },
+  {
+    "id": 48,
+    "key": "seedTipReady",
+    "text": "给村长的 {debt} 份{seed}已备齐，去田边还他吧。"
+  },
+  {
+    "id": 49,
+    "key": "seedTipTown",
+    "text": "菜市旁的种子摊可以买种，收获时不留种。"
+  },
+  {
+    "id": 50,
+    "key": "seedTipLoan",
+    "text": "借到 {count} 份{seed}。进镇时记得给村长捎回来。"
+  },
+  {
+    "id": 51,
+    "key": "seedTipRescued",
+    "text": "收到 {count} 份{seed}，先把地种上吧。"
+  },
+  {
+    "id": 52,
+    "key": "seedTipReturned",
+    "text": "已经把种子还给村长了。"
+  },
+  {
+    "id": 53,
+    "key": "seedTipLater",
+    "text": "种子还没备齐，下回再来。"
+  },
+  {
+    "id": 54,
+    "key": "seedAfter",
+    "text": "去种子摊挑一挑，或坐班车回家。"
+  }
+]

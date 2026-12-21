@@ -75,16 +75,19 @@ import table72 from './rewardLine.json' with {type:'json'}
 import table73 from './rhythm.json' with {type:'json'}
 import table74 from './satietyBand.json' with {type:'json'}
 import table75 from './season.json' with {type:'json'}
-import table76 from './sprite.json' with {type:'json'}
-import table77 from './story.json' with {type:'json'}
-import table78 from './townCopy.json' with {type:'json'}
-import table79 from './townStop.json' with {type:'json'}
-import table80 from './townVisit.json' with {type:'json'}
-import table81 from './tripAction.json' with {type:'json'}
-import table82 from './tripNote.json' with {type:'json'}
-import table83 from './tripStep.json' with {type:'json'}
-import table84 from './villagePin.json' with {type:'json'}
-import table85 from './zone.json' with {type:'json'}
+import table76 from './seedOffer.json' with {type:'json'}
+import table77 from './seedRule.json' with {type:'json'}
+import table78 from './seedText.json' with {type:'json'}
+import table79 from './sprite.json' with {type:'json'}
+import table80 from './story.json' with {type:'json'}
+import table81 from './townCopy.json' with {type:'json'}
+import table82 from './townStop.json' with {type:'json'}
+import table83 from './townVisit.json' with {type:'json'}
+import table84 from './tripAction.json' with {type:'json'}
+import table85 from './tripNote.json' with {type:'json'}
+import table86 from './tripStep.json' with {type:'json'}
+import table87 from './villagePin.json' with {type:'json'}
+import table88 from './zone.json' with {type:'json'}
 export const sources={
   actor:table0,
   atlas:table1,
@@ -162,15 +165,18 @@ export const sources={
   rhythm:table73,
   satietyBand:table74,
   season:table75,
-  sprite:table76,
-  story:table77,
-  townCopy:table78,
-  townStop:table79,
-  townVisit:table80,
-  tripAction:table81,
-  tripNote:table82,
-  tripStep:table83,
-  villagePin:table84,
-  zone:table85
+  seedOffer:table76,
+  seedRule:table77,
+  seedText:table78,
+  sprite:table79,
+  story:table80,
+  townCopy:table81,
+  townStop:table82,
+  townVisit:table83,
+  tripAction:table84,
+  tripNote:table85,
+  tripStep:table86,
+  villagePin:table87,
+  zone:table88
 }
-export const batchId='ad972c775755b1f9c3839c188512a528efb8d5e5234bc4b125b3b994b9c93577'
+export const batchId='91343cefb9a38b8e65539a5f68980ae9a60235583625469d5040d9de4342a340'

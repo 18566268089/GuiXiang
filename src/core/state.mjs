@@ -1,5 +1,6 @@
 import {dietDefaults,enabled,foragePoint,forage,fairTable,lunchChoices,setMinute,overnight,mealText} from '../systems/life/diet.mjs'
 import {canDine,diningDefaults} from '../systems/travel/noodle.mjs'
+import {seedShopDefaults,canShopSeeds,canRepay,repaySeeds,canRescue,seedText} from '../systems/farming/seed-shop.mjs'
 import {feedback} from '../data/feedback.mjs'
 import {configDefaults} from '../save/config-save.mjs'
 import {lessonCrop,basket} from '../data/catalog.mjs'
@@ -26,7 +27,8 @@ export function newGame(){
     pos:{...scenes.station.spawns.start},dir:'down',picked:[],plots:Array.from({length:plotCount},emptyPlot),
     cash:initialCash,produce:basket(),seeds:basket(),crate:basket(),bamboo:0,seed:lessonCrop,
     talk:'arrival',line:0,answer:-1,met:false,meetDay:0,echo:false,giftDay:0,lastGift:'',replied:false,
-    intro:false,harvests:0,paid:0,lastMeal:0,trip:tripDefaults(),walks:walkDefaults(),...lifeDefaults(),...dietDefaults(),dining:diningDefaults()
+    intro:false,harvests:0,paid:0,lastMeal:0,trip:tripDefaults(),walks:walkDefaults(),...lifeDefaults(),...dietDefaults(),dining:diningDefaults(),
+    seedShop:seedShopDefaults()
   }
 }
 function enter(s,zone,from=s.zone){
@@ -49,6 +51,13 @@ export function advance(s,choice){
   const name=s.talk, lines=dialogue[name](s)
   if(lines[s.line][2]){
     const result=selectedEffect(s,choice)
+    if(name==='seedReturn'&&(result==='returnSeed'||result==='waitSeed')){
+      say(s,'')
+      if(result==='waitSeed')return talkToChief(s)
+      if(!repaySeeds(s))return seedText('seedTipLater')
+      say(s,'seedThanks')
+      return
+    }
     if(result==='truth'||result==='away')s.trip.city=result
     else if(result==='holiday'||result==='unsure')s.answer=result==='holiday'?0:1
     else return
@@ -138,12 +147,27 @@ export function sleep(s){
   const invite=festival&&s.trip.chiefPhone?mealText('fairNotice',{festival}):''
   return [warning,report,invite].filter(Boolean).join(' ')
 }
+// 先不递种子仍可留电话、吃百家饭或闲聊。
+function talkToChief(s){
+  const next=tripAction(s,'chief')
+  if(next)return
+  if(fairTable(s))return {open:'feast'}
+  if(s.phase==='lesson')return {message:feedback('firstPlot',{job:nextJob(s.plots[0])})}
+  say(s,s.zone==='farm'?'farmer':'door')
+}
 export function act(s,id){
   if(s.talk||s.trip.pending||!visible(s,id)||!scenes[s.zone].points.some(p=>p.id===id))return {}
   if(id.startsWith('go-'))return cross(s,id.slice(3))||{}
   if(id.startsWith('plot'))return farm(s,Number(id.slice(4)))
   if(id===foragePoint&&enabled(s))return forage(s)||{}
   if(id==='noodles'&&canDine(s))return {open:'noodle'}
+  if(id==='seedShop'&&canShopSeeds(s))return {open:'seedShop'}
+  if(id==='chief'){
+    if(canRepay(s))say(s,'seedReturn')
+    else if(canRescue(s))say(s,'seedRescue')
+    else return talkToChief(s)||{}
+    return {}
+  }
   if(materials.includes(id)){
     s.picked.push(id)
     reflect(s,'gather',ready(s)?feedback('gatherJournal'):'')
@@ -152,10 +176,6 @@ export function act(s,id){
   const trip=walkAction(s,id)||tripAction(s,id)
   if(trip)return trip
   switch(id){
-    case 'chief':
-      if(fairTable(s))return {open:'feast'}
-      if(s.phase==='lesson')return {message:feedback('firstPlot',{job:nextJob(s.plots[0])})}
-      say(s,s.zone==='farm'?'farmer':'door');break
     case 'stove':
       if(s.phase==='dinner')return {open:'cook'}
       if(s.day===1&&s.lastMeal===s.day)return {open:'meal',message:feedback('stoveCold')}

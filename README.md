@@ -28,7 +28,7 @@
 
 | 要做什么 | 入口 |
 | --- | --- |
-| 调整物品、奖励、种植、清晨对白 | [Excel 源表](config/excel) · [配置表规范](docs/spec/正式版配置表规范.md) · [表结构](config/schema/tables.json) |
+| 调整剧情、地图、任务、数值与表现 | [按功能查找工作簿](docs/spec/新版配置索引.md) · [Excel 源表](config/excel) · [配置表规范](docs/spec/正式版配置表规范.md) · [表结构](config/schema/tables.json) |
 | 找游戏代码、存档和打包入口 | [工程约定](AGENTS.md) · [目录与依赖决策](docs/adr/0026-project-layout.md) |
 | 了解版本边界 | [版本说明](docs/版本说明.md) · [旧版 Web 4.4.0 的玩法和命令](legacy/README.md) |
 
@@ -37,7 +37,7 @@
 | 命令 | 用途 |
 | --- | --- |
 | `npm start` | 先导表，再启动新版开发服，访问 http://127.0.0.1:4186/ |
-| `npm run config:export` | 全量检查四本源表并导出 JSON。开发服已运行时导出后刷新页面 |
+| `npm run config:export` | 核对所有源表、跨表引用与图集，整批导出 JSON 和模块入口。开发服已运行时导出后刷新页面 |
 | `npm run config:check` | 只读验表，并检查 JSON 是否匹配当前源表 |
 | `npm run build` | 导表并生成新版标准、手机两份单文件 HTML |
 | `npm test` | 新旧版单元测试、配置检查、依赖边界和存档迁移测试 |
@@ -47,4 +47,6 @@
 
 原命令 `npm run start:village` 和 `npm run build:village` 保留。开发服继续支持原来的 `/village/` 地址。离线包保留原文件名，跨浏览器、设备、端口或文件路径前，请先导出存档。旧版 Web 4.4.0 与新版回村篇的存档相互独立。
 
-物品与奖励各自独立维护。修改奖励时从「奖励组」和「奖励明细」入手，调整村长在哪句递种才修改「对白节点」。只有首批八张表接入了导表，其他剧情、菜谱和地图等仍由源码维护。后续按功能迁移。
+物品与奖励各自独立维护。修改奖励时从「奖励组」和「奖励明细」入手，调整村长在哪句递种才修改「对白节点」。其余对白、任务、地图、出行、道具互动、菜谱、作息、相册、音效、人物动作等也已接入。请从[新版配置索引](docs/spec/新版配置索引.md)查找工作簿和示例。新增行为或触发条件时，还需实现对应的程序规则。
+
+修改源表后，运行 `npm run build` 更新两份离线 HTML。修改原画网格或头像裁切时，先运行 `npm run config:export` 和 `npm run build:cast`。运行 `npm run config:check` 可以只读核对本批源表和产物。

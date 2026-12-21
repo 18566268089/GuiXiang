@@ -1,0 +1,162 @@
+/* 柳溪镇折页。沿用手记纸张和原有的收起键。 */
+.folio.map.town-sheet{
+  display:block;
+  width:min(810px,100%,calc(130vh - 235px));
+  min-width:0;
+  max-width:100%;
+  padding:10px clamp(14px,2vw,22px) 14px;
+}
+.town-atlas{
+  --lx-size:clamp(14px,2.8vw,18px);
+  position:relative;
+  color:var(--ink);
+}
+.town-atlas header,.lx-tools,.lx-key,.lx-stops,.town-atlas header span,.lx-area span,.lx-stops span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.town-atlas header{
+  gap:16px;
+  height:50px;
+  font:700 clamp(21px,4vw,29px)/1 var(--song);
+  color:var(--green);
+}
+.town-atlas header strong{letter-spacing:.16em}
+.town-atlas header span{gap:3px;font:15px/1.4 var(--song);color:#765334}
+.town-atlas .ic{width:18px;height:18px;flex:none}
+.lx-sheet{
+  position:relative;
+  width:100%;
+  aspect-ratio:800/460;
+  border-radius:14px 9px 18px 11px;
+  border:1px solid #bb9966;
+  background:#f9eccb;
+  box-shadow:0 2px 3px #83552c2e;
+}
+.lx-land,.lx-sheet:after{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.lx-sheet:after{
+  content:'';
+  box-shadow:inset 0 0 25px 3px #ffeaceac;
+  background:
+    linear-gradient(92deg,transparent 46%,#8354310a 49.8%,#fff9e32b 50%,transparent 54%),
+    repeating-linear-gradient(-3deg,#955c2007 0 1px,transparent 2px 4px);
+}
+.lx-area{
+  position:absolute;
+  width:47%;
+  height:42%;
+  align-items:end;
+  z-index:1;
+  border-radius:20%;
+  font:700 var(--lx-size)/1 var(--song);
+}
+.lx-town,.lx-wharf{left:2%}
+.lx-street,.lx-school{right:2%}
+.lx-town,.lx-street{bottom:calc(61% - 1.1em)}
+.lx-wharf,.lx-school{bottom:calc(17.5% - 1.1em)}
+.lx-area span{
+  height:2.2em;
+  padding:0 .85em;
+  gap:.28em;
+  color:#5d4126;
+  background:#fff4d6;
+  border:1px solid #a97a45;
+  border-radius:40% 29% 38% 24% / 23% 27% 21% 30%;
+  outline:1px solid #bc85515c;
+  outline-offset:-4px;
+  box-shadow:0 3px 0 #97663659,0 4px 7px #82602e38;
+  transition:transform .15s;
+}
+.lx-area[aria-pressed=true] span{background:var(--green);color:#fff7da;border-color:#325346;outline-color:#fff0bb83}
+.lx-area .ic{width:1em;height:1em;stroke-width:2.5}
+.lx-area:disabled{opacity:1}
+.lx-area:disabled span{background:#eee3c8;color:#6d5a44}
+.lx-area:focus-visible{outline:0}
+.lx-area:focus-visible span{outline:3px solid #c36031;outline-offset:2px}
+.lx-key{gap:12px;margin:12px 0 4px;font-size:14px;color:#755337}
+.lx-key b{font:700 var(--lx-size)/1.5 var(--song);color:var(--green)}
+.lx-key:before,.lx-key:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#b9976985)}
+.lx-key:after{transform:scaleX(-1)}
+.lx-stops{gap:4px}
+.lx-stops button{
+  padding:4px 0;
+  gap:3px;
+  width:24%;
+  flex-direction:column;
+  border-radius:50% 45% 25% 35%;
+  background:radial-gradient(ellipse closest-side at 50% 64%,#e5ae5d3b,transparent);
+  font:700 clamp(14px,2.35vw,17px)/1.45 var(--song);
+}
+.lx-stamp{height:clamp(39px,7vh,62px);width:88%;filter:drop-shadow(0 3px 1px #855f3c23);transition:transform .15s}
+.lx-stops span{gap:2px;white-space:nowrap}
+.lx-stops .ic{stroke-width:3;color:var(--green);width:1em;height:1em}
+.lx-tools{
+  margin-top:9px;
+  gap:clamp(6px,2vw,20px);
+  padding:8px 0 0;
+  border-top:1px dashed #a375466e;
+}
+.lx-tools button{min-height:42px;font-size:15px;color:#6b462b;white-space:nowrap}
+.lx-tools button[data-do=guide]{background:var(--green);color:var(--paper);padding:0 16px;border-radius:28px 23px;box-shadow:0 3px 0 #253f322d}
+.lx-tools .lx-bus{margin-right:auto;gap:5px}
+.lx-bus b{font-size:1.13em;color:#964d2a}
+.lx-bus.due{color:#974028;text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){
+  .lx-area:not(:disabled):hover span,.lx-stops button:hover .lx-stamp{transform:translateY(-3px)}
+  .lx-stops button:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+  .lx-tools button:not([data-do=guide]):hover{color:#974028;text-decoration:underline;text-underline-offset:3px}
+}
+@media(max-width:540px){
+  .folio.map.town-sheet{width:100%}
+  .folio.map.town-sheet>.blossom{width:17%}
+  .town-atlas header{height:49px;gap:8px}
+  .town-atlas header span{font-size:13px}
+  .lx-sheet{aspect-ratio:1.4;max-height:max(183px,calc(100dvh - 314px))}
+  .lx-key{font-size:13px;gap:7px}
+  .lx-tools{display:grid;grid-template-columns:1fr 1fr;gap:1px 8px;margin-top:6px;padding-top:0}
+  .lx-tools .lx-bus{grid-column:1/-1;margin:auto}
+  .lx-stamp{height:clamp(34px,11vw,49px)}
+}
+@media(max-height:680px) and (min-width:541px) and (max-aspect-ratio:6/5){
+  .folio.map.town-sheet{width:100%}
+  .lx-sheet{max-height:50vh}
+  .lx-key{margin:6px 0 0}
+  .lx-tools{margin-top:4px;padding-top:4px}
+}
+@media(max-height:565px) and (min-width:541px) and (max-aspect-ratio:6/5){
+  .lx-sheet{max-height:calc(100vh - 271px)}
+}
+/* 手机横放时，折页左手看图、右手挑去处，末班车和收起键始终可见。 */
+@media(min-width:541px) and (max-height:680px) and (min-aspect-ratio:6/5){
+  .folio.map.town-sheet{width:min(100%,1050px);padding:10px 13px 12px}
+  .folio.map.town-sheet>.blossom{width:min(14%,114px)}
+  .town-atlas{
+    --lx-size:clamp(14px,3.5vh,18px);
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 36%;
+    grid-template-rows:auto 1fr auto;
+    column-gap:12px;
+  }
+  .town-atlas header{height:clamp(41px,10vh,53px);font-size:22px;gap:9px}
+  .town-atlas header span{font-size:14px}
+  .lx-sheet{grid-row:2/4;align-self:center;max-height:72vh}
+  .lx-key{grid-area:1/2;margin:0 39px 0 0;flex-direction:column;gap:0;font-size:12px;line-height:1.25}
+  .lx-key:before,.lx-key:after{display:none}
+  .lx-stops{display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly;gap:2px}
+  .lx-stops button{width:100%;font-size:15px}
+  .lx-stamp{height:clamp(32px,10vh,60px)}
+  .lx-tools{display:grid;grid-template-columns:auto auto;gap:0 4px;padding:0;margin-top:2px}
+  .lx-tools button{font-size:14px;gap:3px}
+  .lx-tools .lx-bus{grid-column:1/-1;margin:auto}
+  .lx-tools button[data-do=guide]{padding:0 6px}
+}
+@media(max-height:365px) and (min-width:541px){
+  .lx-stamp{height:29px}
+  .lx-stops button{padding:1px 0;gap:1px;font-size:14px}
+  .lx-tools button{min-height:38px;font-size:13px}
+  .lx-tools .ic{width:15px;height:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lx-area span,.lx-stamp{transition:none}
+}

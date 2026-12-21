@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#314738">
+<title>归乡 · 回村篇</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="actions.css">
+<link rel="stylesheet" href="controls.css">
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="life-pages.css">
+<link rel="stylesheet" href="camera.css">
+<link rel="stylesheet" href="../satchel.css">
+<link rel="stylesheet" href="../field-ui.css">
+<link rel="stylesheet" href="pack.css">
+<link rel="stylesheet" href="kitchen.css">
+<link rel="stylesheet" href="dinner.css">
+<link rel="stylesheet" href="trip-objects.css">
+<link rel="stylesheet" href="trip-pages.css">
+<link rel="stylesheet" href="town-map.css">
+<link rel="stylesheet" href="gm.css">
+</head><body>
+<canvas id="game" aria-label="柳溪村，点地行走，点物件或走近后按 E 互动"></canvas>
+<div id="marks" hidden></div>
+<div id="hud" hidden>
+  <div id="topbar">
+    <section id="date" class="left-tools"></section>
+    <div id="location" class="loc"></div>
+    <nav id="tools" class="right-tools" aria-label="钱袋、地图和设置"></nav>
+    <div class="letters" id="letters"></div>
+  </div>
+  <section id="intent">
+    <button id="guide" data-do="guide"></button>
+    <button id="pin" data-do="pin" aria-controls="guide" aria-expanded="true" aria-label="收起指引"></button>
+  </section>
+  <nav class="dock" id="dock" aria-label="日常生活"></nav>
+  <button id="pc" data-do="help" title="查看操作说明 (H)"></button>
+  <button id="interact" data-do="interact" hidden></button>
+  <button id="packet" data-do="seeds" hidden></button>
+</div>
+<section id="front">
+  <div id="cover"></div><div id="petals"></div>
+  <div id="titleTools"></div>
+  <article id="title">
+    <img id="logo" alt="归乡">
+    <div class="chapter"><i></i>回 村 篇<i></i></div>
+    <div id="ticket">
+      <div id="ticketHead"><span>始发 · 城里</span><span class="track">·········</span><span>终到 · 柳溪村</span></div>
+      <div id="titleButtons"><span id="loading">正在铺开画卷…</span></div>
+    </div>
+  </article>
+  <div id="foot"></div>
+</section>
+<section id="talk" hidden aria-live="polite"></section>
+<section id="overlay" hidden role="dialog" aria-modal="true"></section>
+<div id="notice" hidden role="status"></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<script type="module" src="main.mjs"></script>
+</body></html>

@@ -1,0 +1,46 @@
+/* 贴在日记里的照片、书签与地址。按钮本身包含图、名称、费用或条件。 */
+.paper.scrapbook:not(.town){width:min(678px,calc(100vw - 24px))}
+.paper.scrapbook #sheet{background:linear-gradient(90deg,#aa704516,transparent 8%,transparent 94%,#aa704509),repeating-linear-gradient(transparent 0 25px,#af8e611c 25px 26px)}
+.paper.scrapbook .items{grid-template-columns:repeat(auto-fit,minmax(min(42%,165px),1fr));align-items:stretch;gap:16px 13px;padding:10px 1px}
+.paper.scrapbook .panelHead .round,.paper.decision .panelHead .round,.paper.atNight .panelHead .round{width:44px;height:44px}
+.scrapbook .items .option{position:relative;justify-content:flex-start;flex-direction:column;text-align:center;min-width:0;padding:10px 7px;gap:5px;border:0;border-radius:2px 4px 5px;background:#fffaf0;box-shadow:0 1px 1px #5b36163d,1px 2px 5px #643d1d29}
+.scrapbook .items .option:before{content:"";position:absolute;left:calc(50% - 19px);top:-5px;width:38px;height:12px;background:#e2c392aa;transform:rotate(-6deg)}
+.scrapbook .items .option:nth-child(even):before{transform:rotate(4deg);background:#a7b998b3}
+.scrapbook .items .option:not(:disabled):hover{box-shadow:0 2px 7px #65381647;background:#fff5d5}
+.scrapbook .items .option:disabled{background:#e7ddc7}
+.scrapbook .items .option:disabled .memoryPic{filter:grayscale(.65)}
+.scrapbook .items .option b{font:700 18px/1.35 var(--song)}
+.scrapbook .items .option small{color:#71533f;font-size:13px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.scrapbook .items .option .reason{color:#933b22}
+.scrapbook .items .option.primary{grid-column:1/-1;flex-direction:row;align-items:center;gap:15px;padding:12px 22px;text-align:left;background:#45664e;color:#fff5db}
+.scrapbook .items .option.primary:hover{background:#36573f}
+.scrapbook .items .option.primary small{color:#fff6da}
+.scrapbook .items .option .memoryPic{position:relative;display:grid;place-items:center;width:65px;height:65px;flex:0 0 auto}
+.memoryPic .prop{position:static}
+.memoryPic .bagDrawing,.memoryPic .memoryArt{width:100%}
+.memoryPic .memoryArt{background-image:var(--memo);background-repeat:no-repeat;filter:drop-shadow(1px 2px 1px #5137294d)}
+.memoryPic .face{width:62px;height:62px;border-radius:1px;box-shadow:none}
+.scrapbook.residents .items{grid-template-columns:repeat(auto-fit,minmax(min(42%,134px),1fr))}
+.scrapbook.residents .items .option{padding:11px 7px 9px;background:#fffdf5}
+.scrapbook.residents .items .option:hover{background:#fff4d7}
+.scrapbook.residents .residentRole{display:block;line-height:0;font-size:0}
+.scrapbook .items .option b,.scrapbook .items .option small{text-wrap:balance}
+.scrapbook.noticeboard .items{padding:15px 10px;background:linear-gradient(110deg,#b4834f,#d2a371);border:3px solid #815336;border-radius:4px}
+.scrapbook.noticeboard .items .option:before{left:calc(50% - 5px);width:10px;height:10px;top:3px;border-radius:50%;background:#98442d;box-shadow:1px 2px 2px #63352170}
+.scrapbook.newsSheet .copy{padding-block:10px;border-block:3px double #9360348a}
+.scrapbook.newsSheet .items .option,.scrapbook.mapNotes .items .option{flex-direction:row}
+@media(max-width:540px){
+ .paper.scrapbook .sheetContent{padding:12px}
+ .paper.scrapbook .items{gap:13px 9px}
+ .scrapbook .items .option b{font-size:16px}
+ .scrapbook .items .option small{font-size:12px}
+ .scrapbook .items .option.primary{padding:11px;gap:9px}
+ .scrapbook .items .option .memoryPic{width:54px;height:54px}
+ .memoryPic .face{width:51px;height:51px}
+ .scrapbook.newsSheet .items .option,.scrapbook.mapNotes .items .option{flex-direction:column}
+}
+@media(max-height:470px){
+ .paper.scrapbook .sheetContent{padding:8px 14px}
+ .scrapbook .items .option .memoryPic{width:48px;height:48px}
+ .memoryPic .face{width:45px;height:45px}
+}

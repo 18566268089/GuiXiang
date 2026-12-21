@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>归乡 · 一条街的早晨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#213e3b;font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1880px;padding:2.2vw;margin:auto}header,h2,footer{display:flex;align-items:center}header,footer{justify-content:space-between;gap:14px;flex-wrap:wrap}header{margin-bottom:20px;border-bottom:1px solid #cac7b8;padding-bottom:16px}
+h1,h2{font-family:"KaiTi","STKaiti",serif;line-height:1.3;margin:0;font-weight:600}h1{font-size:32px;letter-spacing:.12em}h1 small{color:#955133;font:16px sans-serif;letter-spacing:.12em;margin-left:16px}h2{font-size:22px;margin:16px 0 8px;gap:10px}h2 small{font:14px sans-serif;color:#726c62;margin-left:auto}span{color:white;background:#31554e;border-radius:50%;font:600 17px/32px Georgia,serif;width:32px;text-align:center}
+article:nth-child(2) span{background:#a9582c}article:nth-child(3) span{background:#455679}section{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+button{border:0;background:transparent;padding:0;cursor:pointer;color:inherit;font:inherit}article button,img{display:block;width:100%}article button img{border-radius:5px;box-shadow:0 3px 10px #4b3d2812}
+button:focus-visible,article button:hover{outline:2px solid #a66944;outline-offset:4px}p{margin:6px 0}p.note{color:#625d54;font-size:14px;min-height:3.6em;margin-bottom:12px}a{color:#355d59;text-underline-offset:4px;font-size:14px}
+dialog{border:none;padding:0;border-radius:6px;background:#f8f5ed;color:inherit;max-width:96vw;max-height:98vh}dialog::backdrop{background:#101713dd}dialog img{width:auto;max-width:96vw;max-height:78vh;object-fit:contain;margin:auto}footer{padding:10px 18px}footer b{margin-right:auto}footer button{padding:4px 12px;border:1px solid #b8ab94;border-radius:4px;font-size:14px}
+@media(max-width:1100px){section{grid-template-columns:1fr;gap:33px}main{max-width:800px;padding:20px 14px}p.note{min-height:auto}}
+@media(max-width:640px){h1{font-size:25px}header,footer{gap:9px}footer b{width:100%}footer{padding:10px}footer button{padding:7px 9px}}
+</style>
+<main><header><h1>归乡<small>一条街的早晨 · 画风提案</small></h1><div>点图放大，左右键切换　<a href="选型.html">回看 A–D</a></div></header>
+<section><article>
+<button aria-label="放大市井动画"><img src="E-lane.png" alt="雨后，面馆开门"></button>
+<h2><span>E</span>市井动画<small>雨后，面馆开门</small></h2><p>卷帘门、红塑料凳、车上的雨披。人忙着做自己的事，街道也有了时间感。</p><p class="note">适合成年主角的返乡故事和碎片剧情。暗处要留出人物轮廓，雨天尤其要看清店门与可走的路。</p>
+<a href="https://store.steampowered.com/app/843810/A_Perfect_Day/" target="_blank" rel="noopener">看小城生活细节 · 完美的一天 ↗</a></article>
+<article>
+<button aria-label="放大限色漫画"><img src="F-market.png" alt="赶集，白菜过秤"></button>
+<h2><span>F</span>限色漫画<small>赶集，白菜过秤</small></h2><p>菜贩抱着一棵几乎与自己等高的白菜。靠动作、黑线和两种点色讲笑话。</p><p class="note">适合邻里互动、店铺趣事。要给稀疏路面安排明确的地标，避免缩小后找不到去处。</p>
+<a href="https://www.somethingwemade.se/toem/" target="_blank" rel="noopener">看线条与留白 · TOEM ↗</a></article>
+<article>
+<button aria-label="放大低多边形"><img src="G-quay.png" alt="沿河，送货到店"></button>
+<h2><span>G</span>低多边形<small>沿河，送货到店</small></h2><p>三轮车、黄筐和后门排成一条路线。看大色块和影子就能读懂下一步。</p><p class="note">可以用预绘的斜俯视场景延续二维玩法。人物较小，感情戏需要更多肢体动作或近景。</p>
+<a href="https://goose.game/presskit/" target="_blank" rel="noopener">看色块与动线 · Untitled Goose Game ↗</a></article></section></main>
+<dialog aria-label="概念稿大图"><img alt=""><footer><b></b><a target="_blank" rel="noopener">查看原图</a><button id="prev">上一张</button><button id="next">下一张</button><button id="close">关闭</button></footer></dialog>
+<script>
+const q=s=>document.querySelector(s), list=[...document.querySelectorAll('article')], box=q('dialog')
+let i=0
+function show(n){
+ i=(n+list.length)%list.length
+ const tile=list[i], img=tile.querySelector('img')
+ q('footer b').textContent=tile.querySelector('span').textContent+' · '+img.alt
+ q('dialog img').alt=img.alt
+ q('dialog img').src=q('footer a').href=img.src
+ if(!box.open)box.showModal()
+}
+list.forEach((tile,j)=>tile.querySelector('button').onclick=()=>show(j))
+q('#prev').onclick=()=>show(i-1)
+q('#next').onclick=()=>show(i+1)
+q('#close').onclick=()=>box.close()
+box.onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1); if(e.key==='ArrowRight')show(i+1)}
+</script></html>

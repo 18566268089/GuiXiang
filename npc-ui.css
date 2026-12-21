@@ -1,0 +1,116 @@
+/* 街坊来往与手写订货单 */
+.npcVisit{
+ display:flex;flex-direction:column;width:min(890px,100%);max-height:min(90dvh,calc(100dvh - 36px));
+ min-width:0;min-height:0;color:#533f2f;filter:drop-shadow(0 6px 11px #32170255)
+}
+.npcVisit header{display:grid;grid-template-columns:46px 1fr 46px;gap:10px;align-items:center;margin:0 2px 8px}
+.npcVisit h2{justify-self:center;margin:0;padding:10px 25px;background:#fcf0d5;color:#684427;
+ border:4px double #c49b6d;box-shadow:0 3px 0 #67391676;border-radius:4px;
+ font:700 21px/1.1 var(--song);letter-spacing:.07em;text-align:center}
+.npcVisit #sheet{
+ display:grid;grid-template-columns:minmax(210px,30%) minmax(0,1fr);align-items:start;
+ border:5px solid #94623e;border-radius:16px 16px 0 0;
+ background:repeating-linear-gradient(2deg,#74340708 0 1px,transparent 1px 6px),
+  repeating-linear-gradient(178deg,#fde6aa16 0 2px,transparent 2px 9px),
+  linear-gradient(140deg,#cf9461,#e2b37d 32%,#d39e6e 80%,#bf875a);
+ box-shadow:inset 0 3px 10px #572c1360,inset 0 0 0 2px #efc491
+}
+.npcVisit .miniStats{border:0;border-radius:0 0 15px 15px;color:#fff8dc;background:#754d31}
+.npcHost,.npcVendor{padding:24px 11px 20px 20px;text-align:center}
+.npcPhoto{position:relative;display:flex;align-items:center;flex-direction:column;gap:6px;
+ width:min(174px,92%);padding:9px;margin:0 auto 14px;background:#fff8e6;transform:rotate(-3deg);
+ font:700 20px/1.25 var(--song);letter-spacing:.1em;box-shadow:2px 3px 4px #67341359}
+.npcPhoto::before{content:"";position:absolute;top:-8px;width:44%;height:18px;transform:rotate(5deg);
+ background:repeating-linear-gradient(65deg,#f1cb8d 0 4px,#ffedc1 4px 8px);opacity:.8}
+.npcVisit .npcPhoto .face{width:100%;height:auto;aspect-ratio:1;border-radius:1px;box-shadow:none}
+.npcHost .npcNote,.npcVendor p{padding:10px 13px;text-align:left;background:#fff5da;
+ border-radius:3px 9px 4px 3px;box-shadow:1px 3px 3px #6a3d1a45}
+.npcRole{font:600 13px/1.6 var(--ui);color:#505d41}
+.npcRole+.npcNotes{margin-top:6px;padding-top:6px;border-top:1px dashed #caa978}
+.npcNotes,.npcBill p,.npcVendor p{margin:0;white-space:pre-line;overflow-wrap:anywhere;font:500 16px/1.6 var(--song)}
+.npcTable{align-self:center;min-width:0;padding:18px 16px 18px 5px}
+.npcObjects{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:14px 8px}
+.npcVisit .option{width:auto;min-height:44px;display:flex;flex-direction:column;gap:0;color:#543617;text-align:center}
+.npcVisit .option>*{pointer-events:none}
+.npcVisit .npcObject,.npcVisit .npcObject:disabled,.npcVisit .npcObject:hover:not(:disabled){
+ flex:1 1 140px;max-width:195px;min-width:0;padding:0 3px 6px;
+ border:0;background:none;box-shadow:none
+}
+.npcVisit .npcObject:focus-visible{outline:3px solid #fffceb}
+.npcVisit .npcObject .npcToken{display:grid;place-items:center;flex:none;position:relative;width:86px;height:86px}
+@media(min-width:681px){
+ .npcVisit .npcObject:first-child:nth-last-child(5),.npcVisit .npcObject:first-child:nth-last-child(5)~.npcObject{flex-basis:30%;max-width:32%}
+}
+.npcToken .prop,.npcToken .bagDrawing{width:100%;height:100%;bottom:auto;filter:drop-shadow(1px 5px 3px #61330b4d);transition:transform .17s ease}
+.npcVisit .option b{font:700 17px/1.3 var(--song)}
+.npcObject b{position:relative;border-radius:5px 3px 7px 4px;padding:5px 10px 4px;background:#fff2ce;
+ box-shadow:0 2px 3px #61391d4a;border:1px solid #ad7444}
+.npcVisit .option small{color:#54371e;font:500 13px/1.4 var(--ui);overflow-wrap:anywhere}
+.npcVisit .option .npcCost{font-weight:700}
+.npcVisit .npcObject:disabled .npcToken{filter:grayscale(.7) opacity(.67)}
+.npcVisit .npcObject:disabled b{color:#715f4b;background:#eddfc5}
+.npcVisit .option .reason{padding:3px 7px;background:#fff1db;color:#913e25;border-radius:5px}
+@media(min-width:681px) and (min-height:501px){
+ .npcVisit .npcObject:first-child:nth-last-child(4),.npcVisit .npcObject:first-child:nth-last-child(4)~.npcObject{flex-basis:42%;max-width:45%}
+}
+.npcTable>.npcNotes,.npcBill{border-radius:3px;box-shadow:2px 3px 5px #63341752;
+ background:repeating-linear-gradient(#fffae8 0 29px,#e1d4b7 29px 30px);padding:0 20px;
+ font:500 18px/30px var(--song);border-block:18px solid #fffae8}
+.npcTable>.npcNotes+.npcObjects,.npcObjects+.npcNotes{margin-top:15px}
+.npcVisit .npcReply,.npcVisit .npcReply:not(:disabled):hover{display:flex;justify-content:center;
+ padding:10px 22px;border-radius:18px 18px 4px;background:#41654d;color:#fffbed;border:1px solid #304e37}
+.npcVisit .npcReply:not(:disabled) small{color:inherit}
+.npcVendor p{position:relative}
+.npcVendor p::before{content:"";position:absolute;left:35%;top:-8px;border:8px solid transparent;
+ border-top:0;border-bottom-color:#fff5da}
+.npcBill{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center;
+ margin:17px 20px 17px 8px;min-width:0;overflow-wrap:anywhere}
+.npcGoods{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:#fffae8;
+ color:#865632;font:700 22px/1.3 var(--song)}
+.npcGoods .bagDrawing{width:90px}
+.npcBill p{font:inherit;margin:0 0 12px}
+.npcSeal{color:#ad492d;border:4px double;border-radius:6px;transform:rotate(-8deg);font-size:21px;letter-spacing:4px;padding:3px 4px 3px 8px;align-self:flex-end}
+@media(hover:hover){
+ .npcVisit .npcObject:hover:not(:disabled) b{background:#3f694b;color:#fffae4}
+ .npcVisit .npcObject:hover:not(:disabled) .npcToken>*{transform:rotate(-5deg) translateY(-3px)}
+ .npcVisit .npcReply:hover:not(:disabled){background:#32513c}
+}
+@media(max-width:680px){
+ .npcVisit{max-height:calc(100dvh - 40px)}
+ .npcVisit h2{font-size:18px;padding:8px 10px}
+ .npcVisit #sheet{display:block;border-width:4px}
+ .npcHost,.npcVendor{display:flex;align-items:center;padding:14px 10px 6px;gap:10px}
+ .npcHost .npcNote,.npcVendor p{flex:1;padding:8px 9px;min-width:0}
+ .npcPhoto{flex:none;max-width:27%;padding:5px;font-size:16px;letter-spacing:0;margin:0}
+ .npcPhoto::before{height:12px;top:-6px}
+ .npcNotes,.npcVendor p{font-size:15px;line-height:1.47}
+ .npcRole{font-size:12px}
+ .npcVendor p::before{left:-8px;top:37%;border:8px solid transparent;border-left:0;border-right-color:#fff5da}
+ .npcTable{padding:7px 8px 12px}
+ .npcObjects{gap:8px 4px}
+ .npcVisit .npcObject{flex-basis:125px;max-width:180px}
+ .npcVisit .npcObject .npcToken{width:70px;height:70px}
+ .npcVisit .option b{font-size:16px}
+ .npcVisit .option small{font-size:12px}
+ .npcBill{margin:8px 10px 14px}
+ .npcGoods .bagDrawing{width:70px}
+ .npcVisit .miniStats{padding-block:7px}
+}
+@media(max-height:500px){
+ .npcVisit{max-height:calc(100dvh - 30px)}
+ .npcVisit header{margin-bottom:3px}
+ .npcVisit h2{font-size:17px;padding:6px 12px}
+ .npcVisit .miniStats{padding-block:5px}
+ .npcHost,.npcVendor{padding:14px 5px 12px 10px}
+ .npcPhoto{max-width:94px;font-size:15px;padding:4px;margin-bottom:7px}
+ .npcNotes,.npcVendor p{font-size:15px;line-height:1.4}
+ .npcTable{padding-block:6px;align-self:start}
+ .npcTable:has(.npcObject:only-child),.npcTable:has(.npcObject:nth-child(4):last-child){align-self:center}
+ .npcVisit .npcObject .npcToken{width:59px;height:59px}
+ .npcObjects{gap:6px 3px}
+ .npcVisit .npcObject{flex-basis:130px}
+ .npcVisit .option b{font-size:15px}
+ .npcVisit .option small{font-size:12px}
+ .npcGoods .bagDrawing{width:54px}
+ .npcBill{margin:10px;border-block-width:8px;padding-inline:13px;font-size:16px}
+}

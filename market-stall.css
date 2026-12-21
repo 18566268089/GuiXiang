@@ -1,0 +1,78 @@
+/* 早市的遮阳篷、木架、竹盘和手写价签。物件与行囊共用原画。 */
+#market-stall{
+ width:min(740px,100%);height:min(710px,calc(100dvh - max(40px,var(--t) + var(--b) + 12px)));
+ position:relative;display:flex;flex-direction:column;isolation:isolate;
+ background:#684029;border-radius:15px;box-shadow:0 5px #4a2819,0 18px 32px #22120673;
+ color:#472f1d;padding:0 9px 10px;border:2px solid #57321b
+}
+#market-stall header{
+ margin:-3px -14px 0;display:flex;align-items:center;justify-content:space-between;position:relative;
+ padding:9px 15px 11px;isolation:isolate;color:#603825;box-shadow:0 4px 6px #3418094a;
+ background:linear-gradient(#63300f36,#fff8dc18 23%,#ffdfa424 68%,#511b1054 87%,#44240b26),
+ repeating-linear-gradient(90deg,#b6563e 0 6.25%,#fff0cd 6.25% 12.5%);border-radius:11px 11px 5px 5px
+}
+#market-stall header:after{content:'';position:absolute;z-index:-1;inset:auto 0 -8px;height:16px;
+ background:repeating-linear-gradient(90deg,#943c2e 0 6.25%,#f8ddaa 6.25% 12.5%);
+ mask:radial-gradient(ellipse 50% 100% at 50% 0,#000 95%,transparent 100%) 0 0/6.25% 100% repeat-x}
+#market-stall header>button,#market-stall header>i{width:44px;height:44px}
+#market-stall header>button{background:#fff6dd;border:1px solid #915430;border-radius:50%;box-shadow:0 2px 0 #7c3d25}
+#market-stall h2{
+ margin:0;background:#385744;border-radius:6px;color:#fff2c7;font:700 26px/1.3 var(--song);letter-spacing:.15em;
+ padding:6px 23px;border:2px solid #724225;box-shadow:0 3px 0 #57311b, inset 0 0 0 2px #e8ba76
+}
+.stallFunds,.stallTabs,.stallSlip{display:flex;align-items:center;justify-content:space-between;flex:none}
+.stallFunds{color:#ffe7bb;font-size:14px;padding:14px 11px 6px;gap:8px}
+.stallFunds b{display:flex;align-items:center;gap:6px;color:#fff4d7}
+.stallFunds .ic{width:18px}
+.stallTabs{background:#ffeabe;border-radius:8px 8px 0 0}
+.stallTabs button{flex:1;min-height:44px;font-weight:600;font-size:15px;border-radius:7px 7px 0 0}
+.stallTabs button[aria-pressed=true]{background:#426045;color:#fff9ea;box-shadow:inset 0 -4px #c79c59}
+.stallShelves{
+ overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#dab07d #865233;
+ flex:1;display:grid;align-content:start;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 3px;
+ padding:9px;background:repeating-linear-gradient(4deg,#86401a12 0 1px,transparent 2px 7px),linear-gradient(90deg,#9e643c,#ce9559 6%,#deb377 50%,#c38b52 94%,#a56c41);
+ box-shadow:inset 0 4px 5px #341a1477
+}
+.stallShelves button{position:relative;display:flex;align-items:center;flex-direction:column;isolation:isolate;border-radius:10px;padding:7px 1px 2px;gap:3px}
+.stallShelves button:before{position:absolute;content:'';inset:13% 4% 13%;z-index:-1;border-radius:50%;
+ background:repeating-linear-gradient(32deg,#fbe4a72e 0 3px,#88512a33 3px 5px),repeating-linear-gradient(-34deg,#b4723e 0 2px,#ddb275 2px 6px);
+ border:4px double #be7b3d;box-shadow:inset 0 0 7px 3px #74431e82,0 0 0 2px #f5d38d,0 4px 1px 1px #7e471e}
+.stallShelves .bagDrawing{width:min(85px,14vw)}
+.stallShelves button span{background:#fff4d3;font-size:13px;line-height:1.4;border:1px solid #895430;box-shadow:0 2px 2px #67391350;border-radius:4px;padding:3px 6px}
+.stallShelves button b{color:#a24226;font-weight:700}
+.stallShelves button small{position:absolute;top:0;right:0;background:#993f29;border-radius:4px;color:#fff4cd;padding:2px 6px}
+.stallShelves button[aria-pressed=true]{background:#fff3ce66;outline:2px solid #fff4bd}
+.stallShelves button[aria-pressed=true] span,.stallShelves button[aria-pressed=true] b{background:#365641;color:#fff8de}
+.stallSlip{border-radius:0 0 8px 8px;background:#fff6df;padding:10px 15px;gap:10px;min-height:96px;border-top:4px solid #88512a}
+.stallSlip span{display:block;font-size:14px;line-height:1.5;margin-top:3px}
+.stallSlip b{font:700 19px/1.35 var(--song);color:#385542}
+.stallSlip button{border-radius:9px;padding:8px 15px;min-height:48px;flex:none;background:#40634c;color:var(--cream);font-weight:700;box-shadow:0 3px #26402f}
+.stallSlip button:disabled{background:#785c41}
+.stallSlip button small{font-size:12px;display:block;font-weight:400}
+@media(max-width:620px){
+ .stallShelves{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px 4px}
+ .stallShelves .bagDrawing{width:17vw}
+ .stallShelves button span{font-size:12px;padding:3px}
+ .stallSlip{min-height:111px;padding:7px 9px}
+ .stallSlip b{font-size:16px}
+ .stallSlip span,.stallFunds{font-size:13px}
+ .stallSlip button{padding:9px}
+ #market-stall h2{font-size:21px}
+}
+@media(max-height:540px){
+ #market-stall{height:calc(100dvh - max(31px,var(--t) + var(--b) + 5px));width:min(798px,100%);padding-bottom:5px}
+ #market-stall header{padding:3px 12px}
+ #market-stall h2{font-size:19px;padding:5px 12px;margin-right:auto;margin-left:11px}
+ .stallFunds{position:absolute;top:6px;right:53px;background:#613818ee;border-radius:8px;padding:6px 9px;font-size:12px}
+ .stallTabs{margin-top:8px}
+ .stallShelves{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .stallShelves .bagDrawing{width:52px}
+ .stallSlip{min-height:70px;padding:5px 12px}
+ .stallSlip span{font-size:12px}
+ .stallSlip b{font-size:16px}
+ .stallSlip button{padding:3px 12px}
+}
+@media(max-height:540px) and (max-width:540px){
+ .stallFunds span{display:none}
+ .stallShelves{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

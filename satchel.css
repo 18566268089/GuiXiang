@@ -1,0 +1,165 @@
+/* 行囊的可用空间取自帆布包原画的拉链内沿。袋口、物件和物签各自有独立热区。 */
+#satchel{
+ --bag:min(56vw,82dvh,590px);
+ display:flex;align-items:center;justify-content:center;isolation:isolate;gap:0;
+ width:100%;max-height:100%;min-height:0;pointer-events:none;color:#493622;animation:enter .21s ease-out
+}
+#satchel>*{pointer-events:auto}
+.rucksack{
+ flex:none;position:relative;width:var(--bag);height:var(--bag);background:var(--satchel) center/100% 100% no-repeat;
+ filter:drop-shadow(0 12px 16px #22170763);z-index:1
+}
+.rucksack h1{position:absolute;inset:12.4% 25% auto;height:7%;display:grid;place-items:center;margin:0;
+ font:700 clamp(19px,calc(var(--bag)*.047),28px)/1 var(--song);letter-spacing:.1em;color:#6c371a;text-shadow:0 1px 0 #fff0b5}
+.packClose{position:absolute;display:grid;place-items:center;width:46px;height:46px;top:4%;right:3.5%;z-index:3;border:2px solid #674122;
+ background:radial-gradient(circle at 44% 34%,#fff0c9,#f0ce94);border-radius:50%;color:#603311;
+ box-shadow:0 3px 0 #583419, inset 0 0 0 3px #fde6af, inset 0 0 0 4px #c79d65}
+.packClose .ic{stroke-width:2.4}
+.bagTabs{display:flex;position:absolute;top:24%;left:11.6%;width:74%;height:max(44px,9.6%);gap:1.1%;align-items:stretch}
+.bagTabs button{
+ position:relative;flex:1;font-size:clamp(13px,calc(var(--bag)*.032),17px);font-weight:700;
+ color:#fff7dc;border-radius:4px 4px 10px 10px;box-shadow:0 2px 3px #46230666;
+ background:linear-gradient(#0003,transparent 18%),repeating-linear-gradient(3deg,#ffffff08 0 1px,transparent 1px 3px),#855733
+}
+.bagTabs button:after,.bagPrimary:after{content:'';position:absolute;inset:3px;border-radius:inherit;border:1px dashed #fff1bc85;pointer-events:none}
+.bagTabs button:nth-child(2){background-color:#9f5437}
+.bagTabs button:nth-child(3){background-color:#776c36}
+.bagTabs button:nth-child(4){background-color:#54696b}
+.bagTabs button:nth-child(5){background-color:#905956}
+.bagTabs button[aria-pressed=true]{background-color:#355743;box-shadow:0 0 0 2px #ffe7af,0 4px 5px #44250670}
+.bagTabs button[aria-pressed=true]:before{content:'';position:absolute;bottom:-5px;left:calc(50% - 5px);width:10px;height:10px;transform:rotate(45deg);background:#355743}
+.bagLining{
+ position:absolute;left:11.2%;right:13.8%;top:max(35.4%,calc(24% + 51px));bottom:20.2%;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;gap:6px 4px;align-content:start;overflow:auto;
+ padding:6px 5px 9px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8f5c2d80 transparent;touch-action:pan-y
+}
+.bagLining.sparse{display:flex;justify-content:space-evenly;align-items:center;gap:3px}
+.bagObject{display:flex;align-items:center;flex-direction:column;position:relative;min-width:0;min-height:44px;
+ border-radius:14px;color:#4b3017;appearance:none}
+.bagObject .bagDrawing{width:calc(var(--bag)*.136);transition:transform .17s ease-out}
+.bagObject:not(.sparse *){min-height:max-content}
+.bagDrawing{position:relative;display:block;flex:none;aspect-ratio:1;pointer-events:none;background-repeat:no-repeat;
+ filter:drop-shadow(0 3px 2px #45200044)}
+.bagDrawing.heirloom{display:grid;place-items:center}
+.heirloom .ic{width:70%;height:70%;color:#82522a}
+.bagObject b,.packTool b{display:block;max-width:100%;align-self:center;font-size:clamp(12px,calc(var(--bag)*.029),15px);
+ font-weight:600;letter-spacing:0;line-height:1.26;padding:2px 6px;overflow-wrap:anywhere;
+ background:#fff2ce;border:1px solid #a37548;border-radius:5px;box-shadow:0 1px 2px #55371241}
+.bagObject small{position:absolute;right:0;top:0;font:700 12px/1.6 var(--ui);background:#644427;color:#fff6d9;
+ box-shadow:0 1px 2px #4d300f44;padding:0 5px;border-radius:12px;border:1px solid #edd197}
+.bagObject[aria-pressed=true] .bagDrawing{transform:translateY(-4px) rotate(-5deg);filter:drop-shadow(0 6px 3px #72391866)}
+.bagObject[aria-pressed=true] b,.bagObject[aria-pressed=true] small{background:#34583f;color:#fff8e0;border-color:#ffecb0}
+.sparse .bagObject{width:37%;max-height:100%}
+.sparse .bagObject .bagDrawing{width:min(92%,calc(var(--bag)*.26));max-width:142px}
+.sparse .bagObject b{padding:3px 9px;font-size:clamp(13px,calc(var(--bag)*.032),17px)}
+.sparse .bagObject small{font-size:14px}
+.bagLining:has(.seedPacket){grid-template-columns:repeat(3,minmax(0,1fr))}
+.seedPacket .bagDrawing{width:clamp(32px,calc(var(--bag)*.104),58px)}
+.seedPacket b{display:flex;gap:3px;align-items:center;padding:2px 4px}
+.seedPacket small,.seedPacket[aria-pressed=true] small{position:static;font:inherit;font-size:11px;line-height:1.3;
+ color:inherit;background:none;border:none;box-shadow:none;padding:0}
+.bagEmpty{display:flex;flex-direction:column;align-items:center;gap:10px;font:600 clamp(14px,calc(var(--bag)*.032),18px)/1.7 var(--song);max-width:14em;text-align:center;margin:auto;color:#684221}
+.packTool{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;top:5%;width:19%;min-height:44px}
+.packTool b{font-size:clamp(12px,calc(var(--bag)*.029),14px);border-radius:10px;padding:2px 8px}
+.packTool .bagDrawing{width:63%}
+.seedTool{left:4%;transform:rotate(-9deg)}
+.bikeTool{right:14%;transform:rotate(10deg)}
+.bikeTool:disabled{filter:saturate(.4)}
+.bagPurse{display:flex;gap:5px;align-items:center;justify-content:center;position:absolute;bottom:6.2%;width:32%;left:33.5%;padding:4px 0;
+ background:#704021;border:1px solid #ba8147;box-shadow:inset 0 1px 3px #27140099,0 1px 0 #ffdb98;
+ border-radius:7px;color:#ffefc9;font-weight:700;font-size:clamp(12px,calc(var(--bag)*.031),17px)}
+.bagPurse .ic{color:#ffdb86;width:18px;height:18px}
+.bagTag{
+ position:relative;max-height:calc(100dvh - 46px);width:min(324px,38vw);margin-left:-1.8%;display:flex;flex-direction:column;
+ border-radius:4px 13px 8px 3px;color:#62412a;box-shadow:0 6px 0 -2px #d9ba8f,0 14px 28px #20190f5e;
+ background:repeating-linear-gradient(0deg,#ac81470d 0 1px,transparent 1px 27px),linear-gradient(101deg,#e7caa0,#fff3d6 14%,#fff9e7 68%,#f8e5c3);
+ border:1px solid #c59a5e;padding:18px 17px 8px 30px
+}
+.bagTag:after{content:'';width:33%;height:24px;border:1px solid #bba26e44;background:repeating-linear-gradient(90deg,#ae94631a 0 1px,transparent 1px 5px),#d7bd87a8;
+ position:absolute;left:35%;top:-13px;transform:rotate(-5deg);pointer-events:none}
+.bagPaper{overflow:auto;min-height:0;text-align:center;padding:3px 4px 7px;overscroll-behavior:contain;scrollbar-width:thin}
+.bagPaper h2{font:700 27px/1.3 var(--song);margin:3px 0 0;color:var(--deep);overflow-wrap:anywhere}
+.bagPaper p{line-height:1.55;font-size:14px;margin:9px 0 12px}
+.bagPortrait,.bagWelcome{display:flex;align-items:center;flex-direction:column;gap:7px}
+.bagPortrait .bagDrawing{width:clamp(80px,16dvh,132px)}
+.bagWelcome .bagDrawing{width:62%;transform:rotate(-6deg)}
+.bagPortrait small{font-size:13px;color:#845a39}
+.bagTag footer{display:flex;align-items:center;justify-content:center;gap:6px;border-top:1px dashed #caab7c;min-height:35px;
+ font-size:13px;font-weight:600;white-space:nowrap}
+.bagTag footer .ic{height:16px;width:16px;margin-left:12px}
+.bagTag footer .ic:first-child{margin:0}
+.bagPrimary{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:49px;padding:9px 7px;gap:7px;
+ background:#3e6047;color:var(--cream);font-weight:700;box-shadow:0 3px 0 #253e2e;border-radius:10px}
+.bagPrimary:disabled{color:#684d32;background:#e2d0aa;box-shadow:0 2px 0 #b7a081}
+.bagPaper .bagWhy{font-size:13px;color:#933e2a;margin:8px 0 0}
+.bagSale{display:flex;gap:8px;margin-top:12px}
+.bagSale button{flex:1;display:flex;align-items:center;justify-content:center;gap:1px;flex-direction:column;
+ background:#fff9e3b8;color:#68462a;border:1px solid #caab7c;border-radius:8px;font-size:13px;min-height:49px}
+.bagSale strong{font-size:14px}
+.bagBonus{display:inline-block;margin-top:4px;color:#a34e33}
+#satchel button:focus-visible{outline-color:#a1371c;outline-offset:-1px}
+
+@media(max-width:720px) and (orientation:portrait), (max-width:539px) and (min-height:540px){
+ #satchel{--bag:min(96vw,55dvh,500px);flex-direction:column;justify-content:flex-start;height:min(100%,calc(var(--bag) + 300px))}
+ .bagTag{width:min(91vw,470px);margin:4px 0 0;max-height:calc(100dvh - var(--bag) - max(51px,calc(var(--t) + var(--b) + 17px)));padding:14px 12px 3px;border-radius:8px}
+ .bagPortrait,.bagWelcome{flex-direction:row;gap:14px;justify-content:center;text-align:left}
+ .bagPortrait .bagDrawing,.bagWelcome .bagDrawing{width:clamp(50px,8dvh,76px)}
+ .bagPaper h2{font-size:23px}
+ .bagWelcome p{margin:4px 0}
+ .bagSale button{flex-direction:row;gap:7px;min-height:44px}
+ .bagTag footer{min-height:31px}
+ .bagPrimary{min-height:45px;padding:6px}
+ .bagPaper p{margin:6px 0;font-size:13px}
+ .bagSale{margin-top:9px}
+ .bagLining{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bagObject .bagDrawing{max-width:72px}
+ .sparse .bagObject .bagDrawing{max-width:100px}
+ .seedPacket .bagDrawing{max-width:44px}
+ .packTool{top:4%}
+ .packClose{right:1%;top:1.5%}
+}
+@media(max-width:360px),(max-height:650px){
+ .bagTabs button{font-size:12px}
+ .bagObject b{font-size:12px;padding:2px 3px}
+ .bagLining{grid-template-columns:repeat(3,minmax(0,1fr));padding:5px 2px}
+ .bagTag footer{display:none}
+ .bagSale{margin-top:7px}
+ .bagPaper .bagWhy{margin-top:5px;font-size:12px}
+ .bagPaper h2{font-size:21px}
+ .bagPortrait .bagDrawing{width:45px}
+ .bagTag:after{height:18px;top:-10px}
+ .bagTabs{left:9%;width:80%}
+ .packTool{top:4%}
+ .packTool b{font-size:11px;padding:1px 4px}
+ .packClose{top:1%;right:0}
+}
+@media(max-height:650px) and (orientation:portrait){
+ #satchel{--bag:min(95vw,52dvh)}
+ .bagTag{padding:9px 9px 0}
+ .bagPaper{padding:0 2px 5px}
+ .bagPaper p{margin:4px 0}
+ .bagSale button{min-height:44px}
+ .bagPortrait .bagDrawing{width:41px}
+ .bagPortrait h2{margin:0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #satchel{--bag:min(92dvh,52vw,470px)}
+ .bagTag{width:min(350px,43vw);max-height:calc(100dvh - max(48px,calc(var(--t) + var(--b) + 20px)));margin-left:-1.8%;padding:12px 10px 5px 18px}
+ .bagPortrait{flex-direction:row;gap:10px;justify-content:center;text-align:left}
+ .bagPaper p{font-size:13px;margin:5px 0}
+ .bagWelcome .bagDrawing{width:32%}
+ .bagPrimary{min-height:44px}
+ .bagSale button{min-height:44px}
+ .bagObject .bagDrawing{max-width:58px}
+ .sparse .bagObject .bagDrawing{max-width:87px}
+ .bagPurse{bottom:5%}
+}
+@media(max-width:545px) and (max-height:540px) and (orientation:landscape){
+ #satchel{--bag:min(53vw,92dvh)}
+ .bagTabs{width:96%;left:2%}
+ .bagTabs button{min-width:44px}
+ .bagLining{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));bottom:17%}
+ .sparse .bagObject .bagDrawing{width:min(14vw,60px)}
+ .bagTag{width:42vw}
+}
+@media(prefers-reduced-motion:reduce){#satchel{animation:none}}

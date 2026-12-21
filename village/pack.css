@@ -1,0 +1,28 @@
+/* 原版 satchel.css 提供所有布签、物签和包内布局。补回旧层的字体变量和遮罩。 */
+#overlay:has(> #satchel){
+ display:grid;place-items:center;background:#13251966;backdrop-filter:blur(3px);
+ padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ touch-action:pan-y
+}
+#satchel{
+ --ui:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+ --cream:#fff9e9;--deep:#263f32;
+ --t:max(18px,env(safe-area-inset-top));--b:max(18px,env(safe-area-inset-bottom));
+ font:15px var(--ui);animation-name:unpack
+}
+@keyframes unpack{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+#satchel .bagObject,#satchel .packTool{gap:0}
+#satchel .bagTag footer{flex-wrap:nowrap}
+#satchel .bagTag .bagDrawing,#satchel .packTool .bagDrawing{max-width:none}
+#satchel button:disabled{opacity:1;cursor:default}
+#satchel .seedPacket:disabled .bagDrawing,#satchel .bagSale button:disabled{opacity:.6}
+#satchel .bagEmpty{grid-column:1/-1;align-self:center}
+@media(min-width:721px) and (min-height:651px){
+ #satchel .bagLining:not(.sparse) .bagObject .bagDrawing{max-width:none}
+}
+@media(max-width:760px){
+ #satchel{--t:max(11px,env(safe-area-inset-top))}
+}
+@media(max-height:540px){
+ #satchel{--b:max(9px,env(safe-area-inset-bottom));--t:max(9px,env(safe-area-inset-top))}
+}

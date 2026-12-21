@@ -1,0 +1,132 @@
+/* 木相机外壳、纸页与胶片。取景线单独覆盖在照片外。 */
+#v-camera {
+  --cam-film:clamp(168px,calc(100vh - 280px),510px);
+  --cam-film:clamp(168px,calc(100dvh - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),510px);
+  --cam-edge:#b99769;
+  position:fixed; inset:0; z-index:80; margin:auto; padding:0;
+  width:min(790px,calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-width:none; max-height:calc(100vh - 22px);
+  max-height:calc(100dvh - 22px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow:auto; overscroll-behavior:contain;
+  border:1px solid var(--cam-edge); border-radius:24px;
+  color:var(--ink); background:var(--grain);
+  box-shadow:inset 0 0 0 4px #fffdf2,0 6px 0 #93683f,0 20px 54px #30211285;
+}
+#v-camera::backdrop { background:#21190fac; backdrop-filter:blur(4px) }
+#v-camera header,#v-camera .cam-buttons,#v-camera .cam-tools {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+}
+#v-camera header{ padding:13px 20px; line-height:1.15; justify-content:flex-start; }
+#v-camera header b{
+  border-radius:12px; background:#a35237; color:#fff8df;
+  outline:1px solid #ffdbb6;outline-offset:-4px;
+  width:43px;height:43px;display:grid;place-items:center;
+}
+#v-camera h2 { font:700 24px/1.15 var(--song);color:var(--green);letter-spacing:2px }
+#v-camera small{color:var(--tan);font-size:13px}
+#v-camera button {
+  min-width:42px;min-height:42px; padding:8px 14px; white-space:nowrap;
+  font:600 15px/1.35 "Microsoft YaHei",sans-serif;
+  color:#6e4c2c; border:1px solid var(--cam-edge);
+  background:linear-gradient(#fffcf3,#fbebc7);
+  box-shadow: 0 2px 0 #ad814e58; border-radius:14px;
+}
+#v-camera [data-photo=close],#v-camera .cam-stage button{
+  border-radius:50%;width:42px;height:42px;padding:0;
+}
+#v-camera [data-photo=close]{ margin-left:auto }
+#v-camera .cam-stage,#v-camera .cam-empty{
+  display:flex;align-items:center;justify-content:center;
+  padding:13px;gap:14px;border-block:2px solid #77523b;
+  background:repeating-linear-gradient(45deg,#2d3b350c 1px 3px,#131e1b12 4px 6px),
+    radial-gradient(ellipse at 50% 30%,#5d7561,#30463f 90%);
+  box-shadow:inset 0 1px 7px #1d221981;
+}
+#v-camera .cam-empty{ color:var(--paper);flex-direction:column;min-height:200px;font:600 20px var(--song) }
+#v-camera .cam-lens{position:relative;max-width:100%;overflow:hidden;border-radius:10px;box-shadow:0 0 0 3px #25251efa}
+#v-camera canvas,#v-camera img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:var(--cam-film);margin:auto;
+}
+#v-camera canvas{touch-action:none;cursor:grab}
+#v-camera canvas:active{cursor:grabbing}
+#v-camera[data-view=sketch] canvas{cursor:crosshair}
+#v-camera[data-view=lens] .cam-lens:before,#v-camera[data-view=lens] .cam-lens:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 22px #1d2b2336;
+  background:linear-gradient(to right, transparent 33%,#fffdf888 33% calc(33% + 1px),transparent calc(33% + 1px) 67%,#fffdf888 67% calc(67% + 1px),transparent calc(67% + 1px)),
+    linear-gradient(to bottom,transparent 33%,#fffdf888 33% calc(33% + 1px),transparent calc(33% + 1px) 67%,#fffdf888 67% calc(67% + 1px),transparent calc(67% + 1px));
+}
+#v-camera[data-view=lens] .cam-lens:after {
+  inset:9px; border:3px solid #fffef2e8; background:none;
+  clip-path:polygon(0 0,22px 0,22px 100%,0 100%,0 0,100% 0,100% 22px,0 22px,0 calc(100% - 22px),100% calc(100% - 22px),100% 100%,calc(100% - 22px) 100%,calc(100% - 22px) 0,100% 0,100% 100%,0 100%);
+}
+#v-camera .cam-buttons{ padding:9px 14px 16px; gap:clamp(6px,2vw,22px) }
+#v-camera .cam-buttons button{min-width:100px}
+#v-camera [data-photo=snap],#v-camera [data-photo=save],#v-camera [data-photo=remove]{
+  background:linear-gradient(#4b735a,#2c5647); color:#fff4d8;border:1px solid #244338;
+  box-shadow:0 2px 0 #163a2f;outline:1px solid #f5eeb05e;outline-offset:-4px;
+  min-height:48px;font:700 18px var(--song);
+}
+#v-camera [data-photo=remove]{background:#9c4e34;border-color:#78402c;box-shadow:0 2px #78402c}
+#v-camera .cam-note{
+  text-align:center;min-height:23px;margin:4px 12px 0;
+  font-size:14px;color:#715034;
+}
+#v-camera .cam-tools {margin-top:8px;min-height:40px;gap:6px}
+#v-camera .cam-tools label {
+  display:flex;align-items:center;gap:12px;color:#684e32;font:600 14px sans-serif;
+}
+#v-camera .cam-tools input{width:clamp(138px,38vw,240px);height:32px;margin:0;cursor:pointer;accent-color:var(--green)}
+#v-camera output{width:45px;font-variant-numeric:tabular-nums}
+#v-camera [data-ink]{
+  box-shadow:inset 0 0 0 6px var(--paper);
+  border:2px solid transparent;background:var(--tone);padding:0;border-radius:50%;
+}
+#v-camera [data-ink][aria-pressed=true]{ border-color:var(--tone) }
+#v-camera figure {
+  margin:0;padding:9px 9px 5px;min-width:0;background:#fff8e9;box-shadow:0 3px 12px #311d1752;
+  animation:cam-print .23s ease-out;
+}
+#v-camera figure img{-webkit-touch-callout:default;user-select:auto}
+#v-camera figcaption{ text-align:center;margin:4px 0;font:600 16px/1.35 var(--song);color:#6b5039 }
+#v-camera .cam-stage button:disabled{opacity:.36}
+@keyframes cam-print{from {opacity:.38;translate:0 -4px}}
+@media(max-width:530px){
+  #v-camera header{gap:9px;padding:10px 13px}
+  #v-camera h2{font-size:21px}
+  #v-camera .cam-buttons{padding:7px 7px 14px}
+  #v-camera .cam-buttons button{min-width:0;padding:9px 13px;font-size:14px;gap:4px}
+  #v-camera .cam-buttons .ic{width:17px;height:17px}
+  #v-camera .cam-stage{padding:9px;gap:6px}
+  #v-camera[data-view=album] .cam-stage{flex-wrap:wrap;column-gap:30px}
+  #v-camera figure{order:-1;flex-basis:100%}
+  #v-camera figure img{max-height:calc(var(--cam-film) - 34px)}
+  #v-camera .cam-note {font-size:13px}
+}
+@media(max-width:380px){
+  #v-camera .cam-buttons button{padding:9px 11px}
+  #v-camera .cam-buttons .ic{display:none}
+  #v-camera .cam-tools{gap:2px}
+}
+@media(max-height:500px) and (min-width:480px){
+  #v-camera {
+    --cam-film:calc(100dvh - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(228px,37vw,292px);
+    grid-template-rows:auto 1fr auto auto;align-items:center;
+  }
+  #v-camera header{padding:9px 12px 4px;gap:6px;grid-column:2}
+  #v-camera header b{display:none}
+  #v-camera h2{font-size:20px}
+  #v-camera .cam-stage,#v-camera .cam-empty{grid-column:1; grid-row:1/5;align-self:stretch;padding:10px;gap:5px;border-block:0}
+  #v-camera .cam-tools{flex-wrap:wrap;padding-inline:10px;margin-top:4px;gap:3px}
+  #v-camera .cam-tools label{gap:6px}
+  #v-camera .cam-tools input{width:115px}
+  #v-camera .cam-note {font-size:13px}
+  #v-camera .cam-buttons{padding:8px;gap:4px;flex-wrap:wrap}
+  #v-camera .cam-buttons .ic{display:none}
+  #v-camera .cam-buttons button{min-width:59px;padding:6px;font-size:14px}
+  #v-camera .cam-buttons [data-photo=snap]{min-height:42px}
+  #v-camera[data-view=album] .cam-note{grid-column:2;grid-row:2}
+  #v-camera[data-view=album] .cam-buttons{grid-column:2;grid-row:3/5}
+  #v-camera figure img{max-height:calc(var(--cam-film) - 48px)}
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>归乡 · 四种画风</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#253d35;font-family:'Microsoft YaHei','PingFang SC',sans-serif}main{max-width:1580px;padding:22px 2.2vw 24px;margin:auto}header,.name,footer{display:flex;align-items:center}header{justify-content:space-between;gap:18px;margin-bottom:18px;border-bottom:1px solid #d4cdbc;padding-bottom:14px}
+h1,h2{font-family:'KaiTi','STKaiti','Songti SC',serif;margin:0;line-height:1.18}h1{font-size:31px;letter-spacing:.11em}header small{margin-left:16px;font:500 16px "Microsoft YaHei",sans-serif;color:#976047;letter-spacing:.18em}
+header p{margin:0;color:#716956;font-size:14px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:22px 23px}
+article{min-width:0}img{display:block;width:100%;height:auto}
+figure{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left;display:block;width:100%}button img{border-radius:5px;box-shadow:0 2px 4px #54391414;aspect-ratio:16/9;object-fit:contain;background:#eee8dc}button:focus-visible,button:hover{outline:3px solid #a47452;outline-offset:4px}
+.name{gap:10px;margin-top:10px}h2{font-size:22px;white-space:nowrap;letter-spacing:.04em}.name span{background:#345247;color:#fffaf0;font:600 16px Georgia,serif;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;flex:none}
+.name p{color:#665b4c;font-size:14px;margin:0 0 0 4px;line-height:1.6}dialog{border:0;padding:0;max-width:96vw;max-height:98vh;color:inherit;background:#f6f2e9;border-radius:6px}dialog::backdrop{background:#121813db}
+dialog img{width:auto;max-width:96vw;max-height:78vh;object-fit:contain;margin:auto}
+footer{gap:16px;padding:11px 18px;justify-content:center;flex-wrap:wrap}footer b{margin-right:auto}footer button,footer a{width:auto;min-width:44px;padding:5px 10px;font:14px sans-serif;text-align:center}a{color:#356050}footer button{border:1px solid #bcb7a9;border-radius:5px}
+@media(max-width:1150px){.name{flex-wrap:wrap;gap:5px 8px}.name p{width:100%;margin:0}}@media(max-width:760px){section{grid-template-columns:1fr}header{align-items:start;flex-direction:column;gap:8px}main{padding:16px 13px}header small{font-size:13px}h1{font-size:27px}h2{font-size:20px}footer{gap:6px;padding:10px}footer b{width:100%}footer button,footer a{padding:10px 8px}}
+</style>
+<main><header><h1>归乡<small>柳溪镇 · 春日老宅</small></h1><p>美术方向概念稿　/　点图放大，左右键切换</p></header>
+<section>
+<article><button aria-label="放大 A 暖色绘本"><img alt="暖色绘本的春日老宅" src="A-gouache.png"></button><div class="name"><span>A</span><h2>暖色绘本</h2><p>色块和笔触画出树影与光斑，适合表现回家后的松弛感。</p></div></article>
+<article><button aria-label="放大 B 像素田园"><img alt="像素田园的春日老宅" src="B-pixel.png"></button><div class="name"><span>B</span><h2>像素田园</h2><p>像素轮廓把人物、菜畦和工具分开，走动和劳作容易看清。</p></div></article>
+<article><button aria-label="放大 C 江南水墨"><img alt="江南水墨的春日老宅" src="C-ink.png"></button><div class="name"><span>C</span><h2>江南水墨</h2><p>墨线勾出瓦檐和树枝，大面积留白，人物更接近成年比例。</p></div></article>
+<article><button aria-label="放大 D 层叠纸雕"><img alt="层叠纸雕的春日老宅" src="D-paper.png"></button><div class="name"><span>D</span><h2>层叠纸雕</h2><p>纸片叠成瓦片和花瓣，物件的厚度和剪影一眼可见。</p></div></article>
+</section></main>
+<dialog aria-label="查看大图"><img alt=""><footer><b></b><a target="_blank" rel="noopener">查看原图</a><button id="prev">上一张</button><button id="next">下一张</button><button id="close">关闭</button></footer></dialog>
+<script>
+const q=s=>document.querySelector(s), list=[...document.querySelectorAll('article')], box=q('dialog')
+let current=0
+function display(n){
+ current=(n+list.length)%list.length
+ const row=list[current], pic=row.querySelector('img'), label=row.querySelector('span').textContent+' · '+row.querySelector('h2').textContent
+ q('footer b').textContent=label
+ q('dialog img').alt=label
+ q('dialog img').src=q('footer a').href=pic.src
+ if(!box.open)box.showModal()
+}
+list.forEach((a,i)=>a.querySelector('button').onclick=()=>display(i))
+q('#prev').onclick=()=>display(current-1)
+q('#next').onclick=()=>display(current+1)
+q('#close').onclick=()=>box.close()
+box.onkeydown=e=>{if(e.key==='ArrowLeft')display(current-1); if(e.key==='ArrowRight')display(current+1)}
+</script></html>

@@ -1,0 +1,80 @@
+/* 对白始终留在场景下缘，头顶留出正在发生的事。 */
+#layer.storyLayer{place-items:end center;padding:0 max(12px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent 52%,#38271236);backdrop-filter:none}
+.storyCard{--edge:#cbb18a;position:relative;isolation:isolate;width:min(724px,100%);max-height:88dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;filter:drop-shadow(0 5px 9px #4b2b1421);color:#423c32;padding:5px 5px 7px}
+.storyBar{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:3px 1px 8px}
+.storyBar button{border:1px solid #f9eac0ae;background:#475c49f5;color:#fffbe9;font:600 13px var(--ui);min-height:44px;padding:0 14px;border-radius:22px;box-shadow:0 2px 4px #482f1630;white-space:nowrap}
+.storyBar .storyAct{background:#fff3d8;color:#7c4925;border-color:#bc9361}
+.storyBar button.on{background:#f8edcf;color:#396045}
+.storyContent,.storyHistory{background:linear-gradient(105deg,#fff9eefe,#fff8e8fa 64%,#f8eed9fc);border:1px solid #bd9e74;box-shadow:inset 0 0 0 4px #fff9e8,inset 0 0 0 5px #d6bf984f,0 2px 5px #5b3d2745;border-radius:21px;overflow:hidden}
+.storyNext{position:relative;display:block;width:100%;text-align:left}
+.storyNext:focus-visible{outline-offset:-5px}
+.storyTalk{display:flex;align-items:center;gap:23px;min-height:134px;padding:20px 36px 25px}
+.storyTalk .face{width:80px;height:80px;box-shadow:0 0 0 4px #fffaf0,0 0 0 5px #debf8a}
+.storyLine{min-width:0;flex:1}
+.storySpeaker{display:flex;align-items:center;gap:10px;color:#865330;font:700 17px var(--song);margin-bottom:6px}
+.storySpeaker:after{content:'';width:54px;height:1px;background:linear-gradient(to right,#b69267,transparent)}
+.storyText{font:600 clamp(18px,2vw,22px)/1.63 var(--song);letter-spacing:.035em;text-wrap:pretty;overflow-wrap:anywhere;animation:speechIn .17s ease-out}
+.storyMore{position:absolute;bottom:11px;right:24px;font-size:12px;color:#896742}
+.storyVoice{display:flex;align-items:center;gap:10px;margin:-4px 25px 8px;color:#46634d;font:700 16px/1.4 var(--song)}
+.storyVoice::after{content:"";height:1px;flex:1;background:linear-gradient(to left,#7c8c74ac,transparent)}
+.storyVoice b{order:1}
+.storyVoice small{font:500 13px var(--ui);color:#72593d}
+.storyOptions{display:flex;gap:13px;flex-wrap:wrap;align-items:stretch;justify-content:flex-end;margin:0 25px 24px}
+.storyAnswer{position:relative;flex:0 1 auto;max-width:100%;min-height:44px;font:600 17px/1.5 var(--song);text-wrap:pretty;
+ text-align:left;padding:10px 18px;border-radius:22px 22px 5px;background:#edf1df;border:1px solid #aebc92;color:#35543d;box-shadow:0 2px 0 #7c542922}
+.storyAnswer::after{content:"";position:absolute;bottom:-6px;right:11px;background:inherit;width:13px;height:9px;
+ transform:skew(18deg) rotate(21deg);border-right:1px solid #aebc92;border-bottom:1px solid #aebc92;border-radius:0 0 3px 8px}
+/* 递礼时只展开装着物品的布袋，保留对方和收回按钮。 */
+.storyPocket{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr));gap:10px;
+ margin:0 20px 18px;padding:12px;max-height:40dvh;overflow:auto;scrollbar-width:thin;
+ border:4px double #a87542;border-radius:14px 14px 25px 25px;box-shadow:inset 0 3px 12px #793c1a65;
+ background:repeating-linear-gradient(92deg,transparent 0 3px,#fff7e42e 3px 4px),
+ repeating-linear-gradient(2deg,transparent 0 3px,#9d643f10 3px 4px),linear-gradient(#dab079,#edca92)}
+.storyGift{display:flex;position:relative;flex-direction:column;justify-content:center;align-items:center;
+ min-width:0;min-height:44px;justify-self:center;width:min(100%,126px);border-radius:12px;color:#5f4122}
+.storyGift .bagDrawing{width:min(98px,91%);transition:transform .15s ease-out}
+.storyGift b{padding:4px 8px;border-radius:6px;border:1px solid #a77845;background:#fff4d8;font:700 15px/1.1 var(--song)}
+.storyGift small,.storyGift em{position:absolute;top:0;right:0;border:1px solid #fff1c3;border-radius:12px;
+ background:#72502e;color:#fff4dd;padding:1px 5px;font:600 12px/1.45 var(--ui)}
+.storyGift em{left:0;right:auto;background:#a24b33}
+.storyGift:focus-visible{outline-color:#32563a}
+.storyOffer{display:flex;align-items:center;justify-content:center;padding:0 16px 16px;gap:20px}
+.storyOffer .bagDrawing{width:102px;transform:rotate(-6deg)}
+.storyOffer .storyOptions{margin:0;justify-content:center}
+.storyOffer .storyAnswer:first-child{background:#42624e;color:#fffde9}
+.storyHistory{font:500 18px/1.75 var(--song);overflow:auto;max-height:min(60dvh,450px);padding:15px 26px;user-select:text;scrollbar-width:thin}
+.storyHistory b{color:#966239;margin-right:1em}
+.storyHistory p{margin:.4em 0}
+.storyPhoto{width:min(282px,90%);margin:14px auto;padding:8px 8px 6px;background:#fffdf2;border:1px solid #d4c2a7;box-shadow:1px 4px 7px #54352124;transform:rotate(-1.5deg);color:#805932}
+.storyPhoto img{display:block;width:100%;height:auto}
+.storyPhoto>div{overflow:hidden}
+.storyPhoto.folded img{width:188%;max-width:none}
+.storyPhoto figcaption{text-align:center;padding-top:5px;font:600 15px var(--song)}
+.storySlip{padding:8px 13px;text-align:center;background:#fff6db;color:#754a27;border-radius:4px}
+.storyCard .storyPhoto{width:min(312px,67%,40dvh);margin:5px auto 14px}
+@media(max-height:560px){.storyCard .storyPhoto{width:min(140px,30dvh);padding:5px;margin:0 auto 8px}.storyCard .storyPhoto figcaption{display:none}}
+@keyframes speechIn{from{opacity:.45;transform:translateY(2px)}to{opacity:1;transform:none}}
+@media(hover:hover){.storyBar button:hover,.storyAnswer:hover,.storyGift:hover b,.storyOffer .storyAnswer:first-child:hover{color:#fffdf4;background:#34543b}.storyNext:hover .storyMore{color:#415c48}
+ .storyGift:hover .bagDrawing{transform:translateY(-3px) rotate(-4deg)}}
+@media(max-width:620px),(max-height:500px){
+ #layer.storyLayer{padding:0 4px max(5px,env(safe-area-inset-bottom))}
+ .storyBar{gap:5px;padding-bottom:6px}
+ .storyBar button{padding:0 9px;font-size:13px}
+ .storyTalk{padding:17px 18px 23px;min-height:108px;gap:14px}
+ .storyTalk .face{width:51px;height:51px}
+ .storyText{font-size:17px;line-height:1.49}
+ .storySpeaker{font-size:15px;margin-bottom:4px}
+ .storyOptions{margin:0 13px 17px;gap:12px 8px}
+ .storyVoice{margin:0 14px 8px}
+ .storyAnswer{padding:8px 12px;font-size:16px}
+ .storyPocket{margin:0 12px 14px;gap:8px;padding:8px;grid-template-columns:repeat(auto-fit,minmax(min(77px,100%),1fr))}
+ .storyGift .bagDrawing{width:min(76px,92%)}
+ .storyGift b{font-size:14px;padding-inline:5px}
+ .storyOffer{gap:10px}
+ .storyOffer .storyOptions{justify-content:flex-end}
+ .storyOffer .bagDrawing{width:74px}
+ .storyMore{bottom:8px;right:18px}
+}
+@media(max-width:460px){.storyAnswer{max-width:89%}.storyOffer .storyAnswer{max-width:100%}}
+@media(max-height:410px){.storyCard{max-height:96dvh}.storyTalk{min-height:78px;padding-top:10px;padding-bottom:14px}.storySpeaker{margin-bottom:0}.storyOptions{margin-top:0}.storyMore{font-size:11px;bottom:4px}
+ .storyPocket{max-height:34dvh}.storyGift .bagDrawing{width:58px}}

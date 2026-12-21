@@ -1,0 +1,80 @@
+import {renderField} from '../field-ui.mjs'
+import {icon} from '../icons.mjs'
+import {drawing} from '../satchel.mjs'
+import {sound} from '../sound.mjs'
+import {sprite} from '../artwork.mjs'
+import {drawBowl} from './kitchen-art.mjs'
+import {recipes,ingredients,available} from './recipes.mjs'
+
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const time=minute=>[Math.floor(minute/60),Math.floor(minute%60)].map(n=>String(n).padStart(2,'0')).join(':')
+const artName={白饭:'稻米',菜心:'时蔬'}
+
+function dish(recipe){
+  const canvas=document.createElement('canvas')
+  canvas.className='fieldSprite'
+  canvas.setAttribute('aria-hidden','true')
+  canvas.width=canvas.height=288
+  const c=canvas.getContext('2d')
+  if(recipe.task==='simmer')drawBowl(c,recipe.id,144,157,286,260)
+  else{
+    sprite(c,'kitchen',2,144,287,288,262)
+    sprite(c,'meals',recipe.tile,141,247,216,186)
+  }
+  return canvas
+}
+
+// 复用旧灶台的木案、纸签、选中效果和缺料明细。只给它只读的食材快照。
+export function mountKitchen(layer,s,selected=''){
+  // 声明菜名，避免旧渲染器回退到未随回村篇打包的 supperPrep 图集。
+  const items=recipes.filter(r=>r.id!=='egg'||s.day===1).map(r=>({...r,product:r.label}))
+  const chosen=items.find(r=>r.id===selected)||(s.day===1?items[0]:null)
+  const sub=s.lastMeal===s.day?'吃过饭了，看看明天做什么。':
+    s.day===1?'白饭和鸡蛋都在，先做一碗蛋炒饭。':'用自家的菜，做一顿家常饭。'
+  const sp={title:'灶台上的烟火',sub,encounter:{kind:'bench'},held:chosen?.label,items}
+  const inventory={minute:s.minute,energy:s.energy,mood:s.mood,money:s.cash,bag:ingredients(s)}
+  layer.hidden=false
+  renderField({layer,sp,s:inventory,id:'cook',nested:false,scroll:0,esc:escapeText,icon,
+    unavailable:r=>available(s,r.id),costNote:()=>'',clk:time,tap:()=>sound.fx('tap')})
+  const field=layer.firstElementChild
+  const choices=[...field.querySelectorAll('.fieldObject')]
+  field.querySelector('[data-cmd="close"]').dataset.do='close'
+  choices.forEach((button,i)=>{
+    button.dataset.recipe=items[i].id
+    button.querySelector('.fieldStill').replaceChildren(dish(items[i]))
+  })
+  // renderField 每次挑菜都会重新绘制下沿的配料和下厨键。
+  function updateSlip(){
+    const start=field.querySelector('[data-execute]')
+    if(!start)return
+    const recipe=items[Number(start.dataset.execute)]
+    start.dataset.do='prepare'
+    start.dataset.key=recipe.id
+    const needs=Object.keys(recipe.needs)
+    field.querySelectorAll('.fieldNeeds .bagDrawing').forEach((art,i)=>{
+      if(artName[needs[i]])art.outerHTML=drawing(artName[needs[i]])
+    })
+  }
+  updateSlip()
+  field.addEventListener('click',e=>{
+    if(e.target.closest('[data-inspect]'))updateSlip()
+  })
+  field.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return
+    const key=e.key.toLowerCase()
+    const index=choices.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+    if(key.startsWith('arrow')){
+      e.preventDefault()
+      const step=key==='arrowleft'||key==='arrowup'?-1:1
+      const button=choices[index===-1?0:(index+step+items.length)%items.length]
+      button.click()
+      button.focus({preventScroll:true})
+    }else if(key==='e'||((key==='enter'||key===' ')&&index>=0&&e.target===choices[index])){
+      e.preventDefault()
+      e.stopPropagation()
+      if(e.repeat)return
+      if(index<0)choices[0].click()
+      else field.querySelector('[data-execute]')?.click()
+    }
+  })
+}

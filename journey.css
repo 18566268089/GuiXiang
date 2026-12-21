@@ -1,0 +1,52 @@
+.paper.town{width:min(745px,96vw);max-width:100%}
+.chart.atlas{aspect-ratio:1.53;min-height:365px;background:radial-gradient(ellipse at 17% 90%,#d4d89e,transparent 55%),radial-gradient(ellipse at 89% 6%,#91ad86,transparent 50%),#c2d099}
+.atlas .sketch span{transform:translate(-50%,-72%)}
+.atlas .district{background-image:var(--district)}
+.atlas .cottages{background-image:var(--cottages)}
+.atlas .landmarks{background-image:var(--landmarks)}
+.chart.atlas button{min-height:33px;line-height:1.2;border-radius:9px}
+.atlas button.clue{background:#fff9e3e8;color:#604426;border:1.5px dashed #8c6e49;box-shadow:none;font-weight:500}
+.atlas button.here,.atlas button:not(:disabled):hover{color:#fff9dc;background:#356558}
+.chart.atlas .shut{display:grid;justify-items:center;background:#d9dbbf;color:#4f5443;box-shadow:none;border-color:#86927385;font-weight:500;opacity:1}
+.atlas .shut small{font-size:10px;margin-top:2px}
+.atlas button.aim{outline:3px solid #bb4c2f;outline-offset:2px}
+.atlas i{width:12px;height:12px;z-index:1}
+.atlasPath{font-size:14px;line-height:1.75;color:#904427;margin:6px 3px}
+.atlasDirectory{font:700 17px var(--song);color:var(--green);margin:18px 0 9px}
+.atlasList{margin:0 0 17px;border-bottom:1px solid #cbbc92}
+.atlasBlock{border-top:1px solid #cbbc92;color:var(--deep)}
+.atlasBlock summary{display:flex;align-items:center;min-height:44px;gap:10px;cursor:pointer;font-size:15px;font-weight:600}
+.atlasBlock summary::before{content:"";width:7px;height:7px;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 3px}
+.atlasBlock[open] summary::before{transform:rotate(45deg)}
+.atlasBlock small{color:#775333;font-size:12px;line-height:1.5}
+.atlasBlock summary small{margin-left:auto;font-weight:400}
+.atlasBlock>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(136px,100%),1fr));gap:8px;margin-bottom:12px}
+.atlasBlock button{background:#fff9ec;display:flex;flex-direction:column;gap:3px;text-align:left;padding:9px 12px;border-radius:10px;color:#325c48;border:1px solid #ceb583;font-size:14px;line-height:1.5}
+.atlasBlock button:not(:disabled):hover{border-color:#436748;background:#f7f4d9}
+.atlasBlock button:disabled{color:#816e54;background:#ede5d3;border-color:#d4c7ae}
+.atlasBlock button:disabled small{color:#816e54}
+.wayMemo{white-space:pre-line;background:#f4e6c9;color:#745333;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6;margin-bottom:15px}
+#guide .route{white-space:normal;line-height:1.45;max-width:min(41vw,450px);text-align:left}
+#guide .route .ic{flex:none}
+.game #guide{z-index:2}
+.game #guide .route{background:#344f40f5}
+@media(min-width:761px) and (max-width:1050px){#guide{top:calc(var(--t) + 79px)}}
+@media(max-width:760px){
+ .chart.atlas{aspect-ratio:1.08}
+ .atlas button{font-size:clamp(11px,3.25vw,13px);padding:5px;min-width:40px}
+ .atlasBlock>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atlasBlock button{padding:8px;font-size:13px}
+ .atlas i{width:9px;height:9px}
+ #guide .route{max-width:83vw;justify-content:center;white-space:nowrap;font-size:12px}
+}
+@media(max-height:540px){#guide .route{max-width:42vw;white-space:normal;font-size:11px}#guide{top:calc(var(--t) + 59px)}.chart.atlas{aspect-ratio:1.72}}
+@media(max-width:760px) and (min-height:541px){
+ #guide{bottom:calc(var(--b) + 69px)}
+ #guide .route{font-size:11.5px;padding:6px 10px}
+}
+@media(max-width:495px){
+ .chart.atlas{min-height:380px}
+ .atlas .sketch .roof,.atlas .sketch .cottages,.atlas .sketch .district,.atlas .sketch .landmarks{transform:translate(-50%,-105%)}
+ .atlas .sketch .grove{transform:translate(-50%,-112%)}
+ .town .sheetContent{padding-inline:11px}
+}

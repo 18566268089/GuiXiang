@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归乡 · 柳溪镇绘本实景</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px 3vw 26px;max-width:1600px;color:#3f503f;background:#faf4e7;font-family:system-ui,"Microsoft YaHei",sans-serif}header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font:600 clamp(21px,2.2vw,34px) KaiTi,STKaiti,serif;margin:0;letter-spacing:.06em}b{font-size:.75em;color:#fff9ed;background:#ab573d;padding:.33em .4em;border-radius:7px;display:inline-block;transform:rotate(-3deg);margin-right:.6em}main{display:grid;grid-template-columns:1fr clamp(235px,23vw,334px);gap:22px;margin:20px 0}figure{margin:0}img{display:block;width:100%;max-height:78vh;aspect-ratio:1.71;object-fit:contain;background:#e7decc;border-radius:10px}a,button{font:inherit;font-size:14px;text-decoration:none;color:#4b553f;cursor:pointer;min-height:34px;display:inline-grid;place-items:center;padding:5px 11px;border-radius:10px;border:1px solid #ded3b8;background:#fffdf4}a{min-height:40px;padding:6px 16px}button[aria-pressed=true],a.play{background:#47664c;color:#fffcee;border-color:#47664c}button:hover{border-color:#80563f}section{margin:0 0 17px}section div{display:flex;gap:6px;flex-wrap:wrap}h2{letter-spacing:.08em;font:700 17px KaiTi,STKaiti,serif;margin:0 0 7px;color:#93553e}footer{margin:12px 0}#caption{font:600 17px KaiTi,STKaiti,serif}small{color:#72624f;line-height:1.6}figure{align-self:start;position:sticky;top:10px;background:#faf4e7}
+@media(max-width:840px){main{display:block}figure{top:0;padding-bottom:3px;z-index:1}img{max-height:47vh}footer{margin:8px 0}button{font-size:13px}}
+</style>
+<header><h1><b>归乡</b>柳溪镇 · 绘本实景</h1><a class="play" href="../dist/归乡.html">进入游戏</a></header>
+<main>
+<figure>
+<img id="shot" src="screens/book/light-spring.jpg" alt="春日花开">
+<footer><button id="before">← 上一幅</button><span id="caption" aria-live="polite"></span><button id="after">下一幅 →</button></footer>
+</figure>
+<nav aria-label="选择实机画面"><section><h2>老宅四时</h2><div><button data-index="0">春日花开</button><button data-index="1">盛夏青果</button><button data-index="2">秋天的院子</button><button data-index="3">冬日积雪</button><button data-index="4">春雨</button><button data-index="5">夜灯</button></div></section>
+<section><h2>出门走走</h2><div><button data-index="6">河埠</button><button data-index="7">下游桥</button><button data-index="8">上游桥</button><button data-index="9">集市</button><button data-index="10">老街</button><button data-index="11">戏台广场</button><button data-index="12">茶馆门口</button><button data-index="13">后山</button></div></section>
+<section><h2>推门进屋</h2><div><button data-index="14">老宅</button><button data-index="15">农舍</button><button data-index="16">巷口店铺</button><button data-index="17">茶馆</button></div></section>
+<section><h2>镇上日常</h2><div><button data-index="18">钓鱼收线</button><button data-index="19">灶间切菜</button><button data-index="20">下锅掌勺</button><button data-index="21">装盘</button><button data-index="22">食堂上菜</button></div></section>
+<section><h2>扉页与界面</h2><div><button data-index="23">归乡</button><button data-index="24">春风又到柳溪</button><button data-index="25">镇上地图</button><button data-index="26">街坊</button><button data-index="27">镇报</button><button data-index="28">手机竖屏</button><button data-index="29">行囊</button><button data-index="30">室内</button></div></section></nav>
+</main>
+<small>均为 Web 版浏览器截图。手机画面采用触屏模拟。用左右方向键逐幅查看，点击画面可打开原图。</small>
+<script>
+const pictures=[["light-spring","春日花开"],["light-summer","盛夏青果"],["light-autumn","秋天的院子"],["light-winter","冬日积雪"],["light-rain","春雨"],["light-night","夜灯"],["roam-river","河埠"],["roam-bridge","下游桥"],["book-north-bridge","上游桥"],["book-market","集市"],["book-street","老街"],["book-square","戏台广场"],["book-tea","茶馆门口"],["book-woods","后山"],["book-room-home","老宅"],["book-room-farm","农舍"],["book-room-street","巷口店铺"],["book-room-tea","茶馆"],["book-fish-reel","钓鱼收线"],["book-cook-start","灶间切菜"],["book-cook-heat","下锅掌勺"],["book-cook-win","装盘"],["serving","食堂上菜"],["title","归乡"],["start","春风又到柳溪"],["map","镇上地图"],["people","街坊"],["news","镇报"],["field-mobile","手机竖屏"],["bag-mobile","行囊"],["room-mobile","室内"]]
+const buttons=[...document.querySelectorAll('[data-index]')],shot=document.querySelector('#shot')
+let current=0
+function show(n){
+ current=(n+pictures.length)%pictures.length
+ const [id,title]=pictures[current]
+ shot.src='screens/book/'+id+'.jpg';shot.alt=title
+ document.querySelector('#caption').textContent=(current+1)+' / '+pictures.length+'　'+title
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+document.querySelector('#before').onclick=()=>show(current-1)
+document.querySelector('#after').onclick=()=>show(current+1)
+shot.style.cursor='zoom-in';shot.onclick=()=>location.assign(shot.src)
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)})
+show(0)
+</script></html>

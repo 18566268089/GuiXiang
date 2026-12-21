@@ -1,0 +1,152 @@
+/* 与旧版手记共用印章、花枝和纸页层级，正文在窄横屏单独滚动。 */
+.folio.lp-page{
+  --lp-red:#a84c32;--lp-line:#d9c6a6;--lp-wood:#744d37;
+  display:flex;flex-direction:column;width:min(100%,500px);min-width:0;
+  padding:0;text-align:left;color:#394034;background:linear-gradient(122deg,#fffcf3,#fbf2de);
+  border-radius:20px;border:1px solid #bca480;outline:0;overflow:hidden;
+  box-shadow:inset 0 0 0 4px #fffdf3,0 18px 60px #22160f42;
+}
+.lp-page>header{flex:none;position:relative;display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--lp-line)}
+.lp-page header>div{z-index:1}
+.lp-page header .round{margin-left:auto;background:#fffcf5;z-index:1;outline:none}
+.lp-page header .blossom{pointer-events:none;position:absolute;width:min(39%,158px);right:0;top:0;left:auto;transform:none}
+.lp-page .lp-seal{
+  display:grid;place-items:center;border-radius:6px;background:var(--lp-red);color:#fff8de;rotate:-3deg;
+  border:1px solid #fff8de;outline:1px solid var(--lp-red);width:28px;height:43px;font:700 18px/1 var(--song)
+}
+.lp-page header small{display:block;color:var(--lp-wood);font-size:12px;line-height:1.5}
+.lp-page h2{font:700 24px/1.25 var(--song);padding:0;color:#27493b;letter-spacing:.06em}
+.lp-page .lp-body{padding:18px 22px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+.lp-page .lp-body>*+*{margin-top:16px}
+.lp-page p{margin:0;font:15px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
+.lp-page .lp-caption{font-size:14px;color:#7e583b;font-weight:600;text-align:center}
+.lp-page .lp-whisper{font-size:14px;color:var(--lp-wood)}
+.lp-page .lp-stats{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding:10px;background:#f6edd9;color:var(--lp-wood);font-size:13px;font-variant-numeric:tabular-nums;border-top:1px solid var(--lp-line)}
+.lp-stats span{display:inline-flex;align-items:center;gap:5px}
+.lp-stats .ic{width:15px;height:15px}
+.lp-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.lp-links button,.lp-neighbors button{padding:6px 15px;font-size:15px;font-weight:600;min-height:44px;background:#fffdf5;border:1px solid var(--lp-line);color:#355943;border-radius:24px;box-shadow:0 2px 0 #724a2515}
+.lp-links .ic,.lp-neighbors .ic{width:17px;height:17px}
+.lp-page .lp-calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.lp-calendar div{display:grid;justify-items:center;gap:5px;background:#f0e9d7;color:#704a33;border-radius:10px;padding:10px 0}
+.lp-calendar strong{font:700 20px var(--song)}
+.lp-calendar i{width:28px;line-height:26px;text-align:center;font-style:normal}
+.lp-calendar [aria-current]{color:#fff9e9;background:var(--lp-red);border-radius:6px;rotate:-4deg;font-weight:700}
+.lp-calendar small{font-size:13px}
+.lp-wallet{display:flex;gap:20px;justify-content:center;align-items:center;color:var(--lp-wood);font-size:14px}
+.lp-wallet .bagDrawing{max-width:98px;rotate:-7deg}
+.lp-wallet strong{display:block;color:var(--green);font:700 28px/1.5 var(--song);overflow-wrap:anywhere}
+.lp-condition{padding:10px 12px;background:#f0e9d7;border-radius:10px}
+.lp-condition b{display:flex;align-items:center;gap:5px;color:#345849;font-size:14px}
+.lp-condition .ic{width:16px;height:16px}
+.lp-condition p{font-size:14px;line-height:1.6;margin-top:5px}
+.lp-lines{margin:0;border-block:1px solid var(--lp-line)}
+.lp-lines div{display:flex;justify-content:space-between;gap:8px;color:var(--lp-wood);padding:9px 6px;font-size:15px}
+.lp-lines div+div{border-top:1px dashed var(--lp-line)}
+.lp-lines dd{margin:0;font-variant-numeric:tabular-nums;color:#3d553b}
+.lp-alone{display:grid;justify-items:center;gap:16px;padding:12px 0;text-align:center}
+.lp-alone .bagDrawing{max-width:120px;rotate:-6deg}
+.lp-neighbors{display:flex;align-items:stretch;gap:12px}
+.lp-neighbors section{display:flex;flex:1;min-width:0;align-items:center;gap:9px;flex-direction:column;padding:13px 12px 16px;background:#fffdf5;border-radius:8px;box-shadow:0 3px 7px #75421920;border:1px solid #e7d7bc}
+.lp-neighbors .lp-face{width:min(100%,126px);aspect-ratio:1;background-size:400% 200%;border-radius:4px}
+.lp-neighbors b{color:#335442;font:700 21px var(--song)}
+.lp-neighbors p{max-width:24em;font-size:14px;margin:0;text-align:left}
+.lp-neighbors button{margin-top:auto;font-size:14px}
+.lp-beds,.lp-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center}
+.lp-beds button{position:relative;flex-direction:column;gap:4px;padding:7px 0;background:#f1e1c4;border:1px dashed #c6a679;border-radius:15px;color:var(--lp-wood);font-size:14px}
+.lp-beds button[aria-pressed=true]{background:#ebedc9;outline:2px solid #658056;outline-offset:-2px;color:#344e34}
+.lp-beds button>.ic:first-child,.lp-beds .bagDrawing{width:44px;height:44px}
+.lp-beds button>.ic:first-child{color:#a7875c;padding:5px;stroke-width:1.2}
+.lp-beds .bagDrawing+.ic{position:absolute;top:6px;right:5px;width:19px;height:19px;background:#fffcf3;color:var(--green);padding:2px;border-radius:50%}
+.lp-entry{padding:0 12px 14px;background:#fffdf5;border:1px solid #dfc8a5;border-radius:4px;box-shadow:2px 3px #d5bb9244}
+.lp-turn{display:flex;align-items:center;justify-content:space-between;color:var(--lp-wood);font-size:14px}
+.lp-turn button{width:44px;min-height:44px}
+.lp-turn button:disabled{opacity:.22}
+.lp-entry p{font:18px/1.7 var(--song);background:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),#d7ba864d calc(1.7em - 1px) 1.7em);min-height:5.1em;overflow-wrap:anywhere}
+.lp-page .lp-motive{width:100%;text-align:left;justify-content:space-between;gap:10px;padding:10px 15px;color:#fff9e5;border-radius:13px;background:#345849}
+.lp-motive span{flex:1}
+.lp-motive strong,.lp-motive small{display:block}
+.lp-motive strong{font:700 18px/1.4 var(--song)}
+.lp-motive small{font-size:13px;line-height:1.55}
+.lp-motive .ic:first-child{color:#f7d993}
+.lp-scene{display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;aspect-ratio:3.4;background:var(--cover) left 67% / 160% auto no-repeat;border-radius:6px}
+.lp-scene strong{display:flex;align-items:center;gap:8px;border:1px solid #fff6dfd1;border-radius:7px;background:#9f452ddf;color:#fff5d9;padding:6px 10px;font:700 18px/1.2 var(--song)}
+.lp-page h3{margin-bottom:0;color:var(--green);font:700 18px var(--song);text-align:center}
+.lp-page .lp-prices{margin-top:9px}
+.lp-prices div{display:grid;justify-items:center;font-size:14px}
+.lp-prices .bagDrawing{max-width:62px}
+.lp-prices small{font-size:13px;color:var(--lp-wood)}
+@media(max-width:500px),(max-height:520px){
+  .lp-page>header{padding:8px 14px;gap:9px}
+  .lp-page .lp-seal{width:24px;height:36px;font-size:16px}
+  .lp-page h2{font-size:21px}
+  .lp-page .lp-body{padding:14px}
+  .lp-page .lp-body>*+*{margin-top:12px}
+  .lp-page .lp-stats{font-size:12px;padding:8px 5px;gap:10px}
+  .lp-links button,.lp-neighbors button{padding:5px 10px;font-size:14px}
+  .lp-neighbors{gap:8px}
+  .lp-neighbors section{padding:9px}
+  .lp-neighbors p,.lp-page .lp-whisper{font-size:13px}
+  .lp-calendar small{font-size:12px}
+}
+@media(max-height:620px){
+  .lp-wallet .bagDrawing{max-width:68px}
+  .lp-lines div{font-size:14px;padding-block:5px}
+}
+@media(max-width:355px){
+  .lp-calendar small{font-size:11px}
+  .lp-page .lp-calendar{gap:3px}
+  .lp-links{gap:6px}
+  .lp-links button,.lp-neighbors button{font-size:13px;gap:4px;padding:5px 9px}
+  .lp-page .lp-stats{gap:7px}
+}
+@media(max-height:520px){
+  .lp-page .lp-body{padding:10px 14px}
+  .lp-page .lp-body>*+*{margin-top:9px}
+  .lp-page .lp-stats{padding-block:4px}
+  .lp-calendar div{gap:0;padding-block:4px}
+  .lp-calendar i{line-height:21px}
+  .lp-entry p{min-height:0}
+  .lp-alone{display:flex;align-items:center;justify-content:center;gap:14px;padding:0}
+  .lp-alone .bagDrawing{max-width:86px}
+  .lp-neighbors section{display:grid;grid-template-columns:1fr auto;gap:5px}
+  .lp-neighbors section:only-child{grid-template-columns:auto 1fr}
+  .lp-neighbors section:only-child .lp-face{grid-row:1/3;margin-right:10px}
+  .lp-neighbors section:only-child p{grid-column:2;max-width:none}
+  .lp-neighbors .lp-face{width:58px}
+  .lp-neighbors p,.lp-neighbors button{grid-column:1/-1}
+  .lp-beds button{flex-direction:row;gap:3px;padding:3px}
+  .lp-beds button>.ic:first-child,.lp-beds .bagDrawing{width:34px;height:34px}
+  .lp-beds .bagDrawing+.ic{position:static}
+  .lp-scene{aspect-ratio:6}
+  .lp-wallet .bagDrawing{max-width:54px}
+  .lp-lines div{padding-block:2px;font-size:13px}
+}
+@media(min-width:540px) and (max-height:460px){
+  .folio.lp-page{width:min(100%,710px)}
+  .lp-page:not(.social) .lp-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:center;align-content:start}
+  .lp-page .lp-body>*{min-width:0}
+  .lp-page .lp-body>p{font-size:13px;line-height:1.55}
+  .lp-page .lp-body>*+*{margin-top:6px}
+  .lp-page .lp-links{gap:6px}
+  .lp-page .lp-links button{gap:5px;padding:5px 9px;font-size:13px}
+  .lp-page .lp-caption,.lp-page .lp-calendar,.lp-page .lp-beds,.lp-page .lp-wallet{grid-column:1}
+  .lp-page .lp-body>.lp-caption{grid-row:1}
+  .lp-page .lp-lines,.lp-page .lp-prices,.lp-page h3,.lp-page .lp-whisper,.lp-page .lp-links,.lp-page .lp-motive{grid-column:2}
+  .lp-page .lp-lines,.lp-page h3,.lp-page .lp-motive,.lp-page.calendar p:not(.lp-caption),.lp-page.business p:not([class]){grid-column:2;grid-row:1/3;margin:0}
+  .lp-page .lp-calendar,.lp-page .lp-beds{grid-row:2/5}
+  .lp-calendar small{font-size:11px}
+  .lp-page .lp-calendar,.lp-page .lp-beds{gap:4px}
+  .lp-page .lp-beds button{flex-direction:column;min-height:62px}
+  .lp-page .lp-beds .bagDrawing+.ic{position:absolute}
+  .lp-page.profile .lp-caption{grid-row:2}
+  .lp-page.profile .lp-condition{grid-column:1;grid-row:3/6;padding:7px 9px}
+  .lp-condition p{font-size:13px;line-height:1.5}
+  .lp-page .lp-entry{grid-row:1/4}
+  .lp-page .lp-entry p{font-size:16px}
+  .lp-page.news .lp-scene{grid-row:1/4;aspect-ratio:2.7}
+  .lp-page.news .lp-body>p:not(.lp-whisper){grid-column:1;grid-row:4/6}
+  .lp-page .lp-prices{grid-row:3}
+  .lp-page .lp-prices .bagDrawing{max-width:40px}
+  .lp-page .lp-whisper{text-align:center}
+}

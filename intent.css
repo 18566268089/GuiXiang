@@ -1,0 +1,77 @@
+/* 指路和今日手记 */
+#guide:not(:empty){display:flex;align-items:stretch;border:1px solid #ece6c593;border-radius:17px;background:linear-gradient(108deg,#29483bf7,#375646f7);color:#fff9e4;box-shadow:0 4px 12px #37281e28;overflow:hidden}
+.intent,.unpin,.needle{display:flex;align-items:center;justify-content:center}
+.intent{gap:12px;padding:8px 13px;min-width:0;text-align:left}
+.intentCopy{display:grid;gap:2px;min-width:0}
+.intentCopy>*{overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+.intentCopy strong{font:700 16px/1.45 var(--song);letter-spacing:.04em}
+.intentCopy small{font-size:13px;color:#f4e6bd}
+.intent>b{color:#ffdb95;font-size:13px;font-variant-numeric:tabular-nums;min-width:36px;text-align:right}
+.needle{width:34px;height:34px;background:#fbe3af17;color:#ffdc90;font:600 25px/1 var(--ui);border:1px solid #f5d49570;border-radius:100%;flex:none}
+.needle .ic{width:18px}
+.unpin{width:40px;color:#f6e9c9;flex:none;position:relative}
+.unpin:before{content:'';height:53%;border-left:1px solid #fcf5d939;position:absolute;left:0}
+.unpin .ic{width:16px}
+@media (hover:hover){.intent:hover,.unpin:hover{background:#fff1c614}}
+#guide{width:max-content;max-width:min(445px,calc(100vw - 610px))}
+#note.receipt{display:grid;gap:4px;text-align:left;padding:11px 17px;border-radius:6px 14px 14px 6px;border:1px solid #b89769;border-left:4px solid #a55337;box-shadow:0 6px 18px #39281433;color:#3f4636;background:linear-gradient(110deg,#fff9eafc,#f8edcffa)}
+.receipt span{color:#9a4a2f;font-weight:bold;font-size:13px;display:flex;align-items:center;gap:6px}
+.receipt .ic{width:16px;height:16px}
+.receipt b{font-weight:500;text-wrap:pretty}
+.paper.day .option.primary{background:#41614c;color:#fff9ea;border-color:#31513c}
+.paper.day .option.primary small,.paper.day .option.primary .ic{color:#ffedbc}
+.day .option.primary>i{background:#f9e7b620}
+.paper.day .items{gap:8px}
+.entry{position:relative;line-height:1.68;margin:0 0 12px;padding:11px 14px 12px 19px;border-radius:3px 13px 13px 3px;border-left:3px solid #ae6343;background:linear-gradient(104deg,#f5e9d1,#f8f0dcaa)}
+.entry strong{display:block;color:#995036;font:700 16px var(--song);margin-bottom:5px}
+.entry p{margin:0;font-size:14px;white-space:pre-line}
+.entry p+p{margin-top:7px}
+.entry em{font-style:normal;color:#6f664c}
+.day .storyPhoto{margin-top:18px}
+@media (min-width:761px) and (max-width:1050px) and (min-height:541px){
+ #guide{max-width:min(55vw,405px);top:calc(var(--t) + 79px)}
+ #note.receipt:not(.inside){top:calc(var(--t) + 154px)}
+}
+@media (max-width:760px),(max-height:540px){
+ .intent{padding:6px 8px;gap:7px}
+ .intent>b{font-size:11px;min-width:29px}
+ .intentCopy strong{font:700 14px/1.4 var(--ui)}
+ .intentCopy small{font-size:12px}
+ .needle{height:27px;width:27px;font-size:19px}
+ .unpin{width:34px}
+}
+@media (max-width:760px) and (min-height:541px){
+ .game #guide{bottom:calc(var(--b) + 70px);max-width:min(94vw,392px)}
+ #note.receipt:not(.inside){top:max(24%,150px);font-size:13px}
+}
+@media(max-height:540px){
+ .game #guide{top:var(--t);bottom:auto;max-width:calc(100vw - 412px)}
+ .intentCopy strong{font-size:12px}
+ .intentCopy small{font-size:11px}
+ .intent .needle{border:none;background:none;width:17px}
+ #note.receipt:not(.inside){top:calc(var(--t) + 61px);padding:6px 12px;font-size:12px;max-width:56vw}
+}
+@media(max-height:540px) and (max-width:690px){
+ .game #guide{max-width:calc(100vw - 316px)}
+ .intent>b{display:none}
+}
+@media(max-height:540px) and (max-width:570px){
+ .game #guide{top:calc(var(--t) + 53px);max-width:63vw}
+ #note.receipt:not(.inside){top:calc(var(--t) + 110px)}
+}
+#hot.beside .act{background:#fdf6e1ed;color:#4e5346;font-size:14px;box-shadow:0 2px 3px #57402a3d}
+#hot.beside kbd{background:#e5d8bb}
+@media(min-width:960px) and (min-height:590px){
+ #note.receipt:not(.inside){top:auto;left:var(--l);bottom:calc(var(--b) + 60px);max-width:min(325px,28vw);transform:translateY(8px);font-size:14px}
+ #note.receipt.show:not(.inside){transform:none}
+}
+.unpin{width:44px}
+/* 给房间门垫和向下走的路留出指针空间。 */
+@media(min-width:960px) and (min-height:541px){
+ #hot{left:auto;right:var(--r);bottom:var(--b);transform:none}
+ #hot .act{max-width:calc(50vw - 274px);white-space:normal;text-align:left}
+}
+@media(max-width:959px) and (min-height:541px){
+ #hot.indoors{left:69%}
+}
+#note.receipt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}

@@ -95,6 +95,13 @@ class ExportTests(unittest.TestCase):
         self.run_export()
         previous = self.snapshot()
         for title, rid, field, value, code in [
+            ('日常消耗', 1, 'perWork', D(0), 'E_DIET'),
+            ('日常消耗', 1, 'foragePointId', D(7113), 'E_DIET'),
+            ('饱食状态', 5, 'min', D(42), 'E_DIET'),
+            ('饱食状态', 1, 'recovery', D(101), 'E_DIET'),
+            ('食物效果', 4, 'recipeId', D(2), 'E_DIET'),
+            ('食物效果', 5, 'price', D(-1), 'E_DIET'),
+            ('饮食文案', 1, 'text', '{未知}', 'E_PARAM'),
             ('开局与生活', 1, 'fairDay', D(0), 'E_RANGE'),
             ('开局与生活', 1, 'replyId', D(3001), 'E_REPLY'),
             ('时钟与移动', 1, 'dinner', D(100), 'E_CLOCK'),

@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "key": "berry",
+    "recipeId": null,
+    "name": "山果",
+    "iconId": 8,
+    "fullness": 16,
+    "energy": 6,
+    "mood": 1,
+    "price": 0,
+    "desc": "后山摘下来的野果，酸甜，走在路上也能吃。"
+  },
+  {
+    "id": 2,
+    "key": "choy",
+    "recipeId": 2,
+    "name": null,
+    "iconId": 67,
+    "fullness": 46,
+    "energy": 18,
+    "mood": 3,
+    "price": 0,
+    "desc": "刚出锅的菜心还带着脆劲，垫垫肚子正好。"
+  },
+  {
+    "id": 3,
+    "key": "radish",
+    "recipeId": 3,
+    "name": null,
+    "iconId": 67,
+    "fullness": 55,
+    "energy": 29,
+    "mood": 4,
+    "price": 0,
+    "desc": "汤里有萝卜的清甜，干完活喝上一口最解乏。"
+  },
+  {
+    "id": 4,
+    "key": "pumpkin",
+    "recipeId": 4,
+    "name": null,
+    "iconId": 67,
+    "fullness": 70,
+    "energy": 38,
+    "mood": 8,
+    "price": 0,
+    "desc": "熬到开花的米粒裹着南瓜，甜丝丝的。"
+  },
+  {
+    "id": 5,
+    "key": "noodles",
+    "recipeId": null,
+    "name": "阳春面",
+    "iconId": 12,
+    "fullness": 55,
+    "energy": 30,
+    "mood": 4,
+    "price": 9,
+    "desc": "一勺清汤，一把细面，上头浮着细细的葱花。"
+  },
+  {
+    "id": 6,
+    "key": "eggNoodles",
+    "recipeId": null,
+    "name": "荷包蛋面",
+    "iconId": 9,
+    "fullness": 70,
+    "energy": 42,
+    "mood": 8,
+    "price": 14,
+    "desc": "汤面上卧了只溏心蛋。"
+  },
+  {
+    "id": 7,
+    "key": "cake",
+    "recipeId": null,
+    "name": "糯米糕",
+    "iconId": 11,
+    "fullness": 18,
+    "energy": 8,
+    "mood": 12,
+    "price": 0,
+    "desc": "村长给的糯米糕。掰开油纸，还闻得到一点桂花香。"
+  },
+  {
+    "id": 8,
+    "key": "feast",
+    "recipeId": null,
+    "name": "百家饭",
+    "iconId": 12,
+    "fullness": 68,
+    "energy": 35,
+    "mood": 12,
+    "price": 0,
+    "desc": "村长把各家端来的菜摆满了桌子。"
+  }
+]

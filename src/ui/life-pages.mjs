@@ -7,7 +7,8 @@ import {icon,blossom} from '../shared/icons.mjs'
 import {portraitStyle} from '../render/cast-portraits.mjs'
 import {drawing} from '../shared/satchel.mjs'
 import {clock,full,quote} from '../core/state.mjs'
-import {locations,crops,initialCash} from '../data/data.mjs'
+import {locations,crops,initialCash,opening} from '../data/data.mjs'
+import {enabled,band,fullness,restReason,mealText,dietRule} from '../systems/life/diet.mjs'
 
 const titles={calendar:'柳溪岁时',profile:actor('player').fullName+'的手账',social:'街坊邻里',business:'我的产业',journal:'柳溪日记',news:'柳溪村报'}
 const dateLine=d=>`第${d.year}年 · ${d.season}${d.day}日　${d.weather}`
@@ -38,16 +39,40 @@ function profile(s){
   return `<div class="lp-wallet">${drawing('青布钱袋')}<div>随身存款<strong>${s.cash.toLocaleString('zh-CN')} 元</strong></div></div>
     <dl class="lp-lines">
       <div><dt>回村时带的钱</dt><dd>${initialCash} 元</dd></div>
-      ${farming(s)?`<div><dt>累计卖菜所得</dt><dd>${s.cash-initialCash} 元</dd></div>
+      ${farming(s)?`<div><dt>累计卖菜所得</dt><dd>${s.sales} 元</dd></div>
+      ${enabled(s)?`<div><dt>${text(mealText('foodSpending'))}</dt><dd>${s.spent} 元</dd></div>`:''}
       <div><dt>今早到账</dt><dd>${s.paid} 元</dd></div>
       <div><dt>竹筐待收款</dt><dd>${expected} 元</dd></div>`:''}
     </dl>
     <p class="lp-caption">${farming(s)?`收获 ${s.harvests} 垄　·　`:''}拍照 ${s.photos} 张　·　回村 ${s.day} 天</p>
-    <div class="lp-condition">
+    ${enabled(s)?`<button class="lp-motive" data-do="meters">${icon('food')}<span>
+      <strong>${text(mealText('restView'))}</strong>
+      <small>${text(mealText('satietyLabel'))} ${fullness(s)} · ${text(band(s).label)}</small></span>${icon('arrow')}</button>`:`<div class="lp-condition">
       <b>${icon('energy')}精力 ${s.energy}　${icon('smile')}心情 ${s.mood}</b>
       <p>${note('profile','condition')}</p>
-    </div>
+    </div>`}
     ${links(link('business','我的产业','work'),link('social','街坊邻里','heart'))}`
+}
+function condition(s){
+  const status=band(s),reason=restReason(s)
+  const gain=Math.min(dietRule.restEnergy,opening.energy-s.energy)
+  const preview=mealText('restPreview',{minutes:dietRule.restMinutes,energy:gain})
+  const hint=inTown(s.zone)&&s.trip.stage==='done'?'townMeals':'villageMeals'
+  return `<div class="lp-person">
+      <i class="lp-face" style="${portraitStyle(actor('player').name)}"></i>
+      <div><b>${text(actor('player').fullName)}</b>
+        <span>${icon('energy')}精力 <strong>${s.energy}</strong></span>
+        <span>${icon('smile')}心情 <strong>${s.mood}</strong></span>
+      </div>
+    </div>
+    <div class="lp-condition" data-band="${status.key}">
+      <b>${icon('food')}${text(mealText('satietyLabel'))} ${fullness(s)}<strong>${text(status.label)}</strong></b>
+      <p>${text(status.desc)}</p>
+    </div>
+    <button class="lp-motive lp-rest" data-do="rest" ${reason?'disabled':''}>${icon('tea')}<span>
+      <strong>${text(mealText('restSeat'))}</strong><small>${text(reason||preview)}</small></span>${icon('clock')}</button>
+    <p class="lp-whisper">${text(mealText(hint))}</p>
+    ${links(link('bag',text(mealText('takeFood')),'food'),link('profile',text(mealText('ledgerView')),'coin'))}`
 }
 function social(s){
   if(newlyHome(s))return `<div class="lp-alone">${drawing('明信片')}
@@ -128,11 +153,14 @@ function news(s,d){
 }
 
 export function lifePage(s,mode,selected,{date,goal}){
-  const draw={calendar:()=>calendar(s,date),profile:()=>profile(s),social:()=>social(s),
+  if(mode==='profile'&&selected==='condition'&&enabled(s))mode='condition'
+  const title=mode==='condition'?text(mealText('dayCondition')):titles[mode]
+  const draw={calendar:()=>calendar(s,date),profile:()=>profile(s),condition:()=>condition(s),social:()=>social(s),
     business:()=>business(s,selected),journal:()=>journal(s,goal,selected),news:()=>news(s,date)}
-  const meters=[['clock','时间',clock(s)],['energy','精力',s.energy],['smile','心情',s.mood],['coin','存款',s.cash]]
-  return `<article class="folio lp-page ${mode}" aria-label="${titles[mode]}">
-    <header><strong class="lp-seal">归<br>乡</strong><div><small>${dateLine(date)}</small><h2>${titles[mode]}</h2></div>${blossom}
+  const details=mode==='condition'?[['pin','',locations[s.zone]]]:[['energy','精力',s.energy],['smile','心情',s.mood]]
+  const meters=[['clock','时间',clock(s)],...details,['coin','存款',s.cash]]
+  return `<article class="folio lp-page ${mode}" aria-label="${title}">
+    <header><strong class="lp-seal">归<br>乡</strong><div><small>${dateLine(date)}</small><h2>${title}</h2></div>${blossom}
     <button class="round" data-do="close" aria-label="收起">${icon('close')}</button></header>
     <section class="lp-body">${draw[mode]()}</section>
     <div class="lp-stats">${meters.map(([ic,n,v])=>`<span title="${n}" aria-label="${n}${v}">${icon(ic)}${v}</span>`).join('')}</div>

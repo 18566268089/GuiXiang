@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "6334ea5c83c429bf2a735d2e3d596ffe50d7c879cf40080f9b6fddcf0f8f271d",
+  "contentVersion": "ad972c775755b1f9c3839c188512a528efb8d5e5234bc4b125b3b994b9c93577",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -101,6 +101,11 @@
       "file": "dialogueSegment.json",
       "rowCount": 45,
       "sha256": "6997e3bdc39c5064a0acc559ac75af65b5eb0634414260b83ee579f22de6fc27"
+    },
+    "dietRule": {
+      "file": "dietRule.json",
+      "rowCount": 1,
+      "sha256": "bc931b4ea1752904f5dfa6bf82b83bdd8afb387904cd63e7d0863aa1a833a261"
     },
     "effect": {
       "file": "effect.json",
@@ -247,6 +252,16 @@
       "rowCount": 3,
       "sha256": "30037a5253b2169f1546f40c6b7b91cb2442f3bf03d7d9dd42c33f26687bde1c"
     },
+    "mealFood": {
+      "file": "mealFood.json",
+      "rowCount": 8,
+      "sha256": "e56577dfd12f89ac36eba2d115b005ccfad7467e71c723a2eae85d983ef1a6aa"
+    },
+    "mealText": {
+      "file": "mealText.json",
+      "rowCount": 97,
+      "sha256": "9415551768a7aa98a7bc74b41a573a6e6142b3cc4e045ed9276ed75235b0b155"
+    },
     "melody": {
       "file": "melody.json",
       "rowCount": 5,
@@ -356,6 +371,11 @@
       "file": "rhythm.json",
       "rowCount": 14,
       "sha256": "f2a8a47c58bf5e75954d0e0b9ebb740d132bc2e5a2baf83f7624656755314529"
+    },
+    "satietyBand": {
+      "file": "satietyBand.json",
+      "rowCount": 5,
+      "sha256": "5de28c7006a99cc7bf3de9d1a1a27420fa75a2ba01ab386b8ec252fcd0db5e5c"
     },
     "season": {
       "file": "season.json",

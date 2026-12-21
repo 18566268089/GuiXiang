@@ -1,3 +1,4 @@
+import {enabled,foragePoint,mealText} from '../systems/life/diet.mjs'
 import {drawScene,scenes,passable} from '../render/scenes.mjs'
 import {moveTo,setFacing} from '../core/commands.mjs'
 import {hasCue} from '../systems/story/conversations.mjs'
@@ -33,6 +34,7 @@ function labelPosition(sx,sy,w,h,half,boxes){
 }
 export function nameOf(s,id){
   if(!id)return ''
+  if(enabled(s)&&id===foragePoint)return mealText('pickFruit')
   if(id.startsWith('plot'))return nextJob(s.plots[Number(id.slice(4))])
   if(id==='chief'||id==='teacher')return actorName(id)
   let when=''
@@ -144,7 +146,7 @@ export function world(canvas,layer,{act,toast}){
   }
   function marks(w,h,near,mobile){
     const {x,y,k}=camera
-    const signature=[w,h,s.zone,s.phase,s.night,s.picked.length,focus,near,s.trip.stage,s.trip.opened,s.echo,s.trip.xuPhone,s.replied,s.plots.map(nextJob).join('')].join(':')
+    const signature=[w,h,s.zone,s.phase,s.night,s.picked.length,s.foragedDay,focus,near,s.trip.stage,s.trip.opened,s.echo,s.trip.xuPhone,s.replied,s.plots.map(nextJob).join('')].join(':')
     if(signature!==stamp){
       stamp=signature
       hudBoxes=[...document.querySelectorAll('#date,.meters,#tools,#letters,#location,#intent,#packet,#dock,#pc,#interact,.vc-play [data-vkey]')].filter(n=>n.offsetWidth).map(n=>n.getBoundingClientRect())

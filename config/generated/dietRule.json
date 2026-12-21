@@ -1,0 +1,21 @@
+[
+  {
+    "id": 1,
+    "start": 65,
+    "hourly": 3,
+    "night": 15,
+    "perWork": 5,
+    "workScale": 300,
+    "low": 20,
+    "extraMinutes": 8,
+    "restMinutes": 30,
+    "restEnergy": 15,
+    "cookMinutes": 15,
+    "extraCook": 5,
+    "batch": 4,
+    "practice": 2,
+    "foragePointId": 7114,
+    "berries": 2,
+    "hungryMood": 4
+  }
+]

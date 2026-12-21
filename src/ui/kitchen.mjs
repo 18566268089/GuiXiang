@@ -7,7 +7,8 @@ import {drawing} from '../shared/satchel.mjs'
 import {sound} from '../audio/sound.mjs'
 import {sprite} from '../shared/artwork.mjs'
 import {drawBowl} from '../render/kitchen-art.mjs'
-import {recipes,ingredients,available} from '../systems/cooking/recipes.mjs'
+import {recipes,ingredients,available,packLimit,practiced,cookTime} from '../systems/cooking/recipes.mjs'
+import {enabled,fullness,foodInfo,mealText,dietRule} from '../systems/life/diet.mjs'
 
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const time=minute=>[Math.floor(minute/60),Math.floor(minute%60)].map(n=>String(n).padStart(2,'0')).join(':')
@@ -27,18 +28,80 @@ function dish(recipe){
   return canvas
 }
 
+// 一次做一顿，或把选好的份数全装盒。份数只留在当前菜签，退出不扣料。
+function servingOptions(s,recipe,start,stock){
+  const id=recipe.id,limit=packLimit(s,id)
+  const footer=start.closest('footer'),quote=footer.querySelector('.fieldQuote')
+  const reason=available(s,id)
+  const duration=qty=>mealText('cookTime',{minutes:cookTime(qty)})
+  footer.classList.add('fieldMeals')
+  start.textContent=mealText('cookNow')
+  start.append(document.createElement('small'))
+  start.lastChild.textContent=duration(1)
+  start.disabled=!!reason
+  const detail=quote.querySelector('small')
+  detail.title=detail.textContent
+  detail.textContent=mealText('foodStats',foodInfo(id))
+  if(reason&&!quote.querySelector('.fieldReason')){
+    const why=document.createElement('b')
+    why.className='fieldReason'
+    why.textContent=reason
+    quote.append(why)
+  }
+  if(!limit)return
+  const quick=practiced(s,id)
+  const box=document.createElement('div')
+  box.className='fieldBox'
+  box.innerHTML=`<button type="button" data-step="-1" aria-label="${escapeText(mealText('boxLess'))}">−</button>
+    <button type="button" data-do="${quick?'quick-pack':'prepare-pack'}" data-key="${escapeText(id)}">
+      <b>${escapeText(mealText(quick?'boxQuick':'boxFood'))} <span></span></b><small></small>
+    </button>
+    <button type="button" data-step="1" aria-label="${escapeText(mealText('boxMore'))}">+</button>`
+  const [less,pack,more]=box.querySelectorAll('button')
+  const costs=Object.entries(recipe.needs)
+  const totals=quote.querySelectorAll('.fieldNeeds span')
+  function quantity(qty){
+    less.disabled=qty<=1
+    more.disabled=qty>=limit
+    pack.dataset.qty=qty
+    pack.querySelector('span').textContent=mealText('boxCount',{qty})
+    pack.querySelector('small').textContent=duration(qty)
+    totals.forEach((item,i)=>{
+      const [name,amount]=costs[i]
+      item.lastChild.textContent=name+' '+stock[name]+'/'+(amount*qty)
+    })
+  }
+  box.onclick=e=>{
+    const button=e.target.closest('[data-step]')
+    if(!button||button.disabled)return
+    sound.fx('tap')
+    quantity(Number(pack.dataset.qty)+Number(button.dataset.step))
+    if(button.disabled)pack.focus({preventScroll:true})
+  }
+  quantity(1)
+  footer.append(box)
+}
+
 // 复用旧灶台的木案、纸签、选中效果和缺料明细。只给它只读的食材快照。
 export function mountKitchen(layer,s,selected=''){
   const items=recipes.filter(r=>r.id!=='egg'||s.day===1)
   const chosen=items.find(r=>r.id===selected)||(s.day===1?items[0]:null)
-  const sub=s.lastMeal===s.day?feedback('mealDone'):
+  const meals=enabled(s)
+  const sub=meals?mealText('boxHint'):s.lastMeal===s.day?feedback('mealDone'):
     s.day===1?feedback('dinnerReady'):feedback('homeCooking')
   const sp={title:feedback('stoveTitle'),sub,held:chosen?.label,items}
   const inventory={minute:s.minute,energy:s.energy,mood:s.mood,money:s.cash,bag:ingredients(s)}
   layer.hidden=false
   renderField({layer,sp,s:inventory,esc:escapeText,icon,
-    unavailable:r=>available(s,r.id),clk:time,tap:()=>sound.fx('tap')})
+    unavailable:r=>meals&&packLimit(s,r.id)?'':available(s,r.id),clk:time,tap:()=>sound.fx('tap')})
   const field=layer.firstElementChild
+  if(meals){
+    const stat=document.createElement('span')
+    stat.title=mealText('foodNow',{value:fullness(s)})
+    stat.setAttribute('aria-label',stat.title)
+    stat.innerHTML=icon('food')+fullness(s)
+    field.querySelector('.fieldStats').children[1].after(stat)
+  }
   const choices=[...field.querySelectorAll('.fieldObject')]
   field.querySelector('[data-cmd="close"]').dataset.do='close'
   choices.forEach((button,i)=>{
@@ -56,6 +119,11 @@ export function mountKitchen(layer,s,selected=''){
     field.querySelectorAll('.fieldNeeds .bagDrawing').forEach((art,i)=>{
       if(artName[needs[i]])art.outerHTML=drawing(artName[needs[i]])
     })
+    if(meals){
+      const next=(s.cooked[recipe.id]||0)+1
+      field.querySelector('.fieldSubtitle span').textContent=next===dietRule.practice?mealText('practice'):sub
+      servingOptions(s,recipe,start,inventory.bag)
+    }
   }
   updateSlip()
   field.addEventListener('click',e=>{
@@ -75,7 +143,8 @@ export function mountKitchen(layer,s,selected=''){
       e.preventDefault()
       e.stopPropagation()
       if(e.repeat)return
-      if(index<0)choices[0].click()
+      if(e.target.closest('.fieldBox'))field.querySelector('.fieldBox [data-do]')?.click()
+      else if(index<0)choices[0].click()
       else field.querySelector('[data-execute]')?.click()
     }
   })

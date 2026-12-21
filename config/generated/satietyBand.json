@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "key": "empty",
+    "min": 0,
+    "label": "空腹",
+    "cost": 140,
+    "recovery": 70,
+    "desc": "肚子空空的。干活更累，空腹入睡会影响第二天的精力和心情。"
+  },
+  {
+    "id": 2,
+    "key": "hungry",
+    "min": 10,
+    "label": "饥饿",
+    "cost": 120,
+    "recovery": 100,
+    "desc": "干活费劲了。吃点东西再接着忙吧。"
+  },
+  {
+    "id": 3,
+    "key": "peckish",
+    "min": 30,
+    "label": "有点饿",
+    "cost": 100,
+    "recovery": 100,
+    "desc": "有点想吃东西了。干活的力气还和往常一样。"
+  },
+  {
+    "id": 4,
+    "key": "normal",
+    "min": 50,
+    "label": "正常",
+    "cost": 100,
+    "recovery": 100,
+    "desc": "这会儿干活正好。带份便当，饿的时候再吃。"
+  },
+  {
+    "id": 5,
+    "key": "full",
+    "min": 80,
+    "label": "饱足",
+    "cost": 90,
+    "recovery": 100,
+    "desc": "吃得饱饱的，干活也省力。饭盒先收好，晚些再吃。"
+  }
+]

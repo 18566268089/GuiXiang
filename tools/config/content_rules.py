@@ -17,7 +17,7 @@ REQUIRED = {
 }
 
 
-def validate(db, parameters, error):
+def validate(db, parameters, meal_text, error):
     for key, table in db.items():
         for rid, row in table.items():
             for field, value in row.items():
@@ -125,6 +125,7 @@ def validate(db, parameters, error):
             error('gather', rid, 'belongingId', 'E_GATHER', '材料与拾取点不符')
         if (row['order'] == 4) != vine or db['repairStep'][row['stepId']]['key'] != ('tie' if vine else 'board'):
             error('gather', rid, 'stepId', 'E_GATHER', '当前窗框需要先嵌三块板，再系藤条')
+    validate_diet(db, meal_text, error, placeholders)
     validate_cooking(db, error, placeholders)
     validate_controls(db, error)
 
@@ -173,6 +174,56 @@ def validate_cooking(db, error, placeholders):
         for field in ('heatTime', 'cuts', 'slash', 'warming', 'cooling', 'breakAfter', 'display', 'swing', 'bladeCooldown'):
             if row[field] <= 0:
                 error('cookRule', rid, field, 'E_COOK', '时长、次数、速度与手势距离须为正数')
+
+
+def validate_diet(db, parameters, error, placeholders):
+    if set(db['dietRule']) != {1}:
+        error('dietRule', None, 'id', 'E_DIET', '请保留一条编号为 1 的日常消耗规则')
+    for rid, row in db['dietRule'].items():
+        for field in ('perWork', 'workScale', 'restMinutes', 'restEnergy', 'batch', 'practice', 'berries'):
+            if row[field] <= 0:
+                error('dietRule', rid, field, 'E_DIET', '应为正数')
+        for field in ('hourly', 'night', 'low', 'extraMinutes', 'cookMinutes', 'extraCook', 'hungryMood'):
+            if row[field] < 0:
+                error('dietRule', rid, field, 'E_DIET', '不能为负数')
+        if not 0 <= row['start'] <= 100:
+            error('dietRule', rid, 'start', 'E_DIET', '饱食度范围为 0 至 100')
+        point = db['mapPoint'][row['foragePointId']]
+        if db['zone'][point['zoneId']]['key'] != 'hill' or point['key'] not in {v['point'] for v in db['gather'].values()}:
+            error('dietRule', rid, 'foragePointId', 'E_DIET', '山果应放在首日后闲置的后山采集点')
+    for rid, event in db['lifeEvent'].items():
+        if event['key'] in ('hoe', 'sow', 'water', 'harvest') and event['energy'] > 0:
+            error('lifeEvent', rid, 'energy', 'E_DIET', '农活的精力变化必须为零或负数')
+    bands = sorted(db['satietyBand'].values(), key=lambda v: v['min'])
+    if [v['key'] for v in bands] != ['empty', 'hungry', 'peckish', 'normal', 'full'] or bands[0]['min'] != 0:
+        error('satietyBand', None, 'min', 'E_DIET', '五档状态从空腹 0 开始，按下限严格递增')
+    for v in bands:
+        if v['min'] > 100 or v['cost'] <= 0 or not 0 < v['recovery'] <= 100:
+            error('satietyBand', v['id'], 'cost', 'E_DIET', '下限不超过 100，消耗为正，睡醒精力为 1 至 100')
+    expected = {rid for rid, r in db['recipe'].items() if r['cropId'] is not None}
+    covered = set()
+    standalone = set()
+    for rid, v in db['mealFood'].items():
+        recipe = v['recipeId']
+        if recipe is not None:
+            if recipe not in expected or recipe in covered or v['name'] is not None:
+                error('mealFood', rid, 'recipeId', 'E_DIET', '家常菜按菜谱取名，每个菜谱只绑定一行')
+            covered.add(recipe)
+        else:
+            standalone.add(v['key'])
+            if not v['name']:
+                error('mealFood', rid, 'name', 'E_DIET', '独立食物必须填写名称')
+        if (v['price'] > 0) != (v['key'] in ('noodles', 'eggNoodles')):
+            error('mealFood', rid, 'price', 'E_DIET', '只给面馆两种面设置正价格')
+        for field in ('fullness', 'energy', 'mood', 'price'):
+            if v[field] < 0:
+                error('mealFood', rid, field, 'E_DIET', '恢复值和价格不能为负数')
+    if expected != covered or standalone != {'noodles', 'eggNoodles', 'feast', 'berry', 'cake'}:
+        error('mealFood', None, 'key', 'E_DIET', '请完整配置家常菜、面食、百家饭、山果和糯米糕')
+    for v in db['mealText'].values():
+        placeholders('mealText', v, 'text', parameters.get(v['key'], []), True)
+    if parameters.keys() - {v['key'] for v in db['mealText'].values()}:
+        error('mealText', None, 'key', 'E_DIET', '缺少必需的饮食提示')
 
 
 def validate_controls(db, error):

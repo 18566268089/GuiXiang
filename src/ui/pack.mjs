@@ -8,6 +8,7 @@ import {pockets} from '../shared/satchel-data.mjs'
 import {sound} from '../audio/sound.mjs'
 import {crops,itemInfo,belongings as goods,gatherItems} from '../data/data.mjs'
 import {ingredients,recipes} from '../systems/cooking/recipes.mjs'
+import {enabled,fullness,foodInfo,canEat,mealText} from '../systems/life/diet.mjs'
 import {saleLine} from './trip-pages.mjs'
 
 // 图章、布签与物签沿用原版。只从回村篇的物品实际来源读数，不另存一份背包。
@@ -37,13 +38,19 @@ export function inventory(s){
     add('supply',item.name,count,iconOf(item))
   }
   if(s.walks.rubber)carry('rubber')
+  for(const [foodKey,count] of Object.entries(s.food)){
+    if(count<=0)continue
+    const {name,art}=foodInfo(foodKey)
+    items.push({pocket:'food',name,count,art,foodKey})
+  }
   for(const n of seeds)add('food',n,stock[n],crops[n].art)
   for(const n of seeds)add('plants',crops[n].seedName,s.seeds[n],crops[n].seedArt)
   return items
 }
 
 // 纸船与藤条的外形来自池塘和后山，避免分别与车票、棉线混淆。
-function objectArt({name,art}){
+function objectArt({name,art,foodKey}){
+  if(foodKey&&crops[foodKey])return `<span class="bagLunch">${drawing(art)}${drawing(crops[foodKey].art)}</span>`
   if(name===goods.rubber.name)return `<svg class="bagDrawing" aria-hidden="true" viewBox="0 0 80 80">
     <path d="M9 36L47 19L70 38L69 45L29 65L10 43Z" fill="#433932" stroke="#4a3826" stroke-width="2"/>
     <path d="M9 36L47 19L70 38L29 57Z" fill="#796e5e" stroke="#514842" stroke-width="2"/>
@@ -78,8 +85,15 @@ function itemDesc(s,item,nearPlot){
       primary('seed',n,'leaf',s.seed===n?'正在用这包':'拿来播种',s.phase==='free'?'':feedback('bagLesson'))
   }
   if(pocket==='food'){
+    if(item.foodKey){
+      const food=foodInfo(item.foodKey)
+      const why=canEat(s,item.foodKey)
+      return heading+`<p class="bagNutrition">${mealText('foodStats',food)}</p>`+
+        primary('eat-food',item.foodKey,'food',mealText('eatFood'),why)+
+        `<p class="bagTaste">${mealText('foodNow',{value:fullness(s)})} · ${food.desc}</p>`
+    }
     const c=crops[name],recipe=c?name:'egg'
-    const reason=s.lastMeal===s.day?feedback('bagFull'):
+    const reason=!enabled(s)&&s.lastMeal===s.day?feedback('bagFull'):
       !['dinner','free'].includes(s.phase)?feedback('bagRepair'):''
     const desc=c?'收菜价每份 '+c.price+' 元，装筐后次日收款。':itemInfo[name][1]
     const cook=recipes.some(row=>row.id===recipe)?primary('pack-cook',recipe,'food',c?'到灶台做菜':'做蛋炒饭',reason):''

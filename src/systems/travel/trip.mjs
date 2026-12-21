@@ -3,7 +3,8 @@ import {pumpkin} from '../../data/catalog.mjs'
 export {bus,showTime} from '../../data/travel.mjs'
 // 《回来的车》独立于种地教学的进度。读写原存档，所有分支都以玩家实际完成的动作推进。
 import {pace} from '../../data/data.mjs'
-import {record,reflect} from '../life/life.mjs'
+import {consume,band,setMinute as time,mealText} from '../life/diet.mjs'
+import {record} from '../life/life.mjs'
 
 export const tripDefaults=()=>({
   stage:'start',noticeDay:0,legacy:false,doze:false,kettle:false,chiefPhone:false,xuPhone:false,
@@ -37,10 +38,6 @@ function say(s,id){s.talk=id;s.line=0}
 function hold(s,id){
   s.trip.pending=id
   return {open:'trip',key:id}
-}
-function time(s,m){
-  s.minute=m
-  s.night=m>=pace.dusk
 }
 export function evening(s,bedtime=false){
   if(s.talk||s.zone!=='room'||s.trip.pending||!needNotice(s)||!(bedtime||s.night||s.trip.legacy))return false
@@ -183,15 +180,17 @@ export function afterTripLine(s,name,enter,sleep){
   let journal=step.journal
   switch(name){
     case 'kettle':t.kettle=true;break
-    case 'chiefCall':t.chiefPhone=true;break
+    case 'chiefCall':
+      t.chiefPhone=true
+      s.food.cake=(s.food.cake||0)+1
+      record(s,journal)
+      record(s,mealText('cakeLog'))
+      return [step.hint,mealText('giftCake')].filter(Boolean).join(' ')
     case 'wet':t.xuPhone=true;break
     case 'porridge':
       t.porridgeDay=s.day
-      if(s.lastMeal!==s.day){
-        s.lastMeal=s.day
-        reflect(s,'meal',journal)
-        journal=null
-      }else journal=travelNote('company')
+      if(band(s).key==='full')journal=travelNote('company')
+      consume(s,pumpkin,{social:true})
       break
     case 'notice':t.noticeDay=s.day;t.legacy=false;break
     case 'outward':

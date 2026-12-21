@@ -20,6 +20,21 @@
 #hud .meters b{background:#e4ddc9;border-radius:10px;width:78px;height:8px;overflow:hidden}
 #hud .meters em{display:block;height:100%;background:#739857;border-radius:10px;transition:width .3s}
 #hud .meters span+span em{background:#e7aa51}
+#hud .satiety{grid-column:2;grid-row:1/3;align-self:center;display:grid;justify-items:center;gap:1px;width:36px;font:11px/1.2 var(--bar-font);white-space:nowrap;color:#765132}
+#hud .satiety .ic{width:20px;height:20px;fill:#f7dfb2}
+#hud .meters[data-band=full] .satiety{color:#416337}
+#hud .meters[data-band=full] .satiety .ic{fill:#cbe0a6}
+#hud .meters[data-band=peckish] .satiety{color:#90551e}
+#hud .meters[data-band=peckish] .satiety .ic{fill:#ffd18c}
+#hud .meters:is([data-band=hungry],[data-band=empty]) .satiety{color:#9e3f2e}
+#hud .meters[data-band=hungry] .satiety .ic{fill:#ffd6bb}
+#hud .meters[data-band=empty] .satiety{color:#fff9e9;background:var(--seal);border-radius:8px}
+#hud .meters[data-band=empty] .satiety .ic{fill:none}
+@media(min-width:901px) and (min-height:541px){
+ #hud .meters[data-band]{column-gap:4px;padding-inline:7px}
+ #hud .meters[data-band] span{gap:3px}
+ #hud .meters[data-band] b{width:49px}
+}
 #hud .cash,#hud .fair,#location{gap:7px;border-radius:24px;padding:9px 16px;font-weight:bold;white-space:nowrap}
 #hud .cash{color:#704e39;font-size:17px;font-variant-numeric:tabular-nums;min-height:44px}
 #hud .cash .ic{color:#a76719;fill:#f9ce79;fill-rule:evenodd}
@@ -77,7 +92,7 @@
  #hud .letters{gap:7px}
  #hud .pastime{font-size:11px;height:46px}
  #hud .fair{font-size:12px;padding:7px 12px}
- #intent{max-width:calc(100vw - 585px)}
+ #intent{max-width:calc(100vw - 620px)}
  #guide{padding:6px 8px;gap:7px}#guide>b{font-size:11px;min-width:29px}
  .intentCopy strong{font-size:14px}.intentCopy small{font-size:12px}
  .needle{height:27px;width:27px;font-size:19px}#pin{width:34px}

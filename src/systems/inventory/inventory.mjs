@@ -1,7 +1,9 @@
 import {feedback} from '../../data/feedback.mjs'
-import {recipes,available} from '../cooking/recipes.mjs'
+import {pace} from '../../data/data.mjs'
+import {setMinute,consume,foodInfo,mealText} from '../life/diet.mjs'
+import {recipes,available,cookTime} from '../cooking/recipes.mjs'
 import {cropCatalog as crops,farmRule,choy} from '../../data/catalog.mjs'
-import {record,reflect} from '../life/life.mjs'
+import {record} from '../life/life.mjs'
 
 export function useItem(s,mode,n,i){
   if(s.talk||s.trip.pending||s.phase!=='free')return
@@ -20,13 +22,24 @@ export function useItem(s,mode,n,i){
     record(s,feedback('giftJournal',{crop:n}))
     s.produce[n]--;s.giftDay=s.day;s.lastGift=n;s.replied=false;s.talk='gift';s.line=0;return feedback('gift',{crop:n})
   }
-  if(mode==='meal'&&s.zone==='room'&&s.lastMeal!==s.day){
-    const recipe=recipes.find(r=>r.id===n)
-    if(!recipe||available(s,n))return
-    if(n===choy)s.trip.fried=true
-    for(const [ingredient,amount] of Object.entries(recipe.needs))s.produce[ingredient]-=amount
-    s.lastMeal=s.day
-    reflect(s,'meal',feedback('mealJournal',{crop:n}))
-    return feedback('ate',{dish:recipe.label})
+  if(mode==='meal')return cookMeal(s,n)
+}
+
+// 只在成菜确认时结算。qty 为零表示趁热吃，正数表示全部打包。
+export function cookMeal(s,id,qty=0){
+  if(s.phase!=='free'||available(s,id,qty))return
+  const recipe=recipes.find(r=>r.id===id),portions=qty||1
+  if(id===choy)s.trip.fried=true
+  for(const [ingredient,amount] of Object.entries(recipe.needs))s.produce[ingredient]-=amount*portions
+  s.cooked[id]=(s.cooked[id]||0)+1
+  setMinute(s,Math.min(pace.dayEnd,s.minute+cookTime(portions)))
+  if(qty){
+    s.food[id]=(s.food[id]||0)+qty
+    const details={qty,dish:foodInfo(id).name}
+    record(s,mealText('boxLog',details))
+    return mealText('packed',details)
   }
+  consume(s,id)
+  record(s,feedback('mealJournal',{crop:id}))
+  return feedback('ate',{dish:recipe.label})
 }

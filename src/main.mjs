@@ -10,6 +10,9 @@ import {saveKey,locations,crops} from './data/data.mjs'
 import {pumpkin} from './data/catalog.mjs'
 import {chat,dismissTrip,eat,faceSpeaker,readNews} from './core/commands.mjs'
 import {createSlots} from './platform/web-save.mjs'
+import {mountNoodle} from './ui/noodle.mjs'
+import {rest,eatCarried,stateHint,shareLunch,joinFair,foragePoint} from './systems/life/diet.mjs'
+import {cookMeal} from './systems/inventory/inventory.mjs'
 import {restore,newGame,act,advance,currentLine,doWork,sleep,useItem,block,tick,clock,ready} from './core/state.mjs'
 import {round,goal,dialogueHTML,panel} from './ui/paper.mjs'
 import {dateOf,rememberPhoto} from './systems/life/life.mjs'
@@ -18,7 +21,7 @@ import {lifePage} from './ui/life-pages.mjs'
 import {openCamera} from './ui/camera.mjs'
 import {createPack} from './ui/pack.mjs'
 import {mountKitchen} from './ui/kitchen.mjs'
-import {available} from './systems/cooking/recipes.mjs'
+import {available,practiced} from './systems/cooking/recipes.mjs'
 import {prepare as cookDish,serve} from './ui/dinner.mjs'
 import {finishObject,adjustLamp,evening,bus,meetAtDusk} from './systems/travel/trip.mjs'
 import {nextHop,onBus,pointArea} from './systems/travel/town-walk.mjs'
@@ -145,7 +148,7 @@ function date(){bar.update(s,run,scene.p.ride,gmActive?(gmFrozen?'GM Ⅱ':'GM'):
 function updateActions(){
   const near=scene.closest(),button=$('interact'),text=nameOf(s,near)
   const mobile=controls.mobile,canBike=s.phase==='free'&&s.zone!=='room'
-  const label=near.startsWith('wood')||near==='vine'?'拾取':near==='chief'||near==='teacher'?'交谈':text
+  const label=near===foragePoint&&s.phase==='free'?text:near.startsWith('wood')||near==='vine'?'拾取':near==='chief'||near==='teacher'?'交谈':text
   controls.update({visible:!paused(),action:label,canBike,riding:scene.p.ride})
   if(actionText!==text){
     actionText=text
@@ -222,6 +225,7 @@ function showPanel(){
     return
   }
   if(mode==='bag'||mode==='seeds')return pack.mount(sheet)
+  if(mode==='noodle')return mountNoodle(sheet,s,{persist,close,reduced:controls.prefs.reduced})
   if(mode==='kitchen')return mountKitchen(sheet,s,selected)
   if(mode==='eat')return serve(sheet,selected)
   sheet.innerHTML=lifeModes.includes(mode)?lifePage(s,mode,selected,{date:dateOf(s),goal:goal(s)}):
@@ -257,11 +261,24 @@ function back(){
   if((mode==='bag'||mode==='seeds')&&pack.back())return
   close()
 }
-function startDish(id){
-  if(mode!=='kitchen'||available(s,id))return
+function finishMeal(message,fx='heart'){
+  if(!message)return
+  sound.fx(fx)
+  if(fx==='heart'&&!s.talk&&!controls.prefs.reduced&&!scene.p.ride)scene.animate('eat')
+  evening(s)
+  persist();close()
+  if(typeof message==='string')toast(message,3200)
+}
+function startDish(id,qty=0,quick=false){
+  if(mode!=='kitchen'||available(s,id,qty))return
+  if(quick){
+    if(qty>0&&practiced(s,id))finishMeal(cookMeal(s,id,qty),'success')
+    return
+  }
   selected=id;busy=true;sheet.hidden=true;refresh()
   cookDish(id,controls.prefs.reduced,ok=>{
     busy=false
+    if(ok&&qty>0)return finishMeal(cookMeal(s,id,qty),'success')
     open(ok?'eat':'kitchen',id,kitchenSource)
     if(ok)sound.fx('success')
   })
@@ -270,8 +287,7 @@ function eatDish(){
   if(mode!=='eat')return
   const message=eat(s,selected)
   if(!message)return back()
-  sound.fx('heart');persist();close()
-  if(typeof message==='string')toast(message,3200)
+  finishMeal(message)
 }
 function bringItem(action,key){
   const [zone,object]=action==='pack-cook'?['room','stove']:action==='pack-gift'?['center','teacher']:['farm','crate']
@@ -376,7 +392,7 @@ function yes(){
     sound.fx('sleep');scene.reset(s);persist();close();toast(message,3700)
   }
 }
-function dispatch(key,value){
+function dispatch(key,value,qty){
   if(!s&&!['start','continue','retry','read','save','yes','settings','audio','restart','close'].includes(key))return
   if(s&&lifeModes.includes(key))return open(key)
   switch(key){
@@ -388,7 +404,12 @@ function dispatch(key,value){
       selected=value;showPanel();sheet.firstElementChild.scrollTop=top
       return sound.fx('letter')
     }
-    case 'meters':return open('profile')
+    case 'meters':return open('profile','condition')
+    case 'rest':if(mode==='profile')finishMeal(rest(s),'sleep');return
+    case 'eat-food':if(mode==='bag')finishMeal(eatCarried(s,value));return
+    case 'prepare-pack':case 'quick-pack':
+      if(qty>0)startDish(value,qty,key==='quick-pack')
+      return
     case 'audio':return controls.toggleMute()
     case 'fair':return open('news')
     case 'leisure':return photograph()
@@ -432,7 +453,9 @@ function dispatch(key,value){
       return
     case 'route':return route(value)
     case 'interact':return scene.interact()
-    case 'chat':chat(s);persist();return close()
+    case 'share-box':if(mode==='gift')finishMeal(shareLunch(s,value));return
+    case 'join-fair':if(mode==='feast')finishMeal(joinFair(s));return
+    case 'fair-chat':case 'chat':chat(s);persist();return close()
     case 'seed':case 'gift':case 'pack':case 'unpack':case 'stake':{
       const message=useItem(s,key,value,nearPlot())
       if(!message)return
@@ -448,7 +471,7 @@ document.addEventListener('pointerdown',()=>sound.unlock(),true)
 document.addEventListener('click',e=>{
   if(busy||controls.opened||gm.opened)return
   const btn=e.target.closest('[data-do]'),point=e.target.closest('[data-point]')
-  if(btn){returning='';btn.blur();dispatch(btn.dataset.do,btn.dataset.key)}
+  if(btn){returning='';btn.blur();dispatch(btn.dataset.do,btn.dataset.key,Number(btn.dataset.qty))}
   else if(point&&!paused()){returning='';scene.walk(point.dataset.point)}
   else if(e.target===sheet)back()
   else if(!talk.hidden&&talk.contains(e.target))step()
@@ -511,7 +534,13 @@ function frame(now){
         if(night!==s.night||was<=bus.lastOut&&s.minute>bus.lastOut||was<bus.warn&&s.minute>=bus.warn)refresh()
         scene.move(dt,controls.vector,run)
       }
-      if(!paused()){date();updateActions()}
+      if(!paused()){
+        date();updateActions()
+        if($('notice').hidden){
+          const hint=stateHint(s)
+          if(hint)toast(hint,3200)
+        }
+      }
       if(now-lastSave>3000)persist()
     }
     if(!busy)scene.draw(now/1000,dt,controls.prefs.reduced,controls.mobile,nextGoal?.id)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 
 // 下刀和掌火都走真实输入。根据旧版仪表读出绿色区间，避免依赖机器速度。
-export async function cookToTable(p,touch){
+export async function cookToReady(p,touch){
  const game='#lx-play'
  const playing=p.locator(game)
  await p.waitForSelector(game+'[data-state=cut]')
@@ -38,5 +38,9 @@ export async function cookToTable(p,touch){
    }
  }finally{await set(false);await cdp?.detach()}
  assert.deepEqual([...seen],['cut','heat','win'])
+}
+
+export async function cookToTable(p,touch){
+ await cookToReady(p,touch)
  await p.waitForSelector('#eat [data-do=eat]')
 }

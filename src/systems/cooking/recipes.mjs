@@ -1,3 +1,4 @@
+import {enabled,dietRule,canEat,mealText} from '../life/diet.mjs'
 import {feedback} from '../../data/feedback.mjs'
 import {cropName} from '../../data/catalog.mjs'
 import {get,rows,related} from '../../data/tables.mjs'
@@ -17,13 +18,25 @@ export function ingredients(s){
   const carried=s.day===1&&s.phase!=='sleep'&&s.lastMeal!==1
   return {...s.produce,...Object.fromEntries(Object.entries(carriedFood).map(([key,amount])=>[key,carried?amount:0]))}
 }
-export function available(s,id){
+export const cookTime=(qty=1)=>dietRule.cookMinutes+(qty-1)*dietRule.extraCook
+export const practiced=(s,id)=>(s.cooked[id]||0)>=dietRule.practice
+export function packLimit(s,id){
+  if(!enabled(s)||id==='egg'||s.zone!=='room'||s.talk||s.trip.pending)return 0
+  const recipe=recipes.find(r=>r.id===id)
+  if(!recipe)return 0
+  return Math.min(dietRule.batch,...Object.entries(recipe.needs).map(([n,count])=>Math.floor((s.produce[n]||0)/count)))
+}
+export function available(s,id,qty=0){
   const recipe=recipes.find(r=>r.id===id)
   if(!recipe||id==='egg'&&s.day!==1)return feedback('dishUnavailable')
-  if(s.lastMeal===s.day)return feedback('full')
+  if(!Number.isSafeInteger(qty)||qty<0||qty>0&&id==='egg')return feedback('dishUnavailable')
+  if(s.day===1&&s.lastMeal===s.day)return feedback('full')
   if(s.zone!=='room')return feedback('atHome')
-  if(!['dinner','free'].includes(s.phase)||s.talk)return feedback('busy')
+  if(!['dinner','free'].includes(s.phase)||s.talk||s.trip.pending)return feedback('busy')
+  if(qty>0)return qty<=packLimit(s,id)?'':mealText('shortBox')
+  const reason=enabled(s)?canEat(s,id):''
   const stock=ingredients(s)
   const lack=Object.entries(recipe.needs).filter(([n,count])=>!(stock[n]>=count)).map(([n])=>n)
-  return lack.length?feedback('short',{items:lack.join('和')}):s.phase==='dinner'&&id!=='egg'?feedback('firstDinner'):''
+  if(lack.length)return reason+feedback('short',{items:lack.join('和')})
+  return s.phase==='dinner'&&id!=='egg'?feedback('firstDinner'):reason
 }

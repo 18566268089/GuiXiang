@@ -1,3 +1,5 @@
+import {dietDefaults,enabled,foragePoint,forage,fairTable,lunchChoices,setMinute,overnight,mealText} from '../systems/life/diet.mjs'
+import {canDine,diningDefaults} from '../systems/travel/noodle.mjs'
 import {feedback} from '../data/feedback.mjs'
 import {configDefaults} from '../save/config-save.mjs'
 import {lessonCrop,basket} from '../data/catalog.mjs'
@@ -11,7 +13,7 @@ import {scenes} from '../world/geography.mjs'
 import {dialogue} from '../systems/story/story.mjs'
 import {selectedEffect} from '../systems/story/conversations.mjs'
 import {materials,pace,plotCount,initialCash,pondText,gatherItems,opening} from '../data/data.mjs'
-import {lifeDefaults,reflect,rise} from '../systems/life/life.mjs'
+import {lifeDefaults,reflect,rise,dateOf} from '../systems/life/life.mjs'
 import {tripDefaults,tripBlock,tripAction,tripMove,canScoop,reenter,afterTripLine,evening,bus} from '../systems/travel/trip.mjs'
 import {walkDefaults,visitArea,walkAction,places,finishWalk,inTown,onBus} from '../systems/travel/town-walk.mjs'
 
@@ -24,7 +26,7 @@ export function newGame(){
     pos:{...scenes.station.spawns.start},dir:'down',picked:[],plots:Array.from({length:plotCount},emptyPlot),
     cash:initialCash,produce:basket(),seeds:basket(),crate:basket(),bamboo:0,seed:lessonCrop,
     talk:'arrival',line:0,answer:-1,met:false,meetDay:0,echo:false,giftDay:0,lastGift:'',replied:false,
-    intro:false,harvests:0,paid:0,lastMeal:0,trip:tripDefaults(),walks:walkDefaults(),...lifeDefaults()
+    intro:false,harvests:0,paid:0,lastMeal:0,trip:tripDefaults(),walks:walkDefaults(),...lifeDefaults(),...dietDefaults(),dining:diningDefaults()
   }
 }
 function enter(s,zone,from=s.zone){
@@ -63,7 +65,7 @@ export function advance(s,choice){
     case 'arrival':s.phase='door';break
     case 'door':s.phase='gather';return ready(s)?feedback('repairReady'):feedback('repairHint')
     case 'morning':s.phase=morning.finishPhase;return morning.hint
-    case 'taught':s.phase='free';s.minute=pace.freeStart;return feedback('villageOpen')
+    case 'taught':s.phase='free';s.minute=pace.freeStart;return feedback('villageOpen')+' '+mealText('freeHint')
     case 'teacher':s.met=true;s.meetDay=s.day;return feedback('boatPacked')
     case 'echo':s.echo=true;break
     default:return afterTripLine(s,name,enter,sleep)
@@ -85,6 +87,7 @@ export function block(s,to){
 export function visible(s,id){
   if(id==='lamp')return ['home','done'].includes(s.trip.stage)
   if(id==='rod')return canScoop(s)
+  if(id===foragePoint&&enabled(s))return s.foragedDay!==s.day
   if(materials.includes(id))return !s.picked.includes(id)&&s.day===1
   if(id==='chief')return s.zone==='farm'||s.phase==='door'||s.phase==='morning'
   return true
@@ -120,23 +123,27 @@ export function doWork(s,kind){
 }
 export function tick(s,seconds){
   if(s.phase!=='free'||s.talk||s.trip.pending)return
-  s.minute=Math.min(inTown(s.zone)?bus.lastBack:pace.dayEnd,s.minute+seconds*pace.dayRate)
-  s.night=s.minute>=pace.dusk
+  setMinute(s,Math.min(inTown(s.zone)?bus.lastBack:pace.dayEnd,s.minute+seconds*pace.dayRate))
   evening(s)
 }
 export function sleep(s){
   if(s.talk||s.trip.pending||s.zone!=='room'||s.trip.stage==='home'||!['sleep','free'].includes(s.phase))return
   if(evening(s,true))return
   s.day++;s.minute=pace.dayStart;s.night=false
-  rise(s)
   enter(s,'room','bed')
-  if(s.day===2){s.phase='morning';say(s,'dawn');return}
-  return settleFarm(s)
+  if(s.day===2){rise(s);s.phase='morning';say(s,'dawn');return}
+  const warning=overnight(s)
+  const report=settleFarm(s)
+  const festival=dateOf(s).fair
+  const invite=festival&&s.trip.chiefPhone?mealText('fairNotice',{festival}):''
+  return [warning,report,invite].filter(Boolean).join(' ')
 }
 export function act(s,id){
   if(s.talk||s.trip.pending||!visible(s,id)||!scenes[s.zone].points.some(p=>p.id===id))return {}
   if(id.startsWith('go-'))return cross(s,id.slice(3))||{}
   if(id.startsWith('plot'))return farm(s,Number(id.slice(4)))
+  if(id===foragePoint&&enabled(s))return forage(s)||{}
+  if(id==='noodles'&&canDine(s))return {open:'noodle'}
   if(materials.includes(id)){
     s.picked.push(id)
     reflect(s,'gather',ready(s)?feedback('gatherJournal'):'')
@@ -146,11 +153,12 @@ export function act(s,id){
   if(trip)return trip
   switch(id){
     case 'chief':
+      if(fairTable(s))return {open:'feast'}
       if(s.phase==='lesson')return {message:feedback('firstPlot',{job:nextJob(s.plots[0])})}
       say(s,s.zone==='farm'?'farmer':'door');break
     case 'stove':
       if(s.phase==='dinner')return {open:'cook'}
-      if(s.lastMeal===s.day)return {open:'meal',message:feedback('stoveCold')}
+      if(s.day===1&&s.lastMeal===s.day)return {open:'meal',message:feedback('stoveCold')}
       return full(s.produce)?{open:'meal'}:{open:'meal',message:feedback('stoveHint')}
     case 'bed':
       if(s.phase==='sleep'){sleep(s);return {sound:'sleep'}}
@@ -160,7 +168,7 @@ export function act(s,id){
       if(!s.met)say(s,'teacher')
       else if(!s.echo&&s.day>s.meetDay)say(s,'echo')
       else if(s.giftDay>0&&s.giftDay<s.day&&!s.replied){grant(s,opening.replyId);s.replied=true;say(s,'reply')}
-      else if(full(s.produce)&&s.giftDay!==s.day)return {open:'gift'}
+      else if((full(s.produce)&&s.giftDay!==s.day)||lunchChoices(s).length)return {open:'gift'}
       else say(s,'chat')
       break
     case 'crate':return s.phase==='free'?{open:'crate'}:{message:feedback('finishPlot')}

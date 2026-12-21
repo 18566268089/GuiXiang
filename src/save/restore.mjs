@@ -1,6 +1,7 @@
 import {scenes,passable} from '../world/geography.mjs'
 import {dialogue} from '../systems/story/story.mjs'
 import {crops,materials,pace,plotCount} from '../data/data.mjs'
+import {loadDining} from '../systems/travel/noodle.mjs'
 import {loadLife} from '../systems/life/life.mjs'
 import {loadTrip} from './trip-save.mjs'
 import {loadWalk} from '../systems/travel/town-walk.mjs'
@@ -26,7 +27,7 @@ export function restore(json){
     if(!Object.hasOwn(crops,s.seed)||s.lastGift!==''&&!Object.hasOwn(crops,s.lastGift))return
     if(![s.bamboo,s.harvests,s.meetDay,s.giftDay,s.paid,s.lastMeal].every(integer))return
     if(!loadTrip(s)||!loadWalk(s)||typeof s.talk!=='string'||s.talk&&(!Object.hasOwn(dialogue,s.talk)||!dialogue[s.talk](s)[s.line]))return
-    if(!loadLife(s))return
+    if(!loadLife(s)||!loadDining(s)||s.lastMeal>s.day)return
     return s
   }catch{return}
 }

@@ -6,6 +6,7 @@ import {round} from './paper.mjs'
 import {locations,opening} from '../data/data.mjs'
 import {scenes} from '../world/geography.mjs'
 import {dateOf} from '../systems/life/life.mjs'
+import {enabled,band,mealText} from '../systems/life/diet.mjs'
 import {sound} from '../audio/sound.mjs'
 const $=id=>document.getElementById(id)
 const tiles=rows('hotkey').filter(t=>t.tile!==null).map(r=>[r.key,r.label,r.shortcut,r.tile])
@@ -19,10 +20,12 @@ export function createHud(){
   $('dock').innerHTML=tiles.map(([id,name,k,i])=>`<button class="tile" data-do="${id}" title="${name}${k?' ('+k+')':''}" aria-label="${name}"><i class="prop" aria-hidden="true" style="background-position:${i%3*50}% ${Math.floor(i/3)*100}%"></i><span>${name}</span></button>`).join('')
   $('tools').innerHTML='<button class="cash" data-do="profile" title="'+actor('player').fullName+' · 随身钱袋">'+icon('coin')+'<b></b></button>'+round('map','村子地图与手记 ('+byKey('hotkey','map').shortcut+')')+round('settings','设置')
   $('date').innerHTML=`<button class="calendar" data-do="calendar" aria-label="日历与人生进度"><strong></strong><span><b></b><span></span></span></button>
-    <button class="meters" data-do="meters" title="精力与心情">${['energy','smile'].map((i,index)=>`<span title="${index?'心情':'精力'}">${icon(i)}<b><em></em></b><small></small></span>`).join('')}</button>`
+    <button class="meters" data-do="meters">${['energy','smile'].map((i,index)=>`<span title="${index?'心情':'精力'}">${icon(i)}<b><em></em></b><small></small></span>`).join('')}
+      <i class="satiety" hidden>${icon('food')}<strong></strong></i></button>`
   $('guide').innerHTML='<span class="needle"></span><span class="intentCopy"><strong></strong><small></small></span><b></b>'
   $('pin').innerHTML=icon('close')
   const currency=$('tools').querySelector('b'),cal=$('date').firstElementChild,meters=cal.nextElementSibling
+  const appetite=meters.querySelector('.satiety')
   const guide=$('guide'),pin=$('pin'),caption=guide.querySelector('.intentCopy')
   function toggle(collapse){
     guide.hidden=collapse
@@ -33,7 +36,8 @@ export function createHud(){
     $('intent').classList.toggle('folded',collapse)
   }
   function update(s,run,ride,gmStatus=''){
-    const token=[s.day,s.zone,Math.floor(s.minute),s.cash,s.night,s.energy,s.mood,run,ride,s.readDay,gmStatus].join('/')
+    const state=enabled(s)?band(s):null
+    const token=[s.day,s.zone,Math.floor(s.minute),s.cash,s.night,s.energy,s.mood,state?.key,run,ride,s.readDay,gmStatus].join('/')
     if(token===calendar)return
     calendar=token
     const d=dateOf(s),weather=s.night?'moon':({晴:'sun',阴:'cloud',雪:'snow',雨:'rain'})[d.weather]
@@ -42,7 +46,13 @@ export function createHud(){
     cal.lastElementChild.firstElementChild.textContent=`第${d.year}年 · ${d.season}${d.day}日`
     cal.lastElementChild.lastElementChild.innerHTML=icon(weather)+d.weather+'<time>'+time+'</time>'
     cal.title='回村第 '+s.day+' 天 · '+(s.phase==='free'?'查看日历':'剧情期间时钟暂停')
-    meters.setAttribute('aria-label',`精力 ${s.energy}，心情 ${s.mood}`)
+    appetite.hidden=!state
+    meters.title=state?mealText('dietMeters'):'精力与心情'
+    meters.setAttribute('aria-label',`精力 ${s.energy}，心情 ${s.mood}`+(state?'，'+state.label+'，'+mealText('restView'):''))
+    if(state){
+      meters.dataset.band=state.key
+      appetite.lastElementChild.textContent=state.label
+    }else delete meters.dataset.band
     for(const [index,value] of [s.energy,s.mood].entries()){
       const row=meters.children[index]
       row.querySelector('em').style.width=100*value/(index?opening.maxMood:opening.energy)+'%'

@@ -1,5 +1,7 @@
 import {basket,cropName,cropCatalog,stakeItem,itemSlot} from '../data/catalog.mjs'
 import {morningNodes} from '../systems/story/morning.mjs'
+import {dietDefaults,foodInfo} from '../systems/life/diet.mjs'
+import {initialCash} from '../data/data.mjs'
 import {get} from '../data/tables.mjs'
 
 // village-1 的历史快照。不能随工作簿排序、增删或调价一起变化。
@@ -25,6 +27,30 @@ function migrateV1(s){
   })
 }
 
+// 同一存档格式的增量字段。只给确实没有饮食数据的旧档加默认值。
+function restoreMeals(s,mapped){
+  const defaults=dietDefaults()
+  if(!Object.keys(defaults).some(k=>Object.hasOwn(s,k))){
+    Object.assign(s,defaults,{sales:Math.max(0,s.cash-initialCash)})
+    return true
+  }
+  if(!Number.isFinite(s.satiety)||s.satiety<0||s.satiety>100||
+     !integer(s.workRemainder)||s.workRemainder>=10000||!integer(s.sales)||!integer(s.spent))return false
+  for(const key of ['foragedDay','hungerHintDay','lowHintDay','feastDay','sharedBoxDay'])if(!integer(s[key])||s[key]>s.day)return false
+  for(const key of ['food','cooked']){
+    if(!dictionary(s[key]))return false
+    const next={}
+    for(const [name,count] of Object.entries(s[key])){
+      const crop=Object.hasOwn(mapped,name)
+      if(!crop&&(key==='cooked'||!['berry','cake'].includes(name)))return false
+      const current=crop?mapped[name]:name
+      if(!foodInfo(current)||!integer(count)||count>=Number.MAX_SAFE_INTEGER)return false
+      next[current]=count
+    }
+    s[key]=next
+  }
+  return true
+}
 function remapInventory(s){
   const ids=s.cropIds
   if(!dictionary(ids)||!Object.keys(ids).length)return false
@@ -42,6 +68,7 @@ function remapInventory(s){
     }
     obj[key]=next
   }
+  if(!restoreMeals(s,mapped))return false
   s.seed=mapped[s.seed]
   if(s.lastGift)s.lastGift=mapped[s.lastGift]
   for(const p of s.plots)if(p.crop!==null)p.crop=mapped[p.crop]

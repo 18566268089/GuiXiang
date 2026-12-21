@@ -40,6 +40,20 @@
 .lp-condition b{display:flex;align-items:center;gap:5px;color:#345849;font-size:14px}
 .lp-condition .ic{width:16px;height:16px}
 .lp-condition p{font-size:14px;line-height:1.6;margin-top:5px}
+.lp-person{display:flex;align-items:center;justify-content:center;gap:18px}
+.lp-person .lp-face{width:min(32%,108px);aspect-ratio:1;border:4px solid #fffdf6;box-shadow:0 2px 4px #724a2530;rotate:-3deg}
+.lp-person>div{display:grid;gap:4px;color:var(--lp-wood)}
+.lp-person b{font:700 22px/1.3 var(--song);color:var(--green)}
+.lp-person span{display:flex;align-items:center;gap:6px;font-size:14px}
+.lp-person strong{min-width:3ch;text-align:right;color:var(--green);font-variant-numeric:tabular-nums}
+.lp-person .ic{width:17px;height:17px;fill:#ffe29f}
+.lp-person span:first-of-type .ic{fill:#cbe0a6}
+.lp-condition strong{margin-left:auto;background:#fff9e9;padding:2px 9px;border-radius:15px}
+.lp-condition[data-band=full]{background:#e5ecd1}
+.lp-condition:is([data-band=empty],[data-band=hungry]){background:#f9e3d3}
+.lp-condition:is([data-band=empty],[data-band=hungry]) strong{color:#9e3f2e}
+.lp-page .lp-rest:disabled{opacity:1;background:#ebe2cd;color:var(--lp-wood)}
+.lp-page .lp-rest:disabled .ic:first-child{color:inherit}
 .lp-lines{margin:0;border-block:1px solid var(--lp-line)}
 .lp-lines div{display:flex;justify-content:space-between;gap:8px;color:var(--lp-wood);padding:9px 6px;font-size:15px}
 .lp-lines div+div{border-top:1px dashed var(--lp-line)}
@@ -140,7 +154,17 @@
   .lp-page .lp-beds button{flex-direction:column;min-height:62px}
   .lp-page .lp-beds .bagDrawing+.ic{position:absolute}
   .lp-page.profile .lp-caption{grid-row:2}
-  .lp-page.profile .lp-condition{grid-column:1;grid-row:3/6;padding:7px 9px}
+  .lp-page.profile :is(.lp-condition,.lp-motive){grid-column:1;grid-row:3/6;padding:7px 9px}
+  .lp-page.condition .lp-body{grid-template-rows:auto auto 1fr;row-gap:6px;align-content:start}
+  .lp-page.condition .lp-body>*{margin:0}
+  .lp-page.condition .lp-person{grid-column:1;grid-row:1/3}
+  .lp-page.condition .lp-condition{grid-column:1;grid-row:3;padding:6px 9px}
+  .lp-page.condition .lp-rest{grid-column:2;grid-row:1;padding:6px 9px}
+  .lp-page.condition .lp-whisper{grid-column:2;grid-row:2}
+  .lp-page.condition .lp-links{grid-column:2;grid-row:3}
+  .lp-person .lp-face{width:74px}
+  .lp-person>div{gap:2px}
+  .lp-person b{font-size:18px}
   .lp-condition p{font-size:13px;line-height:1.5}
   .lp-page .lp-entry{grid-row:1/4}
   .lp-page .lp-entry p{font-size:16px}

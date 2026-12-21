@@ -1,0 +1,487 @@
+[
+  {
+    "id": 1,
+    "key": "foodStats",
+    "text": "饱食 +{fullness} · 精力 +{energy} · 心情 +{mood}"
+  },
+  {
+    "id": 2,
+    "key": "foodNow",
+    "text": "饱食 {value}"
+  },
+  {
+    "id": 3,
+    "key": "eatFood",
+    "text": "吃一份"
+  },
+  {
+    "id": 4,
+    "key": "cookNow",
+    "text": "现吃一份"
+  },
+  {
+    "id": 5,
+    "key": "boxFood",
+    "text": "装便当"
+  },
+  {
+    "id": 6,
+    "key": "boxQuick",
+    "text": "快速装盒"
+  },
+  {
+    "id": 7,
+    "key": "boxLess",
+    "text": "少做一份"
+  },
+  {
+    "id": 8,
+    "key": "boxMore",
+    "text": "多做一份"
+  },
+  {
+    "id": 9,
+    "key": "boxCount",
+    "text": "{qty} 份"
+  },
+  {
+    "id": 10,
+    "key": "boxHint",
+    "text": "做一份趁热吃，也能装进饭盒带走。"
+  },
+  {
+    "id": 11,
+    "key": "dietMeters",
+    "text": "精力、心情与饱食，点开可休息"
+  },
+  {
+    "id": 12,
+    "key": "satietyLabel",
+    "text": "饱食"
+  },
+  {
+    "id": 13,
+    "key": "restSeat",
+    "text": "坐下歇一歇"
+  },
+  {
+    "id": 14,
+    "key": "restPreview",
+    "text": "{minutes} 分钟 · 精力 +{energy}"
+  },
+  {
+    "id": 15,
+    "key": "villageMeals",
+    "text": "累了就坐下歇会儿。后山能免费采野果，回家可在灶台做饭。"
+  },
+  {
+    "id": 16,
+    "key": "townMeals",
+    "text": "饿了去车站对面的面馆坐坐，或打开行囊吃点随身带的食物。"
+  },
+  {
+    "id": 17,
+    "key": "takeFood",
+    "text": "打开行囊"
+  },
+  {
+    "id": 18,
+    "key": "restView",
+    "text": "查看状态与休息"
+  },
+  {
+    "id": 19,
+    "key": "foodSpending",
+    "text": "累计饭钱"
+  },
+  {
+    "id": 20,
+    "key": "ledgerView",
+    "text": "查看钱袋"
+  },
+  {
+    "id": 21,
+    "key": "dayCondition",
+    "text": "今天的状态"
+  },
+  {
+    "id": 22,
+    "key": "freeHint",
+    "text": "饿了去后山摘果，累了点精力歇脚。"
+  },
+  {
+    "id": 23,
+    "key": "pickFruit",
+    "text": "摘山果"
+  },
+  {
+    "id": 24,
+    "key": "gotBerry",
+    "text": "摘了 {count} 份山果，放进行囊的吃食袋了。"
+  },
+  {
+    "id": 25,
+    "key": "hungryHint",
+    "text": "肚子咕咕叫了。行囊里找点吃的，或回老屋做顿饭吧。"
+  },
+  {
+    "id": 26,
+    "key": "tiredHint",
+    "text": "有些累了，干活会慢一点。点精力能坐下歇歇。"
+  },
+  {
+    "id": 27,
+    "key": "noEnergy",
+    "text": "先歇歇吧。点精力坐一会，或打开行囊吃点东西。"
+  },
+  {
+    "id": 28,
+    "key": "tooFull",
+    "text": "已经吃饱了，饿了再吃吧。"
+  },
+  {
+    "id": 29,
+    "key": "tooLate",
+    "text": "天晚了，回老屋睡一觉吧。"
+  },
+  {
+    "id": 30,
+    "key": "lastBus",
+    "text": "快到末班车了，回村再歇吧。"
+  },
+  {
+    "id": 31,
+    "key": "restFull",
+    "text": "精力充沛，先四处逛逛吧。"
+  },
+  {
+    "id": 32,
+    "key": "busyMeal",
+    "text": "等手头的事忙完吧。"
+  },
+  {
+    "id": 33,
+    "key": "restDone",
+    "text": "坐了 {minutes} 分钟，精力恢复了 {energy} 点。"
+  },
+  {
+    "id": 34,
+    "key": "ateMeal",
+    "text": "吃了{dish}，饱食 {value}，精力 {energy}。"
+  },
+  {
+    "id": 35,
+    "key": "packed",
+    "text": "装好 {qty} 份{dish}，在行囊里可以随时吃。"
+  },
+  {
+    "id": 36,
+    "key": "practice",
+    "text": "再亲手做一回，就能熟练装盒了。"
+  },
+  {
+    "id": 37,
+    "key": "shortBox",
+    "text": "原料不够，少装几盒吧。"
+  },
+  {
+    "id": 38,
+    "key": "nightEmpty",
+    "text": "空着肚子睡了一夜，没太睡好。到后山找点吃的吧。"
+  },
+  {
+    "id": 39,
+    "key": "boxLog",
+    "text": "灶上的{dish}还热着，装了 {qty} 份带在身边。"
+  },
+  {
+    "id": 40,
+    "key": "eatLog",
+    "text": "吃了{dish}。"
+  },
+  {
+    "id": 41,
+    "key": "giftCake",
+    "text": "村长掏出一块糯米糕。“搁兜里，饿了垫一口。”"
+  },
+  {
+    "id": 42,
+    "key": "cakeLog",
+    "text": "村长给的糯米糕，用油纸裹得严严实实。"
+  },
+  {
+    "id": 43,
+    "key": "cookTime",
+    "text": "烹饪 {minutes} 分钟"
+  },
+  {
+    "id": 44,
+    "key": "villageTable",
+    "text": "{festival} · 村长家的饭桌"
+  },
+  {
+    "id": 45,
+    "key": "villageLine",
+    "text": "小满，进来坐！你小时候嫌矮的那张凳子，可还在呢。"
+  },
+  {
+    "id": 46,
+    "key": "joinTable",
+    "text": "坐下吃席"
+  },
+  {
+    "id": 47,
+    "key": "leaveTable",
+    "text": "先聊两句"
+  },
+  {
+    "id": 48,
+    "key": "fairNotice",
+    "text": "今天是{festival}，村长在田边等你吃饭。"
+  },
+  {
+    "id": 49,
+    "key": "sharedFair",
+    "text": "{festival}，村长往旁边挪了挪，给我留了个座。"
+  },
+  {
+    "id": 50,
+    "key": "fairThanks",
+    "text": "“再添碗饭？” 我摇摇头，还是坐着听他们聊完了天。"
+  },
+  {
+    "id": 51,
+    "key": "fairGains",
+    "text": "饱食 +{fullness} · 精力 +{energy} · 心情 +{mood}"
+  },
+  {
+    "id": 52,
+    "key": "socialFull",
+    "text": "已经吃饱了，坐下来聊聊也能添点好心情。"
+  },
+  {
+    "id": 53,
+    "key": "shareBox",
+    "text": "分一盒，一起吃"
+  },
+  {
+    "id": 54,
+    "key": "sharedBox",
+    "text": "和{teacher}分了一盒{dish}。她把洗好的饭盒还我时，里头多了一朵小花。"
+  },
+  {
+    "id": 55,
+    "key": "shareFirst",
+    "text": "“你带了筷子？”{teacher}从书包里摸出一双。“我也带了。”"
+  },
+  {
+    "id": 56,
+    "key": "shareLater",
+    "text": "“上回的饭盒里那朵花，你看见了吗？”{teacher}笑着往池塘边挪了挪。"
+  },
+  {
+    "id": 57,
+    "key": "gmHunger",
+    "text": "饱食 {value} · {state}"
+  },
+  {
+    "id": 58,
+    "key": "gmTired",
+    "text": "耗尽精力"
+  },
+  {
+    "id": 59,
+    "key": "gmZero",
+    "text": "精力已调至零。"
+  },
+  {
+    "id": 60,
+    "key": "gmSat",
+    "text": "已调整饱食度。"
+  },
+  {
+    "id": 61,
+    "key": "gmRecover",
+    "text": "恢复精力、饱食和心情"
+  },
+  {
+    "id": 62,
+    "key": "noodleShop",
+    "text": "陈记面馆"
+  },
+  {
+    "id": 63,
+    "key": "noodleLeave",
+    "text": "离开面馆"
+  },
+  {
+    "id": 64,
+    "key": "noodleMoney",
+    "text": "{cash} 元"
+  },
+  {
+    "id": 65,
+    "key": "noodleFull",
+    "text": "饱食 {value}"
+  },
+  {
+    "id": 66,
+    "key": "noodleChat",
+    "text": "聊两句"
+  },
+  {
+    "id": 67,
+    "key": "noodleKitchen",
+    "text": "去后厨看看"
+  },
+  {
+    "id": 68,
+    "key": "noodleHello",
+    "text": "窗边那桌刚擦过。吃点儿什么？"
+  },
+  {
+    "id": 69,
+    "key": "noodleRemember",
+    "text": "老样子，还是{dish}？筷子搁你手边了。"
+  },
+  {
+    "id": 70,
+    "key": "noodleInvite",
+    "text": "叫{chef}一起吃"
+  },
+  {
+    "id": 71,
+    "key": "noodleSample",
+    "text": "和{chef}试新汤 · 他请客"
+  },
+  {
+    "id": 72,
+    "key": "noodleTomorrow",
+    "text": "今天一起吃过了"
+  },
+  {
+    "id": 73,
+    "key": "noodleTogether",
+    "text": "一起坐坐 · 只付自己这碗"
+  },
+  {
+    "id": 74,
+    "key": "noodleOffer",
+    "text": "刚熬的汤，你替我尝一口。说好了，这顿我请。"
+  },
+  {
+    "id": 75,
+    "key": "noodleSeat",
+    "text": "来啦。你挑个靠窗的位置，我给自己也下一碗。"
+  },
+  {
+    "id": 76,
+    "key": "noodleBoost",
+    "text": "饱食 +{food} · 精力 +{energy} · 心情 +{mood}"
+  },
+  {
+    "id": 77,
+    "key": "noodleSocialFull",
+    "text": "吃饱了也能坐下来，陪{chef}聊一会儿。"
+  },
+  {
+    "id": 78,
+    "key": "noodleShort",
+    "text": "还差 {cost} 元，先坐这儿歇歇吧。"
+  },
+  {
+    "id": 79,
+    "key": "noodleOrder",
+    "text": "就吃这碗 · {price} 元"
+  },
+  {
+    "id": 80,
+    "key": "noodleTaste",
+    "text": "坐下一起尝尝"
+  },
+  {
+    "id": 81,
+    "key": "noodleChange",
+    "text": "换一碗"
+  },
+  {
+    "id": 82,
+    "key": "noodleReady",
+    "text": "面好喽！烫，端碗沿儿。"
+  },
+  {
+    "id": 83,
+    "key": "noodleReadyEgg",
+    "text": "溏心的，趁热把蛋拌开。"
+  },
+  {
+    "id": 84,
+    "key": "noodleShareTruth",
+    "text": "你还真来找我了。瞧，小黑板我都翻到歇业那面了。"
+  },
+  {
+    "id": 85,
+    "key": "noodleShareAway",
+    "text": "那天说给你煮鸡蛋，转头就忙忘了。今天不赶车吧？"
+  },
+  {
+    "id": 86,
+    "key": "noodleShareAgain",
+    "text": "上回你坐这儿，我才吃上热乎的。平常一忙，面都坨了。"
+  },
+  {
+    "id": 87,
+    "key": "noodlePay",
+    "text": "吃面结账 · {price} 元"
+  },
+  {
+    "id": 88,
+    "key": "noodleFree",
+    "text": "趁热尝一口"
+  },
+  {
+    "id": 89,
+    "key": "noodleFinish",
+    "text": "吃好了"
+  },
+  {
+    "id": 90,
+    "key": "noodlePaid",
+    "text": "付了 {price} 元 · 还剩 {cash} 元"
+  },
+  {
+    "id": 91,
+    "key": "noodleTreat",
+    "text": "{chef}请客 · 没收钱"
+  },
+  {
+    "id": 92,
+    "key": "noodleFarewell",
+    "text": "下回你一进门，我就知道往锅里下什么了。"
+  },
+  {
+    "id": 93,
+    "key": "noodleMemory",
+    "text": "你看，坐下来聊几句，哪有当初打电话那么难。"
+  },
+  {
+    "id": 94,
+    "key": "noodleThanks",
+    "text": "咸淡刚好？那我可把这方子记下了。空了再来坐坐。"
+  },
+  {
+    "id": 95,
+    "key": "noodleLog",
+    "text": "在面馆吃了{dish}，花了 {price} 元。"
+  },
+  {
+    "id": 96,
+    "key": "noodleLogTaste",
+    "text": "{chef}请我试了新汤。两碗{dish}，吃得见了底。"
+  },
+  {
+    "id": 97,
+    "key": "noodleLogShare",
+    "text": "和{chef}坐在窗边，边聊边吃{dish}，花了 {price} 元。"
+  }
+]

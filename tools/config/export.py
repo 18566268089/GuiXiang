@@ -47,7 +47,7 @@ def parse(value, kind, enums):
     raise ValueError('需要 '+kind+' 类型的值')
 
 
-def collect(schema, source, snapshot, feedback):
+def collect(schema, source, snapshot, feedback, meal_text):
     books = defaultdict(dict)
     specs = schema['tables']
     db = {key: {} for key in specs}
@@ -134,7 +134,7 @@ def collect(schema, source, snapshot, feedback):
         validate_save_ids(db, version, invalid)
     # 类型和外键错误会造成残缺记录。依赖完整数据的业务检查应在它们修正后再执行。
     if not errors:
-        content_rules.validate(db, feedback, invalid)
+        content_rules.validate(db, feedback, meal_text, invalid)
         for rules in (dialogue_rules, map_rules, task_rules, media_rules):
             rules.validate(db, schema, invalid)
     if errors:
@@ -211,7 +211,8 @@ def main():
     snapshot = [json.loads((root/'schema'/name).read_text(encoding='utf-8-sig'))
                 for name in ('village-1.json','village-2.json')]
     feedback = json.loads((root/'schema/feedback.json').read_text(encoding='utf-8-sig'))
-    tables = collect(schema, root/'excel', snapshot, feedback)
+    meal_text = json.loads((root/'schema/meal-text.json').read_text(encoding='utf-8-sig'))
+    tables = collect(schema, root/'excel', snapshot, feedback, meal_text)
     files = batch(schema, tables)
     target = root/'generated'
     if not matches(target, files):

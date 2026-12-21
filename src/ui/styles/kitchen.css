@@ -28,3 +28,41 @@
   #field.scene-cook .fieldQuote small{grid-row:2;grid-column:1/3;margin-top:0}
   #field.scene-cook .fieldReason{grid-column:3;grid-row:1/3;max-width:10em}
 }
+
+/* 选好菜后，手边的碗和出门带的饭盒在同一张便签操作。 */
+#field .fieldMeals .fieldNeeds{display:inline-flex;vertical-align:middle}
+#field .fieldMeals .fieldQuote{flex:1;display:block}
+#field .fieldMeals .fieldQuote small{color:var(--leaf);font-weight:600}
+#field .fieldMeals .fieldReason{max-width:none;font-size:13px;line-height:1.35}
+#field .fieldMeals button{padding:7px 14px;white-space:nowrap}
+#field .fieldMeals [data-do]{flex-direction:column;gap:1px}
+#field .fieldMeals [data-do] small{font:500 12px/1.2 var(--ui);opacity:.92}
+#field .fieldBox{flex:none;display:flex;align-items:center;gap:3px}
+#field .fieldBox [data-do]{background:#90502d;box-shadow:0 3px 0 #67371c}
+#field .fieldBox [data-do] span{font:600 14px var(--ui);color:#ffe7b7}
+#field .fieldBox [data-step]{
+  width:44px;min-height:44px;padding:0;background:#ffedc2;color:#7e4625;
+  border:1px solid #c69c62;border-radius:50%;box-shadow:inset 0 0 0 3px #fffae0,0 2px 0 #aa7d435c;
+  font:600 21px var(--ui)
+}
+#field .fieldBox [data-step]:disabled{color:#ac9274;background:#efdbaf;box-shadow:none;border-color:#d8b986}
+@media(max-width:695px),(max-height:550px){
+  #field.scene-cook .fieldMeals{gap:6px;padding-inline:8px}
+  #field .fieldMeals button{font-size:16px;padding:6px 10px}
+  #field .fieldMeals .fieldNeeds{margin-block:0}
+  #field .fieldMeals .fieldQuote small{font-size:12px}
+  #field .fieldMeals .fieldQuote strong{margin-right:5px}
+  #field .fieldBox [data-do] span{font-size:13px}
+}
+@media(max-width:555px){
+  #field.scene-cook .fieldMeals{flex-wrap:wrap;justify-content:space-around}
+  #field .fieldMeals .fieldQuote{flex:1 0 100%;text-align:center}
+  #field .fieldMeals .fieldQuote small{margin-top:1px}
+  #field .fieldMeals button{padding-inline:7px}
+}
+@media(max-width:365px){
+  #field.scene-cook .fieldMeals{gap:4px;padding-inline:4px}
+  #field .fieldMeals button{font-size:15px;padding-inline:4px}
+  #field .fieldBox{gap:2px}
+  #field .fieldBox [data-do] span{font-size:12px}
+}

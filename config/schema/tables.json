@@ -1691,6 +1691,85 @@
           "key"
         ]
       ]
+    },
+    "dietRule": {
+      "workbook": "饮食配置.xlsx",
+      "sheet": "日常消耗",
+      "fields": {
+        "id": "int",
+        "start": "int",
+        "hourly": "int",
+        "night": "int",
+        "perWork": "int",
+        "workScale": "int",
+        "low": "int",
+        "extraMinutes": "int",
+        "restMinutes": "int",
+        "restEnergy": "int",
+        "cookMinutes": "int",
+        "extraCook": "int",
+        "batch": "int",
+        "practice": "int",
+        "foragePointId": "ref<mapPoint>",
+        "berries": "int",
+        "hungryMood": "int"
+      }
+    },
+    "satietyBand": {
+      "workbook": "饮食配置.xlsx",
+      "sheet": "饱食状态",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "min": "int",
+        "label": "tstr",
+        "cost": "int",
+        "recovery": "int",
+        "desc": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ],
+        [
+          "min"
+        ]
+      ]
+    },
+    "mealFood": {
+      "workbook": "饮食配置.xlsx",
+      "sheet": "食物效果",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "recipeId": "ref<recipe>?",
+        "name": "tstr?",
+        "iconId": "ref<iconTile>",
+        "fullness": "int",
+        "energy": "int",
+        "mood": "int",
+        "price": "int",
+        "desc": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "mealText": {
+      "workbook": "饮食配置.xlsx",
+      "sheet": "饮食文案",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
     }
   }
 }

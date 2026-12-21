@@ -119,6 +119,7 @@ function stride(c,p,pose,lift,dir,step,bag,carrying){
 // 动作进度由当前交互控制，自然时钟暂停或读档不会把某个姿势写进存档。
 function work(p){
   if(!p.action)return
+  if(p.action==='eat')return playerMotion('thought')[0]
   const key=p.action==='harvest'?cropCatalog[p.crop].harvestAction:p.action
   const poses=playerMotion(key),progress=p.elapsed/castTiming.motion
   return (poses.find(([until])=>progress<until)??poses.at(-1)).slice(1)
@@ -149,6 +150,17 @@ export function player(c,s,p,t,carrying,bag){
   shadow(c,p.x,p.y,p.ride&&dir==='side'?38:16)
   if(moving&&!p.action&&dir!=='side')stride(c,p,pose,lift,dir,step,bag,carrying)
   else draw(c,p.x,p.y,left,pose,lift)
+  if(p.action==='eat'){
+    const lift=Math.sin(PI*p.elapsed/castTiming.motion)
+    c.save()
+    c.translate(p.x+15,p.y-44-lift*9)
+    c.fillStyle='#f9edc8'
+    c.strokeStyle='#996443';c.lineWidth=1
+    c.beginPath();c.arc(0,0,8,0,PI);c.fill();c.stroke()
+    c.beginPath();c.ellipse(0,0,8,2,0,0,2*PI);c.fillStyle='#e9ba64';c.fill();c.stroke()
+    c.strokeStyle='#537384';c.beginPath();c.arc(0,-5,9,.8,PI-.8);c.stroke()
+    c.restore()
+  }
   if(p.action==='water'&&p.elapsed>castTiming.sprayStart&&p.elapsed<castTiming.sprayEnd){
     c.save();c.fillStyle='#b5e6ef'
     for(let i=0;i<7;i++){

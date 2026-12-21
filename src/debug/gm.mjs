@@ -1,4 +1,6 @@
 // GM 面板仅编辑临时副本。应用时重新走正式读档校验，取消不会提交任何命令。
+import {rows as tableRows} from '../data/tables.mjs'
+import {band,fullness,mealText} from '../systems/life/diet.mjs'
 import {icon} from '../shared/icons.mjs'
 import {saveKey,locations,crops,pace} from '../data/data.mjs'
 import {clock,restore} from '../core/state.mjs'
@@ -41,7 +43,9 @@ function page(tab,s,frozen,picked){
   const rows=Object.keys(crops).map(n=>n+' '+s.produce[n]+' / '+s.seeds[n]).join('　')
   return group('存款 · '+s.cash+' 元','<div class="gm-edit"><input id="gm-cash" type="number" min="0" max="'+cashMax+'" step="1" inputmode="numeric" aria-label="存款金额" value="'+s.cash+'">'+button('cash','设定存款')+'</div>')+
     group('行囊 · 收成 / 种子','<p>'+rows+'</p>'+grid(button('stock','补充收成','produce')+button('stock','补充种子','seeds')+button('stock','竹材 × '+s.bamboo+'　＋','bamboo')))+
-    group('田地与劳作',grid(button('water','全部浇水')+button('ripe','作物成熟')+button('materials','备齐修屋材料')+button('recover','恢复精力和心情'),true))+
+    group('田地与劳作',grid(button('water','全部浇水')+button('ripe','作物成熟')+button('materials','备齐修屋材料')+button('recover',mealText('gmRecover')),true))+
+    group(mealText('gmHunger',{value:fullness(s),state:band(s).label}),
+      grid(tableRows('satietyBand').map(row=>button('appetite',row.label,row.key)).join('')+button('exhaust',mealText('gmTired'))))+
     '<p>当前精力 '+s.energy+'，心情 '+s.mood+'。浇水和成熟只对已经种下的地生效。</p>'
 }
 

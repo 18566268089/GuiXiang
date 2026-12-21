@@ -17,6 +17,14 @@
 #satchel button:disabled{opacity:1;cursor:default}
 #satchel .seedPacket:disabled .bagDrawing,#satchel .bagSale button:disabled{opacity:.6}
 #satchel .bagEmpty{grid-column:1/-1;align-self:center}
+#satchel .bagLunch{display:grid;place-items:center;position:relative;pointer-events:none}
+#satchel .bagObject .bagLunch{width:100%}
+#satchel .bagLunch .bagDrawing:last-child{
+ position:absolute;right:0;bottom:0;width:44%;background-color:#fff2d0;border:1px solid #b98c52;
+ border-radius:50%;transform:rotate(7deg);box-shadow:0 2px 2px #57351238
+}
+#satchel .bagPaper .bagNutrition{color:#3c603b;font-weight:bold;font-size:clamp(12px,3.4vw,14px)}
+#satchel .bagPaper .bagTaste{font-size:13px;color:#805c38}
 @media(min-width:721px) and (min-height:651px){
  #satchel .bagLining:not(.sparse) .bagObject .bagDrawing{max-width:none}
 }

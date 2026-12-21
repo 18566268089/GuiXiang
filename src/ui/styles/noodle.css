@@ -1,0 +1,75 @@
+/* 面馆和灶台共用餐桌裁片。菜单、上桌、结账始终在同一张桌子上。 */
+#noodle{
+  width:min(100%,680px,calc(140vh - 266px));min-width:min(100%,300px);
+  color:var(--ink);background:var(--grain);border:2px solid #fff3d5;border-radius:20px;
+  box-shadow:0 12px 42px #2d1f1766;max-height:100%;overflow:auto;overscroll-behavior:contain
+}
+#noodle header,.noodleTalk{display:flex;gap:14px;align-items:center;padding:10px 18px}
+#noodle header{background:#fffaed85;border-bottom:1px dashed #ba905463}
+#noodle h2{font:700 clamp(20px,3.3vw,26px)/1.3 var(--song);color:var(--green);margin-right:auto}
+#noodle header span{display:flex;gap:4px;align-items:center;color:#785334;font-size:14px}
+#noodle header span .ic{width:18px;height:18px}
+.noodleTalk i{width:56px;aspect-ratio:1;border-radius:50%;box-shadow:var(--shade);border:2px solid #fffaf1;flex:none}
+.noodleTalk p{flex:1;font:600 18px/1.55 var(--song)}
+.noodleTalk button,#noodle [data-side]{
+  min-height:44px;border:1px solid #b68a565e;border-radius:14px;padding:4px 13px;font-size:15px;
+  background:#fff9e6ad;color:#774f2b
+}
+.noodleTable{position:relative;isolation:isolate;padding:2% 6%}
+.noodleTable>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.noodleTable>div{display:flex;gap:5%;justify-content:center;align-items:center}
+.noodleBowl{position:relative;display:grid;width:43%;justify-items:center;gap:0;border-radius:50%;outline-offset:-2px}
+.noodleBowl canvas{width:100%;display:block;filter:drop-shadow(0 7px 6px #49261baa)}
+.noodleBowl b{
+  margin-top:-5%;background:var(--grain);border-radius:7px;padding:8px 10px;
+  box-shadow:0 3px 8px #502a1580;position:relative;font:700 clamp(15px,2.7vw,19px)/1.3 var(--song)
+}
+.noodleBowl[aria-pressed=true] b{color:#fff6dd;background:var(--green);outline:1px solid #e7d292;outline-offset:-4px}
+.noodleBowl[aria-pressed=true] canvas{filter:drop-shadow(0 0 7px #fff4cd) drop-shadow(0 6px 3px #62402080)}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.reduced) #noodle[data-step=served] .noodleBowl::after{
+    content:"";position:absolute;pointer-events:none;top:15%;width:12%;height:28%;
+    background:linear-gradient(90deg,#fff5d5bb,transparent);border-radius:50%;filter:blur(4px);
+    animation:noodleSteam 2.3s infinite ease-out
+  }
+  @keyframes noodleSteam{0%{opacity:0}30%{opacity:1}100%{transform:translate(70%,-72%) scale(1.6);opacity:0}}
+}
+.noodleSlip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 12px;padding:12px 18px 16px}
+#noodle [data-side]{justify-self:start}
+#noodle [data-side][aria-pressed=true]{background:#f7d287;color:#563624;box-shadow:inset 0 0 0 1px #a9632c}
+.noodleSlip p{font-size:14px;letter-spacing:.03em;color:#755a3d}
+.noodleSlip p.warn{color:#a03716}
+#noodle [data-next]{grid-area:1/2/3/3}
+#noodle[data-step=paid] .noodleSlip p{font-size:16px}
+@media(max-width:540px){
+  #noodle header,.noodleTalk{padding:8px 10px;gap:7px}
+  #noodle header span{font-size:13px}
+  #noodle header span .ic{display:none}
+  .noodleTalk i{width:42px}
+  .noodleTalk p{font-size:16px}
+  .noodleTalk button{padding-inline:8px;font-size:14px}
+  .noodleTable{padding:5% 2%}
+  .noodleTable>div{gap:2%}
+  .noodleBowl{width:48%}
+  .noodleBowl b{padding-inline:7px}
+  .noodleSlip{padding:12px 14px 16px;grid-template-columns:1fr;gap:11px;justify-items:center}
+  #noodle [data-side]{justify-self:center;border-radius:20px}
+  #noodle [data-next]{grid-area:auto;width:100%}
+}
+@media(max-height:520px) and (min-aspect-ratio:7/5){
+  #noodle{width:min(100%,calc(140vh + 230px));display:grid;grid-template-columns:1fr clamp(266px,40vw,370px)}
+  #noodle header,.noodleTalk{padding:4px 10px;gap:8px}
+  #noodle h2{font-size:19px}
+  #noodle header span{font-size:13px}
+  #noodle header span .ic,.noodleTalk i{display:none}
+  .noodleTalk p{font-size:15px}
+  .noodleTalk button{font-size:14px;padding-inline:9px}
+  .noodleTable{grid-area:1/1/4/2;display:grid;align-items:center;padding-inline:2%}
+  .noodleTable>div{gap:1%}
+  .noodleBowl{width:48%}
+  .noodleBowl b{padding:7px;font-size:15px}
+  .noodleSlip{grid-template-columns:1fr;gap:5px;padding:4px 10px 11px;justify-items:center}
+  .noodleSlip p{font-size:13px}
+  #noodle [data-side]{justify-self:center}
+  #noodle [data-next]{grid-area:auto;width:100%}
+}

@@ -1,4 +1,5 @@
-import {get} from '../data/tables.mjs'
+import {mealText} from '../systems/life/diet.mjs'
+import {byKey,get} from '../data/tables.mjs'
 import {world} from '../data/world-data.mjs'
 import {crops,locations,materials,pace} from '../data/data.mjs'
 import {act,ready,restore,sleep,tick} from '../core/state.mjs'
@@ -92,10 +93,22 @@ function apply(s,command,value){
       if(!Number.isSafeInteger(value)||value<0||value>cashMax)return fail('请填写 0 到 '+cashMax+' 之间的整数。')
       s.cash=value
       return ok(s,'钱袋里有 '+value+' 元。')
+    case 'appetite':{
+      if(s.phase!=='free')return fail(freeOnly)
+      let level
+      try{level=byKey('satietyBand',value)}catch{return fail(invalid)}
+      s.satiety=level.min
+      return ok(s,mealText('gmSat'))
+    }
+    case 'exhaust':
+      if(s.phase!=='free')return fail(freeOnly)
+      s.energy=0
+      return ok(s,mealText('gmZero'))
     case 'recover':
+      if(s.phase==='free')s.satiety=100
       s.energy=world.opening.energy
       s.mood=world.maxMood
-      return ok(s,'精力和心情已恢复。')
+      return ok(s,mealText('gmRecover'))
     case 'stock':
       if(value==='bamboo'){
         s.bamboo+=bundle

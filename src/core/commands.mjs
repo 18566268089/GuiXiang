@@ -15,7 +15,7 @@ export function dismissTrip(s){
   return true
 }
 export function chat(s){
-  s.talk='chat'
+  s.talk=s.zone==='farm'?'farmer':'chat'
   s.line=0
 }
 export function setFacing(s,dir){s.dir=dir}

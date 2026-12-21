@@ -1,0 +1,186 @@
+{
+  "foodStats": [
+    "fullness",
+    "energy",
+    "mood"
+  ],
+  "foodNow": [
+    "value"
+  ],
+  "eatFood": [],
+  "cookNow": [],
+  "boxFood": [],
+  "boxQuick": [],
+  "boxLess": [],
+  "boxMore": [],
+  "boxCount": [
+    "qty"
+  ],
+  "boxHint": [],
+  "dietMeters": [],
+  "satietyLabel": [],
+  "restSeat": [],
+  "restPreview": [
+    "minutes",
+    "energy"
+  ],
+  "villageMeals": [],
+  "townMeals": [],
+  "takeFood": [],
+  "restView": [],
+  "foodSpending": [],
+  "ledgerView": [],
+  "dayCondition": [],
+  "freeHint": [],
+  "pickFruit": [],
+  "gotBerry": [
+    "count"
+  ],
+  "hungryHint": [],
+  "tiredHint": [],
+  "noEnergy": [],
+  "tooFull": [],
+  "tooLate": [],
+  "lastBus": [],
+  "restFull": [],
+  "busyMeal": [],
+  "restDone": [
+    "minutes",
+    "energy"
+  ],
+  "ateMeal": [
+    "dish",
+    "value",
+    "energy"
+  ],
+  "packed": [
+    "qty",
+    "dish"
+  ],
+  "practice": [],
+  "shortBox": [],
+  "nightEmpty": [],
+  "boxLog": [
+    "dish",
+    "qty"
+  ],
+  "eatLog": [
+    "dish"
+  ],
+  "giftCake": [],
+  "cakeLog": [],
+  "cookTime": [
+    "minutes"
+  ],
+  "villageTable": [
+    "festival"
+  ],
+  "villageLine": [],
+  "joinTable": [],
+  "leaveTable": [],
+  "fairNotice": [
+    "festival"
+  ],
+  "sharedFair": [
+    "festival"
+  ],
+  "fairThanks": [],
+  "fairGains": [
+    "fullness",
+    "energy",
+    "mood"
+  ],
+  "socialFull": [],
+  "shareBox": [],
+  "sharedBox": [
+    "teacher",
+    "dish"
+  ],
+  "shareFirst": [
+    "teacher"
+  ],
+  "shareLater": [
+    "teacher"
+  ],
+  "gmHunger": [
+    "value",
+    "state"
+  ],
+  "gmTired": [],
+  "gmZero": [],
+  "gmSat": [],
+  "gmRecover": [],
+  "noodleShop": [],
+  "noodleLeave": [],
+  "noodleMoney": [
+    "cash"
+  ],
+  "noodleFull": [
+    "value"
+  ],
+  "noodleChat": [],
+  "noodleKitchen": [],
+  "noodleHello": [],
+  "noodleRemember": [
+    "dish"
+  ],
+  "noodleInvite": [
+    "chef"
+  ],
+  "noodleSample": [
+    "chef"
+  ],
+  "noodleTomorrow": [],
+  "noodleTogether": [],
+  "noodleOffer": [],
+  "noodleSeat": [],
+  "noodleBoost": [
+    "food",
+    "energy",
+    "mood"
+  ],
+  "noodleSocialFull": [
+    "chef"
+  ],
+  "noodleShort": [
+    "cost"
+  ],
+  "noodleOrder": [
+    "price"
+  ],
+  "noodleTaste": [],
+  "noodleChange": [],
+  "noodleReady": [],
+  "noodleReadyEgg": [],
+  "noodleShareTruth": [],
+  "noodleShareAway": [],
+  "noodleShareAgain": [],
+  "noodlePay": [
+    "price"
+  ],
+  "noodleFree": [],
+  "noodleFinish": [],
+  "noodlePaid": [
+    "price",
+    "cash"
+  ],
+  "noodleTreat": [
+    "chef"
+  ],
+  "noodleFarewell": [],
+  "noodleMemory": [],
+  "noodleThanks": [],
+  "noodleLog": [
+    "dish",
+    "price"
+  ],
+  "noodleLogTaste": [
+    "chef",
+    "dish"
+  ],
+  "noodleLogShare": [
+    "chef",
+    "dish",
+    "price"
+  ]
+}

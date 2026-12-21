@@ -1,3 +1,4 @@
+import {band,fairTable,foodInfo,lunchChoices,mealText} from '../systems/life/diet.mjs'
 import {goal} from '../systems/travel/guides.mjs'
 import {note,villagePins} from '../data/goals.mjs'
 import {actorName} from '../data/actors.mjs'
@@ -36,7 +37,20 @@ function goods(s,mode){
     return button(type,drawing(crops[n].art)+'<b>'+n+' ×'+stock[n]+'</b><small>'+detail+'</small>',n,'goods')
   }).join('')
   if(mode==='crate')return `<h2>田边的竹筐</h2><p>点收成装筐，点筐里的菜可以拿回。明早结账。</p><div class="goodsRow">${objects('pack',s.produce)||'行囊里还没有收成'}</div><div class="crateRow goodsRow">${objects('unpack',s.crate)||'空筐'}</div><footer>预计收入　<b>${quote(s.crate)} 元</b>${act('close','放好竹筐')}</footer>`
-  return '<h2>带给'+plain(actorName('teacher'))+'的菜</h2><div class="goodsRow">'+objects('gift',s.produce)+'</div>'+act('chat','先和她说说话','secondary')
+  if(mode==='feast'){
+    const dish=foodInfo('feast')
+    const gains=band(s).key==='full'?mealText('socialFull'):mealText('fairGains',dish)
+    return '<h2>'+plain(mealText('villageTable',{festival:fairTable(s)}))+'</h2><p>'+plain(mealText('villageLine'))+
+      '</p><div class="goodsRow">'+button('join-fair',drawing(dish.art)+'<b>'+plain(dish.name)+'</b><small>'+
+      plain(mealText('joinTable'))+'</small>','','goods')+'</div><p>'+plain(gains)+'</p>'+act('fair-chat',plain(mealText('leaveTable')),'secondary')
+  }
+  const veg=s.giftDay===s.day?'':objects('gift',s.produce)
+  const meals=lunchChoices(s).map(key=>{
+    const item=foodInfo(key)
+    return button('share-box',drawing(item.art)+'<b>'+plain(item.name)+'</b><small>'+plain(mealText('shareBox'))+'</small>',key,'goods')
+  }).join('')
+  return '<h2>带给'+plain(actorName('teacher'))+'的菜</h2>'+
+    [veg,meals].filter(Boolean).map(row=>'<div class="goodsRow">'+row+'</div>').join('')+act('chat','先和她说说话','secondary')
 }
 export function panel(s,mode,selected){
   let body

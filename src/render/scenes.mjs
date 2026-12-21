@@ -8,6 +8,7 @@ import {stroke as dab} from '../shared/landscape.mjs'
 import {floor} from './scenery.mjs'
 import {drawPlots} from './plots.mjs'
 import {atmosphere} from '../shared/paint.mjs'
+import {enabled,foragePoint,band} from '../systems/life/diet.mjs'
 import {dateOf} from '../systems/life/life.mjs'
 import {tripLayers,desk,litWindow,shop,pole,noodleTray} from './trip-art.mjs'
 export {passable} from '../world/geography.mjs'
@@ -195,7 +196,7 @@ function illumination(c,s,a,t){
    g.addColorStop(0,'#ffb45814');g.addColorStop(.48,'#622e222d');g.addColorStop(1,'#191c49cb')
    c.fillStyle=g;c.fillRect(0,0,a.w,a.h)
    glow(c,282,167,204+5*sin(t*4),'#ffb4474b')
-   if(s.lastMeal!==s.day)glow(c,621,181,155+5*sin(t*5),'#ffc25669')
+   if(enabled(s)?band(s).key!=='full':s.lastMeal!==s.day)glow(c,621,181,155+5*sin(t*5),'#ffc25669')
    c.strokeStyle='#44311f';c.lineWidth=2;c.beginPath()
    c.moveTo(394,0);c.lineTo(394,55);c.moveTo(301,0);c.lineTo(301,111);c.stroke()
    lantern(c,394,75,1.2)
@@ -256,6 +257,22 @@ export function drawScene(c,s,p,t,reduced){
  if(s.zone==='hill'&&s.day===1)for(const point of a.points){
   if(point.id.startsWith('go-')||s.picked.includes(point.id))continue
   find(c,point,t)
+ }
+ if(s.zone==='hill'&&enabled(s)&&s.foragedDay!==s.day){
+  const {x,y}=a.points.find(point=>point.id===foragePoint)
+  dab(c,x,y,42,10,'#61432640')
+  glow(c,x,y-17,48,'#ffefaac0')
+  for(let i=0;i<12;i++){
+   const angle=i*2.4
+   dab(c,x+cos(angle)*24,y-18+sin(angle)*13,18,8,i%2?'#678548':'#9da355',angle)
+   if(i%2){
+    const fx=x+cos(angle)*19,fy=y-21+sin(angle)*12
+    dab(c,fx,fy+1,6,6,'#a15f29')
+    dab(c,fx,fy,5,5,'#e79c37')
+    dab(c,fx-2,fy-2,2,1.5,'#ffe5a2')
+   }
+  }
+  glow(c,x+20,y-43,7+sin(t*4)*2,'#ffffcf')
  }
  if(s.zone==='farm')drawPlots(c,s,a.points,t)
  if(a.pond)ripples(c,a.pond,t,s.met,s.talk!=='teacher')

@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import {webFile} from '../../tools/web-files.mjs'
 import {saveKey} from '../../src/data/data.mjs'
+import {ct} from '../../src/data/career.mjs'
 import {careerStart} from '../../src/debug/career-start.mjs'
 import {restore} from '../../src/core/state.mjs'
 import {nextGuest,quoteTable,shopRule} from '../../src/systems/career/shop.mjs'
@@ -103,6 +104,7 @@ async function check(mobile,own){
 
     await p.reload()
     await hit('[data-do=continue]')
+    if(own)assert.ok((await p.locator('[data-point=ownShop]').innerText()).includes(ct('noteShop')))
     await enter()
     const resumed=await read()
     assert.equal(resumed.cash,paid.cash)

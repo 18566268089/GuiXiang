@@ -131,7 +131,7 @@ export const streetArt={
    const open=s.career?.shop.opened
    add(shop.y-70,()=>{
     sign(c,shop.tx,shop.ty-73,112,open?ct('shopOwn'):pointLabel('street','ownShop'),open?'#456856':'#865939')
-    if(open)lanterns(c,shop.tx-82,shop.ty-56,175,16,t)
+    if(open)lanterns(c,shop.tx-109,shop.ty-62,218,10,t)
    })
   }
   if(s.career?.made?.wedge){

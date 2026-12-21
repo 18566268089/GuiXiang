@@ -35,7 +35,7 @@ function labelPosition(sx,sy,w,h,half,boxes){
 }
 export function nameOf(s,id){
   if(!id)return ''
-  if(id==='ownShop'&&s.career.shop.opened)return ct('shopOwn')
+  if(id==='ownShop'&&s.career.shop.opened)return ct('noteShop')
   if(enabled(s)&&id===foragePoint)return mealText('pickFruit')
   if(id.startsWith('plot'))return nextJob(s.plots[Number(id.slice(4))])
   if(id==='chief'||id==='teacher')return actorName(id)

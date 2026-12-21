@@ -1,6 +1,8 @@
 // 复用「远行」与村里已有的绘本图集。地面笔触在切换街区时绘制一次，
 // 灯笼、人物等按脚底排序。店招、遮阳篷和檐下陈设跟着各自的房子淡出。
 import {sprite} from '../shared/artwork.mjs'
+import {ct} from '../data/career.mjs'
+import {pointLabel} from '../data/maps.mjs'
 import {children} from './cast.mjs'
 import {texture,stroke as dab,smudge} from '../shared/landscape.mjs'
 
@@ -124,6 +126,29 @@ function paving(c,a,rand){
 export const streetArt={
  ground:paving,shop:streetShop,
  layers(c,s,p,t,add){
+  const shop=this.points.find(a=>a.id==='ownShop')
+  if(shop&&s.trip?.stage==='done'){
+   const open=s.career?.shop.opened
+   add(shop.y-70,()=>{
+    sign(c,shop.tx,shop.ty-73,112,open?ct('shopOwn'):pointLabel('street','ownShop'),open?'#456856':'#865939')
+    if(open)lanterns(c,shop.tx-82,shop.ty-56,175,16,t)
+   })
+  }
+  if(s.career?.made?.wedge){
+   const shop=this.buildings.find(([sheet,i])=>sheet==='cottages'&&i===5)
+   if(shop){
+    const [,,x,y,w,h]=shop
+    add(y-1,()=>{
+     c.save();c.translate(x-w*.015,y-h*.11);c.scale(-1,1)
+     dab(c,4,5,19,4,'#48291065')
+     c.beginPath();c.moveTo(-13,3);c.lineTo(16,-6);c.lineTo(18,6);c.closePath()
+     c.fillStyle='#d59651';c.fill();c.strokeStyle=ink;c.lineWidth=1.4;c.stroke()
+     line(c,[[-11,3],[14,-4]],'#ffe2a5',1.8)
+     line(c,[[13,1],[20,1],[23,5],[20,7],[17,6]],'#984831',2.8)
+     c.restore()
+    })
+   }
+  }
   add(411,()=>lanterns(c,177,244,216,40,t))
   add(401,()=>lanterns(c,690,232,311,46,t))
   add(402,()=>cloth(c,1130,254,244,t))

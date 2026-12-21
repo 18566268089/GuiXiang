@@ -6,7 +6,7 @@ export const lanes=Object.fromEntries(Object.keys(footways).filter(isTown).map(k
 export const inTown=isTown
 export const onBus=(from,to)=>exits[from]?.some(route=>route.to===to&&route.passage==='bus')??false
 export const places=Object.fromEntries(Object.entries(visits).map(([id,v])=>[id,[v.area,v.label,v.journal]]))
-export const pointArea=id=>places[id]?.[0]||'town'
+export const pointArea=id=>id==='ownShop'?'street':places[id]?.[0]||'town'
 
 // 每次只走到最近的出口。距离相同时按出口表优先级选择，班车能否乘坐仍由剧情与时间决定。
 export function nextHop(from,to){

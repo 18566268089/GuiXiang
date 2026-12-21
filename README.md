@@ -24,6 +24,8 @@
 
 **[GM 调试手册](docs/adr/0021-village-gm.md)**　在标题页或探索时点「设置 → GM 调试」，电脑也可以按 F8。要看小镇，选「剧情 → 重游柳溪镇」，再点「进入 GM」。地点旁的 GM 按键可以随时调出手册。调试进度单独保存，可在手册里退出或续玩。通过标题页手动读入导出的 GM 文件仍会替换普通进度。
 
+**[0.4.0 手艺试玩](docs/design/新版职业与村镇发展.md)**　点「产业 → 翻开手艺簿」，也可以从日记进入。GM 的「手艺」页可直接试许老师回礼、村长的旧水壶、陈记合伙与老街开店。
+
 [人物动作与素材记录](docs/adr/0022-village-cast.md) · [陈记面馆实机动图](docs/screens/cast/cast-preview.gif) · [老屋门口](docs/screens/cast/cast-chief.jpg) · [许老师捞纸船](docs/screens/cast/cast-teacher.jpg)。修改动作原图后，先用 `npm run build:cast` 生成图集。
 
 ## 维护新版

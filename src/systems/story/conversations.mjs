@@ -1,4 +1,5 @@
 import {rows,get,related} from '../../data/tables.mjs'
+import {careerRule} from '../../data/career.mjs'
 import {actor,actorName} from '../../data/actors.mjs'
 import {lessonCrop,cropCatalog,pumpkin,radish,choy} from '../../data/catalog.mjs'
 import {bus} from '../../data/travel.mjs'
@@ -44,6 +45,7 @@ const conditions={
   遇见老师:s=>s.met, 未遇老师:s=>!s.met
 }
 const substitutions={
+  fee:()=>careerRule.repairFee,share:()=>rows('shopRule')[0].partnerFee,
   loanCount:()=>seedRule.loanCount,lessonSeed:s=>cropCatalog[loanCrop(s)].seedName,
   seedDebt:s=>s.seedShop.debt,rescueCount:()=>seedRule.rescueCount,
   playerName:()=>actor('player').fullName,chief:()=>actorName('chief'),
@@ -63,6 +65,15 @@ for(const {id,key,partnerId} of rows('dialogueSegment')){
     if(list.length)options.set(line.id,[...list].sort((a,b)=>a.position-b.position))
   }
 }
+// 手艺对白沿用现有翻页、立绘和稳定行号。每段末尾最多一次二选一。
+const careerKeys=new Set(rows('careerLine').map(line=>line.scene))
+for(const key of careerKeys){
+  const lines=[...related('careerLine','scene',key)].sort((a,b)=>a.step-b.step)
+  const other=lines.find(line=>line.actorId&& !['player','thought'].includes(get('actor',line.actorId).key))
+  segments.set(key,{lines,partner:other?get('actor',other.actorId).key:null})
+  for(const line of lines)if(line.yes)options.set(line.id,[{label:line.yes},{label:line.no}])
+}
+export const careerDialogue=Object.fromEntries([...careerKeys].map(key=>[key,s=>activeLines(s,key).map(row=>words(row,s))]))
 export function activeLines(s,key=s.talk){
   const segment=segments.get(key)
   if(!segment)return []

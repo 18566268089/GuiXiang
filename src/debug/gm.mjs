@@ -8,10 +8,12 @@ import {encodeProgress} from '../save/dialogue-save.mjs'
 import {bus,showTime} from '../systems/travel/trip.mjs'
 import {inTown} from '../systems/travel/town-walk.mjs'
 import {chapters,chapter} from './gm-chapters.mjs'
+import {careerStart} from './career-start.mjs'
+const episodes=[...chapters,...tableRows('careerStart').map(row=>({...row,id:row.key,career:true}))]
 import {cashMax,gmAction} from './gm-actions.mjs'
 
 export const gmKey=saveKey+'.gm'
-const tabs={chapters:'剧情',warp:'传送',time:'时间',items:'资源'}
+const tabs={chapters:'剧情',career:'手艺',warp:'传送',time:'时间',items:'资源'}
 const village=['station','home','room','hill','farm','center']
 const town=['town','street','wharf','school']
 const button=(op,label,key='',extra='')=>`<button type="button" data-gm="${op}" data-key="${key}" ${extra}>${label}</button>`
@@ -22,9 +24,9 @@ const stamp=(name,text)=>icon(name)+'<span>'+text+'</span>'
 const group=(title,body)=>'<h3>'+title+'</h3>'+body
 
 function page(tab,s,frozen,picked){
-  if(tab==='chapters'){
+  if(tab==='chapters'||tab==='career'){
     return '<p>可沿用当前进度，或选一个起点重置调试副本。</p><div class="gm-episodes">'+
-      chapters.map(({id,label,detail})=>button('chapter','<b>'+label+'</b><small>'+detail+'</small>',id,marks(picked===id))).join('')+'</div>'
+      episodes.filter(c=>!!c.career===(tab==='career')).map(({id,label,detail})=>button('chapter','<b>'+label+'</b><small>'+detail+'</small>',id,marks(picked===id))).join('')+'</div>'
   }
   if(tab==='warp'){
     const area=zones=>grid(zones.map(z=>button('warp',locations[z],z,marks(z===s.zone))).join(''),zones.length===4)
@@ -109,8 +111,9 @@ export function createGM({apply,leave}){
       return paint('已还原到打开手册时的进度。',data)
     }
     if(op==='chapter'){
-      draft=chapter(key);picked=key
-      return paint('已选「'+chapters.find(c=>c.id===key).label+'」。可继续调整，或点右下角开始。',data)
+      const item=episodes.find(c=>c.id===key)
+      draft=item.career?careerStart(key):chapter(key);picked=key
+      return paint('已选「'+item.label+'」。可继续调整，或点右下角开始。',data)
     }
     if(op==='freeze'){
       frozen=!frozen

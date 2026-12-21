@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "openCost": 468,
+    "practice": 8,
+    "servings": 3,
+    "minutes": 40,
+    "labor": 2,
+    "serviceFee": 17,
+    "markup": 2,
+    "partnerFee": 6,
+    "favoriteBonus": 5,
+    "regularBonus": 2
+  }
+]

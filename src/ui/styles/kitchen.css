@@ -66,3 +66,35 @@
   #field .fieldBox{gap:2px}
   #field .fieldBox [data-do] span{font-size:12px}
 }
+
+/* 街坊教的菜用红布签标记。盘子多了先在案上摆成两排，矮屏可以横向挪动。 */
+#field.learned .learnedDish .fieldTag:after{
+  content:"";position:absolute;top:-4px;left:5px;width:7px;height:11px;
+  background:#b95d41;clip-path:polygon(0 0,100% 0,100% 100%,50% 71%,0 100%)
+}
+#field.learned .fieldSubtitle{transform:rotate(-.6deg)}
+@media(min-height:551px){
+  #field.learned .fieldDisplay{flex-wrap:wrap;justify-content:center;gap:4px 1%}
+  #field.scene-cook.learned .fieldDisplay:not(.four) .fieldObject{flex:0 1 31%}
+  #field.scene-cook.learned .fieldDisplay:not(.four) .learnedDish{flex-basis:var(--learned-width)}
+  #field.learned.scene-cook{--obj:clamp(64px,min(14dvh,20vw),118px)}
+  #field.learned .fieldObject .fieldTag{padding:7px 6px}
+  #field.learned .fieldObject .fieldTag b{font-size:clamp(13px,3.3vw,18px)}
+  #field.learned.bench .fieldStage{padding-block:56px 14px}
+}
+@media(max-width:420px) and (min-height:551px){
+  #field.learned .fieldDisplay{align-items:flex-start}
+  #field.learned .fieldObject .fieldTag{padding-inline:2px}
+  #field.learned .fieldObject .fieldTag b{display:block;text-wrap:balance}
+  #field.learned .fieldSubtitle{font-size:13px;line-height:1.3;top:6px}
+}
+@media(max-height:550px){
+  #field.scene-cook.learned.crowded .fieldDisplay{
+    overflow-x:auto;scroll-padding-inline:7px;overscroll-behavior-x:contain;
+    scrollbar-width:thin;scrollbar-color:#85583499 transparent;justify-content:flex-start;
+    padding:5px 0
+  }
+  #field.learned .fieldDisplay .fieldObject{min-width:88px}
+  #field.learned .fieldObject .fieldTag{padding-inline:4px}
+  #field.learned .fieldObject .fieldTag b{font-size:14px}
+}

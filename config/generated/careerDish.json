@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "key": "xuDish",
+    "label": "萝卜丝饼",
+    "cropId": 1002,
+    "amount": 1,
+    "tile": 4,
+    "method": "stir",
+    "desc": "萝卜丝留一点汁，摊薄了烙到边缘发脆。",
+    "iconId": 67,
+    "fullness": 60,
+    "energy": 32,
+    "mood": 7
+  },
+  {
+    "id": 2,
+    "key": "chenDish",
+    "label": "葱油菜心面",
+    "cropId": 1001,
+    "amount": 1,
+    "tile": 3,
+    "method": "stir",
+    "desc": "先煸香葱白，再拌进菜心和面，葱叶留到最后。",
+    "iconId": 67,
+    "fullness": 52,
+    "energy": 25,
+    "mood": 6
+  },
+  {
+    "id": 3,
+    "key": "bookDish",
+    "label": "南瓜花糕",
+    "cropId": 1003,
+    "amount": 1,
+    "tile": 5,
+    "method": "stir",
+    "desc": "把南瓜炒成绵软的泥，压出花纹再蒸熟。",
+    "iconId": 67,
+    "fullness": 76,
+    "energy": 42,
+    "mood": 9
+  },
+  {
+    "id": 4,
+    "key": "homeDish",
+    "label": "萝卜干炒饭",
+    "cropId": 1002,
+    "amount": 1,
+    "tile": 0,
+    "method": "stir",
+    "desc": "萝卜干切细，用隔夜饭炒到粒粒分明。",
+    "iconId": 67,
+    "fullness": 62,
+    "energy": 33,
+    "mood": 6
+  }
+]

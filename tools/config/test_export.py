@@ -132,6 +132,74 @@ class ExportTests(unittest.TestCase):
                     self.run_export(edit=change)
                 self.assertEqual(previous, self.snapshot())
 
+    def test_career_guards(self):
+        self.run_export()
+        previous = self.snapshot()
+        for title, rid, field, value, code in [
+            ('入门规则', 1, 'giftCount', D(0), 'E_CAREER'),
+            ('入门规则', 1, 'inviteCount', D(5), 'E_CAREER'),
+            ('入门规则', 1, 'repairFee', D(-1), 'E_CAREER'),
+            ('入门规则', 1, 'seedDay', D(2), 'E_CAREER'),
+            ('入门规则', 1, 'gripPercent', D(100), 'E_CAREER'),
+            ('调试起点', 1, 'key', 'unknown', 'E_CAREER'),
+            ('调试起点', 1, 'detail', '待完成{count}', 'E_PARAM'),
+            ('传授菜谱', 1, 'key', 'berry', 'E_CAREER'),
+            ('传授菜谱', 1, 'label', '萝卜汤', 'E_NAME'),
+            ('传授菜谱', 1, 'cropId', D(999999), 'E_REF_MISSING'),
+            ('传授菜谱', 2, 'amount', D(0), 'E_RECIPE'),
+            ('传授菜谱', 2, 'method', 'simmer', 'E_RECIPE'),
+            ('传授菜谱', 2, 'tile', D(99), 'E_ART'),
+            ('传授菜谱', 3, 'fullness', D(101), 'E_RECIPE'),
+            ('传授菜谱', 3, 'mood', D(-1), 'E_RECIPE'),
+            ('街坊对白', 160001, 'id', D(130001), 'E_ID'),
+            ('街坊对白', 160001, 'scene', 'teacher', 'E_CAREER'),
+            ('街坊对白', 160001, 'step', D(99), 'E_ORDER'),
+            ('街坊对白', 160001, 'actorId', D(9003), 'E_ACTOR'),
+            ('街坊对白', 160001, 'yes', '提前回答', 'E_CHOICE'),
+            ('街坊对白', 160407, 'no', None, 'E_CHOICE'),
+            ('街坊对白', 160405, 'text', '分我 {fee} 元。', 'E_PARAM'),
+            ('街坊对白', 160701, 'text', '修壶要花钱。', 'E_PARAM'),
+            ('手艺文案', 16, 'text', '新菜 {count}', 'E_PARAM'),
+            ('手艺文案', 1, 'text', '<b>手艺簿</b>', 'E_TEXT'),
+            ('手艺文案', 1, 'text', '&#x3c;手艺簿', 'E_TEXT'),
+            ('图纸', 1, 'lesson', False, 'E_CRAFT'),
+            ('图纸', 1, 'fee', D(1), 'E_CRAFT'),
+            ('图纸', 2, 'cost', D(-1), 'E_CRAFT'),
+            ('图纸', 3, 'pay', D(1), 'E_CRAFT'),
+            ('营业规则', 1, 'servings', D(0), 'E_SHOP'),
+            ('营业规则', 1, 'minutes', D(1440), 'E_CLOCK'),
+            ('营业规则', 1, 'regularBonus', D(-1), 'E_SHOP'),
+            ('营业规则', 1, 'serviceFee', D(1), 'E_SHOP'),
+            ('来客', 1, 'dishKey', 'egg', 'E_REF_MISSING'),
+            ('来客', 1, 'actorId', D(9001), 'E_ACTOR'),
+            ('来客', 1, 'wish', '捎一份{label}。', 'E_PARAM')
+        ]:
+            def change(sheet, rows):
+                if sheet == title:
+                    col = next(c for c, f in rows[2].items() if f == field)
+                    next(r for n, r in rows.items() if n >= 4 and r.get(1) == rid)[col] = value
+            with self.subTest(sheet=title, rid=rid, field=field):
+                with self.assertRaisesRegex(ValueError, f'{code} .*{title}  '):
+                    self.run_export(edit=change)
+                self.assertEqual(previous, self.snapshot())
+
+    def test_career_required_tables(self):
+        self.run_export()
+        previous = self.snapshot()
+        required = ('入门规则', '调试起点', '街坊对白', '传授菜谱', '手艺文案', '图纸', '营业规则', '来客')
+
+        def drop_records(title, rows):
+            if title in required:
+                for n in list(rows):
+                    if n >= 4:
+                        del rows[n]
+
+        with self.assertRaises(ValueError) as caught:
+            self.run_export(edit=drop_records)
+        for title in required:
+            self.assertRegex(str(caught.exception), f'E_REQUIRED .*{title}  ')
+        self.assertEqual(previous, self.snapshot())
+
     def test_reordered_columns_and_rows(self):
         def reorder(sheet, rows):
             if sheet == '作物':

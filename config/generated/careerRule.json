@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "giftCount": 3,
+    "inviteCount": 3,
+    "repairFee": 6,
+    "seedDay": 3,
+    "gripPercent": 25,
+    "inviteRadius": 110
+  }
+]

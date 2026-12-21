@@ -82,5 +82,11 @@
     "pointId": 7152,
     "label": "种子摊",
     "priority": 5
+  },
+  {
+    "id": 8715,
+    "pointId": 7153,
+    "label": "小馆",
+    "priority": 4
   }
 ]

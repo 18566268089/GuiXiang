@@ -229,6 +229,8 @@ def validate_town(db,check_keys,fail):
             fail('townCopy',rid,'text','文案占位符与用途不匹配')
     stamps={'town':'parcel noodles market seedShop go-station','street':'hardware tailor tea','wharf':'ferry pier cargoShed','school':'bell mail books'}
     for table in ('townStop','townVisit'):
+        # 自营铺面是经营入口，不占用九处街坊见闻。
+        stamps['street']='hardware tailor tea ownShop' if table=='townStop' else 'hardware tailor tea'
         actual=set()
         priorities=set()
         for rid,row in db[table].items():

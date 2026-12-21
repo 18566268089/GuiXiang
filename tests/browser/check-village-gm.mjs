@@ -155,7 +155,7 @@ async function fresh(){
     await tap('[data-op=gm]')
     for(const [width,height] of [[320,568],[568,320],[844,390]]){
       await p.setViewportSize({width,height})
-      for(const tab of ['chapters','warp','time','items']){
+      for(const tab of ['chapters','career','warp','time','items']){
         await press('tab',tab)
         assert.ok(await p.locator(panel).evaluate(el=>[el,el.querySelector('.gm-body')].every(box=>box.clientWidth===box.scrollWidth)
           && el.scrollHeight===el.clientHeight && el.querySelector('.gm-body').clientHeight>=44),width+' '+tab)

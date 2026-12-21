@@ -31,7 +31,7 @@
 .gm-panel input{min-width:0;flex:1;user-select:text;color:var(--ink);font-size:16px}
 .gm-panel [data-gm=cancel]{width:44px;border-radius:50%}
 .gm-panel nav{border-bottom:1px solid #ddc199;padding-block:5px 10px}
-.gm-panel nav button{flex:1;background:#f6e8ce}
+.gm-panel nav button{flex:1;background:#f6e8ce;padding-inline:2px;min-width:0}
 .gm-panel [aria-pressed=true],.gm-panel [data-gm=apply]{background:var(--green);color:#fff8e6;border-color:#244536}
 .gm-panel [aria-pressed=true] small{color:#fff0cd}
 .gm-panel .gm-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:12px var(--inset) 18px}

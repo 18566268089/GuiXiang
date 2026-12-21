@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "actorId": 9006,
+    "dishKey": "xuDish",
+    "wish": "惦记着你那份{dish}。给我捎上车吃，成吗？",
+    "thanks": "还带点脆劲！明早我也给搭班的带一份。"
+  },
+  {
+    "id": 2,
+    "actorId": 9011,
+    "dishKey": "chenDish",
+    "wish": "店里歇一会儿，正想吃碗热乎的{dish}。",
+    "thanks": "这口葱香，我在铺子门口就闻见了。"
+  },
+  {
+    "id": 3,
+    "actorId": 9013,
+    "dishKey": "bookDish",
+    "wish": "今天孩子们在摊上看书，想分点{dish}给他们。",
+    "thanks": "好软和。给我留张纸，我把点心包上。"
+  },
+  {
+    "id": 4,
+    "actorId": 9014,
+    "dishKey": "homeDish",
+    "wish": "还得撑一趟船，有没有顶饿的{dish}？",
+    "thanks": "萝卜干切得细。小时候我妈也这么炒。"
+  }
+]

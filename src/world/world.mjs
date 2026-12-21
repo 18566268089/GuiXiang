@@ -10,6 +10,7 @@ import {locations,pace} from '../data/data.mjs'
 import {block,visible,nextJob,ready} from '../core/state.mjs'
 import {footways,isTown,mapText,pointLabel} from '../data/maps.mjs'
 import {actorName} from '../data/actors.mjs'
+import {ct} from '../data/career.mjs'
 const clamp=(a,m,M)=>Math.max(m,Math.min(M,a))
 // 标签可以绕过顶栏、底栏和人物，在窄屏上也要保留独立的点击区域。
 function labelPosition(sx,sy,w,h,half,boxes){
@@ -34,6 +35,7 @@ function labelPosition(sx,sy,w,h,half,boxes){
 }
 export function nameOf(s,id){
   if(!id)return ''
+  if(id==='ownShop'&&s.career.shop.opened)return ct('shopOwn')
   if(enabled(s)&&id===foragePoint)return mealText('pickFruit')
   if(id.startsWith('plot'))return nextJob(s.plots[Number(id.slice(4))])
   if(id==='chief'||id==='teacher')return actorName(id)
@@ -146,7 +148,7 @@ export function world(canvas,layer,{act,toast}){
   }
   function marks(w,h,near,mobile){
     const {x,y,k}=camera
-    const signature=[w,h,s.zone,s.phase,s.night,s.picked.length,s.foragedDay,focus,near,s.trip.stage,s.trip.opened,s.echo,s.trip.xuPhone,s.replied,s.plots.map(nextJob).join('')].join(':')
+      const signature=[w,h,s.zone,s.phase,s.night,s.picked.length,s.foragedDay,focus,near,s.trip.stage,s.trip.opened,s.career.shop.opened,s.echo,s.trip.xuPhone,s.replied,s.plots.map(nextJob).join('')].join(':')
     if(signature!==stamp){
       stamp=signature
       hudBoxes=[...document.querySelectorAll('#date,.meters,#tools,#letters,#location,#intent,#packet,#dock,#pc,#interact,.vc-play [data-vkey]')].filter(n=>n.offsetWidth).map(n=>n.getBoundingClientRect())

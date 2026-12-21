@@ -1,0 +1,126 @@
+import {rows,get} from '../../data/tables.mjs'
+import {ct} from '../../data/career.mjs'
+import {cropName,cropCatalog} from '../../data/catalog.mjs'
+import {bus,showTime} from '../../data/travel.mjs'
+import {record} from '../life/life.mjs'
+import {enabled,labor,setMinute,workCost,dietRule} from '../life/diet.mjs'
+
+export const [shopRule]=rows('shopRule')
+const guests=[...rows('shopGuest')].sort((a,b)=>a.id-b.id)
+const dishes=rows('careerDish')
+const whole=n=>Number.isSafeInteger(n)&&n>=0
+export const shopDefaults=()=>({
+  opened:false,capital:0,partnerDay:0,ownDay:0,partnerCount:0,ownCount:0,
+  served:0,regulars:0,receipts:0,purchases:0,remembered:[]
+})
+
+// 当日桌次分店保存。累计收入、购料和开店本金按成交时的实际金额记录，不用今天的价格重算。
+export function validShop(s){
+  const v=s.career?.shop
+  if(!v||typeof v.opened!=='boolean'||!Array.isArray(v.remembered))return false
+  for(const key of Object.keys(shopDefaults())){
+    if(key!=='opened'&&key!=='remembered'&&!whole(v[key]))return false
+  }
+  if(v.opened!==(v.capital>0)||v.regulars>v.served||v.partnerCount+v.ownCount>v.served)return false
+  if(new Set(v.remembered).size!==v.remembered.length||v.remembered.length>v.regulars||
+     v.remembered.some(id=>!guests.some(g=>g.id===id)))return false
+  if(!v.served&&(v.receipts||v.purchases)||!!v.served!==!!(v.partnerDay||v.ownDay))return false
+  if((v.opened||v.served)&&s.trip?.stage!=='done')return false
+  if(v.ownDay&&!v.opened||v.partnerDay&&!s.career.partner)return false
+  return ['partner','own'].every(key=>{
+    const day=v[key+'Day']
+    return !!day===!!v[key+'Count']&&(!day||day>s.trip.noticeDay&&day<=s.day)
+  })
+}
+
+export const knownDishes=s=>dishes.filter(d=>s.career.recipes.includes(d.key))
+export function readiness(s){
+  return {
+    recipes:knownDishes(s).length,count:rows('careerRule')[0].inviteCount,
+    practice:Object.values(s.cooked).reduce((sum,n)=>sum+n,0),min:shopRule.practice
+  }
+}
+export function canOpenShop(s){
+  const x=readiness(s)
+  return !s.career.shop.opened&&s.cash>=shopRule.openCost&&x.practice>=x.min&&x.recipes>=x.count
+}
+const present=(s,own)=>enabled(s)&&!s.talk&&!s.trip.pending&&s.trip.stage==='done'&&s.zone===(own?'street':'town')
+export function openShop(s){
+  if(!present(s,true)||!canOpenShop(s)||s.minute>=bus.lastBack)return false
+  const v=s.career.shop
+  s.cash-=shopRule.openCost
+  v.capital=shopRule.openCost
+  v.opened=true
+  record(s,ct('shopOpenLog',{cost:v.capital}))
+  return true
+}
+
+const shift=own=>own?'own':'partner'
+export function nextGuest(s,own){
+  const v=s.career.shop,shop=shift(own)
+  const taken=v[shop+'Day']===s.day?v[shop+'Count']:0
+  const guest=guests[(s.day%guests.length+taken+Number(own))%guests.length]
+  const name=get('actor',guest.actorId).name
+  const favorite=knownDishes(s).find(d=>d.key===guest.dishKey)
+  const regular=v.remembered.includes(guest.id)
+  const wish=favorite?guest.wish.replaceAll('{dish}',favorite.label):ct(regular?'shopGuestAgain':'shopGuestFree')
+  return {guest,name,favorite,regular,wish,taken}
+}
+
+export function shiftIssue(s,own){
+  const v=s.career.shop
+  if(!present(s,own)||!(own?v.opened:s.career.partner))return ct('shopAway')
+  if(nextGuest(s,own).taken>=shopRule.servings)return ct('shopClosed')
+  if(s.minute+shopRule.minutes+(s.energy<dietRule.low?dietRule.extraMinutes:0)>bus.lastBack)
+    return ct('shopTime',{last:showTime(bus.lastBack)})
+  if(!s.energy||s.energy<workCost(s,shopRule.labor).energy)return ct('shopTired')
+  return ''
+}
+
+// 摆菜、看客人的请求与试装都不扣料。上桌那一刻才确认本桌的料钱和分成。
+export function quoteTable(s,own,key,buy){
+  if(typeof own!=='boolean'||typeof buy!=='boolean')return
+  const dish=knownDishes(s).find(d=>d.key===key)
+  if(!dish)return
+  const {guest,name,favorite,regular,taken}=nextGuest(s,own)
+  const crop=cropName(dish.cropId),amount=dish.amount,have=s.produce[crop]
+  const value=cropCatalog[crop].price*amount
+  const matched=favorite?.key===key
+  const price=value+shopRule.serviceFee+(matched?shopRule.favoriteBonus:0)+(regular?shopRule.regularBonus:0)
+  const share=own?0:shopRule.partnerFee
+  const cost=buy?value+shopRule.markup*amount:0
+  const net=price-share-cost
+  const minutes=shopRule.minutes+(s.energy<dietRule.low?dietRule.extraMinutes:0)
+  const issue=shiftIssue(s,own)||(!buy&&have<amount?ct('shopNeed',{crop,amount:amount-have}):
+    s.cash<cost?ct('shopLack',{gap:cost-s.cash}):'')
+  return {day:s.day,own,key,buy,guestId:guest.id,name,matched,taken,crop,amount,have,price,share,cost,net,minutes,issue}
+}
+
+export function serveTable(s,bill){
+  if(!bill||bill.issue)return false
+  const live=quoteTable(s,bill.own,bill.key,bill.buy)
+  if(!live||live.issue||Object.keys(live).some(k=>bill[k]!==live[k]))return false
+  const {key,own,price,cost,share,net,taken,buy,crop,amount,matched,guestId,name}=live
+  const v=s.career.shop,shop=shift(own),cooked=(s.cooked[key]||0)+1
+  if(![s.cash+net,v.receipts+price-share,v.purchases+cost,v.served+1,cooked].every(whole)||
+     cooked===Number.MAX_SAFE_INTEGER)return false
+  if(!labor(s,shopRule.labor))return false
+  setMinute(s,s.minute+shopRule.minutes)
+  if(!buy)s.produce[crop]-=amount
+  s.cooked[key]=cooked
+  s.cash+=net
+  v[shop+'Day']=s.day
+  v[shop+'Count']=taken+1
+  v.receipts+=price-share
+  v.purchases+=cost
+  v.served++
+  if(matched){
+    v.regulars++
+    if(!v.remembered.includes(guestId))v.remembered.push(guestId)
+  }
+  record(s,ct('shopRecord',{
+    shop:ct(own?'shopOwn':'shopTogether'),guest:name,dish:dishes.find(d=>d.key===key).label,
+    price,share,cost,net
+  }))
+  return true
+}

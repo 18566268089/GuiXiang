@@ -8,6 +8,7 @@ import {loadTrip} from './trip-save.mjs'
 import {loadWalk} from '../systems/travel/town-walk.mjs'
 import {loadConfigState} from './config-save.mjs'
 import {restoreDialogue} from './dialogue-save.mjs'
+import {loadCareer} from '../systems/career/introductions.mjs'
 
 export function restore(json){
   try{
@@ -28,7 +29,7 @@ export function restore(json){
     if(!Object.hasOwn(crops,s.seed)||s.lastGift!==''&&!Object.hasOwn(crops,s.lastGift))return
     if(![s.bamboo,s.harvests,s.meetDay,s.giftDay,s.paid,s.lastMeal].every(integer))return
     if(!loadTrip(s)||!loadWalk(s)||typeof s.talk!=='string'||s.talk&&(!Object.hasOwn(dialogue,s.talk)||!dialogue[s.talk](s)[s.line]))return
-    if(!loadLife(s)||!loadDining(s)||s.lastMeal>s.day)return
+    if(!loadLife(s)||!loadDining(s)||!loadCareer(s)||s.lastMeal>s.day)return
     if(s.talk==='seedReturn'&&!canRepay(s)||s.talk==='seedRescue'&&!canRescue(s))return
     if(s.talk==='seedThanks'&&(!s.seedShop.repaid||s.seedShop.debt||s.zone!=='farm'))return
     return s

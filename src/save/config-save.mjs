@@ -42,9 +42,12 @@ function restoreMeals(s,mapped){
     const next={}
     for(const [name,count] of Object.entries(s[key])){
       const crop=Object.hasOwn(mapped,name)
-      if(!crop&&(key==='cooked'||!['berry','cake'].includes(name)))return false
       const current=crop?mapped[name]:name
-      if(!foodInfo(current)||!integer(count)||count>=Number.MAX_SAFE_INTEGER)return false
+      const food=foodInfo(current)
+      if(!food||!integer(count)||count>=Number.MAX_SAFE_INTEGER)return false
+      if(food.dishId){
+        if(!Array.isArray(s.career?.recipes)||!s.career.recipes.includes(current))return false
+      }else if(!crop&&(key==='cooked'||!['berry','cake'].includes(name)))return false
       next[current]=count
     }
     s[key]=next

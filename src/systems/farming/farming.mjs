@@ -1,4 +1,5 @@
 import {feedback} from '../../data/feedback.mjs'
+import {careerRule,ct} from '../../data/career.mjs'
 import {cropCatalog as crops,lessonCrop,farmRule,basket} from '../../data/catalog.mjs'
 import {lifeEvents} from '../../data/goals.mjs'
 import {opening} from '../../data/data.mjs'
@@ -32,7 +33,8 @@ export function settleFarm(s){
 function work(s,event){
   if(!enabled(s)){reflect(s,event);return true}
   const effect=lifeEvents[event]
-  if(!labor(s,-effect.energy))return false
+  const saving=event==='water'&&s.career.made.grip?careerRule.gripPercent:0
+  if(!labor(s,-effect.energy*(100-saving)/100))return false
   s.mood=Math.max(0,Math.min(opening.maxMood,s.mood+effect.mood))
   return true
 }
@@ -54,7 +56,8 @@ export function farm(s,i){
     s.seeds[n]--;p.stage='growing';p.crop=n
     record(s,feedback('plantJournal',{plot:i+1,crop:n}))
     if(lesson)say(s,'water')
-    return {message:feedback('planted',{crop:n}),sound:'letter',animation:'sow'}
+    const teach=!lesson&&s.seedShop.orders&&!s.career.stakeHarvest&&s.bamboo>=farmRule.stakeCost&&!s.plots.some(x=>x.stake)
+    return {message:feedback('planted',{crop:n})+(teach?' · '+ct('noteSow',{cost:farmRule.stakeCost}):''),sound:'letter',animation:'sow'}
   }
   if(p.stage==='growing'){
     if(p.wet)return {message:feedback('wet',{crop:p.crop,days:crops[p.crop].nights-p.age})+(p.stake?' · '+feedback('stakeReady'):'')}
@@ -63,11 +66,17 @@ export function farm(s,i){
     if(lesson)say(s,'taught')
     return {message:feedback('watered'),sound:'water',animation:'water'}
   }
-  const n=p.crop,amount=crops[n].yield+(p.stake?farmRule.stakeBonus:0)
+  const n=p.crop,amount=crops[n].yield+(p.stake?farmRule.stakeBonus:0),staked=p.stake
   if(!work(s,'harvest'))return tired()
   s.produce[n]+=amount;s.seeds[n]+=farmRule.seedReturn;Object.assign(p,emptyPlot())
   const saved=farmRule.seedReturn
   record(s,feedback('harvestJournal',{amount,crop:n})+(saved?feedback('saveJournal',{count:saved===1?'一':saved}):'。'))
   if(++s.harvests===1)say(s,'first')
-  return {message:feedback('picked',{crop:n,amount})+(saved?'  ·  '+feedback('saved',{count:saved}):''),sound:'harvest',animation:'harvest',crop:n}
+  let extra=''
+  if(staked&&!s.career.stakeHarvest){
+    s.career.stakeHarvest=true
+    extra=ct('notePrize',{amount:farmRule.stakeBonus})
+    record(s,extra)
+  }
+  return {message:feedback('picked',{crop:n,amount})+(saved?'  ·  '+feedback('saved',{count:saved}):'')+(extra?' · '+extra:''),sound:'harvest',animation:'harvest',crop:n}
 }

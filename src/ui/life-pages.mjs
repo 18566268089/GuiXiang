@@ -11,6 +11,7 @@ import {clock,full,quote} from '../core/state.mjs'
 import {locations,crops,initialCash,opening} from '../data/data.mjs'
 import {enabled,band,fullness,restReason,mealText,dietRule} from '../systems/life/diet.mjs'
 
+import {ct} from '../data/career.mjs'
 const titles={calendar:'柳溪岁时',profile:actor('player').fullName+'的手账',social:'街坊邻里',business:'我的产业',journal:'柳溪日记',news:'柳溪村报'}
 const dateLine=d=>`第${d.year}年 · ${d.season}${d.day}日　${d.weather}`
 const text=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -37,12 +38,16 @@ function calendar(s,d){
 }
 function profile(s){
   const expected=quote(s.crate)
+  const c=s.career,v=c.shop
+  const ledger=[['ledgerCraft',c.craftSales],['ledgerCraftCost',c.craftCost],['ledgerShop',v.receipts],['ledgerFood',v.purchases],['ledgerLease',v.capital]]
+    .filter(([,n])=>n).map(([key,n])=>`<div><dt>${ct(key)}</dt><dd>${ct('shopCash',{cash:n})}</dd></div>`).join('')
   return `<div class="lp-wallet">${drawing('青布钱袋')}<div>随身存款<strong>${s.cash.toLocaleString('zh-CN')} 元</strong></div></div>
     <dl class="lp-lines">
       <div><dt>回村时带的钱</dt><dd>${initialCash} 元</dd></div>
       ${farming(s)?`<div><dt>累计卖菜所得</dt><dd>${s.sales} 元</dd></div>
       ${enabled(s)?`<div><dt>${text(mealText('foodSpending'))}</dt><dd>${s.spent} 元</dd></div>`:''}
       ${enabled(s)?`<div><dt>${text(seedText('seedSpending'))}</dt><dd>${s.seedShop.spent} 元</dd></div>`:''}
+      ${ledger}
       ${s.seedShop.debt?`<div><dt>${text(seedText('seedDebt',{seed:crops[loanCrop(s)].seedName}))}</dt><dd>${text(seedText('seedDebtQty',{count:s.seedShop.debt}))}</dd></div>`:''}
       <div><dt>今早到账</dt><dd>${s.paid} 元</dd></div>
       <div><dt>竹筐待收款</dt><dd>${expected} 元</dd></div>`:''}
@@ -124,7 +129,7 @@ function business(s,selected){
     <div class="lp-beds">${beds}</div>
     <p><b>第 ${active+1} 垄　</b>${farming(s)?plotNote(s.plots[active]):note('farm','locked')}</p>
     ${free(s)?`<p class="lp-whisper">随身有菜 ${full(s.produce)} 份，竹筐装了 ${full(s.crate)} 份，待收 ${quote(s.crate)} 元。</p>`:''}
-    ${links(travel,link('profile','查看账本','coin'))}`
+    ${links(link('careers',ct('noteLink'),'book'),travel,link('profile','查看账本','coin'))}`
 }
 // 早期回村存档还没有逐条手记，仅按已发生的阶段展示一行近况。
 function currentNote(s){
@@ -142,7 +147,7 @@ function journal(s,g,selected){
     <b>第 ${line.day} 天${logs.length?'　·　'+(i+1)+' / '+logs.length:''}</b>${arrow(i+1,'下一篇','arrow')}</div>
     <p>${text(line.text)}</p></div>
     <button class="lp-motive" data-do="guide">${icon('pin')}<span><strong>${text(g.title)}</strong><small>${text(g.detail)}</small></span>${icon('arrow')}</button>
-    ${links(link('map',inTown(s.zone)?'镇上地图':'村子地图','map'),link('help','玩法帮助','info'))}`
+    ${links(link('careers',ct('noteLabel'),'work'),link('map',inTown(s.zone)?'镇上地图':'村子地图','map'),link('help','玩法帮助','info'))}`
 }
 function news(s,d){
   const field=Object.entries(crops).map(([n,c])=>`<div>${drawing(c.art)}<b>${n}</b><small>${c.price} 元一份</small></div>`).join('')

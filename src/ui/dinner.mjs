@@ -3,11 +3,11 @@ import {sound} from '../audio/sound.mjs'
 import {sprite,drawCrop} from '../shared/artwork.mjs'
 import {icon} from '../shared/icons.mjs'
 import {drawBowl} from '../render/kitchen-art.mjs'
-import {recipes} from '../systems/cooking/recipes.mjs'
+import {recipeById} from '../systems/cooking/recipes.mjs'
 
 // 灶台、背包与单文件版都走同一份切配和控火逻辑。成功出锅后才把饭端上桌。
 export function prepare(id,reduced,done){
-  const recipe=recipes.find(r=>r.id===id)
+  const recipe=recipeById(id)
   if(!recipe)return done(false)
   const technique={task:recipe.task,tile:recipe.tile,reduced,useE:true,onCut:()=>sound.fx('wood')}
   if(recipe.task==='simmer'){
@@ -26,7 +26,7 @@ export function prepare(id,reduced,done){
   return play('cook',recipe.label,done,technique)
 }
 export function serve(layer,id){
-  const r=recipes.find(r=>r.id===id)
+  const r=recipeById(id)
   layer.innerHTML=`<article id="eat" aria-label="${r.label}"><header><h2>${r.label}</h2><button data-do="close" aria-label="回到灶台">${icon('close')}</button></header>
     <button data-do="eat" aria-label="趁热吃掉${r.label}"><canvas width="960" height="440"></canvas><span>趁热吃吧</span></button></article>`
   const ctx=layer.querySelector('canvas').getContext('2d')

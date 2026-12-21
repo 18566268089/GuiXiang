@@ -9,7 +9,7 @@ import {scenes} from '../../src/world/geography.mjs'
 const read=file=>readFileSync(new URL('../../src/'+file,import.meta.url),'utf8')
 const styles=[...read('index.html').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m=>read(m[1])).join('\n')
 const stops={
-  town:['parcel','noodles','market','go-station','seedShop'],street:['hardware','tailor','tea'],
+  town:['parcel','noodles','market','go-station','seedShop'],street:['hardware','tailor','tea','ownShop'],
   wharf:['ferry','pier','cargoShed'],school:['bell','books','mail']
 }
 const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -53,7 +53,7 @@ try{
       }
     }
   }
-  console.log('镇图通过，已核对首访锁定、四区位置、十四个目的地、到访标记、末班车与七种窗口尺寸。')
+  console.log('镇图通过，已核对首访锁定、四区位置、十五个目的地、到访标记、末班车与七种窗口尺寸。')
 }finally{
   await browser.close()
 }

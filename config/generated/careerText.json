@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "key": "noteTitle",
+    "text": "我的手艺簿"
+  },
+  {
+    "id": 2,
+    "key": "noteClose",
+    "text": "收好手艺簿"
+  },
+  {
+    "id": 3,
+    "key": "noteLink",
+    "text": "翻开手艺簿"
+  },
+  {
+    "id": 4,
+    "key": "noteLimit",
+    "text": "安顿下来，亮灯后再进镇走走。"
+  },
+  {
+    "id": 5,
+    "key": "noteFarm",
+    "text": "田间"
+  },
+  {
+    "id": 6,
+    "key": "noteCook",
+    "text": "灶边"
+  },
+  {
+    "id": 7,
+    "key": "noteMake",
+    "text": "木工"
+  },
+  {
+    "id": 8,
+    "key": "noteShop",
+    "text": "掌勺"
+  },
+  {
+    "id": 9,
+    "key": "noteFirst",
+    "text": "先在老屋门口看看田，安顿好再下地。"
+  },
+  {
+    "id": 10,
+    "key": "noteSeed",
+    "text": "先跟村长种完第一畦，明早再来看看。"
+  },
+  {
+    "id": 11,
+    "key": "noteBuy",
+    "text": "收下头茬菜，找村长问问种子的事。进镇时去种子摊，留一份下茬的种。"
+  },
+  {
+    "id": 12,
+    "key": "noteStake",
+    "text": "出苗后在田边用行囊里的竹材搭架，多收 {amount} 份。"
+  },
+  {
+    "id": 13,
+    "key": "noteCrop",
+    "text": "浇过水才长。留些菜做饭，其余放进出货箱，次日收钱。"
+  },
+  {
+    "id": 14,
+    "key": "noteLearned",
+    "text": "新菜 {count}/{goal} · 初始菜不计"
+  },
+  {
+    "id": 15,
+    "key": "noteHave",
+    "text": "已经学会"
+  },
+  {
+    "id": 16,
+    "key": "noteXu",
+    "text": "许老师的回礼 · 送菜或便当 {gift}/{goal} 天"
+  },
+  {
+    "id": 17,
+    "key": "noteChen",
+    "text": "陈记面馆 · 和陈川同桌试汤"
+  },
+  {
+    "id": 18,
+    "key": "noteBook",
+    "text": "书院巷 · 翻翻旧书摊的历书"
+  },
+  {
+    "id": 19,
+    "key": "noteHome",
+    "text": "老屋 · 翻看灯下的纸片"
+  },
+  {
+    "id": 20,
+    "key": "noteInvite",
+    "text": "再走近陈记面馆，陈川在等你。"
+  },
+  {
+    "id": 21,
+    "key": "noteRefused",
+    "text": "面馆里仍留着空灶。找陈川再聊聊。"
+  },
+  {
+    "id": 22,
+    "key": "noteWork",
+    "text": "到陈记面馆系上围裙，看看今天谁来吃饭。"
+  },
+  {
+    "id": 23,
+    "key": "noteAlone",
+    "text": "东门老街 · 茶摊往东的铺面"
+  },
+  {
+    "id": 24,
+    "key": "noteOpen",
+    "text": "灶上练习 {practice}/{min} 回 · 本钱 {cash}/{cost} 元"
+  },
+  {
+    "id": 25,
+    "key": "noteCookMore",
+    "text": "多学几道新菜，回老屋灶台练练手。"
+  },
+  {
+    "id": 26,
+    "key": "noteRepair",
+    "text": "亮灯后去田垄看看村长那把旧水壶。"
+  },
+  {
+    "id": 27,
+    "key": "notePay",
+    "text": "带旧水壶去东门老街五金铺，备好 {fee} 元。"
+  },
+  {
+    "id": 28,
+    "key": "noteReturn",
+    "text": "水壶补好了，送回田垄给村长。"
+  },
+  {
+    "id": 29,
+    "key": "noteTeach",
+    "text": "老张的门总合上，去五金铺跟他学做门楔。"
+  },
+  {
+    "id": 30,
+    "key": "noteCraft",
+    "text": "五金铺 · 照图做护套省力，也能编筐卖钱。"
+  },
+  {
+    "id": 31,
+    "key": "notePlans",
+    "text": "已会图纸 {count} 张"
+  },
+  {
+    "id": 32,
+    "key": "noteWater",
+    "text": "壶把有了护套，浇水省力 {amount}%。"
+  },
+  {
+    "id": 33,
+    "key": "noteGift",
+    "text": "许老师收下了心意 · {count}/{goal} 天"
+  },
+  {
+    "id": 34,
+    "key": "noteGet",
+    "text": "学会了{dish} · 回老屋灶台试做"
+  },
+  {
+    "id": 35,
+    "key": "noteFood",
+    "text": "许老师另包了一份，收进行囊了。"
+  },
+  {
+    "id": 36,
+    "key": "noteJoin",
+    "text": "和陈川搭了伙。到面馆系上围裙，第一桌由我来做。"
+  },
+  {
+    "id": 37,
+    "key": "noteWait",
+    "text": "还没想好。下回到面馆，还能找陈川再聊。"
+  },
+  {
+    "id": 38,
+    "key": "noteTake",
+    "text": "带上漏水壶，进镇去东门老街找老张。"
+  },
+  {
+    "id": 39,
+    "key": "notePaid",
+    "text": "付了 {fee} 元，水壶补好了。记得回田里还给村长。"
+  },
+  {
+    "id": 40,
+    "key": "noteShort",
+    "text": "修壶钱还差 {gap} 元。攒够了再找老张。"
+  },
+  {
+    "id": 41,
+    "key": "noteReturned",
+    "text": "旧壶还给了村长。他浇那头，我浇这头。"
+  },
+  {
+    "id": 42,
+    "key": "noteLater",
+    "text": "下回去五金铺，还能找老张学手艺。"
+  },
+  {
+    "id": 43,
+    "key": "noteWelcome",
+    "text": "门口的地荒了。先把屋子收拾好，明早请村长教我下地。"
+  },
+  {
+    "id": 44,
+    "key": "noteThird",
+    "text": "种子得另买。收成后问村长，通车了去镇上种子摊。"
+  },
+  {
+    "id": 45,
+    "key": "shopJoin",
+    "text": "和陈川谈搭伙"
+  },
+  {
+    "id": 46,
+    "key": "shopBusy",
+    "text": "系上围裙"
+  },
+  {
+    "id": 47,
+    "key": "noteTry",
+    "text": "给一畦菜搭上架，再等它长熟。"
+  },
+  {
+    "id": 48,
+    "key": "notePrize",
+    "text": "搭架多收了 {amount} 份，留一份带回家做饭吧。"
+  },
+  {
+    "id": 49,
+    "key": "noteSeedFirst",
+    "text": "在田头点种袋切换种子。留 {cost} 截竹材，等出苗后搭个架。"
+  },
+  {
+    "id": 50,
+    "key": "noteRead",
+    "text": "翻看灯下的纸片"
+  },
+  {
+    "id": 51,
+    "key": "noteFarmTip",
+    "text": "共收获 {count} 垄 · 购种 {orders} 回"
+  },
+  {
+    "id": 52,
+    "key": "noteLabel",
+    "text": "手艺簿"
+  },
+  {
+    "id": 53,
+    "key": "noteService",
+    "text": "招待了 {count} 桌 · 落袋 {net} 元"
+  },
+  {
+    "id": 54,
+    "key": "noteTrade",
+    "text": "搭架丰收"
+  },
+  {
+    "id": 55,
+    "key": "noteStall",
+    "text": "种子摊"
+  },
+  {
+    "id": 56,
+    "key": "noteCropFirst",
+    "text": "天亮后，从老屋往下走，跟村长学种第一垄。"
+  },
+  {
+    "id": 57,
+    "key": "noteReady",
+    "text": "手艺簿夹进了「我的产业」和日记。翻开它，看看下一步去哪里。"
+  },
+  {
+    "id": 58,
+    "key": "noteSow",
+    "text": "想多收一点？站在这里翻行囊，用 {cost} 截竹材搭架。"
+  },
+  {
+    "id": 59,
+    "key": "leakName",
+    "text": "漏水的旧壶"
+  },
+  {
+    "id": 60,
+    "key": "fixedName",
+    "text": "补好的旧壶"
+  },
+  {
+    "id": 61,
+    "key": "leakAction",
+    "text": "捎去五金铺"
+  },
+  {
+    "id": 62,
+    "key": "fixedAction",
+    "text": "送还村长"
+  },
+  {
+    "id": 63,
+    "key": "leakDesc",
+    "text": "壶底还有一线水光。村长说，东门老街的老张能补，带上 {fee} 元就够。"
+  },
+  {
+    "id": 64,
+    "key": "fixedDesc",
+    "text": "老张沿着那条缝补了一小片铜皮。装满水，底下的报纸还是干的。"
+  },
+  {
+    "id": 65,
+    "key": "ledgerCraft",
+    "text": "手工进账"
+  },
+  {
+    "id": 66,
+    "key": "ledgerCraftCost",
+    "text": "修壶、学艺与材料"
+  },
+  {
+    "id": 67,
+    "key": "ledgerShop",
+    "text": "餐馆到手（已分账）"
+  },
+  {
+    "id": 68,
+    "key": "ledgerFood",
+    "text": "餐馆购料"
+  },
+  {
+    "id": 69,
+    "key": "ledgerLease",
+    "text": "盘铺与家什"
+  },
+  {
+    "id": 70,
+    "key": "noteBusy",
+    "text": "陈记面馆就在身边。先离开店门，再走近看看。"
+  },
+  {
+    "id": 71,
+    "key": "benchTitle",
+    "text": "老张的手工台"
+  },
+  {
+    "id": 72,
+    "key": "benchMoney",
+    "text": "{cash} 元"
+  },
+  {
+    "id": 73,
+    "key": "benchClose",
+    "text": "收起工具"
+  },
+  {
+    "id": 74,
+    "key": "benchFirst",
+    "text": "头一回来，先拿我的边角料练手。"
+  },
+  {
+    "id": 75,
+    "key": "benchFree",
+    "text": "边角料免费 · 用时 {minutes} 分钟"
+  },
+  {
+    "id": 76,
+    "key": "benchMention",
+    "text": "这张图留给你。想学新活儿再来找我，照着图也能自己做，给农具换个使得顺手的把儿。"
+  },
+  {
+    "id": 77,
+    "key": "benchLesson",
+    "text": "老张带着做"
+  },
+  {
+    "id": 78,
+    "key": "benchTaught",
+    "text": "老张已经教过"
+  },
+  {
+    "id": 79,
+    "key": "benchDrawing",
+    "text": "翻开图纸"
+  },
+  {
+    "id": 80,
+    "key": "benchReady",
+    "text": "照图动手"
+  },
+  {
+    "id": 81,
+    "key": "benchTeach",
+    "text": "学图纸 · {fee} 元"
+  },
+  {
+    "id": 82,
+    "key": "benchStudy",
+    "text": "请老张教我 · {fee} 元"
+  },
+  {
+    "id": 83,
+    "key": "benchLearn",
+    "text": "学成后图纸归你，以后随时可以照图做。"
+  },
+  {
+    "id": 84,
+    "key": "benchLearnt",
+    "text": "跟老张学会了做{label}，付学费 {fee} 元。"
+  },
+  {
+    "id": 85,
+    "key": "benchStart",
+    "text": "动手试试"
+  },
+  {
+    "id": 86,
+    "key": "benchSupply",
+    "text": "材料 {cost} 元 · 用时 {minutes} 分钟"
+  },
+  {
+    "id": 87,
+    "key": "benchSell",
+    "text": "交货收 {pay} 元"
+  },
+  {
+    "id": 88,
+    "key": "benchBill",
+    "text": "材料 {cost} 元 · 交货收 {pay} 元"
+  },
+  {
+    "id": 89,
+    "key": "benchLater",
+    "text": "先收起来"
+  },
+  {
+    "id": 90,
+    "key": "benchReturn",
+    "text": "再看图纸"
+  },
+  {
+    "id": 91,
+    "key": "benchDone",
+    "text": "做好了"
+  },
+  {
+    "id": 92,
+    "key": "benchPlaced",
+    "text": "已经垫在门下"
+  },
+  {
+    "id": 93,
+    "key": "benchEquipped",
+    "text": "已装在壶上"
+  },
+  {
+    "id": 94,
+    "key": "benchBring",
+    "text": "带去垫门"
+  },
+  {
+    "id": 95,
+    "key": "benchFit",
+    "text": "给水壶装上"
+  },
+  {
+    "id": 96,
+    "key": "benchTrade",
+    "text": "交给菜贩"
+  },
+  {
+    "id": 97,
+    "key": "benchWedgeLog",
+    "text": "木门楔垫上了，老张总算能松开扶门的手了。"
+  },
+  {
+    "id": 98,
+    "key": "benchGripLog",
+    "text": "给浇水壶装好了护套，花了 {cost} 元。往后浇水省力了。"
+  },
+  {
+    "id": 99,
+    "key": "benchBasketLog",
+    "text": "竹菜筐卖了 {pay} 元，扣去材料 {cost} 元，赚了 {net} 元。"
+  },
+  {
+    "id": 100,
+    "key": "benchTime",
+    "text": "快到末班车了，明天再来吧。"
+  },
+  {
+    "id": 101,
+    "key": "benchShort",
+    "text": "还差 {gap} 元，攒够了再来。"
+  },
+  {
+    "id": 102,
+    "key": "benchInvalid",
+    "text": "再看一眼图纸，核对一下工钱吧。"
+  },
+  {
+    "id": 103,
+    "key": "benchNeed",
+    "text": "得先跟老张学会这张图。"
+  },
+  {
+    "id": 104,
+    "key": "benchKeep",
+    "text": "学过的图纸都在这儿。"
+  },
+  {
+    "id": 105,
+    "key": "benchStage",
+    "text": "第 {step} 步 · {action}"
+  },
+  {
+    "id": 106,
+    "key": "benchMove",
+    "text": "从圆钉沿虚线拖动，也可以逐个点亮圆点。"
+  },
+  {
+    "id": 107,
+    "key": "benchKeys",
+    "text": "按方向键沿线走，回车确认。"
+  },
+  {
+    "id": 108,
+    "key": "benchWedgeCut",
+    "text": "沿墨线锯开木料"
+  },
+  {
+    "id": 109,
+    "key": "benchWedgeSlide",
+    "text": "把薄的一头推到门下"
+  },
+  {
+    "id": 110,
+    "key": "benchGripWrap",
+    "text": "绕紧棉绳"
+  },
+  {
+    "id": 111,
+    "key": "benchGripSecure",
+    "text": "把绳头穿进结里"
+  },
+  {
+    "id": 112,
+    "key": "benchBasketWeave",
+    "text": "穿过筐边的竹篾"
+  },
+  {
+    "id": 113,
+    "key": "benchBasketHandle",
+    "text": "弯出一只提手"
+  },
+  {
+    "id": 114,
+    "key": "shopOwn",
+    "text": "老街小馆"
+  },
+  {
+    "id": 115,
+    "key": "shopTogether",
+    "text": "陈记面馆"
+  },
+  {
+    "id": 116,
+    "key": "shopClose",
+    "text": "收好围裙，回到街上"
+  },
+  {
+    "id": 117,
+    "key": "shopCash",
+    "text": "{cash} 元"
+  },
+  {
+    "id": 118,
+    "key": "shopLeaseTitle",
+    "text": "老街待租的铺面"
+  },
+  {
+    "id": 119,
+    "key": "shopReady",
+    "text": "带上自己的拿手菜，这间铺子就能开张了。"
+  },
+  {
+    "id": 120,
+    "key": "shopPractice",
+    "text": "拿手菜 {recipes}/{count} 道　下厨 {practice}/{min} 回"
+  },
+  {
+    "id": 121,
+    "key": "shopHold",
+    "text": "先攒够本钱，在老屋灶台或面馆多练练。"
+  },
+  {
+    "id": 122,
+    "key": "shopLeave",
+    "text": "改天再来"
+  },
+  {
+    "id": 123,
+    "key": "shopSign",
+    "text": "盘下铺面 · {cost} 元"
+  },
+  {
+    "id": 124,
+    "key": "shopCheck",
+    "text": "押金和家什共 {cost} 元。签下后，钱袋还剩 {cash} 元。"
+  },
+  {
+    "id": 125,
+    "key": "shopStamp",
+    "text": "签字开张"
+  },
+  {
+    "id": 126,
+    "key": "shopChanged",
+    "text": "账目有变，请重新看一看。"
+  },
+  {
+    "id": 127,
+    "key": "shopOpenLog",
+    "text": "在东门老街盘下了小馆，付了 {cost} 元。往后，我也有自己的灶了。"
+  },
+  {
+    "id": 128,
+    "key": "shopBack",
+    "text": "再想想"
+  },
+  {
+    "id": 129,
+    "key": "shopMenu",
+    "text": "今天想吃哪一道？"
+  },
+  {
+    "id": 130,
+    "key": "shopGuestFree",
+    "text": "头回来，挑你拿手的做吧。"
+  },
+  {
+    "id": 131,
+    "key": "shopGuestAgain",
+    "text": "还是老位子。今天想尝尝你的手艺。"
+  },
+  {
+    "id": 132,
+    "key": "shopAgain",
+    "text": "熟客加点　{value} 元"
+  },
+  {
+    "id": 133,
+    "key": "shopWarm",
+    "text": "合口味　多收 {value} 元"
+  },
+  {
+    "id": 134,
+    "key": "shopDishHint",
+    "text": "挑道菜，看看手头的食材。"
+  },
+  {
+    "id": 135,
+    "key": "shopHave",
+    "text": "自带{crop} {have}/{amount}"
+  },
+  {
+    "id": 136,
+    "key": "shopBuy",
+    "text": "菜市补齐 · {cost} 元"
+  },
+  {
+    "id": 137,
+    "key": "shopBuyAll",
+    "text": "现买{crop} · {cost} 元"
+  },
+  {
+    "id": 138,
+    "key": "shopNeed",
+    "text": "还差 {amount} 份{crop}，去菜市现买或换道菜。"
+  },
+  {
+    "id": 139,
+    "key": "shopLack",
+    "text": "买菜钱还差 {gap} 元，可以自带食材。"
+  },
+  {
+    "id": 140,
+    "key": "shopTime",
+    "text": "再做一桌就赶不上 {last} 的车了。明天再来吧。"
+  },
+  {
+    "id": 141,
+    "key": "shopTired",
+    "text": "先歇一会儿，攒点精力再回来。"
+  },
+  {
+    "id": 142,
+    "key": "shopClosed",
+    "text": "今天的桌子都收好了。等明天再来。"
+  },
+  {
+    "id": 143,
+    "key": "shopAway",
+    "text": "先到店里看看。"
+  },
+  {
+    "id": 144,
+    "key": "shopTable",
+    "text": "第 {turn}/{max} 桌"
+  },
+  {
+    "id": 145,
+    "key": "shopPrep",
+    "text": "备好这份菜"
+  },
+  {
+    "id": 146,
+    "key": "shopSend",
+    "text": "端给{guest}"
+  },
+  {
+    "id": 147,
+    "key": "shopDrag",
+    "text": "把菜端到客人面前，或轻点递菜。"
+  },
+  {
+    "id": 148,
+    "key": "shopPut",
+    "text": "放在这里"
+  },
+  {
+    "id": 149,
+    "key": "shopBill",
+    "text": "餐费 {price}　{chef}分 {share}　买菜 {cost}"
+  },
+  {
+    "id": 150,
+    "key": "shopOwnBill",
+    "text": "餐费 {price}　买菜 {cost}"
+  },
+  {
+    "id": 151,
+    "key": "shopNet",
+    "text": "到手 {net} 元 · {minutes} 分钟"
+  },
+  {
+    "id": 152,
+    "key": "shopDone",
+    "text": "收下 {net} 元"
+  },
+  {
+    "id": 153,
+    "key": "shopRecord",
+    "text": "在{shop}给{guest}做了{dish}。餐费 {price} 元，分给搭档 {share} 元，买菜花了 {cost} 元，落袋 {net} 元。"
+  },
+  {
+    "id": 154,
+    "key": "shopEnjoy",
+    "text": "这味道也不错，吃得暖和。下回再来。"
+  },
+  {
+    "id": 155,
+    "key": "shopNext",
+    "text": "迎下一桌"
+  },
+  {
+    "id": 156,
+    "key": "shopFinish",
+    "text": "收摊回街上"
+  },
+  {
+    "id": 157,
+    "key": "shopTotals",
+    "text": "累计招待 {served} 桌 · 合口味 {regulars} 桌"
+  },
+  {
+    "id": 158,
+    "key": "shopTab",
+    "text": "我的账本 · 进账 {receipts} 元，买菜 {purchases} 元"
+  },
+  {
+    "id": 159,
+    "key": "shopSelect",
+    "text": "换道菜"
+  },
+  {
+    "id": 160,
+    "key": "shopMaterial",
+    "text": "{crop} × {amount}"
+  }
+]

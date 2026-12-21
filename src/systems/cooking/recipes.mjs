@@ -13,6 +13,19 @@ export const recipes=Object.freeze(rows('recipe').map(row=>{
   const describe=text=>text.replaceAll('{主料}',id)
   return Object.freeze({id,needs,label:describe(row.label),desc:describe(row.desc),task:row.method,tile:row.tile,bowl:row.bowl})
 }))
+// 家常菜继续沿用旧档的收成名。传授的菜可与家常菜共用主料，按独立的菜谱键存熟练度和便当。
+const cookbook=new Map(recipes.map(recipe=>[recipe.id,recipe]))
+for(const row of rows('careerDish')){
+  const needs=Object.freeze({[cropName(row.cropId)]:row.amount})
+  cookbook.set(row.key,Object.freeze({
+    id:row.key,needs,label:row.label,desc:row.desc,task:row.method,tile:row.tile,learnable:true
+  }))
+}
+export const recipeById=id=>cookbook.get(id)
+const learned=(s,recipe)=>!recipe.learnable||(enabled(s)&&s.career?.recipes?.includes(recipe.id))
+export function knownRecipes(s){
+  return [...cookbook.values()].filter(r=>(r.id!=='egg'||s.day===1)&&learned(s,r))
+}
 const carriedFood=recipes.find(r=>r.id==='egg').needs
 export function ingredients(s){
   const carried=s.day===1&&s.phase!=='sleep'&&s.lastMeal!==1
@@ -22,13 +35,13 @@ export const cookTime=(qty=1)=>dietRule.cookMinutes+(qty-1)*dietRule.extraCook
 export const practiced=(s,id)=>(s.cooked[id]||0)>=dietRule.practice
 export function packLimit(s,id){
   if(!enabled(s)||id==='egg'||s.zone!=='room'||s.talk||s.trip.pending)return 0
-  const recipe=recipes.find(r=>r.id===id)
-  if(!recipe)return 0
+  const recipe=recipeById(id)
+  if(!recipe||!learned(s,recipe))return 0
   return Math.min(dietRule.batch,...Object.entries(recipe.needs).map(([n,count])=>Math.floor((s.produce[n]||0)/count)))
 }
 export function available(s,id,qty=0){
-  const recipe=recipes.find(r=>r.id===id)
-  if(!recipe||id==='egg'&&s.day!==1)return feedback('dishUnavailable')
+  const recipe=recipeById(id)
+  if(!recipe||!learned(s,recipe)||id==='egg'&&s.day!==1)return feedback('dishUnavailable')
   if(!Number.isSafeInteger(qty)||qty<0||qty>0&&id==='egg')return feedback('dishUnavailable')
   if(s.day===1&&s.lastMeal===s.day)return feedback('full')
   if(s.zone!=='room')return feedback('atHome')

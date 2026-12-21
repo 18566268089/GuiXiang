@@ -7,7 +7,7 @@ import {drawing} from '../shared/satchel.mjs'
 import {sound} from '../audio/sound.mjs'
 import {sprite} from '../shared/artwork.mjs'
 import {drawBowl} from '../render/kitchen-art.mjs'
-import {recipes,ingredients,available,packLimit,practiced,cookTime} from '../systems/cooking/recipes.mjs'
+import {knownRecipes,ingredients,available,packLimit,practiced,cookTime} from '../systems/cooking/recipes.mjs'
 import {enabled,fullness,foodInfo,mealText,dietRule} from '../systems/life/diet.mjs'
 
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -84,7 +84,7 @@ function servingOptions(s,recipe,start,stock){
 
 // 复用旧灶台的木案、纸签、选中效果和缺料明细。只给它只读的食材快照。
 export function mountKitchen(layer,s,selected=''){
-  const items=recipes.filter(r=>r.id!=='egg'||s.day===1)
+  const items=knownRecipes(s)
   const chosen=items.find(r=>r.id===selected)||(s.day===1?items[0]:null)
   const meals=enabled(s)
   const sub=meals?mealText('boxHint'):s.lastMeal===s.day?feedback('mealDone'):
@@ -103,9 +103,14 @@ export function mountKitchen(layer,s,selected=''){
     field.querySelector('.fieldStats').children[1].after(stat)
   }
   const choices=[...field.querySelectorAll('.fieldObject')]
+  if(items.some(r=>r.learnable)){
+    field.classList.add('learned')
+    field.style.setProperty('--learned-width',items.length>=7?'24%':'31%')
+  }
   field.querySelector('[data-cmd="close"]').dataset.do='close'
   choices.forEach((button,i)=>{
     button.dataset.recipe=items[i].id
+    if(items[i].learnable)button.classList.add('learnedDish')
     button.querySelector('.fieldStill').replaceChildren(dish(items[i]))
   })
   // renderField 每次挑菜都会重新绘制下沿的配料和下厨键。
@@ -121,11 +126,12 @@ export function mountKitchen(layer,s,selected=''){
     })
     if(meals){
       const next=(s.cooked[recipe.id]||0)+1
-      field.querySelector('.fieldSubtitle span').textContent=next===dietRule.practice?mealText('practice'):sub
+      field.querySelector('.fieldSubtitle span').textContent=next===dietRule.practice?mealText('practice'):recipe.learnable?recipe.desc:sub
       servingOptions(s,recipe,start,inventory.bag)
     }
   }
   updateSlip()
+  if(chosen?.learnable)choices[items.indexOf(chosen)].scrollIntoView({block:'nearest',inline:'nearest'})
   field.addEventListener('click',e=>{
     if(e.target.closest('[data-inspect]'))updateSlip()
   })
@@ -136,9 +142,15 @@ export function mountKitchen(layer,s,selected=''){
     if(key.startsWith('arrow')){
       e.preventDefault()
       const step=key==='arrowleft'||key==='arrowup'?-1:1
-      const button=choices[index===-1?0:(index+step+items.length)%items.length]
+      let button=choices[index===-1?0:(index+step+items.length)%items.length]
+      if(index!==-1&&(key==='arrowup'||key==='arrowdown')){
+        const from=choices[index]
+        const across=choices.filter(b=>Math.abs(b.offsetTop-from.offsetTop)>from.offsetHeight/2)
+        if(across.length)button=across.sort((a,b)=>Math.abs(a.offsetLeft-from.offsetLeft)-Math.abs(b.offsetLeft-from.offsetLeft))[0]
+      }
       button.click()
       button.focus({preventScroll:true})
+      button.scrollIntoView({block:'nearest',inline:'nearest'})
     }else if(key==='e'||((key==='enter'||key===' ')&&index>=0&&e.target===choices[index])){
       e.preventDefault()
       e.stopPropagation()

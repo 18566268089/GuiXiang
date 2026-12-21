@@ -1,4 +1,5 @@
 import {actorName} from '../data/actors.mjs'
+import {ct} from '../data/career.mjs'
 import {sound} from '../audio/sound.mjs'
 import {sprite,drawCrop} from '../shared/artwork.mjs'
 import {icon} from '../shared/icons.mjs'
@@ -23,7 +24,8 @@ export function mountNoodle(layer,s,{persist,close,reduced}){
       <button class="round" type="button" data-exit>${icon('close')}</button></header>
     <div class="noodleTalk"><i aria-hidden="true" style="${portraitStyle(chef)}"></i><p aria-live="polite"></p>
       <button type="button" data-chat></button></div>
-    <div class="noodleTable"><canvas width="960" height="440" aria-hidden="true"></canvas><div></div></div>
+    <div class="noodleTable"><canvas width="960" height="440" aria-hidden="true"></canvas><div></div>
+      ${s.career.invited?'<button class="apronTag" data-do="partner">'+ct(s.career.partner?'shopBusy':'shopJoin')+'</button>':''}</div>
     <div class="noodleSlip">
       <button type="button" data-side>${icon('tea')}<span></span></button>
       <p role="status"></p><button type="button" class="primary" data-next></button>

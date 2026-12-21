@@ -5,6 +5,7 @@ import {bus} from '../../data/travel.mjs'
 import {isTown} from '../../data/maps.mjs'
 import {actorName} from '../../data/actors.mjs'
 import {record,dateOf} from './life.mjs'
+import {gaveTeacher} from '../career/gifts.mjs'
 
 export const [dietRule]=rows('dietRule')
 export const foragePoint=get('mapPoint',dietRule.foragePointId).key
@@ -16,6 +17,10 @@ for(const item of rows('mealFood')){
   const name=recipe?recipe.label.replaceAll('{主料}',key):item.name
   foods.set(key,Object.freeze({...item,name,art:get('iconTile',item.iconId).key}))
 }
+for(const item of rows('careerDish')){
+  foods.set(item.key,Object.freeze({...item,dishId:item.id,name:item.label,art:get('iconTile',item.iconId).key}))
+}
+const homeMeal=food=>food?.recipeId||food?.dishId
 export const foodInfo=key=>foods.get(key)
 export const mealText=(key,values={})=>byKey('mealText',key).text.replace(/\{(\w+)\}/g,(token,k)=>Object.hasOwn(values,k)?String(values[k]):token)
 export const enabled=s=>s.phase==='free'&&s.day>=2
@@ -48,7 +53,7 @@ export function overnight(s){
 }
 export function workCost(s,base){
   // 精力仍存整数，万分位余量带到下一次劳动，避免每次取整吃掉饱足加成。
-  const units=base*dietRule.workScale*band(s).cost+s.workRemainder
+  const units=Math.round(base*dietRule.workScale*band(s).cost)+s.workRemainder
   return {energy:Math.floor(units/10000),remainder:units%10000}
 }
 export function labor(s,base){
@@ -99,7 +104,7 @@ export function consume(s,key,{social=false}={}){
     s.energy=Math.min(opening.energy,s.energy+food.energy)
   }
   s.mood=Math.min(opening.maxMood,s.mood+food.mood)
-  if(food.recipeId||food.price||social)s.lastMeal=s.day
+  if(homeMeal(food)||food.price||social)s.lastMeal=s.day
   return true
 }
 export const mealResult=(s,key)=>mealText('ateMeal',{dish:foodInfo(key).name,value:fullness(s),energy:s.energy})
@@ -111,7 +116,7 @@ export function eatCarried(s,key){
 }
 export function lunchChoices(s){
   if(!enabled(s)||s.zone!=='center'||!s.met||s.sharedBoxDay===s.day||s.talk||s.trip.pending)return []
-  return Object.keys(s.food).filter(key=>s.food[key]&&foodInfo(key)?.recipeId)
+  return Object.keys(s.food).filter(key=>s.food[key]&&homeMeal(foodInfo(key)))
 }
 export function shareLunch(s,key){
   if(!lunchChoices(s).includes(key)||!consume(s,key,{social:true}))return
@@ -119,7 +124,7 @@ export function shareLunch(s,key){
   s.sharedBoxDay=s.day
   if(!--s.food[key])delete s.food[key]
   record(s,mealText('sharedBox',{teacher,dish:foodInfo(key).name}))
-  return mealText(first?'shareFirst':'shareLater',{teacher})
+  return mealText(first?'shareFirst':'shareLater',{teacher})+gaveTeacher(s)
 }
 export function fairTable(s){
   return enabled(s)&&s.zone==='farm'&&s.trip.chiefPhone&&s.feastDay!==s.day&&!s.talk&&!s.trip.pending&&dateOf(s).fair

@@ -1,9 +1,11 @@
 import {feedback} from '../data/feedback.mjs'
+import {careerRule,ct} from '../data/career.mjs'
 import {farmRule,stakeItem,iconOf} from '../data/catalog.mjs'
 import {seedHint} from '../systems/farming/seed-shop.mjs'
 import {actor} from '../data/actors.mjs'
 import {get,rows} from '../data/tables.mjs'
 import {icon} from '../shared/icons.mjs'
+import {sprite} from '../shared/artwork.mjs'
 import {drawing} from '../shared/satchel.mjs'
 import {pockets} from '../shared/satchel-data.mjs'
 import {sound} from '../audio/sound.mjs'
@@ -39,6 +41,8 @@ export function inventory(s){
     add('supply',item.name,count,iconOf(item))
   }
   if(s.walks.rubber)carry('rubber')
+  const kettle=s.career?.kettle
+  if(kettle==='leak'||kettle==='fixed')items.push({pocket:'supply',kettle,name:ct(kettle+'Name'),count:1})
   for(const [foodKey,count] of Object.entries(s.food)){
     if(count<=0)continue
     const {name,art}=foodInfo(foodKey)
@@ -50,8 +54,23 @@ export function inventory(s){
 }
 
 // 纸船与藤条的外形来自池塘和后山，避免分别与车票、棉线混淆。
-function objectArt({name,art,foodKey}){
+function objectArt({name,art,foodKey,kettle}){
+  if(kettle)return `<svg class="bagDrawing" aria-hidden="true" viewBox="0 0 100 100">
+    <g transform="rotate(-9 50 50)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M31 38C23 1 75 5 68 41M66 39C99 16 98 65 69 68" fill="none" stroke="#524535" stroke-width="8"/>
+    <path d="M31 38C23 1 75 5 68 41M66 39C99 16 98 65 69 68" fill="none" stroke="#82a096" stroke-width="4"/>
+    <path d="M34 58 14 36 8 39 32 76" fill="#759389" stroke="#4b554b" stroke-width="2"/>
+    <path d="M4 42 3 26 15 31 19 39Z" fill="#d5a667" stroke="#865933" stroke-width="2"/>
+    <path d="M28 37Q47 48 72 36L75 78Q51 89 27 77Z" fill="#709488" stroke="#475448" stroke-width="2"/>
+    <path d="M31 44 30 74Q39 80 45 77L44 46" fill="#a6bda9"/><path d="M65 45 68 75Q59 80 54 78" fill="#53776d"/>
+    <ellipse cx="50" cy="37" rx="22" ry="7" stroke="#e7ce96" stroke-width="3" fill="#4d6259"/>
+    <path d="M28 73Q52 81 74 73M33 48 32 65" stroke="#ede2b1" stroke-width="2" fill="none"/>
+    ${kettle==='fixed'?'<path d="M43 63 61 61 63 76 45 78Z" fill="#e7af72" stroke="#805239" stroke-width="2"/><path d="M47 66h1m8-1h1m-8 9h1m8-1h1" stroke="#83573f" stroke-width="2"/>':
+      '<path d="M56 60 49 68 55 70 49 80" fill="none" stroke="#784a31" stroke-width="2"/><path d="M48 82Q39 95 48 95T48 82" fill="#add7db" stroke="#658c8d" stroke-width="2"/>'}
+    </g></svg>`
   if(foodKey&&crops[foodKey])return `<span class="bagLunch">${drawing(art)}${drawing(crops[foodKey].art)}</span>`
+  const dish=foodKey&&foodInfo(foodKey)
+  if(dish?.dishId)return `<span class="bagLunch">${drawing(art)}<canvas class="bagDrawing" width="96" height="96" style="height:auto" data-meal-tile="${dish.tile}" aria-hidden="true"></canvas></span>`
   if(name===goods.rubber.name)return `<svg class="bagDrawing" aria-hidden="true" viewBox="0 0 80 80">
     <path d="M9 36L47 19L70 38L69 45L29 65L10 43Z" fill="#433932" stroke="#4a3826" stroke-width="2"/>
     <path d="M9 36L47 19L70 38L29 57Z" fill="#796e5e" stroke="#514842" stroke-width="2"/>
@@ -77,6 +96,8 @@ function primary(action,key,glyph,title,why=''){
 function itemDesc(s,item,nearPlot){
   const {name,count,pocket}=item
   const heading=`<div class="bagPortrait">${objectArt(item)}<div><small>包里还有 ${count} 份</small><h2>${name}</h2></div></div>`
+  if(item.kettle)return heading+'<p>'+ct(item.kettle+'Desc',{fee:careerRule.repairFee})+'</p>'+
+    primary('clue',item.kettle==='leak'?'street/hardware':'farm/chief','pin',ct(item.kettle+'Action'))
   if(name===goods.rubber.name)return heading+'<p>'+goods.rubber.desc+'</p>'+primary('pack-lamp','','home',s.zone==='room'?'去窗边垫灯脚':'回老屋垫灯脚')
   if(name===goods.bill.name)return heading+'<p>'+goods.bill.desc+'</p>'+primary('guide','','pin',s.zone==='town'?'去行包房':'看指引')
   if(name===goods.receipt.name)return heading+'<p>第 '+s.trip.sale.day+' 天 · 老屋<br>'+saleLine(s)+'<br>'+goods.receipt.desc+'</p>'
@@ -161,6 +182,10 @@ export function createPack(s,{nearPlot=-1,ride=false,openSeeds=false}={}){
       ${bike}<div class="bagPurse">${icon('coin')}${s.cash.toLocaleString('zh-CN')} 元</div>
     </section><aside class="bagTag" aria-live="polite"><div class="bagPaper">${tag()}</div>
       <footer>${icon('clock')}${time}${icon('energy')}${s.energy}${icon('smile')}${s.mood}</footer></aside>`
+    // 同一主料能做几道菜，行囊和物签都用灶台上的成品作角标。
+    for(const badge of bag.querySelectorAll('[data-meal-tile]')){
+      sprite(badge.getContext('2d'),'meals',Number(badge.dataset.mealTile),48,90,90,82)
+    }
     const lining=bag.querySelector('.bagLining')
     lining.scrollTop=scroll
     const active=Array.from(bag.querySelectorAll('button')).find(b=>focus&&[b.dataset.good,b.dataset.pocket,b.dataset.tool].includes(focus))

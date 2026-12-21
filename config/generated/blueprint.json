@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "key": "wedge",
+    "label": "木门楔",
+    "desc": "门自己往回跑。锯块斜木垫着，我就能腾出两只手搬货了。",
+    "fee": 0,
+    "cost": 0,
+    "pay": 0,
+    "minutes": 10,
+    "lesson": true
+  },
+  {
+    "id": 2,
+    "key": "grip",
+    "label": "壶把护套",
+    "desc": "给浇水壶缠一层软绳，掌心不硌，回田里浇水也省力。",
+    "fee": 7,
+    "cost": 4,
+    "pay": 0,
+    "minutes": 15,
+    "lesson": false
+  },
+  {
+    "id": 3,
+    "key": "basket",
+    "label": "竹菜筐",
+    "desc": "菜贩等着收筐。编好一只就送到隔壁，当场结钱。",
+    "fee": 8,
+    "cost": 6,
+    "pay": 12,
+    "minutes": 55,
+    "lesson": false
+  }
+]

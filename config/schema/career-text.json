@@ -1,0 +1,303 @@
+{
+  "noteTitle": [],
+  "noteClose": [],
+  "noteLink": [],
+  "noteLimit": [],
+  "noteFarm": [],
+  "noteCook": [],
+  "noteMake": [],
+  "noteShop": [],
+  "noteFirst": [],
+  "noteSeed": [],
+  "noteBuy": [],
+  "noteStake": [
+    "amount"
+  ],
+  "noteCrop": [],
+  "noteLearned": [
+    "count",
+    "goal"
+  ],
+  "noteHave": [],
+  "noteXu": [
+    "gift",
+    "goal"
+  ],
+  "noteChen": [],
+  "noteBook": [],
+  "noteHome": [],
+  "noteInvite": [],
+  "noteRefused": [],
+  "noteWork": [],
+  "noteAlone": [],
+  "noteOpen": [
+    "cash",
+    "cost",
+    "min",
+    "practice"
+  ],
+  "noteCookMore": [],
+  "noteRepair": [],
+  "notePay": [
+    "fee"
+  ],
+  "noteReturn": [],
+  "noteTeach": [],
+  "noteCraft": [],
+  "notePlans": [
+    "count"
+  ],
+  "noteWater": [
+    "amount"
+  ],
+  "noteGift": [
+    "count",
+    "goal"
+  ],
+  "noteGet": [
+    "dish"
+  ],
+  "noteFood": [],
+  "noteJoin": [],
+  "noteWait": [],
+  "noteTake": [],
+  "notePaid": [
+    "fee"
+  ],
+  "noteShort": [
+    "gap"
+  ],
+  "noteReturned": [],
+  "noteLater": [],
+  "noteWelcome": [],
+  "noteThird": [],
+  "shopJoin": [],
+  "shopBusy": [],
+  "noteTry": [],
+  "notePrize": [
+    "amount"
+  ],
+  "noteSeedFirst": [
+    "cost"
+  ],
+  "noteRead": [],
+  "noteFarmTip": [
+    "count",
+    "orders"
+  ],
+  "noteLabel": [],
+  "noteService": [
+    "count",
+    "net"
+  ],
+  "noteTrade": [],
+  "noteStall": [],
+  "noteCropFirst": [],
+  "noteReady": [],
+  "noteSow": [
+    "cost"
+  ],
+  "leakName": [],
+  "fixedName": [],
+  "leakAction": [],
+  "fixedAction": [],
+  "leakDesc": [
+    "fee"
+  ],
+  "fixedDesc": [],
+  "ledgerCraft": [],
+  "ledgerCraftCost": [],
+  "ledgerShop": [],
+  "ledgerFood": [],
+  "ledgerLease": [],
+  "noteBusy": [],
+  "benchTitle": [],
+  "benchMoney": [
+    "cash"
+  ],
+  "benchClose": [],
+  "benchFirst": [],
+  "benchFree": [
+    "minutes"
+  ],
+  "benchMention": [],
+  "benchLesson": [],
+  "benchTaught": [],
+  "benchDrawing": [],
+  "benchReady": [],
+  "benchTeach": [
+    "fee"
+  ],
+  "benchStudy": [
+    "fee"
+  ],
+  "benchLearn": [],
+  "benchLearnt": [
+    "fee",
+    "label"
+  ],
+  "benchStart": [],
+  "benchSupply": [
+    "cost",
+    "minutes"
+  ],
+  "benchSell": [
+    "pay"
+  ],
+  "benchBill": [
+    "cost",
+    "pay"
+  ],
+  "benchLater": [],
+  "benchReturn": [],
+  "benchDone": [],
+  "benchPlaced": [],
+  "benchEquipped": [],
+  "benchBring": [],
+  "benchFit": [],
+  "benchTrade": [],
+  "benchWedgeLog": [],
+  "benchGripLog": [
+    "cost"
+  ],
+  "benchBasketLog": [
+    "cost",
+    "net",
+    "pay"
+  ],
+  "benchTime": [],
+  "benchShort": [
+    "gap"
+  ],
+  "benchInvalid": [],
+  "benchNeed": [],
+  "benchKeep": [],
+  "benchStage": [
+    "action",
+    "step"
+  ],
+  "benchMove": [],
+  "benchKeys": [],
+  "benchWedgeCut": [],
+  "benchWedgeSlide": [],
+  "benchGripWrap": [],
+  "benchGripSecure": [],
+  "benchBasketWeave": [],
+  "benchBasketHandle": [],
+  "shopOwn": [],
+  "shopTogether": [],
+  "shopClose": [],
+  "shopCash": [
+    "cash"
+  ],
+  "shopLeaseTitle": [],
+  "shopReady": [],
+  "shopPractice": [
+    "count",
+    "min",
+    "practice",
+    "recipes"
+  ],
+  "shopHold": [],
+  "shopLeave": [],
+  "shopSign": [
+    "cost"
+  ],
+  "shopCheck": [
+    "cash",
+    "cost"
+  ],
+  "shopStamp": [],
+  "shopChanged": [],
+  "shopOpenLog": [
+    "cost"
+  ],
+  "shopBack": [],
+  "shopMenu": [],
+  "shopGuestFree": [],
+  "shopGuestAgain": [],
+  "shopAgain": [
+    "value"
+  ],
+  "shopWarm": [
+    "value"
+  ],
+  "shopDishHint": [],
+  "shopHave": [
+    "amount",
+    "crop",
+    "have"
+  ],
+  "shopBuy": [
+    "cost"
+  ],
+  "shopBuyAll": [
+    "cost",
+    "crop"
+  ],
+  "shopNeed": [
+    "amount",
+    "crop"
+  ],
+  "shopLack": [
+    "gap"
+  ],
+  "shopTime": [
+    "last"
+  ],
+  "shopTired": [],
+  "shopClosed": [],
+  "shopAway": [],
+  "shopTable": [
+    "max",
+    "turn"
+  ],
+  "shopPrep": [],
+  "shopSend": [
+    "guest"
+  ],
+  "shopDrag": [],
+  "shopPut": [],
+  "shopBill": [
+    "chef",
+    "cost",
+    "price",
+    "share"
+  ],
+  "shopOwnBill": [
+    "cost",
+    "price"
+  ],
+  "shopNet": [
+    "minutes",
+    "net"
+  ],
+  "shopDone": [
+    "net"
+  ],
+  "shopRecord": [
+    "cost",
+    "dish",
+    "guest",
+    "net",
+    "price",
+    "share",
+    "shop"
+  ],
+  "shopEnjoy": [],
+  "shopNext": [],
+  "shopFinish": [],
+  "shopTotals": [
+    "regulars",
+    "served"
+  ],
+  "shopTab": [
+    "purchases",
+    "receipts"
+  ],
+  "shopSelect": [],
+  "shopMaterial": [
+    "amount",
+    "crop"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "91343cefb9a38b8e65539a5f68980ae9a60235583625469d5040d9de4342a340",
+  "contentVersion": "c2467587fb62a9160f8fcc930774443fc7bb4371fe4e6fd0e2cc4852e5d91178",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -22,10 +22,40 @@
       "rowCount": 9,
       "sha256": "52d769470d8c2ae55ad343107e904ca6181743efe88d923dc0c13fefbcdef475"
     },
+    "blueprint": {
+      "file": "blueprint.json",
+      "rowCount": 3,
+      "sha256": "c0c01e707665b37a48937c571bed2843d3d7a83e304f970987db41a205962359"
+    },
     "buttonSize": {
       "file": "buttonSize.json",
       "rowCount": 4,
       "sha256": "f567658a9d03d72e79dc6692a43c15b4c694ccfc1797d39341f387fb20704744"
+    },
+    "careerDish": {
+      "file": "careerDish.json",
+      "rowCount": 4,
+      "sha256": "f6f843119e99a0891d295a16ba9f7d7f9eb6ab6b67fc45f50bb6251db844deaf"
+    },
+    "careerLine": {
+      "file": "careerLine.json",
+      "rowCount": 47,
+      "sha256": "896c4838f48056f9aca6ddf9cbacdbdd646facec27f5c46610a03d681e822e57"
+    },
+    "careerRule": {
+      "file": "careerRule.json",
+      "rowCount": 1,
+      "sha256": "9061e645a13b0c00bbf30effd788223909f4baf9fbea6f21e557ecdc71dd72f0"
+    },
+    "careerStart": {
+      "file": "careerStart.json",
+      "rowCount": 4,
+      "sha256": "6b66a6705db0e34ddb54b9da9b713f034fea2f7ef44b38974a9589607211330b"
+    },
+    "careerText": {
+      "file": "careerText.json",
+      "rowCount": 160,
+      "sha256": "b4a8c7a87ae0942c81fce60c18dfaad7e071fae2c88583d177e39bc25c6a5e54"
     },
     "castPose": {
       "file": "castPose.json",
@@ -214,8 +244,8 @@
     },
     "mapPoint": {
       "file": "mapPoint.json",
-      "rowCount": 52,
-      "sha256": "fb8fdbe15d353b2ea1be5176c67cdc0d8677fe2878324f0a533411cc57e4b5c9"
+      "rowCount": 53,
+      "sha256": "1043387955681ee848d27ec5c731097f6b682e7c2f09eb687618cca0ea674d04"
     },
     "mapPond": {
       "file": "mapPond.json",
@@ -397,6 +427,16 @@
       "rowCount": 54,
       "sha256": "00d8bfd5360785d95646b4553acfab6add8725ac654e1c1f3a8aac6d698fb4ed"
     },
+    "shopGuest": {
+      "file": "shopGuest.json",
+      "rowCount": 4,
+      "sha256": "b930a52e2e9ee0933480b3645619f725765ec895d5660c5ce585196a70cc46b0"
+    },
+    "shopRule": {
+      "file": "shopRule.json",
+      "rowCount": 1,
+      "sha256": "eacd29b3d9acce70b46f210a3611a96d1e2c718bd08e5183eeb366a96715cd1e"
+    },
     "sprite": {
       "file": "sprite.json",
       "rowCount": 89,
@@ -414,8 +454,8 @@
     },
     "townStop": {
       "file": "townStop.json",
-      "rowCount": 14,
-      "sha256": "aa3e5ecbe028c6e2ae11d578ec9a72c82dffed737b29db42b41de300c158f598"
+      "rowCount": 15,
+      "sha256": "1c2aba52123871e7933b059d42c2ffd7412eb348cba04b3a4c20407b448fcfdd"
     },
     "townVisit": {
       "file": "townVisit.json",

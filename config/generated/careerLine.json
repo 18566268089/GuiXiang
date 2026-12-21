@@ -1,0 +1,425 @@
+[
+  {
+    "id": 160001,
+    "scene": "cookXu",
+    "step": 1,
+    "actorId": 9004,
+    "text": "等一下，篮子别拿走。你每回都给我留一口，我也想给你捎点什么。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160002,
+    "scene": "cookXu",
+    "step": 2,
+    "actorId": null,
+    "text": "许老师从笼屉里拣出两只小饼。她掰开一只，白汽从指缝里钻了出来。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160003,
+    "scene": "cookXu",
+    "step": 3,
+    "actorId": 9001,
+    "text": "边上这么脆，里头还有汤！我自己烙的，放凉了就硬得咬不动。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160004,
+    "scene": "cookXu",
+    "step": 4,
+    "actorId": 9004,
+    "text": "萝卜别攥太干。你看，面糊能挂住丝就行。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160005,
+    "scene": "cookXu",
+    "step": 5,
+    "actorId": 9004,
+    "text": "来，剩下这只包好。纸背面是做法，别连纸一起吃了。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160006,
+    "scene": "cookXu",
+    "step": 6,
+    "actorId": 9002,
+    "text": "回城那会儿，我总说自己吃过了。今天她问还要不要，我居然点了头。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160101,
+    "scene": "cookChen",
+    "step": 1,
+    "actorId": 9005,
+    "text": "刚才那口汤，你喝到一半，怎么把葱花都拨到边上了？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160102,
+    "scene": "cookChen",
+    "step": 2,
+    "actorId": 9001,
+    "text": "我想留着，等最后一点热油拌面。说出来怕你笑。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160103,
+    "scene": "cookChen",
+    "step": 3,
+    "actorId": 9005,
+    "text": "笑什么。你坐过去点儿，我把火开大，你闻。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160104,
+    "scene": "cookChen",
+    "step": 4,
+    "actorId": null,
+    "text": "油落在葱白上，哧的一声。陈川夹了两根烫青菜，压住锅里翻起来的面。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160105,
+    "scene": "cookChen",
+    "step": 5,
+    "actorId": 9005,
+    "text": "葱白先下，葱叶最后。给你记在点菜单背面了，回家拿自个儿种的菜试试。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160201,
+    "scene": "cookBook",
+    "step": 1,
+    "actorId": 9013,
+    "text": "你翻这本旧历书，是找节气？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160202,
+    "scene": "cookBook",
+    "step": 2,
+    "actorId": 9001,
+    "text": "页边上画了朵花。底下还写着，上锅以后别揭盖。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160203,
+    "scene": "cookBook",
+    "step": 3,
+    "actorId": 9013,
+    "text": "南瓜蒸出来的花。以前孩子们秋游，人手一朵。你照着抄，我替你压住书角。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160301,
+    "scene": "cookHome",
+    "step": 1,
+    "actorId": null,
+    "text": "灯一亮，罩子底下透出几个反着的字。抽出来一看，是张沾过油的小纸片。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160302,
+    "scene": "cookHome",
+    "step": 2,
+    "actorId": 9002,
+    "text": "“萝卜切细，饭要隔夜。小满不爱吃姜，记得拣。”",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160303,
+    "scene": "cookHome",
+    "step": 3,
+    "actorId": 9001,
+    "text": "……后来我就吃姜了。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160304,
+    "scene": "cookHome",
+    "step": 4,
+    "actorId": null,
+    "text": "我把纸片展平，夹进了自己的菜谱。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160401,
+    "scene": "cookInvite",
+    "step": 1,
+    "actorId": 9005,
+    "text": "小满，帮我看一眼火！我腾不开手。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160402,
+    "scene": "cookInvite",
+    "step": 2,
+    "actorId": null,
+    "text": "陈川一手托了三碗面。灶边摞着一沓车站送来的饭单，最上面一张被汤洇湿了。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160403,
+    "scene": "cookInvite",
+    "step": 3,
+    "actorId": 9005,
+    "text": "司机们想搭伙吃饭。偏偏赶车那一阵，也是堂里最忙的时候。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160404,
+    "scene": "cookInvite",
+    "step": 4,
+    "actorId": 9001,
+    "text": "你忙面锅，我来接饭单？我那几道家常菜，上得了桌吗？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160405,
+    "scene": "cookInvite",
+    "step": 5,
+    "actorId": 9005,
+    "text": "人家跑了一天车，盼的就是一口家常。灶我出，菜你挑，每桌给我留 {share} 元。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160406,
+    "scene": "cookInvite",
+    "step": 6,
+    "actorId": 9005,
+    "text": "来哪天算哪天。田里忙就回去，别把日子过得跟赶车似的。怎么样？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160407,
+    "scene": "cookInvite",
+    "step": 7,
+    "actorId": 9001,
+    "text": null,
+    "yes": "我来掌勺",
+    "no": "让我再想想"
+  },
+  {
+    "id": 160501,
+    "scene": "cookAgain",
+    "step": 1,
+    "actorId": 9005,
+    "text": "靠窗那口灶还空着。咱们搭伙？每桌给我留 {share} 元，哪天来都行。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160502,
+    "scene": "cookAgain",
+    "step": 2,
+    "actorId": 9001,
+    "text": null,
+    "yes": "系上围裙",
+    "no": "下回再来"
+  },
+  {
+    "id": 160601,
+    "scene": "mendAsk",
+    "step": 1,
+    "actorId": null,
+    "text": "村长绕过田埂，脚后跟跟着一线细细的水。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160602,
+    "scene": "mendAsk",
+    "step": 2,
+    "actorId": 9001,
+    "text": "叔，咱把壶换回来吧。你这一路走一路漏，等浇到地头，还剩多少？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160603,
+    "scene": "mendAsk",
+    "step": 3,
+    "actorId": 9003,
+    "text": "好壶你留着。真想帮忙，下回进镇捎上我这把。东门老街五金铺，找老张。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160604,
+    "scene": "mendAsk",
+    "step": 4,
+    "actorId": 9001,
+    "text": "壶底锈成这样，还能补吗？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160605,
+    "scene": "mendAsk",
+    "step": 5,
+    "actorId": 9003,
+    "text": "他小时候把我脸盆凿了俩眼，后来就是他给补上的。你说呢？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160701,
+    "scene": "mendPay",
+    "step": 1,
+    "actorId": 9010,
+    "text": "村长那把吧？这道缝，得先把边敲平再补。连工带料 {fee} 元。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160702,
+    "scene": "mendPay",
+    "step": 2,
+    "actorId": 9001,
+    "text": null,
+    "yes": "请你补好",
+    "no": "我再攒攒"
+  },
+  {
+    "id": 160801,
+    "scene": "mendTeach",
+    "step": 1,
+    "actorId": null,
+    "text": "老张往壶里灌满水，搁在一张干报纸上。我蹲在桌边，盯着壶底看了好一会儿。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160802,
+    "scene": "mendTeach",
+    "step": 2,
+    "actorId": 9010,
+    "text": "放心，纸上没水印。你还瞧什么呢？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160803,
+    "scene": "mendTeach",
+    "step": 3,
+    "actorId": 9001,
+    "text": "你敲之前，怎么知道底下得垫块木头？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160804,
+    "scene": "mendTeach",
+    "step": 4,
+    "actorId": 9010,
+    "text": "哟，连这个也看见了。来，帮我想个法子。那扇门，我一松手它就合上，搬货得拿脚别着。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160805,
+    "scene": "mendTeach",
+    "step": 5,
+    "actorId": 9001,
+    "text": "削块斜木头塞门底下？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160806,
+    "scene": "mendTeach",
+    "step": 6,
+    "actorId": 9010,
+    "text": "正好有块下脚料。拿我这张图，自己试试？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160807,
+    "scene": "mendTeach",
+    "step": 7,
+    "actorId": 9001,
+    "text": null,
+    "yes": "我来试试",
+    "no": "先去还壶"
+  },
+  {
+    "id": 160901,
+    "scene": "mendAgain",
+    "step": 1,
+    "actorId": 9010,
+    "text": "门还得拿脚别着呢。上回说的木门楔，今天试试？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 160902,
+    "scene": "mendAgain",
+    "step": 2,
+    "actorId": 9001,
+    "text": null,
+    "yes": "拿起木料",
+    "no": "改日再学"
+  },
+  {
+    "id": 161001,
+    "scene": "mendReturn",
+    "step": 1,
+    "actorId": 9003,
+    "text": "哎，你从那头过来，怎么脚底下干干净净的？",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 161002,
+    "scene": "mendReturn",
+    "step": 2,
+    "actorId": 9001,
+    "text": "您看，装满了。一滴都没漏。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 161003,
+    "scene": "mendReturn",
+    "step": 3,
+    "actorId": 9003,
+    "text": "成。往后你浇这边，我浇那边。",
+    "yes": null,
+    "no": null
+  },
+  {
+    "id": 161004,
+    "scene": "mendReturn",
+    "step": 4,
+    "actorId": 9002,
+    "text": "他没再说谢。我倒觉得，这一趟，自己真帮上忙了。",
+    "yes": null,
+    "no": null
+  }
+]

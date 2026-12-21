@@ -1,0 +1,54 @@
+#careerBook{color:var(--ink);background:var(--grain);width:min(740px,100%);border:3px solid #ffefd0;border-radius:18px;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:10px clamp(10px,3vw,26px) 21px;box-shadow:inset 0 0 0 1px #c8ae82,0 5px #84603f,0 10px 32px #3b271750;font:600 clamp(15px,2vw,18px)/1.55 var(--song)}
+#careerBook header,#careerBook nav{display:flex;align-items:center;justify-content:space-between}
+#careerBook h2{font:700 24px var(--song);letter-spacing:.12em;color:var(--green)}
+#careerBook nav{padding:9px 5px 0;gap:6px}
+#careerBook nav button{flex:1;min-height:42px;padding:7px 2px;color:#845433;border-radius:10px 10px 0 0;background:#ead4af;box-shadow:inset 0 -4px 8px #64412410}
+#careerBook nav button[aria-pressed=true]{background:var(--green);color:#fff5d5;box-shadow:inset 0 -3px 0 #233e2a55}
+.cbSpread{display:grid;grid-template-columns:38% 1fr;border-radius:8px;border:1px solid #c89f6666;box-shadow:0 3px #b5996a45;background:#fff9e9}
+.cbPrint,.cbLeaf{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:11px;padding:16px;text-align:center}
+.cbPrint{background:linear-gradient(90deg,#faedcd44,transparent 87%,#7f541519);color:#8c522c;border-right:1px solid #bc905044}
+.cbPrint .bagDrawing{width:100%;max-width:185px;aspect-ratio:1;transform:rotate(-8deg);filter:drop-shadow(2px 5px 4px #7c552530)}
+.cbLeaf{min-height:263px;background:repeating-linear-gradient(0deg,transparent 0 27px,#cc9d511c 27px 28px)}
+.cbLeaf p{margin:0;max-width:23em}
+.cbLeaf small{color:#986642}
+.cbClue{width:100%;display:grid;grid-template-columns:50px 1fr 20px;gap:9px;align-items:center;padding:4px 10px;border-radius:5px;color:var(--green);background:#f8edce;box-shadow:0 2px 3px #4f351d25;text-align:left;font-size:.95em}
+.cbClue:nth-child(even){background:#eff0d9}
+.cbClue .bagDrawing{width:50px;height:50px}
+.cbRecipes{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:24px 17px 17px}
+.cbRecipes>small{grid-column:1/-1;text-align:center}
+.cbSlip{position:relative;align-self:stretch;display:flex;flex-direction:column;gap:2px;padding:12px 4px 9px;background:linear-gradient(154deg,#fff6d9,#f4e4bc);border-radius:4px 6px 14px 3px;color:#59402b;box-shadow:0 2px 4px #7b583339;transform:rotate(-1.6deg)}
+.cbSlip::before{content:"";position:absolute;top:-5px;width:44px;height:13px;background:#be785999;transform:rotate(-5deg)}
+.cbSlip:nth-child(2n){background:linear-gradient(164deg,#fcf9e4,#edeccd);transform:rotate(1.8deg)}
+.cbSlip:nth-child(2n)::before{background:#77948799;transform:rotate(5deg)}
+.cbSlip .ic{position:absolute;right:9px;top:10px;width:16px;color:var(--green)}
+.cbSlip small{font-size:clamp(12px,2vw,14px);color:#71472f}
+.cbSlip .bagDrawing{width:clamp(46px,9vh,76px);height:auto}
+.cbSlip b{color:var(--green);font-size:clamp(15px,2vw,18px)}
+.recipeSlip,.apronTag{box-shadow:var(--shade);min-height:42px;font:700 16px var(--song);border:2px solid #fff1ce;border-radius:5px;transform:rotate(-2deg);padding:6px 12px}
+.recipeSlip{background:#f4daa4;color:#763f24;display:flex;margin:0 auto 12px}
+.apronTag{position:absolute;top:3%;right:4%;background:#49665d;color:var(--paper);transform:rotate(2deg)}
+#noodle:not([data-step="menu"]) .apronTag{display:none}
+@media(max-width:560px){
+ .cbSpread{display:block}
+ .cbPrint{flex-direction:row;flex-wrap:wrap;padding:6px;gap:5px}
+ .cbPrint .bagDrawing{width:55px}
+ .cbLeaf{min-height:0;padding:9px;gap:9px}
+ .cbRecipes{padding:15px 8px 11px;gap:14px 8px}
+ .cbClue{grid-template-columns:40px 1fr 17px;gap:5px;padding:5px 7px}
+ .cbClue .bagDrawing{width:39px;height:39px}
+ #careerBook h2{font-size:21px}
+}
+@media(max-height:500px) and (min-width:561px){
+ #careerBook{padding:6px 12px 10px}
+ #careerBook header{float:right;margin-left:12px}
+ #careerBook h2{display:none}
+ #careerBook nav{padding-top:0}
+ .cbSpread{clear:both;grid-template-columns:31% 1fr}
+ .cbPrint,.cbLeaf{min-height:0;padding:8px;gap:4px}
+ .cbRecipes{padding:11px;gap:11px}
+ .cbSlip{padding:5px 3px;gap:0}
+ .cbSlip .bagDrawing{width:40px}
+ .cbPrint .bagDrawing{width:95px}
+ .cbClue{grid-template-columns:38px 1fr 20px}
+ .cbClue .bagDrawing{width:36px;height:36px}
+}

@@ -7,10 +7,15 @@ import {createControls} from './input/controls.mjs'
 import {playAction} from './ui/actions.mjs'
 import {world,nameOf} from './world/world.mjs'
 import {saveKey,locations,crops} from './data/data.mjs'
-import {pumpkin} from './data/catalog.mjs'
+import {farmRule,pumpkin} from './data/catalog.mjs'
 import {chat,dismissTrip,eat,faceSpeaker,readNews} from './core/commands.mjs'
 import {createSlots} from './platform/web-save.mjs'
 import {mountNoodle} from './ui/noodle.mjs'
+import {ct} from './data/career.mjs'
+import {beginCareer,approachNoodles} from './systems/career/introductions.mjs'
+import {mountCareerBook} from './ui/career-book.mjs'
+import {renderBench} from './ui/craft-bench.mjs'
+import {renderPartnerShop} from './ui/partner-shop.mjs'
 import {mountSeedShop} from './ui/seed-shop.mjs'
 import {rest,eatCarried,stateHint,shareLunch,joinFair,foragePoint} from './systems/life/diet.mjs'
 import {cookMeal} from './systems/inventory/inventory.mjs'
@@ -183,7 +188,7 @@ function refresh(save=true){
 function step(choice){
   if(!s?.talk||busy||talk.hidden)return
   if(currentLine(s)[2]&&choice===undefined)return
-  const before=s.zone,day=s.day
+  const before=s.zone,day=s.day,previousLine=s.talk
   const message=advance(s,choice)
   if(before!==s.zone||day!==s.day){
     scene.reset(s);controls.clear()
@@ -192,7 +197,8 @@ function step(choice){
   sound.fx(s.talk?'letter':'success')
   if(message?.open)return open(message.open,message.key)
   refresh()
-  if(message)toast(message,3200)
+  if(previousLine==='lit'&&!s.talk)toast([message,ct('noteReady')].filter(Boolean).join(' '),6000)
+  else if(message)toast(message,3200)
 }
 function rideTransition(){
   sound.fx('story')
@@ -204,6 +210,10 @@ function nearPlot(){
 }
 function showPanel(){
   sheet.hidden=false
+  if(mode==='careers')return mountCareerBook(sheet,s,selected)
+  const commit=message=>{persist();date();if(typeof message==='string')toast(message,2700)}
+  if(mode==='bench')return renderBench(sheet,s,{close,commit,reduced:controls.prefs.reduced})
+  if(mode==='lease'||mode==='partner')return renderPartnerShop(sheet,s,{independent:mode==='lease',close,commit})
   if(mode==='trip'){
     if(selected==='ledger'){
       sheet.innerHTML=ledgerHTML(s)
@@ -249,6 +259,9 @@ function open(type,key='',previous=null){
 function close(){
   disposeObject?.();disposeObject=null
   if(mode==='trip'&&dismissTrip(s))persist()
+  if(mode==='noodle'&&beginCareer(s,'cookChen'))persist()
+  if(mode==='feast'&&(beginCareer(s,'mendAsk')||beginCareer(s,'mendReturn')))persist()
+  if(mode==='seedShop'&&s.seedShop.orders===1&&sheet.querySelector('#seedShop[data-step=paid]'))toast(ct('noteSeedFirst',{cost:farmRule.stakeCost}),4300)
   mode='';sheet.hidden=true;sheet.innerHTML='';pack=kitchenSource=null
   refresh(false)
 }
@@ -399,6 +412,22 @@ function dispatch(key,value,qty){
   if(!s&&!['start','continue','retry','read','save','yes','settings','audio','restart','close'].includes(key))return
   if(s&&lifeModes.includes(key))return open(key)
   switch(key){
+    case 'careers':return open('careers',value)
+    case 'clue':{
+      if(mode!=='careers'&&mode!=='bag')return
+      const [zone,object,key]=value.split('/')
+      if(['town','street','school'].includes(zone)&&object!=='seedShop'&&s.trip.stage!=='done')return toast(ct('noteLimit'))
+      close()
+      return walkWithItem({zone,object,key})
+    }
+    case 'readSlip':
+      if(mode==='light'&&beginCareer(s,'cookHome')){persist();close()}
+      return
+    case 'partner':
+      if(mode!=='noodle'||!s.career.invited||s.talk)return
+      if(s.career.partner)return open('partner')
+      if(beginCareer(s,'cookAgain')){persist();close()}
+      return
     case 'pin':
       bar.toggle(!$('guide').hidden);controls.layout();scene.reflow()
       return
@@ -536,6 +565,12 @@ function frame(now){
       else{
         if(night!==s.night||was<=bus.lastOut&&s.minute>bus.lastOut||was<bus.warn&&s.minute>=bus.warn)refresh()
         scene.move(dt,controls.vector,run)
+        if(!paused()&&approachNoodles(s)){
+          returning=''
+          const direction=faceSpeaker(s)
+          if(direction)scene.p.dir=direction
+          sound.fx('story');refresh()
+        }
       }
       if(!paused()){
         date();updateActions()

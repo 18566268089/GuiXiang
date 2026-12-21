@@ -1,0 +1,89 @@
+/* 老街五金铺 · 纸样平铺在木案上，动手时整张桌面留给工件。 */
+#craftBench {
+  --pad:clamp(12px,3vw,22px);
+  width:min(100%,690px,calc(185vh - 500px));min-width:min(100%,330px);max-height:100%;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  color:var(--ink);background:var(--grain);border:2px solid #f9deb2;border-radius:17px;
+  box-shadow:0 12px 38px #36200f66
+}
+#craftBench header {
+  display:flex;align-items:center;gap:10px;padding:8px var(--pad);
+  border-top:7px solid #476c5f
+}
+#craftBench h2 {
+  font:700 clamp(19px,3.3vw,25px)/1.2 var(--song);letter-spacing:.03em;color:var(--green);margin-right:auto
+}
+#craftBench header span {
+  display:flex;align-items:center;gap:4px;color:#815123;font-size:clamp(13px,2vw,15px)
+}
+#craftBench header span .ic{width:18px}
+.benchPlank {
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:660/300;
+  border-block:2px solid #a36739
+}
+.benchPlank::after {
+  content:"";position:absolute;inset:0;box-shadow:inset 0 3px 10px #63341486;pointer-events:none
+}
+.benchPlank>canvas{display:block;width:100%;height:100%}
+.benchPapers {
+  position:absolute;inset:0;display:flex;gap:4.25%;align-items:center;justify-content:center
+}
+.benchPapers button {
+  display:flex;position:relative;flex-direction:column;gap:5%;width:27%;height:81%;
+  justify-content:center;transform:rotate(-3deg);border-radius:5px;
+  background:linear-gradient(#f7ecd5a6,#efd29a63),repeating-linear-gradient(90deg,#48675e1a 0 1px,transparent 1px 13px),
+    repeating-linear-gradient(0deg,#6376541c 0 1px,transparent 1px 13px),#fff1cd;
+  box-shadow:0 3px 0 #be995e,0 8px 11px #67421c70;outline:1px solid #a37844;outline-offset:-5px;
+  transition:transform .2s
+}
+.benchPapers button:nth-child(2){transform:rotate(2deg)}
+.benchPapers button:nth-child(3){transform:rotate(-1deg)}
+.benchPapers button::before {
+  content:"";position:absolute;width:8%;aspect-ratio:1;top:3.5%;border-radius:50%;
+  background:radial-gradient(circle at 38% 28%,#fff2bd 2%,#a6502d 30%,#633820 90%);
+  box-shadow:0 2px 2px #63341489
+}
+.benchPapers button[aria-pressed=true] {
+  transform:rotate(.5deg) translateY(-2%);outline:2px solid #476c5f;box-shadow:0 4px 0 #3e6a60,0 12px 13px #6337168f
+}
+.benchPapers button[aria-pressed=true]::before {
+  background:radial-gradient(circle at 38% 28%,#fff2bd 2%,#497b69 30%,#20403a 90%)
+}
+.benchPapers button:focus-visible{outline:3px solid #fff3c0;outline-offset:3px}
+.benchPapers canvas{width:96%;height:auto;max-height:43%;pointer-events:none}
+.benchPapers b {color:#674127;font:700 clamp(15px,3.5vw,23px)/1.1 var(--song)}
+.benchPapers small {color:#80512e;font-size:clamp(11px,2vw,15px);line-height:1.15}
+.benchPapers [aria-pressed=true] b{color:var(--green)}
+.benchTrace {position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.benchTrace:active{scale:1;cursor:grabbing}
+.benchTrace:focus-visible{outline:2px dashed #ffedb6;outline-offset:-7px}
+.benchPad {padding:14px var(--pad) 16px;display:grid;align-content:center;gap:6px}
+.benchPad strong {font:700 clamp(17px,3.2vw,21px)/1.35 var(--song);color:var(--green);text-wrap:balance}
+.benchPad p {font:600 clamp(15px,2.6vw,18px)/1.45 var(--song);text-wrap:pretty}
+.benchPad .benchPrice {font-size:clamp(13px,2.1vw,15px);color:#754526;text-wrap:balance}
+.benchPad .benchError {color:#a63d1d;font:15px/1.36 var(--song)}
+.benchPad .benchError:empty,.benchPad .benchPrice:empty{display:none}
+.benchPad footer{display:flex;justify-content:flex-end;gap:9px;margin-top:4px}
+.benchPad button{font:700 clamp(15px,2.8vw,17px)/1.35 var(--song);min-height:44px;padding:7px 14px}
+body:has(#craftBench) #notice{top:max(var(--top),3vh);max-width:88%}
+@media(max-width:450px) {
+  #craftBench header{gap:6px;padding:6px 9px}
+  .benchPapers button{width:29%;height:84%;gap:3%}
+  .benchPapers{gap:2.8%}
+  .benchPad{padding:12px;gap:7px}
+  .benchPad footer button{flex:1}
+}
+@media(max-height:490px) and (min-width:545px) {
+  body:has(#craftBench) #notice{top:max(2px,env(safe-area-inset-top));padding:5px 13px}
+  #craftBench{display:grid;width:min(100%,876px);grid-template-columns:minmax(0,1fr) minmax(196px,31%);align-items:center}
+  #craftBench header{grid-column:1/-1;padding:3px 12px;border-top-width:4px;gap:12px}
+  #craftBench h2{font-size:19px}
+  .benchPapers b,.benchPad strong{font-size:16px}
+  .benchPapers small{font-size:12px}
+  .benchPad{padding:5px 10px 10px;gap:4px}
+  .benchPad p{font-size:14px}
+  .benchPad .benchPrice,.benchPad .benchError{font-size:12px}
+  .benchPad footer{margin-top:0;gap:5px}
+  .benchPad footer button{font-size:14px;padding:4px 7px}
+}
+@media(prefers-reduced-motion:reduce){.benchPapers button{transition:none}}

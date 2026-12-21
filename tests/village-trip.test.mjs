@@ -540,6 +540,10 @@ test('点灯后顺逆各走一圈，八个出口按来路落脚，九处见闻�
       assert.deepEqual(s.walks.seen,seen)
       if(id==='hardware')assert.equal(amount(s,'橡胶皮'),0)
       firstVisit[id]=read(s,id)
+      if(id==='books'){
+        assert.ok(read(s,'cookBook').length>0)
+        assert.deepEqual(s.career.recipes,['bookDish'])
+      }
       assert.ok(firstVisit[id].length>0)
       seen.push(id)
       assert.deepEqual(s.walks.seen,seen)

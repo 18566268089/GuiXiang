@@ -12,9 +12,11 @@ export {useItem} from '../systems/inventory/inventory.mjs'
 export {restore} from '../save/restore.mjs'
 import {scenes} from '../world/geography.mjs'
 import {dialogue} from '../systems/story/story.mjs'
-import {selectedEffect} from '../systems/story/conversations.mjs'
+import {selectedEffect,careerDialogue} from '../systems/story/conversations.mjs'
+import {careerDefaults,beginCareer,careerVisit,finishCareer,approachNoodles} from '../systems/career/introductions.mjs'
+import {careerRule,ct} from '../data/career.mjs'
 import {materials,pace,plotCount,initialCash,pondText,gatherItems,opening} from '../data/data.mjs'
-import {lifeDefaults,reflect,rise,dateOf} from '../systems/life/life.mjs'
+import {lifeDefaults,reflect,rise,dateOf,record} from '../systems/life/life.mjs'
 import {tripDefaults,tripBlock,tripAction,tripMove,canScoop,reenter,afterTripLine,evening,bus} from '../systems/travel/trip.mjs'
 import {walkDefaults,visitArea,walkAction,places,finishWalk,inTown,onBus} from '../systems/travel/town-walk.mjs'
 
@@ -28,7 +30,7 @@ export function newGame(){
     cash:initialCash,produce:basket(),seeds:basket(),crate:basket(),bamboo:0,seed:lessonCrop,
     talk:'arrival',line:0,answer:-1,met:false,meetDay:0,echo:false,giftDay:0,lastGift:'',replied:false,
     intro:false,harvests:0,paid:0,lastMeal:0,trip:tripDefaults(),walks:walkDefaults(),...lifeDefaults(),...dietDefaults(),dining:diningDefaults(),
-    seedShop:seedShopDefaults()
+    seedShop:seedShopDefaults(),career:careerDefaults()
   }
 }
 function enter(s,zone,from=s.zone){
@@ -49,6 +51,12 @@ export const currentLine=s=>s.talk?dialogue[s.talk](s)[s.line]:null
 export function advance(s,choice){
   if(!s.talk)return
   const name=s.talk, lines=dialogue[name](s)
+  if(Object.hasOwn(careerDialogue,name)){
+    if(lines[s.line][2]&&choice!==0&&choice!==1)return
+    if(s.line+1<lines.length){s.line++;return}
+    say(s,'')
+    return finishCareer(s,name,choice)
+  }
   if(lines[s.line][2]){
     const result=selectedEffect(s,choice)
     if(name==='seedReturn'&&(result==='returnSeed'||result==='waitSeed')){
@@ -68,16 +76,23 @@ export function advance(s,choice){
     return
   }
   say(s,'')
-  if(Object.hasOwn(places,name))return finishWalk(s,name)
+  if(Object.hasOwn(places,name)){
+    const result=finishWalk(s,name)
+    return careerVisit(s,name)??result
+  }
   reflect(s,name,name==='morning'?morning.journal:undefined)
   switch(name){
     case 'arrival':s.phase='door';break
-    case 'door':s.phase='gather';return ready(s)?feedback('repairReady'):feedback('repairHint')
+    case 'door':s.phase='gather';record(s,ct('noteWelcome'));return ready(s)?feedback('repairReady'):feedback('repairHint')
     case 'morning':s.phase=morning.finishPhase;return morning.hint
     case 'taught':s.phase='free';s.minute=pace.freeStart;return feedback('villageOpen')+' '+mealText('freeHint')
     case 'teacher':s.met=true;s.meetDay=s.day;return feedback('boatPacked')
     case 'echo':s.echo=true;break
-    default:return afterTripLine(s,name,enter,sleep)
+    default:{
+      const result=afterTripLine(s,name,enter,sleep)
+      if(!s.talk&&!s.trip.pending)careerVisit(s,name)
+      return result
+    }
   }
 }
 export function block(s,to){
@@ -94,6 +109,7 @@ export function block(s,to){
   return ''
 }
 export function visible(s,id){
+  if(id==='ownShop')return s.trip.stage==='done'
   if(id==='lamp')return ['home','done'].includes(s.trip.stage)
   if(id==='rod')return canScoop(s)
   if(id===foragePoint&&enabled(s))return s.foragedDay!==s.day
@@ -145,7 +161,9 @@ export function sleep(s){
   const report=settleFarm(s)
   const festival=dateOf(s).fair
   const invite=festival&&s.trip.chiefPhone?mealText('fairNotice',{festival}):''
-  return [warning,report,invite].filter(Boolean).join(' ')
+  const seed=s.day===careerRule.seedDay&&!s.seedShop.orders?ct('noteThird'):''
+  if(seed)record(s,seed)
+  return [warning,report,seed,invite].filter(Boolean).join(' ')
 }
 // 先不递种子仍可留电话、吃百家饭或闲聊。
 function talkToChief(s){
@@ -160,8 +178,9 @@ export function act(s,id){
   if(id.startsWith('go-'))return cross(s,id.slice(3))||{}
   if(id.startsWith('plot'))return farm(s,Number(id.slice(4)))
   if(id===foragePoint&&enabled(s))return forage(s)||{}
-  if(id==='noodles'&&canDine(s))return {open:'noodle'}
+  if(id==='noodles'&&canDine(s))return approachNoodles(s)?{}:{open:'noodle'}
   if(id==='seedShop'&&canShopSeeds(s))return {open:'seedShop'}
+  if(id==='ownShop'&&s.trip.stage==='done')return {open:'lease'}
   if(id==='chief'){
     if(canRepay(s))say(s,'seedReturn')
     else if(canRescue(s))say(s,'seedRescue')
@@ -173,6 +192,8 @@ export function act(s,id){
     reflect(s,'gather',ready(s)?feedback('gatherJournal'):'')
     return {message:feedback('gathered',{item:gatherItems[id].name})+(ready(s)?'  ·  '+feedback('goBack'):''),sound:'wood',animation:'gather'}
   }
+  if(id==='hardware'&&s.walks.seen.includes(id)&&s.career.apprentice)return {open:'bench'}
+  if(id==='teacher'&&beginCareer(s,'cookXu'))return {}
   const trip=walkAction(s,id)||tripAction(s,id)
   if(trip)return trip
   switch(id){

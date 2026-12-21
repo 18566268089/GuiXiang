@@ -1823,6 +1823,143 @@
           "key"
         ]
       ]
+    },
+    "careerRule": {
+      "workbook": "职业入门配置.xlsx",
+      "sheet": "入门规则",
+      "fields": {
+        "id": "int",
+        "giftCount": "int",
+        "inviteCount": "int",
+        "repairFee": "int",
+        "seedDay": "int",
+        "gripPercent": "int",
+        "inviteRadius": "int"
+      }
+    },
+    "careerDish": {
+      "workbook": "职业入门配置.xlsx",
+      "sheet": "传授菜谱",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "cropId": "ref<crop>",
+        "amount": "int",
+        "tile": "int",
+        "method": "enum<cookMethod>",
+        "desc": "tstr",
+        "iconId": "ref<iconTile>",
+        "fullness": "int",
+        "energy": "int",
+        "mood": "int"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "careerLine": {
+      "workbook": "职业入门配置.xlsx",
+      "sheet": "街坊对白",
+      "fields": {
+        "id": "int",
+        "scene": "str",
+        "step": "int",
+        "actorId": "ref<actor>?",
+        "text": "tstr?",
+        "yes": "tstr?",
+        "no": "tstr?"
+      },
+      "unique": [
+        [
+          "scene",
+          "step"
+        ]
+      ]
+    },
+    "careerText": {
+      "workbook": "职业入门配置.xlsx",
+      "sheet": "手艺文案",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "text": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "blueprint": {
+      "workbook": "手工配置.xlsx",
+      "sheet": "图纸",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "desc": "tstr",
+        "fee": "int",
+        "cost": "int",
+        "pay": "int",
+        "minutes": "int",
+        "lesson": "bool"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
+    "shopRule": {
+      "workbook": "餐馆经营配置.xlsx",
+      "sheet": "营业规则",
+      "fields": {
+        "id": "int",
+        "openCost": "int",
+        "practice": "int",
+        "servings": "int",
+        "minutes": "int",
+        "labor": "int",
+        "serviceFee": "int",
+        "markup": "int",
+        "partnerFee": "int",
+        "favoriteBonus": "int",
+        "regularBonus": "int"
+      }
+    },
+    "shopGuest": {
+      "workbook": "餐馆经营配置.xlsx",
+      "sheet": "来客",
+      "fields": {
+        "id": "int",
+        "actorId": "ref<actor>",
+        "dishKey": "str",
+        "wish": "tstr",
+        "thanks": "tstr"
+      },
+      "unique": [
+        [
+          "actorId"
+        ]
+      ]
+    },
+    "careerStart": {
+      "workbook": "职业入门配置.xlsx",
+      "sheet": "调试起点",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "detail": "tstr"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
     }
   }
 }

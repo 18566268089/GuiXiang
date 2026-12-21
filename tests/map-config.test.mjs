@@ -11,7 +11,8 @@ import {nextHop,onBus} from '../src/systems/travel/town-walk.mjs'
 test('十个区域共用出口和落脚点，100 组起终点均可达，步行不会跳过两座车站',()=>{
   const zones=Object.keys(scenes)
   assert.equal(zones.length,10)
-  assert.equal(Object.values(districts).flat().length,14)
+  assert.equal(Object.values(districts).flat().length,15)
+  assert.ok(districts.street.some(([key])=>key==='ownShop'))
   assert.equal(Object.keys(visits).length,9)
   for(const [zone,scene] of Object.entries(scenes)){
     for(const {x,y} of [...scene.points,...Object.values(scene.spawns)]){

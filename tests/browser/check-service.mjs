@@ -33,6 +33,7 @@ async function check(mobile,own){
   const enter=async()=>{
     await hit('[data-point='+point+']')
     if(!own)await hit('#noodle [data-do=partner]')
+    await hit('#workroom [data-spot="3"]')
     await stage('prep')
   }
   try{
@@ -55,7 +56,8 @@ async function check(mobile,own){
       await next()
       await stage('sign')
       await next()
-      await stage('prep')
+      await hit('#workroom [data-spot="3"]')
+    await stage('prep')
     }else{
       await p.waitForSelector('#talk')
       assert.equal((await read()).talk,'cookInvite')
@@ -85,12 +87,23 @@ async function check(mobile,own){
     await hit(own?'#partnerShop [data-market]':'#partnerShop [data-kitchen]')
     assert.ok(await p.locator('#partnerShop').evaluate(el=>el.scrollWidth<=el.clientWidth))
     await next()
+    await stage('cook')
+    await hit('.wrCook button:nth-child('+({chenDish:1,xuDish:1,bookDish:2,homeDish:1}[dish])+')')
+    await next()
+    await hit('.wrCook .wrTools:first-child button:first-child')
+    await next()
+    const target=[3,5,2,6][guest.guest.id-1]
+    const range=p.locator('.wrCook input')
+    await range.press('Home')
+    for(let i=0;i<target;i++)await range.press('ArrowRight')
+    await next()
     await stage('serve')
     assert.deepEqual(await read(),start)
     if(mobile)await hit('.psTray')
     else await p.locator('.psPlate').dragTo(p.locator('.psTray'))
     await stage('paid')
     const paid=await read(),shop=paid.career.shop
+    assert.equal(paid.career.studios.cook.last.grade,'普通')
     assert.equal(shop.served,1)
     assert.equal(shop[own?'ownCount':'partnerCount'],1)
     assert.deepEqual(shop.remembered,[guest.guest.id])

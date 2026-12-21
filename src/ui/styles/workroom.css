@@ -1,0 +1,107 @@
+#overlay:has(> :is(#workroom,#craftBench,#partnerShop)){
+  padding:0;background:#543722;backdrop-filter:none
+}
+#workroom,#overlay #partnerShop,#overlay #craftBench{
+  width:100%;height:100%;max-width:none;border:0;border-radius:0;background:var(--grain);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+#workroom{display:grid;grid-template-rows:auto minmax(0,1fr) auto;outline:none}
+#workroom header,#workroom footer{display:flex;gap:clamp(6px,2vw,25px);align-items:center;padding:9px 3vw}
+#workroom header{background:#304f45;color:#fff3d8;box-shadow:0 2px 8px #3d221b75;z-index:1}
+#workroom h2{font:700 clamp(17px,2.2vw,26px)/1.2 var(--song);margin-right:auto}
+#workroom header span{font-size:clamp(12px,1.6vw,16px)}
+#workroom button,.wrTools button,#overlay .wrAlt{
+  min-height:42px;padding:7px 16px;border-radius:9px;color:#fff9e4;background:#396756;
+  font:700 clamp(15px,1.5vw,18px)/1.35 var(--song);box-shadow:0 2px 0 #49250936
+}
+#workroom header button{background:#fff6df19;border:1px solid #f2d29972}
+.wrFloor{position:relative;overflow:hidden}
+.wrFloor canvas{display:block;width:100%;height:100%;cursor:crosshair}
+#workroom [data-spot]{position:absolute;transform:translate(-50%,-50%);background:#fff5d9;color:#533019;border:2px solid #8b522b;box-shadow:0 3px 7px #4c250d59;white-space:nowrap}
+#workroom [data-spot="1"],#workroom [data-spot="3"]{background:#9a4426;color:#fff4cb;border-color:#ffe8b2}
+#workroom [data-spot]::after{content:"";position:absolute;top:100%;border:7px solid transparent;border-top-color:#fff2ce}
+#workroom footer{justify-content:center;font:600 clamp(15px,1.65vw,20px)/1.45 var(--song)}
+#workroom footer button{flex:none}
+.wrBook{overflow:auto;background:#936242;padding:3vh 5vw}
+.wrBook article{max-width:680px;margin:auto;background:var(--grain);padding:4%;border-radius:5px;box-shadow:var(--shade)}
+.wrBook p{padding:10px;border-bottom:1px dashed #c19563}
+#overlay #partnerShop,#overlay #craftBench{display:grid;grid-template-rows:auto auto 1fr auto;align-content:center}
+#overlay #craftBench{grid-template-rows:auto minmax(0,1fr) auto}
+#overlay .benchPlank{width:100%;height:100%;aspect-ratio:auto;background:#995d39}
+#overlay .benchPlank>canvas{object-fit:contain;background:repeating-linear-gradient(#a2683e,#ae7040 12%,#804d2c 12.5%)}
+#overlay .benchPapers button{max-width:274px;max-height:340px}
+#overlay .benchPad,#overlay .psOrder,#overlay .psBrief{width:min(100%,1040px);margin:auto}
+#overlay .psTable>div{height:100%}
+#overlay #partnerShop [data-dish] canvas{max-width:min(21vw,30vh,240px)}
+#overlay .benchPad footer{flex-wrap:wrap}
+.wrTools{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.wrTools button{background:#f2d5a0;color:#593924}
+.wrTools button[aria-pressed=true]{color:white;background:#32604d}
+.wrTools input{width:min(340px,57vw);accent-color:#356858;min-height:42px;touch-action:none}
+.wrTools output{font-weight:bold;color:#86381a}
+#overlay .wrAlt{background:#895125}
+#overlay .wrCook{grid-column:1/-1;display:grid;gap:5px}
+#overlay .psTable .wrPan{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;max-width:none;max-height:none}
+#overlay .psTable .wrGauge{position:absolute;bottom:5%;left:16%;width:68%;height:14px;border:2px solid #ffe6af;border-radius:9px;background:#442f22;box-shadow:0 2px 5px #2225}
+.wrGauge span,.wrGauge b{position:absolute;height:100%;background:#b5d584}
+.wrGauge b{background:#fff;width:6px;height:24px;top:-7px;border-radius:4px;box-shadow:0 0 5px #41250b}
+@media(max-width:560px){
+  #workroom header,#workroom footer{padding:8px}
+  #workroom header h2{max-width:5em}
+  #workroom header span{max-width:115px}
+  #workroom button,#overlay .wrAlt,.wrTools button{padding:6px 9px;font-size:14px}
+  #overlay .benchPapers button{max-height:220px}
+  #overlay #partnerShop [data-dish] canvas{max-width:min(32vw,16vh)}
+  #overlay .psActions{flex-wrap:wrap}
+  #overlay .psActions button{min-width:82px}
+  #overlay .benchPad footer button{flex:auto}
+}
+@media(max-height:520px) and (min-width:545px){
+  #workroom header,#workroom footer{padding:3px 10px}
+  #workroom button,.wrTools button,#overlay .wrAlt{padding:5px 8px;font-size:14px;min-height:36px}
+  #overlay #partnerShop{grid-template-columns:minmax(0,1fr) minmax(295px,46%);grid-template-rows:auto auto 1fr}
+  #overlay #craftBench{grid-template-columns:minmax(0,1fr) minmax(248px,39%);grid-template-rows:auto 1fr}
+  #overlay #craftBench header{grid-column:1/-1}
+  #overlay #partnerShop [data-dish] canvas{max-width:21vh}
+  #overlay .psActions,#overlay .benchPad footer{flex-wrap:wrap;gap:5px}
+  #overlay .psTable{grid-area:1/1/4/2;display:grid}
+  #overlay .psOrder{grid-template-columns:1fr;gap:4px}
+  #overlay .psActions{justify-content:center}
+  #overlay .benchPad{padding:7px;gap:4px}
+  #overlay .wrTools{gap:5px}
+  #overlay .wrTools input{width:68%}
+}
+
+#overlay .benchPlank{container-type:size}
+#overlay .benchTrace{inset:50% auto auto 50%;translate:-50% -50%;width:min(100cqw,220cqh);height:min(100cqh,45.45455cqw)}
+#overlay .wrMeasure:empty{display:none}
+#overlay .wrMeasure{display:grid;gap:4px}
+
+#craftBench[data-step=measure] .benchPlank{touch-action:none;cursor:ew-resize}
+#overlay .wrCook{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px}
+#overlay .wrCook .wrTools+.wrTools button{background:#934725;color:#fff5da}
+#overlay #partnerShop[data-stage=paid] .psTable strong{white-space:normal}
+@media(max-height:520px) and (min-width:545px){
+  #overlay .wrCook{gap:4px}
+  #overlay .wrCook button{min-height:34px}
+  #overlay .psBrief p{line-height:1.25}
+}
+
+.wrPattern,.wrProgress{display:none;pointer-events:none}
+@media(max-aspect-ratio:4/5){
+  #overlay .psTable>canvas{object-fit:cover}
+  #overlay .benchPlank>canvas{background:repeating-linear-gradient(1deg,#c38b55 0,#d29c65 1px,#be8654 3px,#ad7346 7px)}
+  #overlay .benchPlank{box-shadow:inset 0 0 34px #47230e66}
+  @container (aspect-ratio < 20/23){
+    .wrPattern,.wrProgress{position:absolute;left:5%;width:90%;display:flex;align-items:center;
+      justify-content:space-evenly;background:var(--grain);border-radius:6px;box-shadow:var(--shade);color:var(--ink);
+      font:600 clamp(14px,3.5vw,19px)/1.4 var(--song)}
+    .wrPattern{top:5%;height:23%;gap:3%;padding:3%;transform:rotate(-1deg)}
+    .wrPattern canvas{width:34%;transform:rotate(-6deg)}
+    .wrPattern b{color:var(--green);font-size:1.15em}
+    .wrPattern p{font-size:.93em}
+    .wrProgress{bottom:10%;padding:3% 1%}
+    .wrProgress span{padding:6px 5px;border-radius:5px}
+    .wrProgress [aria-current]{background:#396756;color:#fff}
+  }
+}

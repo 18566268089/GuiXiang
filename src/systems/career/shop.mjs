@@ -1,3 +1,4 @@
+import {assess,remember} from './workmanship.mjs'
 import {rows,get} from '../../data/tables.mjs'
 import {ct} from '../../data/career.mjs'
 import {cropName,cropCatalog} from '../../data/catalog.mjs'
@@ -86,21 +87,25 @@ export function quoteTable(s,own,key,buy){
   const crop=cropName(dish.cropId),amount=dish.amount,have=s.produce[crop]
   const value=cropCatalog[crop].price*amount
   const matched=favorite?.key===key
-  const price=value+shopRule.serviceFee+(matched?shopRule.favoriteBonus:0)+(regular?shopRule.regularBonus:0)
+  const signature=own&&s.career.studios?.cook?.special===key?shopRule.regularBonus:0
+  const price=signature+value+shopRule.serviceFee+(matched?shopRule.favoriteBonus:0)+(regular?shopRule.regularBonus:0)
   const share=own?0:shopRule.partnerFee
   const cost=buy?value+shopRule.markup*amount:0
   const net=price-share-cost
   const minutes=shopRule.minutes+(s.energy<dietRule.low?dietRule.extraMinutes:0)
   const issue=shiftIssue(s,own)||(!buy&&have<amount?ct('shopNeed',{crop,amount:amount-have}):
     s.cash<cost?ct('shopLack',{gap:cost-s.cash}):'')
-  return {day:s.day,own,key,buy,guestId:guest.id,name,matched,taken,crop,amount,have,price,share,cost,net,minutes,issue}
+  return {day:s.day,own,key,buy,guestId:guest.id,name,matched,taken,crop,amount,have,signature,price,share,cost,net,minutes,issue}
 }
 
-export function serveTable(s,bill){
+export function serveTable(s,bill,work){
   if(!bill||bill.issue)return false
   const live=quoteTable(s,bill.own,bill.key,bill.buy)
   if(!live||live.issue||Object.keys(live).some(k=>bill[k]!==live[k]))return false
-  const {key,own,price,cost,share,net,taken,buy,crop,amount,matched,guestId,name}=live
+  const {key,own,cost,share,taken,buy,crop,amount,matched,guestId,name}=live
+  const result=assess(s,'cook',key,work)
+  if(!result)return false
+  const price=live.price+result.delta,net=live.net+result.delta
   const v=s.career.shop,shop=shift(own),cooked=(s.cooked[key]||0)+1
   if(![s.cash+net,v.receipts+price-share,v.purchases+cost,v.served+1,cooked].every(whole)||
      cooked===Number.MAX_SAFE_INTEGER)return false
@@ -118,7 +123,8 @@ export function serveTable(s,bill){
     v.regulars++
     if(!v.remembered.includes(guestId))v.remembered.push(guestId)
   }
-  record(s,ct('shopRecord',{
+  remember(s,'cook',key,result,net,work?.assist)
+  record(s,(result.grade?result.grade+' · ':'')+ct('shopRecord',{
     shop:ct(own?'shopOwn':'shopTogether'),guest:name,dish:dishes.find(d=>d.key===key).label,
     price,share,cost,net
   }))

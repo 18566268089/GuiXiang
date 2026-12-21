@@ -48,6 +48,7 @@ function profile(s){
       ${enabled(s)?`<div><dt>${text(mealText('foodSpending'))}</dt><dd>${s.spent} 元</dd></div>`:''}
       ${enabled(s)?`<div><dt>${text(seedText('seedSpending'))}</dt><dd>${s.seedShop.spent} 元</dd></div>`:''}
       ${ledger}
+      ${Object.entries(c.studios||{}).filter(([,v])=>v.spent).map(([k,v])=>`<div><dt>${k==='cook'?'饭铺':'工坊'}扩建和招工</dt><dd>${v.spent} 元</dd></div>`).join('')}
       ${s.seedShop.debt?`<div><dt>${text(seedText('seedDebt',{seed:crops[loanCrop(s)].seedName}))}</dt><dd>${text(seedText('seedDebtQty',{count:s.seedShop.debt}))}</dd></div>`:''}
       <div><dt>今早到账</dt><dd>${s.paid} 元</dd></div>
       <div><dt>竹筐待收款</dt><dd>${expected} 元</dd></div>`:''}

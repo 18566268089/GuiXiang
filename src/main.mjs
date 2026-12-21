@@ -14,8 +14,7 @@ import {mountNoodle} from './ui/noodle.mjs'
 import {ct} from './data/career.mjs'
 import {beginCareer,approachNoodles} from './systems/career/introductions.mjs'
 import {mountCareerBook} from './ui/career-book.mjs'
-import {renderBench} from './ui/craft-bench.mjs'
-import {renderPartnerShop} from './ui/partner-shop.mjs'
+import {enterRoom} from './ui/workroom.mjs'
 import {mountSeedShop} from './ui/seed-shop.mjs'
 import {rest,eatCarried,stateHint,shareLunch,joinFair,foragePoint} from './systems/life/diet.mjs'
 import {cookMeal} from './systems/inventory/inventory.mjs'
@@ -212,8 +211,8 @@ function showPanel(){
   sheet.hidden=false
   if(mode==='careers')return mountCareerBook(sheet,s,selected)
   const commit=message=>{persist();date();if(typeof message==='string')toast(message,2700)}
-  if(mode==='bench')return renderBench(sheet,s,{close,commit,reduced:controls.prefs.reduced})
-  if(mode==='lease'||mode==='partner')return renderPartnerShop(sheet,s,{independent:mode==='lease',close,commit})
+  if(['bench','lease','partner'].includes(mode))
+    return enterRoom(sheet,s,{mode,close,commit,reduced:controls.prefs.reduced})
   if(mode==='trip'){
     if(selected==='ledger'){
       sheet.innerHTML=ledgerHTML(s)
@@ -271,6 +270,9 @@ function submitObject(value){
   persist();close()
 }
 function back(){
+  const station=sheet.querySelector('#craftBench [data-exit],#partnerShop [data-exit]')
+  if(station)return station.click()
+  if(sheet.querySelector('#workroom'))return sheet.querySelector('#workroom [data-return]').click()
   if(mode==='seedShop'&&sheet.querySelector('#seedShop[data-step=check]'))return sheet.querySelector('[data-back]').click()
   if(mode==='eat')return open('kitchen',selected,kitchenSource)
   if(mode==='kitchen'&&kitchenSource)return open('bag','',kitchenSource)

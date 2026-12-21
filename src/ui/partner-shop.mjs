@@ -1,3 +1,6 @@
+import {stove} from './stove.mjs'
+import {recipeById} from '../systems/cooking/recipes.mjs'
+import {assess,studio} from '../systems/career/workmanship.mjs'
 import {ct} from '../data/career.mjs'
 import {actorName} from '../data/actors.mjs'
 import {bus,showTime} from '../data/travel.mjs'
@@ -60,7 +63,7 @@ function carry(plate,target,serve){
   target.onclick=serve
 }
 
-export function renderPartnerShop(host,s,{independent=false,close,commit}){
+export function renderPartnerShop(host,s,{independent=false,close,commit,leave=close,reduced,practice=false}){
   const own=independent,ledger=s.career.shop,dishes=knownDishes(s),r=shopRule
   host.innerHTML=`<article id="partnerShop" aria-labelledby="ps-title">
     <header><h2 id="ps-title"></h2><span>${icon('clock')}<b></b></span>
@@ -77,10 +80,12 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
   const small=q('.psBrief small'),info=q('.psBill p'),net=q('.psBill b')
   const next=q('[data-next]'),back=q('[data-back]'),kitchen=q('[data-kitchen]'),market=q('[data-market]')
   drawCrop(q('.psTable>canvas').getContext('2d'),'activities',0,629,1254,625,0,0,1000,480)
-  let dish,bill,customer,issue=''
+  let dish,bill,work,result,customer,issue=''
   const focus=node=>(node.disabled?q('[data-exit]'):node).focus({preventScroll:true})
   const stage=step=>{
     card.dataset.stage=step
+    q('.wrCook')?.remove()
+    q('[data-exit]').onclick=['sign','lease'].includes(step)?leave:close
     table.replaceChildren()
     q('h2').textContent=ct(own&&!ledger.opened?'shopLeaseTitle':own?'shopOwn':'shopTogether')
     q('header span b').textContent=showTime(s.minute)
@@ -88,7 +93,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
     source.hidden=step!=='prep'
     face.hidden=!['prep','serve','paid'].includes(step)
     small.hidden=face.hidden
-    back.hidden=!['sign','serve'].includes(step)
+    back.hidden=!['sign','serve','cook'].includes(step)
     net.classList.remove('psWarn')
     next.disabled=false
   }
@@ -105,7 +110,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
     net.textContent=issue
     back.hidden=false
     back.textContent=ct(sign?'shopBack':'shopLeave')
-    back.onclick=sign?()=>lease():close
+    back.onclick=sign?()=>lease():leave
     next.textContent=sign?ct('shopStamp'):ct('shopSign',{cost:r.openCost})
     next.disabled=!ready
     next.onclick=()=>{
@@ -113,7 +118,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
       if(!openShop(s)){issue=ct('shopChanged');return lease()}
       commit(ct('shopOpenLog',{cost:ledger.capital}))
       sound.fx('success')
-      begin()
+      close()
     }
     focus(ready?next:back)
   }
@@ -136,6 +141,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
     kitchen.setAttribute('aria-pressed',String(!bill.buy))
     market.setAttribute('aria-pressed',String(bill.buy))
     const bonus=[]
+    if(home.signature)bonus.push('招牌菜 +'+home.signature+' 元')
     if(bill.matched)bonus.push(ct('shopWarm',{value:r.favoriteBonus}))
     if(customer.regular)bonus.push(ct('shopAgain',{value:r.regularBonus}))
     showBill()
@@ -167,7 +173,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
       bowl.onclick=()=>{sound.fx('tap');pick(d)}
       table.append(bowl)
     }
-    pick(dish||dishes[0])
+    pick(dish||dishes.find(d=>d.key===studio(s,'cook').special)||dishes[0])
     next.textContent=ct('shopPrep')
     next.onclick=prepare
     focus(q('[data-dish][aria-pressed=true]'))
@@ -176,6 +182,17 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
   market.onclick=()=>{pick(dish,true);sound.fx('tap')}
   function prepare(){
     if(card.dataset.stage!=='prep'||bill.issue)return
+    stage('cook')
+    const tools=document.createElement('div')
+    tools.className='wrCook'
+    q('.psOrder').prepend(tools)
+    back.textContent='重选';back.onclick=begin
+    stove(s,dish,customer,{table,tools,next,speech,info,net,reduced,done:plateUp})
+    focus(tools.querySelector('button'))
+  }
+  function plateUp(outcome){
+    work=outcome
+    result=assess(s,'cook',dish.key,work)
     stage('serve')
     table.removeAttribute('aria-label')
     const plate=document.createElement('div'),target=document.createElement('button')
@@ -185,9 +202,10 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
     target.textContent=ct('shopPut')
     table.append(plate,target)
     carry(plate,target,serve)
-    speech.textContent=ct('shopDrag')
+    speech.textContent=result.grade+' · '+ct('shopDrag')
     small.textContent=dish.label
     showBill()
+    net.textContent='预计净得 '+(bill.net+result.delta)+' 元（手艺 '+(result.delta>=0?'+':'')+result.delta+'）'
     back.textContent=ct('shopSelect')
     back.onclick=begin
     next.textContent=ct('shopSend',{guest:customer.name})
@@ -197,17 +215,17 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
   }
   function serve(){
     if(card.dataset.stage!=='serve')return
-    if(!serveTable(s,bill)){
+    if(!serveTable(s,bill,work)){
       begin()
       net.textContent=ct('shopChanged')
       return
     }
     stage('paid')
-    const done=ct('shopDone',bill)
+    const done=result.grade+' · '+ct('shopDone',{...bill,price:bill.price+result.delta,net:bill.net+result.delta})
     const stamp=document.createElement('strong')
     stamp.textContent=done
     table.append(stamp,picture(dish.tile))
-    speech.textContent=customer.name+'　'+(bill.matched?customer.guest.thanks:ct('shopEnjoy'))
+    speech.textContent=customer.name+'　'+(work.notes.length?work.notes.join('，')+'。下回再试试！':bill.matched?customer.guest.thanks:'火候和味道都刚好！')
     info.textContent=ct('shopTotals',ledger)
     net.textContent=ct('shopTab',ledger)
     const reason=shiftIssue(s,own)
@@ -221,7 +239,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
     if(e.altKey||e.ctrlKey||e.metaKey)return
     const key=e.key.toLowerCase()
     if(e.repeat&&[' ','enter','e'].includes(key)){e.preventDefault();return}
-    if(key==='e'||(key==='escape'&&['sign','serve'].includes(card.dataset.stage))){
+    if(key==='e'||(key==='escape'&&['sign','serve','cook'].includes(card.dataset.stage))){
       e.preventDefault()
       e.stopPropagation()
       return (key==='e'?next:back).click()
@@ -234,6 +252,24 @@ export function renderPartnerShop(host,s,{independent=false,close,commit}){
       focus(choice)
     }
   }
-  if(own&&!ledger.opened)lease()
+  function trial(){
+    stage('cook')
+    const tools=document.createElement('div')
+    tools.className='wrCook';q('.psOrder').prepend(tools)
+    back.textContent='回饭铺';back.onclick=close
+    q('h2').textContent='试菜 · 不扣料'
+    const egg={...recipeById('egg'),key:'egg'}
+    stove(s,egg,{name:'试菜',guest:{id:1}},{table,tools,next,speech,info,net,reduced,done:outcome=>{
+      stage('trial')
+      table.append(picture(egg.tile))
+      speech.textContent='蛋炒饭 · '+assess(s,'cook','egg',outcome).grade
+      info.textContent=outcome.notes.join('，')||'蛋香四溢，米粒松散。'
+      net.textContent='试菜不计营业收入和熟练度'
+      next.textContent='再练一次';next.onclick=trial;focus(next)
+    }})
+    focus(tools.querySelector('button'))
+  }
+  if(practice)trial()
+  else if(own&&!ledger.opened)lease()
   else begin()
 }

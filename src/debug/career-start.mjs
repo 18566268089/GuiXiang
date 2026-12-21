@@ -1,6 +1,8 @@
 import {careerRule,careerDishes} from '../data/career.mjs'
 import {lessonCrop} from '../data/catalog.mjs'
-import {shopRule} from '../systems/career/shop.mjs'
+import {finishWalk} from '../systems/travel/town-walk.mjs'
+import {scenes} from '../world/geography.mjs'
+import {shopRule,openShop} from '../systems/career/shop.mjs'
 import {chapter} from './gm-chapters.mjs'
 import {gmAction} from './gm-actions.mjs'
 
@@ -30,4 +32,17 @@ export function careerStart(key){
     }
   }
   return draft
+}
+
+// 试玩直达只生成独立的 GM 草稿。正常游戏仍须完成邀约和拜师。
+export function workroomStart(craft){
+  const draft=careerStart('lease')
+  const c=draft.career
+  c.recipes=careerDishes.map(d=>d.key)
+  finishWalk(draft,'hardware')
+  c.kettle='fixed';c.apprentice=true
+  openShop(draft)
+  const {x,y}=scenes.street.points.find(p=>p.id===(craft?'hardware':'ownShop'))
+  draft.pos={x,y}
+  return gmAction(draft,'stock','produce').state
 }

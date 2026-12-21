@@ -1,6 +1,9 @@
+import {assess,studio} from '../systems/career/workmanship.mjs'
+import {shopRule} from '../systems/career/shop.mjs'
+import {buttons,slider} from './stove.mjs'
 import {ct} from '../data/career.mjs'
 import {blueprints,lessonPlan,quoteCraft,finishCraft} from '../systems/career/craft.mjs'
-import {drawCrop} from '../shared/artwork.mjs'
+import {sprite,drawCrop} from '../shared/artwork.mjs'
 import {icon} from '../shared/icons.mjs'
 import {sound} from '../audio/sound.mjs'
 
@@ -154,11 +157,27 @@ function track(c,points,index){
 function paper(canvas,plan){
   const c=canvas.getContext('2d')
   c.lineJoin=c.lineCap='round'
-  c.translate(-33,0);c.scale(.6,.6)
+  c.save();c.translate(-33,0);c.scale(.6,.6)
   workpiece(c,plan.key)
+  c.restore()
 }
 
 export function renderBench(host,s,{close,commit,reduced=false}){
+  const specs={
+    wedge:[
+      ['量门缝','门底离地 6 分，木料照这个厚度画线。',6,'木楔和门缝不合'],
+      ['磨斜面','斜面留 4 格，磨过头就会打滑。',4,'斜面有些滑'],
+      ['试推木门','推至门下第 7 格，留出取楔的地方。',7,'木门还在晃']],
+    grip:[
+      ['裁软绳','量得握把长 8 寸，按刻度裁绳。',8,'掌心还有一段硌手'],
+      ['缠紧','绕线收至第 6 格，别勒扁软绳。',6,'缠绳松紧不匀'],
+      ['提壶试握','掌心在正中，绳结挪到第 2 格。',2,'绳结硌着手心']],
+    basket:[
+      ['挑竹篾','筐底要密，挑 3 分宽的篾条。',3,'菜心从筐底漏了'],
+      ['立壁收口','筐口收紧至第 7 格，装菜才不散。',7,'筐边撑开了'],
+      ['装菜试提','两边分量一样，提手对准中线。',5,'提起来往一边歪']]
+  }
+  let work,result,index,amountNow,goal,errors,custom=false
   const c=s.career,first=()=>!c.made[lessonPlan.key]
   let plan=first()?lessonPlan:blueprints.find(p=>!c.made[p.key])||blueprints.at(-1)
   let receipt,step=0,mark=0,mode='pick',drag=null
@@ -167,36 +186,70 @@ export function renderBench(host,s,{close,commit,reduced=false}){
       <button class="round" type="button" data-exit>${icon('close')}</button></header>
     <section class="benchPlank">
       <canvas width="1320" height="600" aria-hidden="true"></canvas>
+      <aside class="wrPattern"><canvas width="330" height="180"></canvas><div><b></b><p></p></div></aside>
+      <div class="wrProgress"></div>
       <div class="benchPapers"></div>
       <button class="benchTrace" type="button" aria-describedby="benchTip" hidden></button>
     </section>
     <div class="benchPad">
       <strong aria-live="polite"></strong>
       <p id="benchTip"></p>
-      <div class="benchPrice"></div>
+      <div class="wrMeasure"></div><div class="benchPrice"></div>
       <p class="benchError" role="alert"></p>
       <footer><button class="secondary" type="button" data-leave></button>
       <button class="primary" type="button" data-action></button></footer>
     </div></article>`
   const root=host.firstElementChild,q=sel=>root.querySelector(sel)
+  const tools=q('.wrMeasure')
   const table=q('.benchPlank'),papers=q('.benchPapers'),trace=q('.benchTrace')
   const main=q('[data-action]'),back=q('[data-leave]'),error=q('.benchError')
   const ctx=q('canvas').getContext('2d')
   ctx.scale(2,2);ctx.lineJoin=ctx.lineCap='round'
-  q('h2').textContent=ct('benchTitle')
+  q('h2').textContent=studio(s,'craft').level?'小满的工坊':ct('benchTitle')
   q('[data-exit]').setAttribute('aria-label',ct('benchClose'))
   q('[data-exit]').onclick=close
   const focus=el=>el.focus({preventScroll:true})
+  function setMark(e){
+    if(mode!=='measure'||!e.isPrimary)return
+    const r=table.getBoundingClientRect(),width=Math.min(r.width,r.height*2.2)
+    const x=(e.clientX-r.left-(r.width-width)/2)*660/width
+    const input=tools.querySelector('input')
+    input.value=Math.round((x-80)/50);input.oninput()
+  }
+  table.onpointerdown=e=>{
+    if(mode==='measure'&&e.target!==trace){table.setPointerCapture(e.pointerId);setMark(e)}
+  }
+  table.onpointermove=e=>{if(table.hasPointerCapture(e.pointerId))setMark(e)}
   const active=()=>traces[plan.key][step]
   function paint(){
     plank(ctx)
     if(mode!=='pick'){
       ctx.save()
       ctx.shadowColor='#42220f66';ctx.shadowBlur=7;ctx.shadowOffsetY=5
-      const placed=plan.lesson&&mode==='done'
-      workpiece(ctx,plan.key,placed?1:step,mode==='work'?mark/(active()[1].length-1):1)
+      const placed=plan.lesson&&(mode==='done'||mode==='finish')
+      const testing=mode==='finish'||mode==='done'
+      if(mode==='measure'&&index===2){
+        ctx.translate(330,150);ctx.rotate((amountNow-goal)*.037);ctx.translate(-330,-150)
+      }
+      if(testing&&work?.scores[2]<2){ctx.translate(330,150);ctx.rotate(.14);ctx.translate(-330,-150)}
+      const fraction=mode==='work'?mark/(active()[1].length-1):mode==='measure'&&index<2?amountNow/10:1
+      workpiece(ctx,plan.key,placed?1:step,fraction)
+      if((testing||index===2&&mode==='measure')&&plan.key==='basket'){
+        for(let i=0;i<5;i++)sprite(ctx,'crops',0,214+i*56,i===0&&!work.scores[0]?290:146-i%2*20,62,64)
+      }
       ctx.restore()
       if(mode==='work')track(ctx,active()[1],mark)
+    }
+    if(mode==='measure'){
+      block(ctx,64,229,532,57,8,'#ffdf9f')
+      for(let i=0;i<=10;i++){
+        const x=80+i*50
+        stroke(ctx,[[x,230],[x,245]],ink,2)
+        ctx.fillStyle=ink;ctx.font='bold 19px sans-serif';ctx.textAlign='center';ctx.fillText(i,x,271)
+      }
+      const x=80+amountNow*50
+      stroke(ctx,[[x,76],[x,240]],red,4)
+      dot(ctx,x,232,8,red)
     }
     ctx.save();ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.16
     drawCrop(ctx,'materials',632,2,616,620,0,0,660,300)
@@ -218,7 +271,24 @@ export function renderBench(host,s,{close,commit,reduced=false}){
     const already=!!c.made[plan.key]&&plan.key!=='basket'
     const amount=plan.lesson?ct('benchFree',plan):ct('benchSupply',plan)+(plan.pay?'　'+ct('benchSell',plan):'')
     let title=plan.label,tip=plan.desc,price=amount,action=''
+    tools.replaceChildren()
     root.dataset.step=mode
+    const pattern=q('.wrPattern'),progress=q('.wrProgress')
+    pattern.hidden=progress.hidden=mode==='pick'
+    if(mode!=='pick'){
+      const preview=pattern.querySelector('canvas')
+      preview.getContext('2d').clearRect(0,0,330,180)
+      paper(preview,plan)
+      pattern.querySelector('b').textContent=plan.label+' · 样图'
+      pattern.querySelector('p').textContent=plan.desc
+      progress.replaceChildren()
+      for(const [i,[label]] of specs[plan.key].entries()){
+        const b=document.createElement('span')
+        b.textContent=(i<index||mode==='done'||mode==='finish'?'✓ ':i+1+' ')+label
+        if(i===index)b.setAttribute('aria-current','step')
+        progress.append(b)
+      }
+    }
     papers.hidden=mode!=='pick';trace.hidden=mode!=='work'
     main.hidden=mode==='work';back.hidden=mode==='pick'||mode==='done'
     main.disabled=false;error.textContent=''
@@ -238,17 +308,39 @@ export function renderBench(host,s,{close,commit,reduced=false}){
         if(study)price=ct('benchLearn')+'　'+amount
         action=ct(study?'benchStudy':plan.lesson?'benchStart':'benchReady',plan)
         if(plan.lesson)title=ct('benchFirst')
+        const a=studio(s,'craft')
+        if(!study&&!receipt.reason&&plan.key==='basket'&&a.level){
+          const row=buttons(tools,['日常菜筐','定制偏筐'],i=>{custom=!!i;show()})
+          row.children[Number(custom)].setAttribute('aria-pressed','true')
+          if(custom)tip='菜贩要偏把筐，优良以上另加 '+shopRule.favoriteBonus+' 元。'
+        }
       }
+    }else if(mode==='measure'){
+      const spec=specs[plan.key][index],a=studio(s,'craft')
+      title=(index+1)+' / 3　'+spec[0]
+      tip=work.custom&&index===2?'菜贩把重菜放右边，提手移到第 7 格。':spec[1]
+      price='拖动尺标，或点按刻度'
+      action=['落料','定型','试用'][index]
+      slider(tools,10,amountNow,n=>{amountNow=n;paint();return '第 '+n+' 格'})
+      if(!index&&a.n>=a.practice)buttons(tools,a.level===2?['照样落料','让学徒做']:['照样落料'],i=>{
+        amountNow=goal;work.assist=!!i;measureDone()
+      })
     }else if(mode==='work'){
       title=ct('benchStage',{step:step+1,action:ct(active()[0])})
-      tip=ct('benchMove')+' '+ct('benchKeys')
+      tip='从箭头沿虚线划，或依次点亮红点。键盘可按 E。'
       trace.setAttribute('aria-label',title)
     }else if(mode==='finish'){
-      title=ct('benchDone')
-      tip=plan.desc;action=ct(deliver[plan.key])
+      title='试用 · '+result.grade
+      tip=errors.join('，')||({basket:'提手平稳，一筐菜装得结结实实。',wedge:'推了几下，门稳稳停住了。',grip:'提壶走了两步，握把贴手。'})[plan.key]
+      price='材料 '+(plan.cost+result.fee)+' 元　交付 '+(plan.pay+result.delta)+' 元'
+      action=ct(deliver[plan.key])
+      if(errors.length&&!work.rework){
+        const b=buttons(tools,['返工一次 · '+shopRule.markup+' 元'],()=>start(1)).firstChild
+        b.disabled=s.cash<plan.cost+shopRule.markup
+      }
     }else{
-      title=ct('benchDone');price=''
-      tip=plan.lesson?ct('benchMention'):ct(plan.key==='grip'?'benchGripLog':'benchBasketLog',{...plan,net:plan.pay-plan.cost})
+      title=result.grade+' · '+ct('benchDone');price=errors.join('，')
+      tip=plan.lesson?ct('benchMention'):ct(plan.key==='grip'?'benchGripLog':'benchBasketLog',{...plan,net:plan.pay+result.delta-plan.cost-result.fee})
       action=ct('benchReturn')
     }
     q('strong').textContent=title
@@ -258,12 +350,38 @@ export function renderBench(host,s,{close,commit,reduced=false}){
     back.textContent=ct('benchLater')
     paint()
   }
+  function start(rework){
+    work={scores:[],rework,assist:false,custom:plan.key==='basket'&&custom}
+    errors=[];step=mark=0;measure(0)
+  }
+  function measure(n){
+    index=n;mode='measure';amountNow=0
+    goal=work.custom&&n===2?7:specs[plan.key][n][2]
+    show();focus(tools.querySelector('input'))
+  }
+  function measureDone(){
+    const score=Math.max(0,2-Math.abs(goal-amountNow))
+    work.scores.push(score)
+    if(score<2)errors.push(specs[plan.key][index][3])
+    if(index===2){
+      result=assess(s,'craft',plan.key,work)
+      mode='finish';show();focus(main);return
+    }
+    if(work.assist){
+      const trained=studio(s,'craft').trained>=studio(s,'craft').practice
+      work.scores.push(trained?2:1)
+      if(!trained)errors.push('学徒收口还不够齐')
+      step=2;return measure(2)
+    }
+    mode='work';show();focus(trace)
+  }
   function reset(){
+    work=null
     drag=null;mode='pick';show()
     focus(main.disabled||main.hidden?q('[aria-pressed="true"]'):main)
   }
   function accept(){
-    const message=finishCraft(s,receipt)
+    const message=finishCraft(s,receipt,receipt.study?undefined:work)
     if(!message){reset();error.textContent=ct('benchInvalid');return}
     sound.fx(receipt.study||plan.pay?'coin':'success')
     mode=receipt.study?'pick':'done';show()
@@ -276,16 +394,16 @@ export function renderBench(host,s,{close,commit,reduced=false}){
       plan=blueprints.find(p=>!c.made[p.key])||plan
       return reset()
     }
+    if(mode==='measure')return measureDone()
     if(mode==='finish'||receipt.study)return accept()
     if(mode!=='pick')return
-    sound.fx('wood');step=mark=0;mode='work';show();focus(trace)
+    sound.fx('wood');start(0)
   }
   function advance(){
     if(mode!=='work')return
     if(++mark<active()[1].length-1){sound.fx('wood');paint();return}
     mark=0;step++;drag=null;sound.fx('confirm')
-    if(!active())mode='finish'
-    show();focus(mode==='finish'?main:trace)
+    measure(step)
     if(!reduced)table.animate([{opacity:.65},{opacity:1}],{duration:170})
   }
   function move(e){

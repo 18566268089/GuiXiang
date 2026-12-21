@@ -1,3 +1,4 @@
+import {assess,remember} from './workmanship.mjs'
 import {rows} from '../../data/tables.mjs'
 import {ct} from '../../data/career.mjs'
 import {bus} from '../../data/travel.mjs'
@@ -49,13 +50,17 @@ export function quoteCraft(s,key,study=false){
   return receipt
 }
 
-export function finishCraft(s,receipt){
+export function finishCraft(s,receipt,work){
   const quote=receipts.get(receipt)
   if(!quote||quote.owner!==s)return false
   receipts.delete(receipt)
   const {plan,study}=receipt
   if(quote.day!==s.day||quote.minute!==s.minute||quote.cash!==s.cash||check(s,plan,study))return false
-  const c=s.career,{key,cost,pay}=plan
+  const c=s.career,{key}=plan
+  const result=assess(s,'craft',key,work)
+  if(!result||study&&work)return false
+  const cost=plan.cost+result.fee,pay=plan.pay+result.delta
+  if(!study&&(s.cash<cost||![c.craftCost+cost,c.craftSales+pay,s.cash+pay-cost].every(Number.isSafeInteger)))return false
   if(!c.plans.includes(key))c.plans.push(key)
   const log=study?'benchLearnt':{wedge:'benchWedgeLog',grip:'benchGripLog',basket:'benchBasketLog'}[key]
   c.craftCost+=study?plan.fee:cost
@@ -65,8 +70,9 @@ export function finishCraft(s,receipt){
     c.craftSales+=pay
     s.cash+=pay-cost
     setMinute(s,s.minute+plan.minutes)
+    remember(s,'craft',key,result,pay-cost,work?.assist)
   }
-  const message=ct(log,{...plan,net:pay-cost})
+  const message=(result.grade?result.grade+' · ':'')+ct(log,{...plan,cost,pay,net:pay-cost})
   record(s,message)
   return message
 }

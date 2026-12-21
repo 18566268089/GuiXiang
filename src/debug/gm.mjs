@@ -8,7 +8,7 @@ import {encodeProgress} from '../save/dialogue-save.mjs'
 import {bus,showTime} from '../systems/travel/trip.mjs'
 import {inTown} from '../systems/travel/town-walk.mjs'
 import {chapters,chapter} from './gm-chapters.mjs'
-import {careerStart} from './career-start.mjs'
+import {careerStart,workroomStart} from './career-start.mjs'
 const episodes=[...chapters,...tableRows('careerStart').map(row=>({...row,id:row.key,career:true}))]
 import {cashMax,gmAction} from './gm-actions.mjs'
 
@@ -25,7 +25,8 @@ const group=(title,body)=>'<h3>'+title+'</h3>'+body
 
 function page(tab,s,frozen,picked){
   if(tab==='chapters'||tab==='career'){
-    return '<p>可沿用当前进度，或选一个起点重置调试副本。</p><div class="gm-episodes">'+
+    const direct=tab==='career'?grid(['cook','craft'].map(key=>button('studio',key==='cook'?'直达饭铺':'直达工坊',key,marks(picked==='studio-'+key))).join('')):''
+    return direct+'<p>可沿用当前进度，或选一个起点重置调试副本。</p><div class="gm-episodes">'+
       episodes.filter(c=>!!c.career===(tab==='career')).map(({id,label,detail})=>button('chapter','<b>'+label+'</b><small>'+detail+'</small>',id,marks(picked===id))).join('')+'</div>'
   }
   if(tab==='warp'){
@@ -109,6 +110,10 @@ export function createGM({apply,leave}){
     if(op==='reset'){
       draft=original;frozen=oldFreeze;picked=''
       return paint('已还原到打开手册时的进度。',data)
+    }
+    if(op==='studio'){
+      draft=workroomStart(key==='craft');picked='studio-'+key
+      return paint('已到铺门口。进入 GM 后点身旁的铺子，开始试玩。',data)
     }
     if(op==='chapter'){
       const item=episodes.find(c=>c.id===key)

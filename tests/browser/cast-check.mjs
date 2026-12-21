@@ -9,6 +9,7 @@ import {atlas} from '../../src/render/assets.mjs'
 import {chapter} from '../../src/debug/gm-chapters.mjs'
 import {gmAction} from '../../src/debug/gm-actions.mjs'
 import {act,advance,restore,useItem} from '../../src/core/state.mjs'
+import {chatAtShop} from '../../src/systems/travel/noodle.mjs'
 import {passable} from '../../src/world/geography.mjs'
 import {world} from '../../src/world/world.mjs'
 
@@ -16,7 +17,8 @@ import {world} from '../../src/world/world.mjs'
 const daySix=gmAction(chapter('town'),'tomorrow').state
 const visit=zone=>gmAction(daySix,'warp',zone).state
 const conversation=visit('town')
-act(conversation,'noodles')
+assert.equal(act(conversation,'noodles').open,'noodle')
+assert.ok(chatAtShop(conversation))
 assert.ok(conversation.talk)
 const teacher=gmAction(chapter('free'),'warp','center').state
 assert.equal(teacher.talk,'teacher')

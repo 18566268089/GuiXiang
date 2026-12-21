@@ -7,6 +7,7 @@ import {chromium} from 'playwright-core'
 import {crops,locations,saveKey} from '../../src/data/data.mjs'
 import {restore} from '../../src/core/state.mjs'
 import {chapter} from '../../src/debug/gm-chapters.mjs'
+import {byKey} from '../../src/data/tables.mjs'
 
 const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(x=>x&&existsSync(x))
@@ -69,6 +70,8 @@ async function run(touch){
     await shoot('time')
     await gm('tab','items')
     await gm('stock','seeds')
+    await gm('appetite','full')
+    await gm('exhaust')
     await p.locator('#gm-cash').fill(String(cash))
     await gm('cash')
     await shoot('items')
@@ -76,6 +79,9 @@ async function run(touch){
     assert.deepEqual(await read(saveKey),normal)
     const edited=await apply()
     assert.equal(edited.minute,17*60+45)
+    assert.equal(edited.satiety,byKey('satietyBand','full').min)
+    assert.equal(edited.energy,0)
+    assert.equal(edited.spent,0)
     const base=chapter('town')
     for(const name of Object.keys(crops))assert.ok(edited.seeds[name]>base.seeds[name],name)
     await shoot('wharf')

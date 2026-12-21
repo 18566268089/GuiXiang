@@ -536,7 +536,7 @@ function frame(now){
       }
       if(!paused()){
         date();updateActions()
-        if($('notice').hidden){
+        if(!gmFrozen&&$('notice').hidden){
           const hint=stateHint(s)
           if(hint)toast(hint,3200)
         }

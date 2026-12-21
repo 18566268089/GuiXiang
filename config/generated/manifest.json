@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "887853b489003f4f88296ad1a95fabf82853bb05781911f620d4b088f7b1b82b",
+  "tables": {
+    "crop": {
+      "file": "crop.json",
+      "rowCount": 3,
+      "sha256": "47207a3afac1314107b35073246d83941ff0f84faf2c30b949e164e3ab93117f"
+    },
+    "cue": {
+      "file": "cue.json",
+      "rowCount": 3,
+      "sha256": "07d4469b2dd22bd6255551e14ebb37a7ead5c1aeeb568a9994544e910f2534e8"
+    },
+    "farmRule": {
+      "file": "farmRule.json",
+      "rowCount": 1,
+      "sha256": "8ccada345ddd54340731cdd6bd6a071f076fc3bcf7cc02427bff6c98d75f69a1"
+    },
+    "item": {
+      "file": "item.json",
+      "rowCount": 7,
+      "sha256": "14e340b0eab73de1f657db92dd5e1969092ad01e0fe3dcd25065dd30a919ec13"
+    },
+    "node": {
+      "file": "node.json",
+      "rowCount": 7,
+      "sha256": "87c9a750c586ba03ef74e177416c4e270e5e1e0d0968bae830394a64bd356ad7"
+    },
+    "reward": {
+      "file": "reward.json",
+      "rowCount": 1,
+      "sha256": "8724e6eb4cae41810ac575b5c8cc59102494faafbac5ffa846f425b08e624e2d"
+    },
+    "rewardLine": {
+      "file": "rewardLine.json",
+      "rowCount": 4,
+      "sha256": "bee693502bac7316a838f9308331c1ec194fe28ff1d329456fe30622f1641281"
+    },
+    "story": {
+      "file": "story.json",
+      "rowCount": 1,
+      "sha256": "ad79867416030a568a201753b37d45ee125679fe647f866642561f101aec84c3"
+    }
+  }
+}

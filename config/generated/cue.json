@@ -1,0 +1,20 @@
+[
+  {
+    "id": 6001,
+    "nodeId": 5003,
+    "actor": "chief",
+    "action": "offerSeeds"
+  },
+  {
+    "id": 6002,
+    "nodeId": 5004,
+    "actor": "chief",
+    "action": "offerSeeds"
+  },
+  {
+    "id": 6003,
+    "nodeId": 5007,
+    "actor": "chief",
+    "action": "pointToSoil"
+  }
+]

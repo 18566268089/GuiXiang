@@ -1,0 +1,10 @@
+* text=auto
+*.mjs text eol=lf
+*.py text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.xlsx binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.gif binary

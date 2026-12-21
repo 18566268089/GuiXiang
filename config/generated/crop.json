@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1001,
+    "seedId": 2101,
+    "produceId": 2001,
+    "nights": 1,
+    "yield": 2,
+    "fieldStyle": "choy",
+    "harvestAction": "pickChoy"
+  },
+  {
+    "id": 1002,
+    "seedId": 2102,
+    "produceId": 2002,
+    "nights": 2,
+    "yield": 3,
+    "fieldStyle": "radish",
+    "harvestAction": "pullRadish"
+  },
+  {
+    "id": 1003,
+    "seedId": 2103,
+    "produceId": 2003,
+    "nights": 3,
+    "yield": 3,
+    "fieldStyle": "pumpkin",
+    "harvestAction": "liftPumpkin"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1101,
+    "plotCount": 6,
+    "lessonCropId": 1001,
+    "stakeItemId": 2201,
+    "stakeCost": 2,
+    "stakeBonus": 1,
+    "seedReturn": 1
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": 2001,
+    "name": "菜心",
+    "kind": "produce",
+    "sellPrice": 4,
+    "bagIcon": "greens"
+  },
+  {
+    "id": 2002,
+    "name": "萝卜",
+    "kind": "produce",
+    "sellPrice": 7,
+    "bagIcon": "radish"
+  },
+  {
+    "id": 2003,
+    "name": "南瓜",
+    "kind": "produce",
+    "sellPrice": 14,
+    "bagIcon": "pumpkin"
+  },
+  {
+    "id": 2101,
+    "name": "菜心籽",
+    "kind": "seed",
+    "sellPrice": null,
+    "bagIcon": "packet"
+  },
+  {
+    "id": 2102,
+    "name": "萝卜籽",
+    "kind": "seed",
+    "sellPrice": null,
+    "bagIcon": "packet"
+  },
+  {
+    "id": 2103,
+    "name": "南瓜籽",
+    "kind": "seed",
+    "sellPrice": null,
+    "bagIcon": "packet"
+  },
+  {
+    "id": 2201,
+    "name": "竹材",
+    "kind": "material",
+    "sellPrice": null,
+    "bagIcon": "bamboo"
+  }
+]

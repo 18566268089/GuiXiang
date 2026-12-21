@@ -1,0 +1,10 @@
+[
+  {
+    "id": 4001,
+    "trigger": "morningAtDoor",
+    "entryId": 5001,
+    "finishPhase": "lesson",
+    "journal": "村长送来了种子和竹材，说屋下的地荒了，该收拾起来了。",
+    "hint": "往下走，到田垄找村长。"
+  }
+]

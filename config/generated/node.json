@@ -1,0 +1,58 @@
+[
+  {
+    "id": 5001,
+    "storyId": 4001,
+    "speaker": "chief",
+    "text": "醒啦？昨晚那阵大风，我在家还惦记着你的窗呢。",
+    "nextId": 5002,
+    "rewardId": null
+  },
+  {
+    "id": 5002,
+    "storyId": 4001,
+    "speaker": "player",
+    "text": "挺稳的。一觉睡到现在，连闹钟都忘了定。",
+    "nextId": 5003,
+    "rewardId": null
+  },
+  {
+    "id": 5003,
+    "storyId": 4001,
+    "speaker": "chief",
+    "text": "那就好。腾只手，接一下。",
+    "nextId": 5004,
+    "rewardId": null
+  },
+  {
+    "id": 5004,
+    "storyId": 4001,
+    "speaker": null,
+    "text": "村长把几包种子塞进我怀里，又从肩上卸下两截竹材。",
+    "nextId": 5005,
+    "rewardId": 3001
+  },
+  {
+    "id": 5005,
+    "storyId": 4001,
+    "speaker": "player",
+    "text": "菜心、萝卜……还有南瓜？这也太多了，我就回来……",
+    "nextId": 5006,
+    "rewardId": null
+  },
+  {
+    "id": 5006,
+    "storyId": 4001,
+    "speaker": "chief",
+    "text": "我知道，透透气嘛。你家屋下面的田，草都长到膝盖了。要是打算长住，总这么荒着可不行。",
+    "nextId": 5007,
+    "rewardId": null
+  },
+  {
+    "id": 5007,
+    "storyId": 4001,
+    "speaker": "chief",
+    "text": "来，跟我下去。先拾掇一垄，哪怕只住几天，也能吃上自己种的菜。",
+    "nextId": null,
+    "rewardId": null
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 3101,
+    "rewardId": 3001,
+    "itemId": 2101,
+    "amount": 3
+  },
+  {
+    "id": 3102,
+    "rewardId": 3001,
+    "itemId": 2102,
+    "amount": 2
+  },
+  {
+    "id": 3103,
+    "rewardId": 3001,
+    "itemId": 2103,
+    "amount": 1
+  },
+  {
+    "id": 3104,
+    "rewardId": 3001,
+    "itemId": 2201,
+    "amount": 2
+  }
+]

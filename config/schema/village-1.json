@@ -1,0 +1,40 @@
+{
+  "saveVersion": "village-1",
+  "requiredGrants": [
+    { "storyId": 4001, "rewardId": 3001 }
+  ],
+  "required": {
+    "item": [
+      { "id": 2001, "kind": "produce" },
+      { "id": 2002, "kind": "produce" },
+      { "id": 2003, "kind": "produce" },
+      { "id": 2101, "kind": "seed" },
+      { "id": 2102, "kind": "seed" },
+      { "id": 2103, "kind": "seed" },
+      { "id": 2201, "kind": "material" }
+    ],
+    "crop": [
+      { "id": 1001, "seedId": 2101, "produceId": 2001 },
+      { "id": 1002, "seedId": 2102, "produceId": 2002 },
+      { "id": 1003, "seedId": 2103, "produceId": 2003 }
+    ],
+    "farmRule": [
+      { "id": 1101, "plotCount": 6, "stakeItemId": 2201 }
+    ],
+    "story": [
+      { "id": 4001, "trigger": "morningAtDoor" }
+    ],
+    "node": [
+      { "id": 5001, "storyId": 4001 },
+      { "id": 5002, "storyId": 4001 },
+      { "id": 5003, "storyId": 4001 },
+      { "id": 5004, "storyId": 4001 },
+      { "id": 5005, "storyId": 4001 },
+      { "id": 5006, "storyId": 4001 },
+      { "id": 5007, "storyId": 4001 }
+    ],
+    "reward": [
+      { "id": 3001, "once": true }
+    ]
+  }
+}

@@ -61,11 +61,20 @@ const gm=createGM({
     else title()
   }
 })
-const paused=()=>!s||!!(s.talk||mode||busy||gm.opened||deferUntil>performance.now())
+let hall=null
+const activeScene=()=>hall||scene
+const stopMoving=()=>{scene.stop();hall?.stop();controls.clear()}
+function interact(){
+  returning=''
+  if(hall)stopMoving()
+  activeScene().interact()
+}
+const paused=()=>!s||!!(s.talk||mode||busy||gm.opened||hall?.paused()||deferUntil>performance.now())
 const scene=world(canvas,marks,{act:perform,toast})
 const controls=createControls({
   gm:openGM,
-  canvas,paused,tap:e=>{returning='';scene.tap(e)},interrupt:()=>{returning='';scene.stop()},interact:()=>{returning='';scene.interact()},bike,home:()=>{persist();title()},
+  canvas,paused,tap:e=>{returning='';activeScene().tap(e)},interrupt:()=>{returning='';scene.stop();hall?.stop()},
+  interact,bike,home:()=>{persist();title()},
   settings(p){
     sound.configure(p.muted?{music:0,effects:0}:p)
     document.body.classList.toggle('reduced',p.reduced)
@@ -91,10 +100,47 @@ function persist(){
   lastSave=performance.now()
   if(!slots.write(s,gmActive)&&!warning){warning=true;toast(feedback('noStorage'),5500)}
 }
+// 堂屋接管街道的输入和常驻界面，门外坐标仍是存档和跨区导航的起点。
+// 进操作台或布置时归还弹层。普通背包、地图等面板独立覆盖在堂屋上。
+function attachHall(api){
+  const previousMode=mode,host=api.canvas.getRootNode().host,room=$('shopScene')
+  // 支持原位移动的浏览器保留焦点和已加载的 Shadow DOM 样式表。
+  const moveTo=container=>{
+    if(container.moveBefore)container.moveBefore(host,null)
+    else container.append(host)
+  }
+  stopMoving()
+  scene.p.ride=false
+  canvas.inert=true
+  hall=api
+  mode=''
+  moveTo(room)
+  room.hidden=false
+  sheet.hidden=true
+  const unbind=controls.bindSurface(api.canvas)
+  refresh(false)
+  return ()=>{
+    if(hall!==api)return
+    stopMoving()
+    unbind()
+    hall=null
+    canvas.inert=false
+    mode=previousMode
+    room.hidden=true
+    sheet.hidden=false
+    moveTo(sheet)
+    refresh(false)
+  }
+}
+function forgetHall(){
+  if(!hall)return
+  hall.dispose()
+  sheet.replaceChildren()
+}
 function openGM(){
   if(!loaded)return toast(feedback('loading'))
   if(mode||busy||gm.opened||controls.opened)return
-  returning='';scene.stop();controls.clear()
+  returning='';stopMoving()
   persist()
   gm.open(s||slots.read()||newGame(),gmActive,gmFrozen,!gmActive&&slots.read(true))
 }
@@ -108,6 +154,7 @@ $('file').onchange=async e=>{
   else begin(pending)
 }
 function title(){
+  forgetHall()
   gmActive=gmFrozen=false
   scene.stop();s=null;busy=false;mode='';run=false
   controls.update({visible:false});sheet.hidden=talk.hidden=hud.hidden=marks.hidden=true
@@ -135,6 +182,7 @@ async function prepare(){
 }
 function begin(state){
   if(!state||!loaded)return
+  forgetHall()
   s=state;mode='';sheet.hidden=true;front.hidden=true
   scene.reset(s)
   returning='';bar.toggle(false);deferUntil=0;run=false;busy=false
@@ -146,15 +194,15 @@ function begin(state){
 function bike(){
   if(paused())return
   if(s.phase!=='free')return toast(feedback('bikeLocked'))
-  if(s.zone==='room')return toast(feedback('bikeOutside'))
+  if(hall||s.zone==='room')return toast(feedback('bikeOutside'))
   scene.p.ride=!scene.p.ride
   toast(scene.p.ride?feedback('mount'):feedback('dismount'),1250)
   sound.fx('coin')
 }
-function date(){bar.update(s,run,scene.p.ride,gmActive?(gmFrozen?'GM Ⅱ':'GM'):'')}
+function date(){bar.update(s,run,scene.p.ride,gmActive?(gmFrozen?'GM Ⅱ':'GM'):'',hall?.venue)}
 function updateActions(){
-  const near=scene.closest(),button=$('interact'),text=nameOf(s,near)
-  const mobile=controls.mobile,canBike=s.phase==='free'&&s.zone!=='room'
+  const near=activeScene().closest(),button=$('interact'),text=hall?near:nameOf(s,near)
+  const mobile=controls.mobile,canBike=!hall&&s.phase==='free'&&s.zone!=='room'
   const label=near===foragePoint&&s.phase==='free'?text:near.startsWith('wood')||near==='vine'?'拾取':near==='chief'||near==='teacher'?'交谈':text
   controls.update({visible:!paused(),action:label,canBike,riding:scene.p.ride})
   if(actionText!==text){
@@ -163,16 +211,18 @@ function updateActions(){
   }
   button.hidden=mobile||!near
   $('pc').hidden=mobile||innerHeight<490
-  bar.direct(s,scene.p,nextGoal,mobile)
+  bar.direct(s,hall?.hero||scene.p,hall?.goal||nextGoal,mobile)
 }
 function refresh(save=true){
   if(!s)return
   if(save)persist()
   const playing=!(s.talk||mode||busy)
   const physical=['bag','seeds','kitchen','eat'].includes(mode)
-  hud.hidden=marks.hidden=!playing&&!physical
+  hud.hidden=!playing&&!physical
+  marks.hidden=!!hall||hud.hidden
+  $('shopScene').inert=!playing
   hud.inert=marks.inert=!playing
-  if(!playing){scene.stop();controls.clear()}
+  if(!playing)stopMoving()
   controls.update({visible:playing})
   date()
   talk.hidden=!s.talk||busy||performance.now()<deferUntil
@@ -225,7 +275,7 @@ function showPanel(){
       }
       options.close()
     }
-    mountFreeCook(sheet,s,{...options,commit,reduced:controls.prefs.reduced,close:()=>finish(false),
+    mountFreeCook(sheet,s,{...options,attachHall,quit:close,commit,reduced:controls.prefs.reduced,close:()=>finish(false),
       done:options.mode==='meal'?()=>finish(true):undefined})
   }
   if(mode==='lease'&&!s.career.shop.opened){
@@ -236,7 +286,7 @@ function showPanel(){
     return
   }
   if(['bench','lease','partner'].includes(mode))
-    return enterRoom(sheet,s,{mode,close,commit,freeCook,reduced:controls.prefs.reduced})
+    return enterRoom(sheet,s,{mode,close,commit,freeCook,attachHall,reduced:controls.prefs.reduced})
   if(mode==='trip'){
     if(selected==='ledger'){
       sheet.innerHTML=ledgerHTML(s)
@@ -359,6 +409,7 @@ function walkWithItem(item){
     const message=block(s,item.zone)
     if(message)return toast(message)
   }
+  if(hall)return hall.exit(()=>walkWithItem(item))
   returning=item
   scene.walk(item.zone===s.zone?item.object:'go-'+hop(item.zone))
 }
@@ -373,8 +424,8 @@ function minigame(kind){
 function photograph(){
   if(mode)close()
   returning='';busy=true;refresh()
-  scene.draw(performance.now()/1000,0,controls.prefs.reduced,controls.mobile)
-  openCamera(canvas,s,{onPhoto:()=>{rememberPhoto(s);persist()},close:()=>{busy=false;refresh(false)}})
+  if(!hall)scene.draw(performance.now()/1000,0,controls.prefs.reduced,controls.mobile)
+  openCamera(hall?.canvas||canvas,s,{onPhoto:()=>{rememberPhoto(s);persist()},close:()=>{busy=false;refresh(false)}})
 }
 function goBack(action){
   if(mode)close()
@@ -383,6 +434,7 @@ function goBack(action){
     return toast(text)
   }
   if(s.zone==='room'&&action==='home')return toast(feedback('inside'))
+  if(hall)return hall.exit(()=>goBack(action))
   returning=action
   if(s.zone==='home'&&s.day===1){
     returning=''
@@ -433,6 +485,11 @@ function hop(zone){
   return nextHop(s.zone,zone)
 }
 function route(zone){
+  if(hall){
+    if(zone!==s.zone&&block(s,zone))return toast(block(s,zone))
+    if(mode)close()
+    return hall.exit(()=>route(zone))
+  }
   if(zone===s.zone||s.zone==='room'&&zone==='home')return close()
   if(s.zone==='room'&&s.day===1)return toast(feedback('stay'))
   const message=block(s,zone)
@@ -496,7 +553,7 @@ function dispatch(key,value,qty){
     case 'save':return slots.download(s,gmActive)
     case 'yes':return yes()
     case 'answer':return step(Number(value))
-    case 'settings':scene.stop();return controls.open(!!s)
+    case 'settings':stopMoving();return controls.open(!!s)
     case 'gm':return openGM()
     case 'bag':case 'map':case 'seeds':case 'restart':return open(key)
     case 'close':return back()
@@ -522,11 +579,12 @@ function dispatch(key,value,qty){
     case 'guide':
       returning='';bar.toggle(false);controls.layout();scene.reflow()
       if(mode)close()
+      if(hall&&!paused())return hall.guide()
       if(!paused()&&nextGoal.target)return walkWithItem({zone:nextGoal.zone,object:nextGoal.target})
       if(!paused())scene.walk(nextGoal.id)
       return
     case 'route':return route(value)
-    case 'interact':return scene.interact()
+    case 'interact':return interact()
     case 'share-box':if(mode==='gift')finishMeal(shareLunch(s,value));return
     case 'join-fair':if(mode==='feast')finishMeal(joinFair(s));return
     case 'fair-chat':case 'chat':chat(s);persist();return close()
@@ -583,7 +641,7 @@ addEventListener('keydown',e=>{
   if(paused())return
   if(directions.includes(key)){returning='';e.preventDefault();scene.keys.add(key);return}
   if(e.repeat)return
-  if(ok){returning='';e.preventDefault();scene.interact()}
+  if(ok){e.preventDefault();interact()}
   else if(key==='shift'){run=!run;toast(run?feedback('run'):feedback('walk'),900)}
   else if(key==='escape')dispatch('settings')
   else if(key==='b')bike()
@@ -591,15 +649,21 @@ addEventListener('keydown',e=>{
   else if(key==='q'&&!$('packet').hidden)open('seeds')
 })
 addEventListener('keyup',e=>scene.keys.delete(e.key.toLowerCase()))
-addEventListener('blur',()=>{scene.stop();persist()})
+addEventListener('blur',()=>{stopMoving();persist()})
 addEventListener('pagehide',persist)
-document.addEventListener('visibilitychange',()=>{if(document.hidden){scene.stop();persist()}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMoving();persist()}})
 let previous=0
 function frame(now){
   const dt=Math.min(.06,(now-previous)/1000)
   if(dt<(controls.mobile||s?.talk||mode?1/34:1/70)){requestAnimationFrame(frame);return}
   previous=now
-  if(s){
+  if(hall){
+    // 堂屋按订单结算用时。弹层、摆设与烹饪时不推进人物或街上剧情。
+    if(!paused()&&!controls.opened){
+      hall.move(dt,controls.vector,run,scene.keys)
+      if(hall&&!paused()){date();updateActions()}
+    }
+  }else if(s){
     if(!paused()&&!controls.opened){
       const was=s.minute,night=s.night
       if(!gmFrozen)tick(s,dt)

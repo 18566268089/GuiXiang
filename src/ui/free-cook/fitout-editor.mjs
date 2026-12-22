@@ -78,12 +78,13 @@ export function mountEditor(el,{state,canvas,view,s,draw,done,toast}){
   const action=key=>$('[data-fit-action="'+key+'"]')
   const shelf=$('.fitShelf'),palette=$('.fitPalette'),selection=$('.fitSelection'),hint=$('.fitHint')
   const prompt=$('dialog'),bar=$('.fitBar'),budget=$('.fitBudget span')
+  const viewTools=$('.fitView'),finishes=$('.fitFinishings')
   const events=new AbortController()
   const on=(node,type,handler,options)=>node.addEventListener(type,handler,{...options,signal:events.signal})
   const styles={touchAction:canvas.style.touchAction,cursor:canvas.style.cursor}
   canvas.style.touchAction='none'
   const undo=[],redo=[],pointers=new Map()
-  let gesture,pinch,space=false,finished=false,edgeFrame
+  let gesture,pinch,space=false,finished=false,edgeFrame,topInset=0,rightInset=0
   const snapshot=()=>({items:state.items,wall:state.wall,floor:state.floor})
   const initial=snapshot()
   const changed=()=>state.items!==initial.items||state.wall!==initial.wall||state.floor!==initial.floor
@@ -135,7 +136,7 @@ export function mountEditor(el,{state,canvas,view,s,draw,done,toast}){
   function reveal(){
     const b=box(state.selected),x=b.x+b.w/2,y=b.y+b.h/2
     const p=view.screen(x,y)
-    if(p.x<36||p.x>el.clientWidth-36||p.y<bar.offsetTop+bar.offsetHeight||p.y>shelf.offsetTop)view.centerOn(x,y)
+    if(p.x<36||p.x>el.clientWidth-rightInset-36||p.y<topInset||p.y>shelf.offsetTop)view.centerOn(x,y)
   }
   function turn(){
     if(!state.selected||turns(state.selected)<2)return
@@ -219,10 +220,10 @@ export function mountEditor(el,{state,canvas,view,s,draw,done,toast}){
     const b=box(o),image=cover(o,state.items)
     const foot=view.screen(b.x+b.w/2,b.y+b.h),top=view.screen(b.x,image.top).y
     const h=selection.offsetHeight,m=selection.offsetWidth/2+6
-    const bottom=shelf.offsetTop-6,min=bar.offsetTop+bar.offsetHeight+5
+    const bottom=shelf.offsetTop-6,min=topInset+5
     const under=view.screen(X,Y+ROWS*CH).y+24
     const y=under+h<bottom?under:top-h-12>=min?top-h-12:foot.y+11
-    selection.style.left=clamp(foot.x,m,el.clientWidth-m)+'px'
+    selection.style.left=clamp(foot.x,m,el.clientWidth-rightInset-m)+'px'
     selection.style.top=clamp(y,min,bottom-h)+'px'
   }
   function updateShelf(available){
@@ -281,7 +282,12 @@ export function mountEditor(el,{state,canvas,view,s,draw,done,toast}){
     draw()
   }
   function fit(){
-    view.fit(true,{top:bar.offsetTop+bar.offsetHeight,bottom:el.clientHeight-shelf.offsetTop})
+    // 竖屏缩放键和窄屏的墙面、地板键会折到第二行。横屏缩放键在右边单列。
+    const stacked=viewTools.offsetHeight>viewTools.offsetWidth
+    const barBottom=bar.offsetTop+Math.max(bar.offsetHeight,finishes.offsetTop+finishes.offsetHeight)
+    topInset=stacked?barBottom:Math.max(barBottom,viewTools.offsetTop+viewTools.offsetHeight)
+    rightInset=stacked?el.clientWidth-viewTools.offsetLeft:0
+    view.fit(true,{top:topInset,right:rightInset,bottom:el.clientHeight-shelf.offsetTop,editing:true})
     anchor()
     draw()
   }
@@ -326,7 +332,7 @@ export function mountEditor(el,{state,canvas,view,s,draw,done,toast}){
     if(gesture?.mode!=='move'||!gesture.moved)return
     const {x,y}=gesture.last
     const force=(p,span)=>clamp((36-p)/36,0,1)-clamp((36+p-span)/36,0,1)
-    const dx=force(x,el.clientWidth),dy=force(y,shelf.offsetTop)
+    const dx=force(x,el.clientWidth-rightInset),dy=force(y-topInset,shelf.offsetTop-topInset)
     if(!dx&&!dy)return
     const previous=view.world(x,y)
     view.pan(dx*5,dy*5)
@@ -510,6 +516,9 @@ export function mountEditor(el,{state,canvas,view,s,draw,done,toast}){
   refresh()
   fit()
   observer.observe(canvas)
+  // 切换到布置时，外部样式表可能比画布晚生效。工具栏就位后重新量取可用范围。
+  observer.observe(bar)
+  observer.observe(shelf)
   toast('拖入或点选家什，放好后再结算。绿点是可用座位，红点表示受阻。',3200)
 
   function destroy(){

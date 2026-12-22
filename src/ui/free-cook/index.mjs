@@ -34,7 +34,7 @@ function utensils(){
 }
 
 // 仅在进入灶间时创建画布和订单。案板、火候、切片缓存随离场释放。
-export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced=false,close,commit,meal,done}){
+export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced=false,close,commit,meal,done,attachHall,quit}){
   const service=mode==='service',home=mode==='meal'
   const venue=home?'老屋灶台':service?(own?ct('shopOwn'):'陈记面馆'):'自由试菜'
   const panel=document.createElement('section')
@@ -55,7 +55,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   let opened=false,stock=freeStock(s),finished=false
   let method,zone='prep',plated
   const updateCounter=service?installCounter($):null
-  const diningRoom=service?dining({s,own,hero,venue,reduced,$,commit,show,beep,leave,exit,
+  const diningRoom=service?dining({s,own,hero,venue,reduced,attachHall,$,commit,show,beep,leave,exit,
     hide(){cancelHand();inMenu=true;$('app').hidden=true;$('catalog').hidden=true;lastFrame=0},
     start(ref,station){method=station;start(ref.id,ref)},
     resume(ready){inMenu=false;$('app').hidden=false;switchZone(ready?'cook':'prep')},
@@ -78,14 +78,15 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   const foodLabel=it=>names[it.id]+(it.cut==='mixed'?'混切':it.cut?cuts[it.cut][1]:'')
   const hasSpace=id=>!!find(id)||items.filter(x=>category(x.id)===category(id)).length<2
   const signal=new AbortController()
-  function exit(eat=false){
+  function exit(eat=false,afterDoor){
     if(finished||!panel.isConnected)return
     finished=true
     diningRoom?.clear()
     signal.abort()
     clearTimeout(noticeTime)
     if(pop.open)pop.close()
-    if(eat)done()
+    if(afterDoor){quit();afterDoor()}
+    else if(eat)done()
     else close()
   }
   function beep(kind='tap'){
@@ -163,6 +164,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   panel.addEventListener('back',back)
   // 选料会重绘货架，刚点过的按钮移除后浏览器会把焦点退回 body。
   document.addEventListener('keydown',e=>{
+    if(service&&opened&&!$('hall').hidden&&!pop.open)return
     if(!panel.isConnected||(e.target!==panel&&e.target!==document.body))return
     e.stopPropagation()
     if(e.key==='Escape'){e.preventDefault();if(!e.repeat)back()}

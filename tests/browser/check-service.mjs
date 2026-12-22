@@ -152,7 +152,7 @@ async function check(mobile,own,shortage){
       assert.equal(Object.hasOwn(signed.career.shop,'leaseSeen'),false)
       assert.deepEqual(restore(JSON.stringify(signed)),signed)
       await lease('in')
-      assert.equal(await p.locator('#workroom h2').innerText(),ct('shopOwn'))
+      assert.ok((await p.locator('#location').innerText()).includes(ct('shopOwn')))
       await hit('#workroom [data-return]')
       if(mobile)await p.setViewportSize(viewport)
       await enter()

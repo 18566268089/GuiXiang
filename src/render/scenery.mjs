@@ -158,6 +158,8 @@ function interior(c,a,night){
  const w=img.rooms.width/2,h=img.rooms.height/2,sill=Math.round(h*.395)
  c.drawImage(img.rooms,3,3,w-6,sill,0,0,a.w,150)
  c.drawImage(img.rooms,3,sill+3,w-6,h-sill-6,0,150,a.w,a.h-150)
+ // 窗棂和木板在原画宽度 800 的坐标下绘制，随墙面等比横移。
+ c.save();c.scale(a.w/800,1)
  if(night){
   for(const x of [82,535]){
    c.fillStyle='#14254fc2'
@@ -178,27 +180,59 @@ function interior(c,a,night){
   drawCrop(c,'materials',649+i*24,686+i*53,490,54,79,y,202,16)
   for(const x of [88,273])dab(c,x,y+7,1.9,1.8,'#604332')
  }
+ c.restore()
  for(const [,,x,y,w] of a.props)dab(c,x+6,y-3,w*.48,10,'#482d2247')
+ const door=a.points.find(q=>q.id==='go-home')
+ c.save();c.translate(door.x,door.y)
  c.fillStyle='#5c7668';c.strokeStyle='#fee4a9';c.lineWidth=2
- c.beginPath();c.roundRect(341,469,118,49,4);c.fill();c.stroke()
+ c.beginPath();c.roundRect(-59,-18,118,49,4);c.fill();c.stroke()
  c.beginPath()
- for(const x of [345,447])for(let y=474;y<518;y+=5){
+ for(const x of [-55,47])for(let y=-13;y<31;y+=5){
   c.moveTo(x,y);c.lineTo(x+8,y-1)
  }
- c.moveTo(384,489);c.lineTo(400,500);c.lineTo(416,489)
- c.stroke()
+ c.moveTo(-16,2);c.lineTo(0,13);c.lineTo(16,2)
+ c.stroke();c.restore()
+}
+
+// 从室内看见的院子沿用屋外地表和树木，出门小径与门垫对齐。
+function courtyard(home,night){
+ const canvas=document.createElement('canvas')
+ canvas.width=home.w;canvas.height=home.h
+ const c=canvas.getContext('2d')
+ meadow(c,'home',home)
+ for(const [sheet,i,x,y,w,h] of home.props)if(sheet==='banks'&&i!==6)sprite(c,sheet,i,x,y,w,h)
+ for(const [x,y,i,h] of home.trees)sprite(c,'trees',i,x,y,h*1.02,h)
+ c.fillStyle=night?'#111b3fc4':'#203c326e'
+ c.fillRect(0,0,home.w,home.h)
+ return canvas
 }
 
 // 静景只保留当前地图，安卓端切区时可回收旧地表和多种纹理。
 let cache
-export function floor(zone,a,night){
- if(cache?.zone===zone&&cache.night===night)return cache.canvas
- const canvas=document.createElement('canvas')
- canvas.width=a.w;canvas.height=a.h
- const c=canvas.getContext('2d')
- c.imageSmoothingQuality='high'
- if(zone==='room')interior(c,a,night)
- else meadow(c,zone,a)
- cache={zone,night,canvas}
- return canvas
+export function paintFloor(c,zone,a,night,home){
+ const edge=zone==='room'?32:0
+ if(cache?.zone!==zone||cache.night!==night){
+  const canvas=document.createElement('canvas')
+  canvas.width=a.w+2*edge;canvas.height=a.h+2*edge
+  const layer=canvas.getContext('2d')
+  layer.imageSmoothingQuality='high'
+  if(zone==='room'){
+   layer.translate(edge,edge)
+   layer.shadowColor='#301d1ade';layer.shadowBlur=22;layer.shadowOffsetY=9
+   layer.fillStyle='#603e29';layer.fillRect(0,0,a.w,a.h)
+   layer.shadowColor='transparent'
+   interior(layer,a,night)
+  }else meadow(layer,zone,a)
+  cache={zone,night,canvas}
+ }
+ if(zone==='room'){
+  const yard=cache.yard??=courtyard(home,night)
+  const [,,x,y]=home.buildings[0],m=c.getTransform()
+  const cx=a.w/2,cy=a.h
+  // 超宽屏和竖屏也让院子铺到画布边缘，室内层保持原来的世界坐标。
+  const k=Math.max(2.05,(m.e/m.a+cx)/x,((c.canvas.width-m.e)/m.a-cx)/(home.w-x),
+   (m.f/m.d+cy)/y,((c.canvas.height-m.f)/m.d-cy)/(home.h-y))
+  c.drawImage(yard,cx-x*k,cy-y*k,home.w*k,home.h*k)
+ }
+ c.drawImage(cache.canvas,-edge,-edge)
 }

@@ -1,97 +1,80 @@
 import {walkable,walkRoute,door} from '../../systems/career/fitout.mjs'
+import {movement} from '../../input/movement.mjs'
+import {pace} from '../../data/data.mjs'
+import {sound} from '../../audio/sound.mjs'
 import {point,cell} from './room-view.mjs'
 
-const moves={
-  arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],
-  arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1]
-}
 const heading=(dx,dy)=>Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up'
 
-// 按住方向键逐格走。直接点目标时使用和布置检查相同的占格与通道。
-export function walkHall({canvas,items,hero,view,reduced,draw,layoutLabels,paused,interact,signal}){
-  const open=walkable(items),keys=new Set()
-  const here=()=>cell(hero)
-  if(!Number.isFinite(hero.x)||!open(here().x,here().y)){
+// 沿用街道的方向、摇杆和跑步设置。手动移动和点地寻路共用家具占格。
+export function walkHall({canvas,items,hero,view,reduced,draw,layoutLabels,exit}){
+  const open=walkable(items)
+  const canStand=(x,y)=>{const p=cell({x,y});return open(p.x,p.y)}
+  if(!Number.isFinite(hero.x)||!canStand(hero.x,hero.y)){
     const y=open(door.x,door.y-1)?door.y-1:door.y
     Object.assign(hero,point(door.x,y),{dir:'up',phase:-1})
   }
-  let route=[],finish,step,frame,time,pace
+  let route=[],finish,foot=0,speed=0
   function stop(){
-    keys.clear()
-    cancelAnimationFrame(frame)
-    route=[];finish=step=frame=time=null
-    hero.phase=-1
+    route=[];finish=null
+    if(hero.phase!==-1){hero.phase=-1;draw()}
   }
-  function next(){
-    const from=here()
-    let dest=route.shift()
-    if(!dest&&keys.size){
-      const [dx,dy]=moves[[...keys].at(-1)]
-      dest={x:from.x+dx,y:from.y+dy}
-      hero.dir=heading(dx,dy)
-      if(!open(dest.x,dest.y))dest=null
-    }
-    if(!dest){
-      const done=finish
-      stop();draw();done?.()
-      return
-    }
-    const p=point(dest.x,dest.y)
-    hero.dir=heading(p.x-hero.x,p.y-hero.y)
-    step={x:hero.x,y:hero.y,to:p,t:0}
-    frame=requestAnimationFrame(tick)
-  }
-  function tick(now){
-    if(paused()||!canvas.isConnected){stop();return}
-    const dt=time?Math.min(now-time,60):16
-    time=now
-    const f=step.t=Math.min(1,step.t+dt/pace)
-    hero.x=step.x+(step.to.x-step.x)*f
-    hero.y=step.y+(step.to.y-step.y)*f
-    hero.phase=reduced?-1:now*.019
+  function show(){
     const {x,y}=view.screen(hero.x,hero.y)
-    if(x<26||x>canvas.clientWidth-26||y<88||y>canvas.clientHeight-14){
+    if(x<28||x>canvas.clientWidth-28||y<90||y>canvas.clientHeight-60){
       view.centerOn(hero.x,hero.y)
       layoutLabels()
     }
     draw()
-    if(f===1)next()
-    else frame=requestAnimationFrame(tick)
   }
   function go(to,done){
     stop()
-    const from=here()
-    route=walkRoute(items,from,to)
-    const end=route.at(-1)||from
+    const from=cell(hero),path=walkRoute(items,from,to)
+    const end=path.at(-1)||from
     if(done&&(end.x!==to.x||end.y!==to.y))return
-    if(reduced||!route.length){
+    if(reduced||!path.length){
       Object.assign(hero,point(end.x,end.y))
-      draw();done?.()
+      show();done?.()
       return
     }
+    route=path.map(p=>point(p.x,p.y))
     finish=done
-    pace=Math.min(116,940/route.length)
-    next()
+    speed=Math.max(pace.walk*1.8,route.length*54)
   }
-  function keydown(e){
-    if(e.ctrlKey||e.metaKey||e.altKey||paused()||!canvas.isConnected)return
-    const key=e.key.toLowerCase()
-    if(key==='e'){
-      e.preventDefault()
-      if(!e.repeat)interact(here())
-      return
-    }
-    if(!Object.hasOwn(moves,key))return
-    e.preventDefault()
-    if(e.repeat||keys.has(key))return
-    if(!keys.size&&step)stop()
-    keys.add(key)
-    pace=122
-    if(!step)next()
+  function move(dt,vector,run,keys){
+    const {x,y}=movement(keys,vector)
+    const manual=x||y,ox=hero.x,oy=hero.y
+    if(manual){
+      route=[];finish=null
+      hero.dir=heading(x,y)
+      const stride=(run?pace.run:pace.walk)*1.8*dt
+      const a=ox+x*stride,b=oy+y*stride
+      const horizontal=canStand(a,oy),vertical=canStand(ox,b)
+      if(horizontal)hero.x=a
+      if(vertical&&(!horizontal||canStand(a,b)))hero.y=b
+      const at=cell(hero)
+      if(y>.35&&at.y===door.y&&(at.x===door.x||at.x===door.x+1)){
+        keys.clear();stop();exit();return
+      }
+    }else if(route.length){
+      let distance=dt*speed
+      while(route.length&&distance>0){
+        const dx=route[0].x-hero.x,dy=route[0].y-hero.y,d=Math.hypot(dx,dy)
+        hero.dir=heading(dx,dy)
+        if(d<=distance){Object.assign(hero,route.shift());distance-=d}
+        else{hero.x+=dx*distance/d;hero.y+=dy*distance/d;break}
+      }
+      if(!route.length){
+        const done=finish
+        finish=null;hero.phase=-1;show();done?.()
+        return
+      }
+    }else return stop()
+    const moved=Math.hypot(hero.x-ox,hero.y-oy)
+    hero.phase=moved&&!reduced?Math.max(0,hero.phase)+moved*(run?.052:.069)/1.8:-1
+    foot+=moved
+    if(foot>88){foot=0;sound.fx('step')}
+    show()
   }
-  window.addEventListener('keydown',keydown,{signal,capture:true})
-  window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()),{signal})
-  window.addEventListener('blur',stop,{signal})
-  signal.addEventListener('abort',stop,{once:true})
-  return {go,stop}
+  return {go,stop,move}
 }

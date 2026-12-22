@@ -5,7 +5,7 @@ import {fitout,saveFitout,inspect} from '../../src/systems/career/fitout.mjs'
 export function equip(s,...tools){
   const draft=fitout(s)
   for(const [i,type] of tools.entries()){
-    const [x,y]=[[11,0],[0,2],[4,2]][i]
+    const [x,y]=[[14,0],[0,0],[22,0]][i]
     draft.items.push({id:100+i,type,x,y,rot:0,v:0})
   }
   assert.equal(saveFitout(s,draft),true)

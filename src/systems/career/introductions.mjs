@@ -3,6 +3,7 @@ import {careerRule,careerDishes,ct} from '../../data/career.mjs'
 import {record} from '../life/life.mjs'
 import {scenes} from '../../world/geography.mjs'
 import {shopDefaults,validShop} from './shop.mjs'
+import {expandFitout} from './fitout-state.mjs'
 import {validCraft} from './craft.mjs'
 
 export function careerDefaults(){
@@ -58,6 +59,7 @@ export function loadCareer(s){
     !Number.isSafeInteger(c.lastGiftDay)||!Number.isSafeInteger(c.gifts)||c.gifts<0||
     c.gifts>c.lastGiftDay||c.lastGiftDay>s.day||!!c.lastGiftDay!==!!c.gifts)return false
   if(!['none','leak','fixed','returned'].includes(c.kettle)||!validCraft(c)||!validShop(s)||!validStudios(s))return false
+  expandFitout(c.shop)
   if(![c.craftSales,c.craftCost].every(n=>Number.isSafeInteger(n)&&n>=0))return false
   if(c.craftSales&&!c.made.basket||c.craftCost&&!mended(c))return false
   if(c.apprentice&&!mended(c)||c.partner&&!c.invited||c.invited&&c.leaveFirst||

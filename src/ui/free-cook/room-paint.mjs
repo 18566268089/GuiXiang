@@ -1,9 +1,14 @@
-import {X,Y,CW,CH,footprint,support} from '../../systems/career/fitout.mjs'
+import {X,Y,CW,CH,COLS,ROWS,door,footprint,support} from '../../systems/career/fitout.mjs'
 import {drawCrop,sprite} from '../../shared/artwork.mjs'
 import {texture} from '../../shared/landscape.mjs'
 import {rng} from '../../shared/terrain.mjs'
 import {player} from '../../render/cast.mjs'
 import {paint} from './paint.mjs'
+
+// 地板边缘留出木槛。房间从后墙向两边和门前扩，厨具、人物仍按原来的格距绘制。
+const wallH=292
+export const roomBox={left:X-50,top:Y-wallH,w:COLS*CW+100,h:wallH+ROWS*CH+60}
+export const mat={x:X+door.x*CW,y:Y+door.y*CH,w:CW*2,h:CH+48}
 
 // 物件占地以左上格为准。绘制、灯牌和拾取共用同一张投影，脚底落在占地的下边缘。
 export function rect(o){
@@ -71,6 +76,22 @@ function rug(c,v,w,h){
   }
   c.clip()
   drawCrop(c,'rooms',sx,sy,sw,sh,0,0,w,h)
+}
+export function threshold(c){
+  c.save()
+  c.translate(mat.x,mat.y)
+  c.save()
+  rug(c,1,mat.w,mat.h)
+  c.restore()
+  c.translate(mat.w/2,mat.h/2)
+  c.lineCap='round';c.lineJoin='round'
+  c.beginPath()
+  for(const y of [-11,4]){
+    c.moveTo(-17,y);c.lineTo(0,y+11);c.lineTo(17,y)
+  }
+  c.lineWidth=10;c.strokeStyle='#4a442bbd';c.stroke()
+  c.lineWidth=6;c.strokeStyle='#fff4cd';c.stroke()
+  c.restore()
 }
 
 // 共用灶身。裁掉原来的汤锅，保留对应朝向的炉门、侧墙或砖背，再叠上玩家购买的厨具。
@@ -171,16 +192,22 @@ function patch(c,x,y,w,h,draw){
   c.drawImage(p.canvas,x,y)
 }
 function room(wall,floor,night){
-  const c=surface(1260,730)
+  const {w,h}=roomBox,c=surface(w,h)
+  c.scale(w/1260,wallH/230)
   const crop=(ctx,i,x,y,w,h,dx,dy,dw,dh)=>{
     const n=[0,2,1,3][i]
     drawCrop(ctx,'rooms',768*(n%2)+x,Math.floor(n/2)*512+y,w,h,dx,dy,dw,dh)
   }
   crop(c,wall,4,5,760,205,0,0,1260,230)
+  c.save()
+  c.translate(0,230)
+  c.scale(1,(h-wallH)*230/(500*wallH))
+  c.translate(0,-230)
   crop(c,floor,4,210,760,298,0,230,1260,500)
   patch(c,381,299,498,285,p=>{
     for(let n=0;n<4;n++)crop(p,floor,234,410+(n*13)%35,302,45,0,n*74,498,75)
   })
+  c.restore()
   if(wall===1){
     patch(c,538,10,214,204,p=>{
       for(let n=0;n<3;n++)crop(p,wall,20,44,51,149,n*72,0,72,204)
@@ -258,13 +285,13 @@ export function garden(){
   return c.canvas
 }
 export function backdrop(wall=1,floor=1,night=false){
-  const c=surface(1840,934)
-  c.translate(200,0)
-  for(let i=0;i<12;i++)if(i<5||i>6)sprite(c,'banks',3,60+i*120,782,176,74)
+  const {w,h}=roomBox,c=surface(w+580,h+193)
+  c.translate(290,0)
+  for(let i=-7;i<=7;i++)if(Math.abs(i)>1)sprite(c,'banks',3,w/2+i*120,h+34,176,74)
   c.shadowColor='#301d1ace';c.shadowBlur=25;c.shadowOffsetY=13
-  c.drawImage(room(wall,floor,night),90,18)
+  c.drawImage(room(wall,floor,night),0,0)
   c.shadowColor='transparent'
-  for(const [x,y,w,i] of [[17,827,301,5],[180,881,255,0],[1261,886,219,0],[1449,821,331,1]])
-    sprite(c,'trees',i,x,y,w,w)
+  for(const [x,y,size,i] of [[-73,79,301,5],[90,133,255,0],[w-89,138,219,0],[w+99,73,331,1]])
+    sprite(c,'trees',i,x,h+y,size,size)
   return c.canvas
 }

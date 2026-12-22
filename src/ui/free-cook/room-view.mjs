@@ -1,10 +1,12 @@
 import {COLS,ROWS,CW,CH,X,Y,door,catalog,support,removed,turns,inspect} from '../../systems/career/fitout.mjs'
-import {bitmap,cover,rect,oval,owner,customer,guestPoint,backdrop,garden} from './room-paint.mjs'
-export {cover,rect,guestPoint,icon} from './room-paint.mjs'
+import {bitmap,cover,rect,oval,owner,customer,guestPoint,backdrop,garden,roomBox,threshold} from './room-paint.mjs'
+export {cover,rect,guestPoint,icon,mat} from './room-paint.mjs'
 
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
 export const cell=({x,y})=>({x:Math.floor((x-X)/CW),y:Math.floor((y-Y)/CH)})
 export const point=(x,y)=>({x:X+(x+.5)*CW,y:Y+(y+.5)*CH})
+const centerX=roomBox.left+roomBox.w/2,centerY=roomBox.top+roomBox.h/2
+const viewWidth=roomBox.w+120,viewHeight=roomBox.h+88
 
 // 层级同时用于绘制和拾取，桌饰跟随桌子，坐着的人跟随座椅。
 function layers(items,guests=[]){
@@ -72,38 +74,40 @@ function indicators(c,z,items,plan){
 
 export function createView(canvas){
   const c=canvas.getContext('2d',{alpha:false}),sprites=new Map()
-  const camera={x:720,y:390,z:1}
-  let ratio=1,width=1,height=1,mid=0,minScale=1
+  const camera={x:centerX,y:centerY,z:1}
+  let ratio=1,width=1,height=1,midX=0,midY=0,minScale=1,gardenScale=1
   let woods,room,key
   function screen(x,y){
-    return {x:width/2+(x-camera.x)*camera.z,y:mid+(y-camera.y)*camera.z}
+    return {x:midX+(x-camera.x)*camera.z,y:midY+(y-camera.y)*camera.z}
   }
   function world(x,y){
-    return {x:(x-width/2)/camera.z+camera.x,y:(y-mid)/camera.z+camera.y}
+    return {x:(x-midX)/camera.z+camera.x,y:(y-midY)/camera.z+camera.y}
   }
   function centerOn(x,y){
-    const dx=Math.min(680,width/(2*camera.z)),dy=Math.min(390,height/(2*camera.z))
-    camera.x=clamp(x,40+dx,1400-dx)
-    camera.y=clamp(y,dy,780-dy)
+    const dx=Math.max(0,(viewWidth-width/camera.z)/2),dy=Math.max(0,(viewHeight-height/camera.z)/2)
+    camera.x=clamp(x,centerX-dx,centerX+dx)
+    camera.y=clamp(y,centerY-dy,centerY+dy)
   }
-  function fit(full=false,{top=0,bottom=0}={}){
+  function fit(full=false,{top=0,bottom=0,left=0,right=0,editing=false}={}){
     const box=canvas.getBoundingClientRect()
-    width=Math.max(1,box.width);height=Math.max(1,box.height-top-bottom)
-    mid=top+height/2
-    ratio=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5600000/(width*Math.max(1,box.height))))
-    canvas.width=Math.round(width*ratio);canvas.height=Math.max(1,Math.round(box.height*ratio))
+    width=Math.max(1,box.width-left-right);height=Math.max(1,box.height-top-bottom)
+    midX=left+width/2;midY=top+height/2
+    ratio=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5600000/Math.max(1,box.width*box.height)))
+    canvas.width=Math.max(1,Math.round(box.width*ratio));canvas.height=Math.max(1,Math.round(box.height*ratio))
     c.imageSmoothingQuality='medium'
-    minScale=Math.min(width/1510,height/900)
+    minScale=Math.min(width/(viewWidth+180),height/(viewHeight+120))
+    // 按最远取景时的画布边界铺满庭院，避免宽屏缩小时两侧露底。
+    gardenScale=Math.max(roomBox.w/1260,(Math.max(midX,box.width-midX)+1)/(1800*minScale),
+      (Math.max(midY,box.height-midY)+1)/(2400*minScale))
     const portrait=width/height<.93
     // 编辑器的工具栏可以盖住屋檐。始终让整块地面和最靠墙的物件留在两栏之间。
-    const editing=top+bottom>0
-    camera.z=Math.min(width/(portrait&&!full?890:1300),height/(editing?598:760))
-    centerOn(720,editing?427:390)
+    camera.z=Math.min(width/(portrait&&!full?viewWidth*.74:viewWidth),height/(editing?ROWS*CH+166:viewHeight))
+    centerOn(centerX,editing?Y+ROWS*CH/2-55:centerY)
   }
   function pan(dx,dy){
     centerOn(camera.x-dx/camera.z,camera.y-dy/camera.z)
   }
-  function zoom(scale,x=width/2,y=mid){
+  function zoom(scale,x=midX,y=midY){
     const before=world(x,y)
     camera.z=clamp(scale,minScale,Math.max(minScale*3,1.85))
     const after=world(x,y)
@@ -166,20 +170,21 @@ export function createView(canvas){
   function draw(state){
     const {items,building,selected,hover,bad,hero,guests,wall,floor,night}=state
     const zoom=camera.z,z=zoom*ratio
-    c.setTransform(z,0,0,z,ratio*width/2-camera.x*z,ratio*mid-camera.y*z)
+    c.setTransform(z,0,0,z,ratio*midX-camera.x*z,ratio*midY-camera.y*z)
     const style=[wall,floor,night].join('/')
     if(style!==key){room=backdrop(wall,floor,night);key=style}
     woods??=garden()
     c.fillStyle='#394a38'
     const origin=world(0,0)
     c.fillRect(origin.x-1,origin.y-1,canvas.width/z+2,canvas.height/z+2)
-    c.drawImage(woods,-1080,-2010,3600,4800)
-    c.drawImage(room,-200,0)
+    c.drawImage(woods,centerX-1800*gardenScale,centerY-2400*gardenScale,3600*gardenScale,4800*gardenScale)
+    c.drawImage(room,roomBox.left-290,roomBox.top)
 
     const list=selected?removed(items,selected):items
     const order=layers(list,building?[]:guests)
     for(const {o} of order)if(o.type==='rug')piece(o,list)
     if(selected?.type==='rug')piece(selected,list,true,bad)
+    threshold(c)
     if(building)grid(c,zoom)
     if(selected?.type==='rug')shade(c,rect(selected),zoom,bad)
     if(hover?.type==='rug'&&!selected)shade(c,rect(hover),zoom,false,true)

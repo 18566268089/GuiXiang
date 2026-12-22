@@ -1,11 +1,10 @@
-import {showTime} from '../../data/travel.mjs'
 import {waitingOrders,quoteOrder,deliverOrder,serviceSetup,freeIssue} from '../../systems/career/free-service.mjs'
 import {mountHall,standAtTool} from './hall.mjs'
 import {recipes,tickets} from './menu.mjs'
 import {plate} from './paint.mjs'
 
 // 堂内的对照单、主角使用的操作台、交付对象分别维护。只有交付会更新营业账本。
-export function dining({s,own,hero,venue,reduced,$,commit,show,beep,start,resume,hide,updateStock,leave,exit}){
+export function dining({s,own,hero,venue,reduced,attachHall,$,commit,show,beep,start,resume,hide,updateStock,leave,exit}){
   const {capacity}=serviceSetup(s,own)
   const hall=$('hall'),pop=$('popup')
   let guests=[],selected=null,draft=null,plated=null,dispose,upNext,receipt
@@ -61,7 +60,7 @@ export function dining({s,own,hero,venue,reduced,$,commit,show,beep,start,resume
     hall.hidden=false
     dispose=mountHall(hall,{s,own,hero,orders:guests,selected,venue,reduced,resume:draft?.method,
       ready:plated?recipes[plated.dish].name:'',readyKey:plated?.dish,
-      balance:showTime(s.minute)+'　体力 '+s.energy+'　'+s.cash+' 元',
+      attachHall,onDoor:after=>closeDay(after||(()=>{})),
       onStation:chooseStation,onGuest:chooseGuest,onBack:leave,onReturn:backToStation})
   }
   function toHall(started){
@@ -92,6 +91,8 @@ export function dining({s,own,hero,venue,reduced,$,commit,show,beep,start,resume
     receipt={...paid,gone}
     upNext=guests[0]
     beep(paid.ok?'win':'fail')
+    // 错桌确认仍在顶层。先收起它，换回堂屋后再用 showModal 打开结算。
+    if(pop.open)pop.close()
     draw();showReceipt()
   }
   function showReceipt(){
@@ -117,9 +118,10 @@ export function dining({s,own,hero,venue,reduced,$,commit,show,beep,start,resume
     }else return false
     return true
   }
-  function closeDay(){
+  function closeDay(afterDoor){
     show('今天打烊吗？',`<p>${summary()}剩余库存会保留。${draft?.started?'正在做的这份会取消，不扣食材。':''}</p>
-      <div class="resultFoot"><button class="secondary" data-do="close">继续营业</button><button class="cta" data-do="exit">打烊回店</button></div>`)
+      <div class="resultFoot"><button class="secondary" data-do="close">继续营业</button><button class="cta" data-do="exit">${afterDoor?'打烊出门':'打烊回店'}</button></div>`)
+    if(afterDoor)pop.querySelector('[data-do=exit]').onclick=e=>{e.stopPropagation();exit(false,afterDoor)}
   }
   pop.addEventListener('close',()=>{
     if(receipt&&!pop.open){

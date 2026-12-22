@@ -12,7 +12,7 @@ for(const check of [
   'check-village-hud','check-village','check-village-life','check-village-kitchen',
   'trip-objects-check','check-village-trip','town-map-check','check-town-walk','check-village-gm',
   'check-hunger','check-lunch','check-noodle','check-seed-shop',
-  'check-career','check-craft','check-service','check-workroom','check-free-cook','check-fitout','check-dining'
+  'check-career','check-craft','check-service','check-workroom','check-free-cook','check-fitout','check-shop-world','check-dining'
 ]){
   console.log('浏览器检查',check)
   run('tests/browser/'+check+'.mjs')

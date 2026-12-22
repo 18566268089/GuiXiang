@@ -69,7 +69,7 @@ try{
   compare('station',[620,455,36,55],s=>s.phase='free')
   compare('home',[424,305,62,53],s=>s.day=2,{phase:'gather'})
   compare('hill',[375,535,88,47],s=>s.picked.push('wood0'))
-  compare('room',[540,35,170,62],s=>s.night=true)
+  compare('room',[Math.round(api.scenes.room.w*.675),35,170,62],s=>s.night=true)
   compare('farm',[452,439,340,180],s=>{
    for(let i=0;i<6;i++)Object.assign(s.plots[i],{stage:i<3?'ripe':'growing',crop:['菜心','萝卜','南瓜'][i%3],stake:!i,wet:i>=3})
    s.crate.菜心=1

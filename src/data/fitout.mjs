@@ -2,7 +2,8 @@ import {rows} from './tables.mjs'
 import {methods} from './free-cook.mjs'
 
 // 物件以占地左上格为原点。转向只影响占地和操作面，画面可以高过占地。
-export const COLS=20,ROWS=11,CW=58,CH=40,X=140,Y=248
+export const COLS=26,ROWS=14,CW=58,CH=40,X=140,Y=248
+export const door=Object.freeze({x:COLS/2-1,y:ROWS-1})
 export const walls=['桃花窗','竹帘窗','蓝布帘','麦穗窗']
 export const floors=['浅樱木','暖栗木','深桃木','浅榉木']
 const furniture={
@@ -21,9 +22,9 @@ export const catalog=Object.freeze(Object.fromEntries(rows('shopFurniture').map(
 
 // 这批家什随盘铺一同交付。旧档没有布置记录时也按同一清单起步。
 export const opening=()=>[
-  ['pantry',0,0],['prep',4,0],['rice',7,0],['counter',16,0],
-  ['plant',18,3],['plant',0,9,1],
-  ['table',2,5],['chair',0,6,0,3],['chair',6,6,0,1],
-  ['table',14,5],['chair',12,6,0,3],['chair',18,6,0,1],
-  ['decor',14,5],['decor',2,5],['plant',3,1,4],['plant',18,10,5]
+  ['pantry',3,0],['prep',7,0],['rice',10,0],['counter',19,0],
+  ['plant',24,3],['plant',0,12,1],
+  ['table',3,7],['chair',1,8,0,3],['chair',7,8,0,1],
+  ['table',19,7],['chair',17,8,0,3],['chair',23,8,0,1],
+  ['decor',19,7],['decor',3,7],['plant',6,1,4],['plant',24,13,5]
 ].map(([type,x,y,v=0,rot=0],i)=>({id:i+1,type,x,y,v,rot}))

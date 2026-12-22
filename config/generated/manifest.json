@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "f3eb64a92bd26bca46fb855f4b84eb468d9a5b2a9005f03297ff4f8cb1226b37",
+  "contentVersion": "296353a3d443004f2b916d64a4394285d008c243e74177d9d4a4822fb04687a6",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -255,12 +255,12 @@
     "mapObject": {
       "file": "mapObject.json",
       "rowCount": 152,
-      "sha256": "ddccee3848cc18974526c5f5cd0b1183f8ef3ca2af4c4fd8658b43e02cf3b1b9"
+      "sha256": "e330bfffe9b6540a3cc367204188080e66ad1b0d86e7e70e997e7c55728ed180"
     },
     "mapPoint": {
       "file": "mapPoint.json",
       "rowCount": 53,
-      "sha256": "1043387955681ee848d27ec5c731097f6b682e7c2f09eb687618cca0ea674d04"
+      "sha256": "66e1dc7226fcf253e0e60bc991924020fe7f1d402c9c1c9587de425f33828dec"
     },
     "mapPond": {
       "file": "mapPond.json",
@@ -280,7 +280,7 @@
     "mapSpawn": {
       "file": "mapSpawn.json",
       "rowCount": 31,
-      "sha256": "0ccd9cd8a7dc8fc0779882ec66d8f0a94ccefa1c78928e01b7f0b96b72410df5"
+      "sha256": "115a5abbf067f49358c3ce2e51a43dbe597dcaaedd7acb228f4ad7c3b94823e7"
     },
     "mapStage": {
       "file": "mapStage.json",
@@ -505,7 +505,7 @@
     "zone": {
       "file": "zone.json",
       "rowCount": 10,
-      "sha256": "0df170f33f896c6f568c2686dfe977c8c144c8940016a744819240261d946df9"
+      "sha256": "59c50db8b562686909fff0b6da1dc8e2e9b80eb63674556a658fa8e913e1b838"
     }
   }
 }

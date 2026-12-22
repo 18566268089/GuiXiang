@@ -5,7 +5,7 @@ import {wharfArt} from './wharf.mjs'
 import {resident,player,partner} from './cast.mjs'
 import {drawCrop,sprite} from '../shared/artwork.mjs'
 import {stroke as dab} from '../shared/landscape.mjs'
-import {floor} from './scenery.mjs'
+import {paintFloor} from './scenery.mjs'
 import {drawPlots} from './plots.mjs'
 import {atmosphere} from '../shared/paint.mjs'
 import {enabled,foragePoint,band} from '../systems/life/diet.mjs'
@@ -192,18 +192,19 @@ function sparrows(c,p,t){
 function illumination(c,s,a,t){
  if(s.zone==='room'){
   if(s.night){
-   const g=c.createRadialGradient(392,247,36,392,255,454)
+   const middle=a.w/2,stove=a.points.find(q=>q.id==='stove')
+   const g=c.createRadialGradient(middle,a.h*.45,36,middle,a.h*.47,Math.hypot(a.w,a.h)*.48)
    g.addColorStop(0,'#ffb45814');g.addColorStop(.48,'#622e222d');g.addColorStop(1,'#191c49cb')
    c.fillStyle=g;c.fillRect(0,0,a.w,a.h)
    glow(c,282,167,204+5*sin(t*4),'#ffb4474b')
-   if(enabled(s)?band(s).key!=='full':s.lastMeal!==s.day)glow(c,621,181,155+5*sin(t*5),'#ffc25669')
+   if(enabled(s)?band(s).key!=='full':s.lastMeal!==s.day)glow(c,stove.x,stove.y-82,155+5*sin(t*5),'#ffc25669')
    c.strokeStyle='#44311f';c.lineWidth=2;c.beginPath()
-   c.moveTo(394,0);c.lineTo(394,55);c.moveTo(301,0);c.lineTo(301,111);c.stroke()
-   lantern(c,394,75,1.2)
+   c.moveTo(middle,0);c.lineTo(middle,55);c.moveTo(301,0);c.lineTo(301,111);c.stroke()
+   lantern(c,middle,75,1.2)
    lantern(c,301,122,.66)
   }else{
-   glow(c,180,161,201,'#fff5cb59')
-   glow(c,597,156,174,'#fff0aa4b')
+   glow(c,a.w*.225,161,201,'#fff5cb59')
+   glow(c,a.w*.75,156,174,'#fff0aa4b')
   }
   return
  }
@@ -249,7 +250,7 @@ export function drawScene(c,s,p,t,reduced){
  const a=scenes[s.zone]
  if(reduced)t=0
  c.save()
- c.drawImage(floor(s.zone,a,s.night),0,0)
+ paintFloor(c,s.zone,a,s.night,scenes.home)
  const layers=[]
  const add=(z,paint)=>layers.push({z,paint})
  const obscures=(x,y,w,h)=>p.y<y&&p.y>y-h+4&&abs(p.x-x)<w*.48

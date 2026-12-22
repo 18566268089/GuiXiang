@@ -35,9 +35,9 @@ export function createHud(){
     pin.setAttribute('aria-label',pin.title)
     $('intent').classList.toggle('folded',collapse)
   }
-  function update(s,run,ride,gmStatus=''){
+  function update(s,run,ride,gmStatus='',venue=''){
     const state=enabled(s)?band(s):null
-    const token=[s.day,s.zone,Math.floor(s.minute),s.cash,s.night,s.energy,s.mood,state?.key,run,ride,s.readDay,gmStatus].join('/')
+    const token=[s.day,s.zone,venue,Math.floor(s.minute),s.cash,s.night,s.energy,s.mood,state?.key,run,ride,s.readDay,gmStatus].join('/')
     if(token===calendar)return
     calendar=token
     const d=dateOf(s),weather=s.night?'moon':({晴:'sun',阴:'cloud',雪:'snow',雨:'rain'})[d.weather]
@@ -58,7 +58,7 @@ export function createHud(){
       row.querySelector('em').style.width=100*value/(index?opening.maxMood:opening.energy)+'%'
       row.lastElementChild.textContent=value
     }
-    $('location').innerHTML=(gmStatus?'<button class="gm-tag" data-do="gm" title="GM 调试（F8）">'+gmStatus+'</button>':icon('pin'))+locations[s.zone]+(ride?' · 骑行':run&&s.zone!=='room'?' · 奔跑':'')
+    $('location').innerHTML=(gmStatus?'<button class="gm-tag" data-do="gm" title="GM 调试（F8）">'+gmStatus+'</button>':icon('pin'))+(venue||locations[s.zone])+(ride?' · 骑行':run&&s.zone!=='room'?' · 奔跑':'')
     currency.textContent=s.cash.toLocaleString('zh-CN')
     const letters=$('letters'),edition=d.fair+'-'+(s.readDay!==s.day)
     if(letters.dataset.edition!==edition){
@@ -67,7 +67,7 @@ export function createHud(){
     }
     const tip='<kbd>WASD</kbd> 移动　<kbd>Shift</kbd> '+(run?'切换步行':'切换跑步')+'　<kbd>E</kbd> 互动　<kbd>'+byKey('hotkey','map').shortcut+'</kbd> '+byKey('hotkey','map').label
     if(tip!==hint)$('pc').innerHTML=hint=tip
-    sound.scene(d.season,d.weather,s.zone==='room',s.night,s.zone)
+    sound.scene(d.season,d.weather,!!venue||s.zone==='room',s.night,s.zone)
   }
   function direct(s,p,goal,touch){
     if(!goal)return
@@ -78,7 +78,7 @@ export function createHud(){
       caption.lastElementChild.textContent=goal.detail
       guide.title=label+' · 点击沿路前往'
     }
-    const dest=scenes[s.zone].points.find(q=>q.id===goal.id)
+    const dest=goal.dest||scenes[s.zone].points.find(q=>q.id===goal.id)
     if(!dest)return
     const dx=dest.x-p.x,dy=dest.y-p.y,distance=Math.hypot(dx,dy),near=distance<=dest.r
     const dir=near?'✓':arrows[(Math.round(Math.atan2(dy,dx)*4/Math.PI)+8)%8]

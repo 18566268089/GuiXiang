@@ -45,9 +45,14 @@ export function bindStick(canvas,control,{controls,paused,interrupt,tap}){
   const enabled=config.enabled!==false&&config.mode!=='touch'
   const fixed=surface===control
   if(fixed&&(!enabled||config.stick==='free'))return
-  if(!fixed&&e.pointerType==='mouse'){tap(e);return}
+  if(!fixed&&e.pointerType==='mouse'){if(surface===canvas)tap(e);return}
   const right=e.clientX>=canvas.clientWidth/2
   const free=enabled&&config.stick==='free'&&right===(config.side==='right')
+  // 店内还可拖动画面。只接管自由摇杆所在的半屏，轻触仍交给场景。
+  if(surface!==canvas&&!fixed){
+   if(!free)return
+   e.stopImmediatePropagation()
+  }
   owner={id:e.pointerId,x:e.clientX,y:e.clientY,surface,free,active:false,dragged:false}
   surface.setPointerCapture(e.pointerId)
   if(fixed)engage()
@@ -70,11 +75,17 @@ export function bindStick(canvas,control,{controls,paused,interrupt,tap}){
   clear()
   if(!paused()&&!p.active&&!p.dragged&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<=slop)tap(e)
  }
- for(const surface of [control,canvas]){
+ function bind(surface){
   surface.onpointerdown=e=>press(e,surface)
   surface.onpointermove=move
   surface.onpointerup=release
   surface.onpointercancel=surface.onlostpointercapture=e=>{if(owner?.id===e.pointerId)clear()}
+  return ()=>{
+   if(owner?.surface===surface)clear()
+   surface.onpointerdown=surface.onpointermove=surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=null
+  }
  }
- return {clear,isHolding:()=>!!owner?.active,get vector(){return vector}}
+ bind(control)
+ bind(canvas)
+ return {bind,clear,isHolding:()=>!!owner?.active,get vector(){return vector}}
 }

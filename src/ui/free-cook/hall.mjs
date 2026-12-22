@@ -1,6 +1,7 @@
+import {obstacles} from '../hud.mjs'
 import {dishByKey} from '../../data/free-cook.mjs'
-import {catalog,fitout,inspect} from '../../systems/career/fitout.mjs'
-import {createView,cell,rect,cover,guestPoint,point} from './room-view.mjs'
+import {catalog,fitout,inspect,door} from '../../systems/career/fitout.mjs'
+import {createView,cell,rect,cover,guestPoint,point,mat} from './room-view.mjs'
 import {walkHall} from './hall-walk.mjs'
 import {mountEditor} from './fitout-editor.mjs'
 
@@ -13,18 +14,26 @@ function request({line,label}){
 
 // 气泡和小木牌跟着自己的桌椅、厨具走。小屏和紧凑摆放优先保留客人点单。
 function positionLabels(view,layer,targets,top,bottom){
-  const occupied=[]
+  const occupied=[...obstacles(),...layer.parentElement.querySelectorAll('.hallTop,.hallZoom,[data-door]')]
+    .map(o=>o.getBoundingClientRect?.()||o).filter(r=>r.width)
+    .map(r=>({x:r.left,y:r.top,w:r.width,h:r.height}))
   const width=layer.clientWidth,height=layer.clientHeight
   for(const {button,anchor} of targets){
     const {x,y}=view.screen(anchor.x,anchor.y)
     button.hidden=x<0||y<0||x>width||y>height
     if(button.hidden)continue
     const w=button.offsetWidth,h=button.offsetHeight
-    const left=clamp(x-w/2,5,width-5-w)
-    let row
-    for(const offset of [0,-1,1,-2,2,-3,3]){
+    let left,row
+    outer:for(const offset of [0,-1,1,-2,2,-3,3]){
       row=clamp(y-h+offset*(h+7),top,height-bottom-h)
-      if(!occupied.some(r=>r.x<left+w+2&&left<r.x+r.w+2&&r.y<row+h+3&&row<r.y+r.h+3))break
+      const hit=occupied.filter(r=>r.y<row+h+3&&row<r.y+r.h+3)
+      const origin=clamp(x-w/2,5,width-5-w)
+      const edges=hit.flatMap(r=>[r.x+r.w+3,r.x-w-3]).sort((a,b)=>Math.abs(a-origin)-Math.abs(b-origin))
+      for(const candidate of [origin,...edges]){
+        if(candidate<5||candidate>width-5-w||Math.abs(candidate-origin)>w*.62)continue
+        left=candidate
+        if(!hit.some(r=>r.x<left+w+2&&left<r.x+r.w+2))break outer
+      }
     }
     occupied.push({x:left,y:row,w,h})
     button.style.left=left+'px';button.style.top=row+'px'
@@ -41,7 +50,7 @@ export function standAtTool(s,own,hero,method){
   Object.assign(hero,point(x,y),{dir:['up','right','down','left'][item.rot],phase:-1})
 }
 
-export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKey,venue,balance,
+export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKey,venue,attachHall,onDoor,
   onStation,onGuest,onBack,onReturn,reduced=false,beforeOpen}){
   const serving=!!ready,chosen=orders.find(o=>o.id===selected)
   const layout=fitout(s,own),plan=inspect(layout.items),issue=plan.checks[0]?.text
@@ -51,16 +60,15 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
   const state={...layout,hero,guests,night:s.minute>=18*60,readyKey,building:false,hover:null,selected:null,bad:''}
   const canBuild=own&&beforeOpen
   const actions=beforeOpen?`${canBuild?'<button data-arrange>布置店铺</button>':''}<button data-free-cook="service">自由营业</button>`:''
-  const info=serving?`<strong>${ready}</strong> 点客人送餐 <button data-return-station>回灶前</button>`:
-    chosen?`${chosen.who}「${chosen.line}」 · ${chosen.tool}`:beforeOpen?issue||(!regular?beforeOpen.wish:''):''
   el.innerHTML=`<canvas class="hallRoom" aria-label="${venue}，方向键或 WASD 走动，E 与身边的人或物互动"></canvas>
     <div class="hallHud">
-      <div class="hallTop">
-        <div class="hallName"><h2>${venue}</h2><small>${balance}</small></div>
-        <nav>${actions}<button data-close-hall ${beforeOpen?'data-return':''}>${beforeOpen?'回街上':'打烊'}</button></nav>
-      </div>
+      <nav class="hallTop">
+        ${actions}
+        ${serving?'<button data-return-station>回灶前</button>':''}
+        ${beforeOpen?'':'<button data-close-hall>打烊</button>'}
+      </nav>
       <div class="hallSigns"></div>
-      ${info?`<div class="hallHint" role="status">${info}</div>`:''}
+      <button data-door ${beforeOpen?'data-return':''}>回街上</button>
       <div class="hallZoom"><button data-zoom="out" aria-label="缩小">−</button><button data-zoom="fit">全景</button><button data-zoom="in" aria-label="放大">＋</button></div>
     </div>
     <div id="fitout" hidden></div><div class="hallToast" role="status" hidden></div>`
@@ -68,7 +76,8 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
   const canvas=q('canvas'),view=createView(canvas),layer=q('.hallSigns'),editorRoot=q('#fitout')
   const host=el.getRootNode().host,controller=new AbortController(),{signal}=controller
   const targets=[],status=q('.hallToast'),hud=q('.hallHud')
-  let editor,timeout,drag
+  let editor,timeout,drag,margins
+  const doorTag=q('[data-door]')
   el.classList.toggle('offering',serving)
   el.classList.toggle('beforeOpen',!!beforeOpen)
   function toast(msg,duration=2300,bad=false){
@@ -83,20 +92,53 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
   }
   function layoutLabels(){
     if(state.building)return
-    const top=q('.hallTop'),hint=q('.hallHint')
-    positionLabels(view,layer,targets,top.offsetTop+top.offsetHeight+5,(hint?.offsetHeight||0)+12)
+    const p=view.screen(mat.x+mat.w/2,mat.y+mat.h)
+    doorTag.hidden=p.x<0||p.x>canvas.clientWidth||p.y<0||p.y>canvas.clientHeight
+    doorTag.style.left=clamp(p.x,42,canvas.clientWidth-42)+'px'
+    doorTag.style.top=clamp(p.y,5,canvas.clientHeight-margins.bottom-doorTag.offsetHeight)+'px'
+    positionLabels(view,layer,targets,margins.top,margins.bottom)
   }
   function redraw(){draw();layoutLabels()}
-  function resize(){if(!state.building){view.fit(true);redraw()}}
-  function paused(){return state.building||!!el.getRootNode().querySelector('dialog[open]')}
-  function interact(p){
-    const distance=o=>Math.hypot(o.dest.x-p.x,o.dest.y-p.y)
-    const nearest=targets.filter(t=>t.dest).sort((a,b)=>distance(a)-distance(b))[0]
-    if(nearest&&distance(nearest)<=1.5)nearest.activate()
-    else toast('靠近厨具或客人，再按 E')
+  const dock=document.getElementById('dock')
+  function resize(){
+    if(state.building||!dock.offsetWidth)return
+    const h=canvas.clientHeight,w=canvas.clientWidth
+    const bottom=h-dock.getBoundingClientRect().top+6
+    const top=document.getElementById('letters').getBoundingClientRect().bottom+9
+    hud.style.setProperty('--shop-actions',top+'px')
+    margins=h>w?{top:Math.min(top+50,h*.29),bottom:Math.min(193,h*.24)}:
+      {top:h<510?32:60,bottom}
+    view.fit(true,margins)
+    redraw()
   }
-  const walk=walkHall({canvas,items:state.items,hero,view,draw,layoutLabels,paused,interact,signal,
+  const popup=el.getRootNode().getElementById('popup')
+  function paused(){return state.building||popup?.open}
+  function exit(after){
+    if(paused())return
+    walk.stop()
+    onDoor(after)
+  }
+  const walk=walkHall({canvas,items:state.items,hero,view,draw,layoutLabels,exit,
     reduced:reduced||matchMedia('(prefers-reduced-motion: reduce)').matches})
+  function leave(after){
+    const x=clamp(cell(hero).x,door.x,door.x+1)
+    walk.go({x,y:door.y},()=>exit(after))
+  }
+  const doorway={dest:door,activate:()=>leave(),label:'回街上'}
+  doorTag.onclick=doorway.activate
+  function nearest(){
+    const p=cell(hero)
+    if(p.x>=door.x&&p.x<=door.x+1&&p.y>=door.y-1)return doorway
+    const distance=o=>Math.hypot(o.dest.x-p.x,o.dest.y-p.y)
+    let best
+    for(const t of targets)if(t.dest&&distance(t)<=1.5&&(!best||distance(t)<distance(best)))best=t
+    return best
+  }
+  function interact(){
+    const t=nearest()
+    if(t)t.activate()
+    else toast('走近厨具、客人或门口，再互动')
+  }
   function open(method){
     if(issue)return toast(issue+'，请先布置店铺')
     beforeOpen.onOpen(method)
@@ -114,7 +156,8 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
       })
     }
     button.onclick=activate
-    targets.push({item,button,anchor,dest,activate})
+    const label=button.hasAttribute('data-guest')?(serving?'送餐':'听点单'):button.dataset.spot==='3'?'接单':button.textContent.split(' · ')[0]
+    targets.push({item,button,anchor,dest,activate,label})
   }
   for(const o of guests){
     const {seat,id,who,line,label,no}=o
@@ -140,6 +183,7 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
   }
   function arrange(){
     walk.stop()
+    unlink()
     status.hidden=true
     state.building=true
     state.guests=[]
@@ -151,7 +195,7 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
     q('[data-free-cook]').onclick=()=>open()
     if(canBuild)q('[data-arrange]').onclick=arrange
   }
-  q('[data-close-hall]').onclick=()=>{walk.stop();onBack()}
+  else q('[data-close-hall]').onclick=()=>{walk.stop();onBack()}
   if(serving)q('[data-return-station]').onclick=onReturn
   for(const b of el.querySelectorAll('[data-zoom]'))b.onclick=()=>{
     const how=b.dataset.zoom
@@ -163,6 +207,19 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
     e.preventDefault()
     view.zoom(view.camera.z*(e.deltaY>0?.86:1.16),e.offsetX,e.offsetY);redraw()
   },{signal,passive:false})
+  // 店内指引与街上共用同一个位置。点击指引会带到对应的客人、厨具或店门。
+  const recipient=serving&&guests.find(o=>o.dish===readyKey)
+  const focus=serving?targets.find(t=>t.item===recipient?.seat.chair):
+    chosen?targets.find(t=>t.button.dataset.station===chosen.method):
+    targets.find(t=>t.button.dataset.spot==='3'||t.button.dataset.guest)
+  const goal=focus?.dest?{
+    title:serving?'送上'+ready:chosen?chosen.who+' · '+chosen.tool:regular?beforeOpen.guest+' · 接单':'听客人点单',
+    detail:serving?'点客人送餐，也可以另选一桌':chosen?chosen.line:regular?beforeOpen.wish:'点气泡看口味，再去灶前备菜',
+    dest:{...point(focus.dest.x,focus.dest.y),r:60}
+  }:{title:'回街上',detail:issue||'走到门口往下走，或点门垫出门',dest:{...point(door.x+.5,door.y),r:70}}
+  const unlink=attachHall({canvas,hero,venue,goal,paused,interact,dispose,tap,
+    closest:()=>nearest()?.label||'',exit:leave,guide:()=>focus?.dest?focus.activate():leave(),
+    move:walk.move,stop(){drag=null;walk.stop()}})
   canvas.addEventListener('pointerdown',e=>{
     if(paused()||drag||e.button!==0)return
     drag={id:e.pointerId,x:e.offsetX,y:e.offsetY,panning:false}
@@ -180,16 +237,24 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
     if(drag?.id!==e.pointerId)return
     const {panning}=drag;drag=null
     if(paused()||panning)return
-    const p=view.world(e.offsetX,e.offsetY),item=view.hit(state,p)
+    tap(e)
+  },{signal})
+  function tap(e){
+    const p=view.world(e.offsetX,e.offsetY)
+    if(p.x>=mat.x&&p.x<=mat.x+mat.w&&p.y>=mat.y&&p.y<=mat.y+mat.h)return leave()
+    const item=view.hit(state,p)
     const at=targets.find(t=>t.item===item)
     if(at)return at.activate()
     walk.go(cell(p))
-  },{signal})
+  }
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
+  observer.observe(dock)
   resize()
   host.focus({preventScroll:true})
   function dispose(){
+    if(signal.aborted)return
+    unlink()
     controller.abort()
     observer.disconnect()
     clearTimeout(timeout)

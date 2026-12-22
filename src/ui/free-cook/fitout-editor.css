@@ -104,13 +104,6 @@
 @container (max-width:465px){
   #fitout .fitFinishings{position:absolute;top:calc(100% + 7px);left:0}
 }
-@container (max-aspect-ratio:1/1){
-  #fitout .fitView{
-    top:calc(max(var(--fitGap),env(safe-area-inset-top)) + var(--fitKey) + 9px);
-    flex-direction:row;translate:0 0
-  }
-  #fitout .fitView button+button{border-top:none;border-left:1px solid var(--rule)}
-}
 @container (max-width:390px){
   #fitout .fitActions button:not(:first-child) svg{display:none}
   #fitout .fitActions button:not(:first-child){padding-inline:.72em}
@@ -124,4 +117,11 @@
   #fitout .fitSelection{gap:2px}
   #fitout .fitHint{padding:.2em .6em}
   #fitout dialog{padding:.8em 1.1em}
+}
+@container (max-aspect-ratio:1/1){
+  #fitout .fitView{
+    top:calc(max(var(--fitGap),env(safe-area-inset-top)) + var(--fitKey) + 9px);
+    flex-direction:row;translate:0 0
+  }
+  #fitout .fitView button+button{border-top:none;border-left:1px solid var(--rule)}
 }

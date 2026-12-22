@@ -13,7 +13,7 @@ import {renderPartnerShop} from './partner-shop.mjs'
 import {renderBench} from './craft-bench.mjs'
 import {sound} from '../audio/sound.mjs'
 
-export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
+export function enterRoom(host,s,{mode,close,commit,freeCook,attachHall,reduced}){
   const craft=mode==='bench',own=mode==='lease',trade=craft?'craft':'cook'
   const hero={},p={x:.5,y:.78,dir:'up',phase:-1}
   const title=()=>craft?(studio(s,trade).level?'小满的工坊':'老张的五金铺'):own?ct('shopOwn'):'陈记面馆'
@@ -43,7 +43,7 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     const depart=fn=>()=>{dispose();fn()}
     const open=method=>{dispose();openCook(false,method)}
     const dispose=mountHall(hall,{s,own,hero,venue:title(),orders:[],reduced,
-      balance:showTime(s.minute)+'　体力 '+s.energy+'　'+s.cash+' 元',onBack:depart(close),
+      attachHall,onBack:depart(close),onDoor(after){dispose();close();after?.()},
       beforeOpen:{guest:closed?'':guest.name,guestKey:closed?'':get('actor',guest.guest.actorId).key,
         wish,onOpen:open,onRegular:depart(station),
         onFinish(saved){

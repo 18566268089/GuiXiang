@@ -320,6 +320,6 @@ export function createControls({ canvas, paused, interrupt, tap, interact, bike,
     get opened() { return menu.open },
     get prefs() { return prefs },
     toggleMute(){prefs.muted=!prefs.muted;save()},
-    clear, open, update, layout
+    bindSurface:stick.bind, clear, open, update, layout
   }
 }

@@ -44,21 +44,21 @@ export function support(items,item){
 const isTop=o=>catalog[o.type].layer==='top'
 const same=(a,b)=>a.id!==undefined&&a.id===b.id
 
-export function problem(items,item){
+export function problem(items,item,cols=COLS,rows=ROWS){
   const {type,x,y,v=0,rot=0}=item
   if(typeof type!=='string'||!Object.hasOwn(catalog,type))return '没有这种物件'
   const {variants,layer}=catalog[type]
   if(!Number.isInteger(v)||v<0||v>=(variants?.length??1))return '没有这种样式'
   if(!Number.isInteger(rot)||rot<0||rot>=turns(item))return '没有这个朝向'
   const {w,h}=footprint(item)
-  if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+w>COLS||y+h>ROWS)return '超出房间'
+  if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+w>cols||y+h>rows)return '超出房间'
   if(layer==='top'){
     const table=support(items,item)
     if(!table)return '请放在桌上'
     const other=items.find(o=>!same(item,o)&&isTop(o)&&covers(table,o))
     return other?'桌上已有'+catalog[other.type].name:''
   }
-  if(!layer&&y+h===ROWS&&x<=10&&x+w>9)return '请留出门口'
+  if(!layer&&y+h===rows&&x<=cols/2&&x+w>cols/2-1)return '请留出门口'
   for(const other of items){
     if(same(item,other))continue
     if(catalog[other.type].layer!==layer)continue
@@ -94,8 +94,8 @@ export function removed(items,item){
   return items.filter(o=>!same(o,item)&&o!==top)
 }
 
-export function validLayout(items){
-  if(!Array.isArray(items)||items.length>COLS*ROWS*3)return false
+export function validLayout(items,cols=COLS,rows=ROWS){
+  if(!Array.isArray(items)||items.length>cols*rows*3)return false
   // 先验证记录，再用完整布局核对桌面支撑，不要求桌子排在摆件之前。
   const ids=new Set()
   for(const item of items){
@@ -104,7 +104,7 @@ export function validLayout(items){
     if(!Number.isInteger(item.x)||!Number.isInteger(item.y))return false
     ids.add(item.id)
   }
-  return items.every(item=>!problem(items,item))
+  return items.every(item=>!problem(items,item,cols,rows))
 }
 
 const distance2=(p,x,y)=>(p.x-x)**2+(p.y-y)**2

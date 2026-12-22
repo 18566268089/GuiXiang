@@ -6,71 +6,74 @@
 #hall .hallHud,#fitout{pointer-events:none}
 #hall .hallHud{font:700 clamp(15px,min(1.37cqw,2.37cqh),23px)/1.4 var(--song)}
 #hall .hallHud button{pointer-events:auto;font:inherit}
-#hall .hallTop{position:absolute;z-index:2;inset:max(2.2%,env(safe-area-inset-top)) max(1.6%,env(safe-area-inset-right)) auto max(1.6%,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.4em}
-#hall .hallName,#hall .hallTop nav,#hall .hallZoom{display:flex;align-items:center;gap:.46em}
-#hall .hallName,#hall .hallTop button,#hall .hallZoom,#hall .hallHint{background:var(--paper);border:var(--paperEdge);box-shadow:var(--lift);color:#70402a;border-radius:.45em}
-#hall .hallName{padding:.48em .86em;gap:1em}
-#hall .hallName h2{font-size:1.14em;color:var(--jade)}
-#hall .hallName small{font:normal .78em/1.4 'Microsoft YaHei',sans-serif;white-space:nowrap}
+#hall .hallTop,#hall .hallZoom{position:absolute;z-index:2;display:flex;gap:6px;align-items:stretch;right:max(18px,env(safe-area-inset-right))}
+#hall .hallTop{top:var(--shop-actions);flex-direction:column;font-size:15px}
+#hall .hallTop button,#hall .hallZoom,#hall [data-door]{background:#fff9ec;border:1px solid #79533975;box-shadow:var(--lift);color:#344e3c;border-radius:14px}
 #hall .hallTop button{min-height:40px;padding:.48em .87em}
+#hall [data-door]{position:absolute;transform:translateX(-50%);padding:.32em .85em;font-size:14px;min-height:32px}
+#hall [data-door]:after{content:'↓';margin-left:.36em}
 #hall button[data-free-cook]{background:#325c4e;color:#fff3d1;border-color:#e3c797}
-#hall .hallZoom{position:absolute;right:max(1.6%,env(safe-area-inset-right));bottom:max(2%,env(safe-area-inset-bottom));gap:0;font-size:.9em}
+#hall .hallZoom{top:calc(var(--shop-actions) + 98px);gap:0;font-size:14px}
 #hall .hallZoom button{padding:.2em .48em;min-width:36px;min-height:36px}
 #hall .hallZoom [data-zoom=fit]{padding:0 .45em;border-inline:1px solid #d2b88e}
 #hall .hallZoom button:not([data-zoom=fit]){font:400 1.3em/1 sans-serif}
 #hall .hallSigns button{position:absolute;width:max-content;background:var(--paper);color:#65391d;border:var(--paperEdge);box-shadow:var(--lift);
   border-radius:.4em;min-height:30px;text-align:center;padding:.32em .63em;font-size:.92em}
-#hall .hallTag{white-space:nowrap}
+#hall .hallSigns .hallTag{white-space:nowrap;background:#473224da;color:#fff2d3;border:1px solid #fff4c691;box-shadow:0 2px 6px #48331d57;border-radius:20px;font-size:clamp(12px,1.1cqw,16px)}
+#hall .hallSigns .hallTag:after{border-top-color:#513624}
+#hall .hallHud [data-door]{background:#fff5d3;color:#643b21;border:2px solid #a75735;border-radius:20px;font-size:clamp(12px,1.12cqw,16px)}
 #hall .hallSigns button:after{content:'';position:absolute;top:100%;left:var(--pin);transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff0cc}
 #hall .hallSigns .guestWish{flex-direction:column;gap:.12em;max-width:clamp(84px,18cqw,210px);padding:.4em .66em;border-radius:.7em}
 #hall .guestWish strong{color:inherit;line-height:1.3}
 #hall .guestWish b{display:inline-grid;place-items:center;background:#96492e;color:#fff2d9;font-weight:normal;width:1.42em;height:1.42em;border-radius:50%;font-size:.87em}
 #hall .guestWish em{font:normal .81em/1.38 'Microsoft YaHei',sans-serif}
-#hall .hallSigns [aria-pressed=true],#hall .hallSigns [data-spot="3"]{background:#82432c;color:#fff2db;border-color:#fbe5b8}
+#hall .hallSigns .hallTag[aria-pressed=true],#hall .hallSigns [aria-pressed=true],#hall .hallSigns [data-spot="3"]{background:#82432c;color:#fff2db;border-color:#fbe5b8}
 #hall .hallSigns [aria-pressed=true]:after,#hall .hallSigns [data-spot="3"]:after{border-top-color:#82432c}
 #hall .hallSigns [aria-pressed=true] b{background:#fee7b9;color:#8b422b}
 #hall .hallSigns [data-spot="3"]{max-width:13em}
-#hall .hallHint,#hall .hallToast{position:absolute;bottom:max(2.1%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
-  width:max-content;max-width:calc(100% - 18em);padding:.46em .9em;text-align:center}
-#hall .hallHint button{padding:.24em .55em;background:var(--jade);color:#fff2d2;border-radius:.32em;margin-left:.6em}
-#hall .hallToast{z-index:15;bottom:24%;max-width:88%;pointer-events:none;background:#324a3eef;color:#fff6da;border-radius:10px;
+#hall .hallToast{position:absolute;left:50%;transform:translateX(-50%);width:max-content;padding:.46em .9em;text-align:center;z-index:15;bottom:24%;max-width:88%;pointer-events:none;background:#324a3eef;color:#fff6da;border-radius:10px;
   box-shadow:var(--lift);font:700 clamp(14px,1.3cqw,20px)/1.4 var(--song)}
 #hall .hallToast.bad{background:#8d422a}
 @media(hover:hover){
   #hall .hallHud button:hover{filter:brightness(1.09);outline:2px solid #f2bd71;outline-offset:1px}
 }
-@container (max-width:820px) or (max-height:510px){
+@container (max-width:1050px) or (max-height:570px){
   #hall .hallHud{font-size:14px}
-  #hall .hallTop button,#hall .hallName{padding:.38em .62em;min-height:34px}
-  #hall .hallName{gap:.5em}
-  #hall .hallTop nav{gap:.28em}
+  #hall .hallTop,#hall .hallZoom{right:max(9px,env(safe-area-inset-right));font-size:13px}
+  #hall .hallTop button{padding:.38em .62em;min-height:34px}
   #hall .hallSigns button{padding:.17em .4em;min-height:26px}
   #hall .hallSigns .guestWish{padding:.3em .36em}
-  #hall .hallHint{max-width:calc(100% - 240px)}
   #hall .hallZoom button{min-width:31px;min-height:32px}
 }
-@container (max-width:600px){
-  #hall .hallTop{flex-wrap:wrap;align-items:flex-start;inset:max(10px,env(safe-area-inset-top)) 10px auto}
-  #hall .hallName{flex-direction:column;gap:.14em;align-items:flex-start}
-  #hall .hallName small{font-size:11px;white-space:normal}
-  #hall .hallTop nav{flex-wrap:wrap;justify-content:flex-end}
-  #hall .hallTop button{min-height:37px;padding-inline:.48em}
+@container (orientation: portrait){
+  #hall .hallTop{top:var(--shop-actions);flex-direction:row}
+  #hall .hallZoom{top:var(--shop-actions);right:auto;left:max(9px,env(safe-area-inset-left))}
+}
+@container (max-height:510px) and (orientation: landscape){
+  #hall .hallTop{top:var(--shop-actions);gap:3px}
+  #hall .hallZoom{top:calc(var(--shop-actions) + 69px)}
+  #hall .hallTop button,#hall .hallZoom button,#hall [data-door]{min-height:29px;font-size:12px;padding:.26em .5em}
+  #hall .hallZoom button{min-width:24px}
+}
+@container (max-height:365px) and (orientation:landscape){
+  #hall .hallZoom{top:44%;left:8px;right:auto;flex-direction:column}
+  #hall .hallZoom button{min-width:32px;min-height:25px;padding:2px}
+  #hall .hallZoom [data-zoom=fit]{padding:0;border:none}
+}
+@container (max-width:600px) or (max-height:440px){
   #hall .hallSigns button{font-size:12px}
   #hall .hallSigns .guestWish{max-width:23cqw}
   #hall .guestWish em{font-size:10.5px}
   #hall .hallSigns [data-spot="3"]{max-width:12em}
-  #hall .hallHint{bottom:max(72px,env(safe-area-inset-bottom));max-width:94%}
-  #hall .hallZoom{bottom:max(14px,env(safe-area-inset-bottom));right:12px}
-  #hall .hallZoom button{min-width:38px;min-height:38px}
 }
 @container (max-width:420px){
-  #hall .hallName{width:100%;flex-direction:row;justify-content:space-between;align-items:center}
-  #hall .hallTop nav{margin-left:auto}
-  #hall .hallTop button{padding-inline:.8em}
   #hall .hallSigns .guestWish b{display:none}
-}
-@container (max-width:380px){
   #hall .hallSigns button{font-size:11px;padding-inline:.25em}
-  #hall .hallSigns [data-guest]{max-width:21.5cqw;padding-inline:.2em}
+  #hall .hallSigns [data-guest]{max-width:19.75cqw;padding-inline:.2em}
   #hall .hallSigns [data-spot="3"]{max-width:10em}
+}
+@container (max-height:365px) and (orientation:landscape){
+  #hall .hallSigns [data-guest]{max-width:14cqw;padding:.16em .22em;font-size:11px}
+  #hall .hallSigns .guestWish b{display:none}
+  #hall .guestWish em{font-size:10px}
 }

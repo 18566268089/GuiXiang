@@ -1,11 +1,11 @@
 import {ct} from '../../data/career.mjs'
 import {record} from '../life/life.mjs'
 import {atOwnShop} from './shop.mjs'
-import {validDraft,additions} from './fitout-state.mjs'
+import {validDraft,additions,layoutVersion} from './fitout-state.mjs'
 
 export * from '../../data/fitout.mjs'
 export * from './fitout-layout.mjs'
-export {door,inspect} from './fitout-access.mjs'
+export {inspect} from './fitout-access.mjs'
 export {fitout} from './fitout-state.mjs'
 
 // 只接收草稿中的摆放与装修。价格、收纳数和旧账一律从当前游戏状态重新计算。
@@ -30,7 +30,7 @@ export function saveFitout(s,draft){
   const spent=(shop.fitout?.spent??0)+cost
   s.cash-=cost
   shop.capital+=cost
-  shop.fitout={items,wall,floor,bought,spent}
+  shop.fitout={grid:layoutVersion,items,wall,floor,bought,spent}
   record(s,ct(cost?'fitoutBought':'fitoutMoved',{cost}))
   return true
 }

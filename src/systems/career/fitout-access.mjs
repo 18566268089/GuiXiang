@@ -1,7 +1,6 @@
-import {catalog,COLS,ROWS} from '../../data/fitout.mjs'
+import {catalog,COLS,ROWS,door} from '../../data/fitout.mjs'
 import {footprint} from './fitout-layout.mjs'
 
-export const door={x:9,y:ROWS-1}
 const dirs=[[0,1],[-1,0],[0,-1],[1,0]]
 
 // 沿物件真实占地取外侧一圈格子，不把对角算作相邻。

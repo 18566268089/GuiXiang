@@ -7,6 +7,7 @@ import {path,distance} from '../shared/terrain.mjs'
 import {sound} from '../audio/sound.mjs'
 import {icon} from '../shared/icons.mjs'
 import {locations,pace} from '../data/data.mjs'
+import {movement} from '../input/movement.mjs'
 import {block,visible,nextJob,ready} from '../core/state.mjs'
 import {footways,isTown,mapText,pointLabel} from '../data/maps.mjs'
 import {actorName} from '../data/actors.mjs'
@@ -91,6 +92,11 @@ export function world(canvas,layer,{act,toast}){
   }
   function tap(e){
     const worldAt={x:(e.clientX-camera.x)/camera.k,y:(e.clientY-camera.y)/camera.k}
+    if(s.zone==='room'){
+      const {x,y}=worldAt,{w,h}=area(),door=point('go-home')
+      if(door&&y>=door.y-18&&y<=h+150&&Math.abs(x-door.x)<door.r)return walk(door.id)
+      if(x<0||x>w||y<0||y>h)return
+    }
     const a=points().map(q=>{
       const d=distance(worldAt,q),v=distance(worldAt,{x:q.tx,y:(q.ty+q.y)*.5})
       return {id:q.id,d:Math.min(d,v)}
@@ -98,8 +104,7 @@ export function world(canvas,layer,{act,toast}){
     walk(a&&a.d<=50?a.id:'',worldAt)
   }
   function move(dt,vector,run){
-    let x=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'))+vector.x
-    let y=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'))+vector.y
+    let {x,y}=movement(keys,vector)
     const manual=x||y
     if(manual){route=[];target=''}
     if(p.action)return
@@ -111,10 +116,9 @@ export function world(canvas,layer,{act,toast}){
       x=(route[0].x-p.x)/d;y=(route[0].y-p.y)/d
       stride=Math.min(stride,d)
     }
-    const len=Math.max(1,Math.hypot(x,y))
     if(x||y){
       p.dir=Math.abs(x)>Math.abs(y)?x>0?'right':'left':y>0?'down':'up'
-      const step=stride/len,xx=p.x+x*step,yy=p.y+y*step
+      const xx=p.x+x*stride,yy=p.y+y*stride
       if(passable(s.zone,xx,yy)){p.x=xx;p.y=yy}
       else if(passable(s.zone,xx,p.y))p.x=xx
       else if(passable(s.zone,p.x,yy))p.y=yy
@@ -140,6 +144,13 @@ export function world(canvas,layer,{act,toast}){
   }
   function view(w,h){
     const a=area()
+    if(s.zone==='room'){
+      // 横屏让门垫留在快捷栏上方。窄屏保证人物大小，横向跟随到两面墙。
+      const k=Math.min(h*.82/a.h,Math.max(w*.90/a.w,Math.min(.7,w/(a.w*.75))))
+      const x=a.w*k<=w?(w-a.w*k)/2:clamp(w/2-p.x*k,w*.96-a.w*k,w*.04)
+      const y=h*(w<h||h<=540 ? .45 : .475)-a.h*k/2
+      return {k,x,y}
+    }
     const k=Math.max(w/a.w,h/a.h,Math.min(w/930,h/665),Math.min(.95,Math.max(h/1000,w/960)))
     // 手机横放时，田边的村长在玩家上方，给顶栏下沿多留一点空间。
     const anchor=s.talk?.42:s.zone==='farm'&&h<=540&&w>h?.57:.53

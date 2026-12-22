@@ -12,7 +12,7 @@ import {
 
 const reload=s=>restore(JSON.stringify(s))
 const piece=(id,type,x,y,v=0,rot=0)=>({id,type,x,y,v,rot})
-const soup=piece(50,'soup',11,0)
+const soup=piece(50,'soup',14,0)
 const table=piece(1,'table',8,4)
 const chair=piece(2,'chair',5,4,0,3)
 const owner=()=>workroomStart(false)
@@ -36,6 +36,69 @@ test('旧档继承两桌四座和一口炒锅，搭伙店另有汤锅，两边�
     assert.equal(catalog[key].method,key)
     assert.equal(catalog[key].price,price(key))
   }
+})
+
+test('20×11 旧铺保持原朝向和桌面摆件，整间平移只做一次，保留收纳和已付账款',()=>{
+  const old=owner(),shop=old.career.shop
+  const items=[
+    piece(1,'pantry',0,0),piece(2,'rice',7,0),piece(3,'soup',18,2,0,1),
+    piece(4,'table',2,5,1),piece(5,'chair',0,6,0,3),piece(6,'decor',2,5,2),
+    piece(7,'table',14,5),piece(8,'chair',18,6,0,1),piece(9,'plant',19,10,4)
+  ]
+  const spent=price('soup')+price('cake')
+  shop.capital+=spent
+  old.cash-=spent
+  shop.fitout={items,wall:3,floor:2,bought:{soup:1,cake:1},spent}
+  const s=reload(old),current=fitout(s)
+  assert.deepEqual(s.career.shop.fitout,{...shop.fitout,grid:2,items:items.map(o=>({...o,x:o.x+3}))})
+  assert.equal(s.cash,old.cash)
+  assert.equal(s.career.shop.capital,shop.capital)
+  assert.equal(current.stored.cake,1)
+  assert.equal(current.stored.chair,2)
+  assert.equal(quoteFitout(s,current).cost,0)
+  const plan=inspect(current.items)
+  assert.deepEqual(plan.methods,['rice','soup'])
+  assert.equal(plan.seats.length,2)
+  assert.equal(shiftIssue(s,true),'')
+  for(const p of [...Object.values(plan.stations),...plan.seats.flatMap(o=>[o.serve,o.entry])]){
+    assert.deepEqual(walkRoute(current.items,door,p).at(-1),p)
+  }
+  assert.deepEqual(reload(s),s)
+  assert.ok(saveFitout(s,current))
+  assert.deepEqual(fitout(reload(s)),current)
+  assert.equal(s.cash,old.cash)
+  assert.ok(serveTable(s,quoteTable(s,true,s.career.recipes[0],true)))
+  assert.deepEqual(reload(s),s)
+  // 新区能容纳的物件位置也必须先符合原档的边界和门槛，不能借扩容接纳坏档。
+  for(const change of [o=>o.x=20,o=>o.y=11,o=>o.x=9,o=>o.x=10,o=>o.x=-1]){
+    const bad=structuredClone(old)
+    change(bad.career.shop.fitout.items.at(-1))
+    assert.equal(reload(bad),undefined)
+  }
+  old.career.shop.fitout.grid=999
+  assert.equal(reload(old),undefined)
+})
+
+test('26×14 新增区域可以落位、换向、保存和行走，门槛两格保持畅通',()=>{
+  assert.deepEqual([COLS,ROWS,door],[26,14,{x:12,y:13}])
+  const corner=piece(1,'rice',23,12)
+  const items=[turned(turned(corner)),piece(2,'table',0,11),piece(3,'chair',4,12,0,1)]
+  assert.deepEqual(items[0],{...corner,rot:2})
+  assert.ok(validLayout(items))
+  assert.equal(validLayout(items,20,11),false)
+  const {stations,seats,checks}=inspect(items)
+  assert.deepEqual(checks,[])
+  assert.equal(seats.length,1)
+  assert.deepEqual(stations[1],{x:24,y:11})
+  for(const p of [stations[1],seats[0].serve,seats[0].entry,{x:25,y:0}]){
+    assert.deepEqual(walkRoute(items,door,p).at(-1),p)
+  }
+  const s=owner()
+  assert.ok(saveFitout(s,{items,wall:1,floor:1}))
+  assert.deepEqual(fitout(reload(s)).items,items)
+  for(const x of [door.x,door.x+1])assert.match(problem(items,piece(4,'plant',x,door.y,4)),/门口/)
+  assert.equal(problem(items,piece(4,'plant',door.x-1,door.y,4)),'')
+  assert.equal(problem(items,piece(4,'plant',door.x+2,door.y,4)),'')
 })
 
 test('确认才扣差价，收纳随档保存，换位置或款式不重复扣款，不能伪造库存抵价',()=>{
@@ -73,7 +136,7 @@ test('确认才扣差价，收纳随档保存，换位置或款式不重复扣�
   assert.deepEqual(inspect(fitout(next,false).items).methods,['rice','soup'])
   const restock={...empty,items:[table,{...chair,v:1,rot:0},soup]}
   assert.equal(quoteFitout(next,restock).cost,0)
-  restock.items.push(piece(51,'soup',15,0))
+  restock.items.push(piece(51,'soup',18,0))
   assert.deepEqual(quoteFitout(next,restock).buy,{soup:1})
   assert.equal(saveFitout(next,restock),true)
   assert.equal(next.cash,cash-price('soup'))
@@ -87,7 +150,7 @@ test('确认时重新核对位置、产权、资金、边界、重叠和数字�
   for(const change of [
     s=>s.cash=price('soup')-1,s=>s.career.shop.capital=Number.MAX_SAFE_INTEGER,
     s=>s.zone='town',s=>s.talk='busy',s=>s.trip.pending=true,
-    (_,d)=>d.items.push(piece(51,'chair',11,0)),(_,d)=>d.items[0].rot=-1,
+    (_,d)=>d.items.push(piece(51,'chair',soup.x,soup.y)),(_,d)=>d.items[0].rot=-1,
     (_,d)=>d.items[0].x=COLS,(_,d)=>d.items[0].id=soup.id,
     (_,d)=>d.items[0].type='constructor',(_,d)=>d.wall=99,(_,d)=>d.floor=0.5
   ]){
@@ -158,7 +221,7 @@ test('转向后占地对调，桌饰随桌移动和收纳，地毯可跨家具�
   assert.deepEqual(moved[1],{...top,x:4,y:6})
   assert.deepEqual(removed(moved,table),[])
   assert.equal(validLayout([...items,piece(6,'rug',6,2)]),true)
-  assert.match(problem([],piece(7,'plant',9,ROWS-1)),/门口/)
+  assert.match(problem([],piece(7,'plant',door.x,ROWS-1)),/门口/)
 })
 
 test('四向工作面均须从门口可达，贴墙、封路不能使用，重复厨具只记一种做法',()=>{

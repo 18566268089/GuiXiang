@@ -76,16 +76,16 @@
     "zoneId": 7003,
     "fromId": null,
     "origin": "start",
-    "x": 402,
-    "y": 374
+    "x": 502,
+    "y": 420
   },
   {
     "id": 7211,
     "zoneId": 7003,
     "fromId": 7002,
     "origin": null,
-    "x": 400,
-    "y": 420
+    "x": 500,
+    "y": 500
   },
   {
     "id": 7212,

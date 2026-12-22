@@ -18,7 +18,7 @@
 #hall .hallZoom button{padding:.2em .48em;min-width:36px;min-height:36px}
 #hall .hallZoom [data-zoom=fit]{padding:0 .45em;border-inline:1px solid #d2b88e}
 #hall .hallZoom button:not([data-zoom=fit]){font:400 1.3em/1 sans-serif}
-#hall .hallSigns button{position:absolute;background:var(--paper);color:#65391d;border:var(--paperEdge);box-shadow:var(--lift);
+#hall .hallSigns button{position:absolute;width:max-content;background:var(--paper);color:#65391d;border:var(--paperEdge);box-shadow:var(--lift);
   border-radius:.4em;min-height:30px;text-align:center;padding:.32em .63em;font-size:.92em}
 #hall .hallTag{white-space:nowrap}
 #hall .hallSigns button:after{content:'';position:absolute;top:100%;left:var(--pin);transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff0cc}
@@ -68,4 +68,9 @@
   #hall .hallTop nav{margin-left:auto}
   #hall .hallTop button{padding-inline:.8em}
   #hall .hallSigns .guestWish b{display:none}
+}
+@container (max-width:380px){
+  #hall .hallSigns button{font-size:11px;padding-inline:.25em}
+  #hall .hallSigns [data-guest]{max-width:21.5cqw;padding-inline:.2em}
+  #hall .hallSigns [data-spot="3"]{max-width:10em}
 }

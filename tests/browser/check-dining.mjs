@@ -131,6 +131,18 @@ async function check(mobile){
       assert.ok((await el(guest(o)+' strong').innerText()).includes(dishByKey[o.dish].label))
     }
 
+    if(mobile){
+      await page.setViewportSize({width:320,height:568})
+      await page.waitForFunction(()=>{
+        const root=document.querySelector('#freeCook').shadowRoot
+        const seats=[...root.querySelectorAll('[data-guest]')].map(b=>b.getBoundingClientRect())
+        return seats.length===4&&root.getElementById('hall').clientWidth===320&&
+          Math.max(...seats.map(r=>r.bottom))-Math.min(...seats.map(r=>r.bottom))<3&&
+          seats.every((r,i)=>r.left>=0&&r.right<=320&&seats.slice(i+1).every(b=>r.right<=b.left||b.right<=r.left))
+      })
+      await page.setViewportSize(viewport)
+    }
+
     // 对照周伯的萝卜丝饼，主动点炒锅。先离开再续做，给春禾送辣味蛋炒饭。
     await click(guest(cake))
     assert.equal(await el(guest(cake)).getAttribute('aria-pressed'),'true')

@@ -9,7 +9,6 @@ import {studio,improve,specialize} from '../systems/career/workmanship.mjs'
 import {nextGuest,knownDishes,shiftIssue} from '../systems/career/shop.mjs'
 import {freeIssue,serviceSetup} from '../systems/career/free-service.mjs'
 import {blueprints} from '../systems/career/craft.mjs'
-import {renderPartnerShop} from './partner-shop.mjs'
 import {renderBench} from './craft-bench.mjs'
 import {sound} from '../audio/sound.mjs'
 
@@ -18,9 +17,9 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,attachHall,reduced}
   const hero={},p={x:.5,y:.78,dir:'up',phase:-1}
   const title=()=>craft?(studio(s,trade).level?'小满的工坊':'老张的五金铺'):own?ct('shopOwn'):'陈记面馆'
   function station(){
-    const options={close:room,commit,independent:own,reduced}
-    if(craft)renderBench(host,s,options)
-    else renderPartnerShop(host,s,options)
+    if(craft)return renderBench(host,s,{close:room,commit,reduced})
+    sound.fx('tap')
+    freeCook({mode:'regular',own,hero,close:room})
   }
   function openCook(practice,initialTool){
     sound.fx('tap')

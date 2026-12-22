@@ -1,6 +1,6 @@
 import {ingredients} from '../../data/free-cook.mjs'
 import {url} from '../../shared/artwork.mjs'
-import {recipes,names} from './menu.mjs'
+import {recipes as freeRecipes,names} from './menu.mjs'
 import {art,plate,toolArt} from './paint.mjs'
 import {icon} from './ingredients.mjs'
 
@@ -9,8 +9,9 @@ const labels=['主材','配菜','调料']
 const button=(action,text,id='',extra='')=>`<button data-do="${action}" data-id="${id}" ${extra}>${text}</button>`
 
 // 试菜时优先将本台的主材摆在两排前端，开门后按库存原顺序摆放。
+const tableGoods=[...ingredients,{key:'greens',label:'菜心'},{key:'noodles',label:'面条'}]
 function rack(stock,items,locked,trial){
-  const goods=ingredients.filter(i=>stock[i.key]>0)
+  const goods=tableGoods.filter(i=>stock[i.key]>0)
   function pick({key,label}){
     const chosen=items.some(it=>it.id===key)
     const image=key==='egg'?`<span class="eggs">${art('bowl')}${art(key)}</span>`:art(key)
@@ -19,7 +20,7 @@ function rack(stock,items,locked,trial){
   }
   const food=goods.filter(i=>i.kind!=='spice'),spices=goods.filter(i=>i.kind==='spice')
   if(trial){
-    const main=new Set(Object.values(recipes).filter(r=>r.method===trial).flatMap(r=>r.key))
+    const main=new Set(Object.values(freeRecipes).filter(r=>r.method===trial).flatMap(r=>r.key))
     food.sort((a,b)=>Number(main.has(b.key))-Number(main.has(a.key)))
   }
   const mid=Math.ceil(food.length/2)
@@ -29,14 +30,14 @@ function rack(stock,items,locked,trial){
     <div class="seasonings">${spices.map(pick).join('')||'<em>没备调料</em>'}</div>`
 }
 
-export function installCounter($,restaurant){
+export function installCounter($,restaurant,regular,recipes){
   const app=$('app')
   app.classList.add('service')
   for(const key of ['orderPantry','orderBoard','orderStove'])app.style.setProperty('--'+key,'url("'+url(key)+'")')
   app.insertAdjacentHTML('beforeend',`<header class="zoneHead">
     ${button('hall',restaurant?'← 回面馆':'← 结束试菜')}
     <nav aria-label="工作区域">${areas.map(([key,name,im])=>button('zone',icon(im)+name,key)).join('')}</nav>
-    <div>${restaurant?button('stock','开门备货'):''}${button('book',icon('book')+'菜谱')}${button('help',icon('help'),'','aria-label="玩法说明"')}</div>
+    <div>${regular?button('source','备料'):restaurant?button('stock','开门备货'):''}${button('book',icon('book')+'菜谱')}${button('help',icon('help'),'','aria-label="玩法说明"')}</div>
     </header>
     <div id="slip"></div>
     <div id="rack"></div>
@@ -44,13 +45,22 @@ export function installCounter($,restaurant){
     <div id="picked" aria-label="备菜盘"></div>
     <div id="counterMessage"></div>`)
   const stockButton=app.querySelector('.zoneHead [data-do=stock]')
+  const source=app.querySelector('.zoneHead [data-do=source]')
   function update({zone,method,order,opened,stock,items,board,category,foodLabel,locked,view,process,dish,plated}){
     app.dataset.area=zone;app.dataset.view=view
     for(const tab of app.querySelectorAll('.zoneHead nav button'))tab.setAttribute('aria-pressed',tab.dataset.id===zone)
     if(stockButton)stockButton.hidden=opened
-    const title=opened?'壹贰叁肆'[order.no-1]+'　'+order.who+' · '+order.label:
+    if(source){
+      const bill=order.bill
+      source.dataset.buy=String(bill.buy)
+      const label=bill.buy?'代购'+bill.cost+'元':'自带'+bill.crop
+      source.innerHTML=icon('swap')+label
+      source.title='切换食材来源 · '+bill.crop+'存'+bill.have+'份'
+      source.setAttribute('aria-label',label+'，点此切换食材来源')
+    }
+    const title=regular?order.who+' · '+order.label:opened?'壹贰叁肆'[order.no-1]+'　'+order.who+' · '+order.label:
       order.id?'试菜 · '+recipes[order.dish].name:'试菜 · 不扣库存'
-    const hint=opened?order.line:order.id?order.who+'「'+order.line+'」':restaurant?'':'点菜谱换一道练手'
+    const hint=regular?order.bill.issue||order.line:opened?order.line:order.id?order.who+'「'+order.line+'」':restaurant?'':'点菜谱换一道练手'
     $('slip').innerHTML=`<b>${recipes[method].tool}</b><strong>${title}</strong>${hint?'<span>'+hint+'</span>':''}`
     const cut=view==='cut',prep=view==='shelf'
     $('scene').hidden=cut&&(locked||!board.id)
@@ -58,7 +68,7 @@ export function installCounter($,restaurant){
     if(prep){
       const shelf=$('rack')
       const scroll=[...shelf.querySelectorAll('.foodRow')].map(row=>row.scrollLeft)
-      shelf.innerHTML=rack(stock,items,locked,opened?null:method)
+      shelf.innerHTML=rack(stock,items,locked,opened||regular?null:method)
       shelf.querySelectorAll('.foodRow').forEach((row,i)=>{row.scrollLeft=scroll[i]||0})
     }
     $('picked').hidden=!(cut||prep)
@@ -84,7 +94,7 @@ export function installCounter($,restaurant){
     }
     const message=$('counterMessage')
     message.hidden=view!=='plate'&&view!=='waiting'
-    if(view==='plate')message.innerHTML=plate(plated.dish)+'<h2>'+recipes[plated.dish].name+'</h2>'+button('send','选客送餐 →')
+    if(view==='plate')message.innerHTML=plate(plated.dish)+'<h2>'+recipes[plated.dish].name+'</h2>'+button('send',regular?'送给'+order.who+' →':'选客送餐 →')
     if(view==='waiting')message.innerHTML=toolArt(method)+'<h2>'+recipes[method].tool+'</h2>'+button('zone','继续'+process+' →','process')
   }
   return update

@@ -355,7 +355,7 @@ function back(event){
     event?.preventDefault()
     return cook.dispatchEvent(new Event('back'))
   }
-  const station=sheet.querySelector('#craftBench [data-exit],#partnerShop [data-exit]')
+  const station=sheet.querySelector('#craftBench [data-exit]')
   if(station)return station.click()
   const room=sheet.querySelector('#workroom')
   if(room?.shadowRoot){

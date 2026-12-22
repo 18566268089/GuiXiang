@@ -1,10 +1,16 @@
 import {dishes,orders,ingredients,methods,cutName} from '../../data/free-cook.mjs'
 import {icon} from './ingredients.mjs'
 import {art,plate} from './paint.mjs'
+import {regularDishes} from '../../systems/career/regular-service.mjs'
 
 export const names=Object.fromEntries(ingredients.map(i=>[i.key,i.label]))
+Object.assign(names,{greens:'菜心',noodles:'面条'})
 export const recipes=Object.fromEntries(dishes.map(d=>[d.key,{
   ...d,name:d.label,key:[d.main1,d.main2],need:d.cut?{[d.cutFood]:d.cut}:{}
+}]))
+// 常客菜使用同一套案板和锅具，单独按已学菜谱展示，不混入自由营业的配方。
+export const tableRecipes=Object.fromEntries(Object.values(regularDishes).map(d=>[d.key,{
+  ...d,name:d.label,key:[d.main1,d.main2],need:{},how:d.desc,go:d.key==='xuDish'?'拌匀面糊':'开火下锅'
 }]))
 export const tickets=Object.fromEntries(orders.map(o=>[o.id,{...o,recipe:o.dish}]))
 export const firstOrder=key=>orders.find(o=>o.dish===key).id

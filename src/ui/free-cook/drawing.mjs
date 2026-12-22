@@ -38,13 +38,13 @@ export function drawing(c,img){
     potato:['#925024','#dd9f50','#ffe2a1','#ffda81'],
     mushroom:['#5b2c19','#975027','#ffe09d','#e2bc80']
   }
-  const palette={...newPalette,carrot:['#b43a0a','#ed6c11','#ffbd45','#ff9833'],radish:['#b3ac88','#f5edce','#fffff4','#fff9dd'],ham:['#9e3b32','#e86861','#ffb498','#fc9081'],apple:['#a33520','#d63c24','#ffbb64','#ffe3a0']}
+  const palette={...newPalette,greens:['#416132','#82994c','#e2ecad','#bbd66f'],carrot:['#b43a0a','#ed6c11','#ffbd45','#ff9833'],radish:['#b3ac88','#f5edce','#fffff4','#fff9dd'],ham:['#9e3b32','#e86861','#ffb498','#fc9081'],apple:['#a33520','#d63c24','#ffbb64','#ffe3a0']}
   // 主视图仍使用 720 × 480 的逻辑坐标。标定的是图格的宽高，留白不计入可切面积。
-  const extent={tomato:[306,268],radish:[475,387],carrot:[450,413],ham:[442,323],
+  const extent={tomato:[306,268],greens:[370,370],radish:[475,387],carrot:[450,413],ham:[442,323],
     apple:[362,310],chicken:[419,304],tofu:[466,305],pumpkin:[458,363],potato:[438,310],mushroom:[332,292]}
   function whole(id,ctx=c){
     const [w,h]=extent[id]
-    paint(ctx,id==='tomato'?'half':'cut-'+id,365,id==='tomato'?229:id==='radish'?220:234,w,h)
+    paint(ctx,id==='tomato'?'half':id==='greens'?id:'cut-'+id,365,id==='tomato'?229:id==='radish'?220:234,w,h)
   }
   function outline(id){
     // 只在首次拿起这份食材时扫描一次。相同画面用于每一刀的裁切。

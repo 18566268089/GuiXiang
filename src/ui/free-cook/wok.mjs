@@ -167,6 +167,7 @@ export function wok(scene){
     const { sin, cos, PI, sqrt } = Math
     const tau = PI * 2, turn = 2.399963
     const has = id => items.some(item => item.id === id)
+    const dish = activeMeal()
     const unit = n => Math.max(0, Math.min(1, n))
     const heat = unit(state.heat || 0)
     const raw = unit(heat / .74), char = unit((heat - .81) / .19)
@@ -319,6 +320,81 @@ export function wok(scene){
       c.roundRect(-w/2,-h/2,w,h,1.6)
       c.clip()
       paint(c,'cut-'+id,0,0,w*2.5,h*3.5)
+      if(dish==='homeDish'&&id==='radish'){
+        c.fillStyle=tint(0xdfad52,0xa95316,raw)
+        c.globalAlpha=.52+.18*raw;c.fillRect(-w/2,-h/2,w,h)
+      }
+    }
+    function stirNoodles(toss){
+      if(has('noodles')){
+        // 各簇面条分开随铲抬起，面上的葱油逐渐上色。
+        for(let i=0;i<8;i++){
+          const a=i*turn,r=74*sqrt(1-i/8)
+          toss(cos(a)*r,sin(a)*r,i,()=>{
+            c.rotate(a*.84)
+            blob(0,0,68,60,.16,'#edbb72');c.clip()
+            paint(c,'noodleFold',0,0,150,150)
+            c.fillStyle='#fff3cc';c.globalAlpha=.59*(1-raw);c.fillRect(-75,-75,150,150)
+          })
+        }
+        const sheen=grad(0,-40,0,48,'#ffeab5',tint(0xf5dda4,0xdd903b,raw),'#ffdb95')
+        for(let i=0;i<19;i++){
+          const a=i*turn,r=86*sqrt(1-i/19)
+          toss(cos(a)*r,sin(a)*r,i,()=>{
+            c.rotate(a+1.7)
+            c.lineCap='round'
+            c.beginPath()
+            c.moveTo(-81,18)
+            c.bezierCurveTo(-50,-28,-23,45*sin(a),5,8)
+            c.bezierCurveTo(70,-59,104,1,68,31*cos(a))
+            c.lineWidth=13;c.strokeStyle='#8e4b1c68';c.stroke()
+            c.lineWidth=10;c.strokeStyle=sheen;c.stroke()
+            c.lineWidth=2;c.strokeStyle='#fffcd485';c.stroke()
+          })
+        }
+        if(heat>.38)scallion(-14,2,12,97,110)
+      }
+      if(has('greens')){
+        for(const side of [-1,1])toss(84*side,side*26,14+side,()=>{
+          c.rotate(side===1 ? .26 : -1.15)
+          c.scale(.57,.61)
+          c.translate(-103,-142)
+          c.clip(new Path2D('M9 238Q5 222 47 179Q92 141 78 92Q66 40 120 12Q163 26 172 100Q216 113 186 176Q160 200 135 243Q113 302 63 270Q5 295 9 238'))
+          paint(c,'choy',103,142,207,285)
+          c.fillStyle='#637620';c.globalAlpha=.28*raw;c.fillRect(0,0,207,285)
+        })
+      }
+    }
+    function stirPumpkin(toss){
+      const soft=unit((heat-.06)/.53)
+      const sheen=grad(-25,-18,18,26,'#ffc55380','#d5750f40','#b75e2080')
+      const flour=soft<1&&has('flour')&&glaze(0,0,24,['#fff8e8','#fff7dad9','#ffffef00'])
+      for(let i=0;i<44;i++){
+        const a=i*turn,r=116*sqrt(1-i/44)
+        toss(cos(a)*r,sin(a)*r,i,()=>{
+          c.rotate(a+soft*.7)
+          const w=39+soft*37,h=35+soft*14
+          c.globalAlpha=1-soft;roundFood(0,4,w,h,h*.48,'#88381275')
+          c.globalAlpha=1
+          roundFood(0,0,w,h,5+soft*19,'#db8125')
+          c.clip()
+          paint(c,'pumpkinFlesh',0,0,w,h)
+          c.globalAlpha=soft;oval(0,0,w,h,sheen)
+          if(flour&&i%3===0){
+            c.globalAlpha=1-soft;oval(0,0,24,21,flour)
+          }
+        })
+      }
+      if(soft>0)for(let i=0;i<16;i++){
+        const a=i*turn,r=88*sqrt(1-i/16)
+        toss(cos(a)*r,sin(a)*r,i,()=>{
+          c.rotate(a+1.72);c.globalAlpha=soft
+          c.lineCap='round'
+          shape('M-39 9Q-7 -14 41 6',null,'#f7a32b9a',22)
+          shape('M-31 3Q2 -12 33 0',null,'#ae551f63',6)
+          shape('M-24 8Q-3 -2 23 2',null,'#ffdd8085',4)
+        })
+      }
     }
     function stirFry() {
       const lift = sin(PI*unit(stir)), dx = cos(angle), dy = sin(angle)
@@ -335,6 +411,8 @@ export function wok(scene){
         draw()
         c.restore()
       }
+      if(dish==='chenDish')stirNoodles(toss)
+      if(dish==='bookDish'&&has('pumpkin'))stirPumpkin(toss)
       if(pile){
         const sheet = riceTexture()
         for(let i=0;i<29;i++){
@@ -347,7 +425,8 @@ export function wok(scene){
       }
       seed = 4160
       ingredients.forEach((item,k)=>{
-        const amount = item.id==='shrimp' ? 6 : item.id==='chili' ? 9 : item.id==='egg' ? 17 : 14
+        if(dish==='bookDish'&&item.id==='pumpkin')return
+        const amount = dish==='homeDish'&&item.id==='radish' ? 28 : item.id==='shrimp' ? 6 : item.id==='chili' ? 9 : item.id==='egg' ? 17 : 14
         for(let i=0;i<amount;i++){
           const a = i*turn+k*1.5, r = reach*sqrt((i+.5)/amount)
           toss(cos(a)*r,sin(a)*r,i+k*12,()=>{

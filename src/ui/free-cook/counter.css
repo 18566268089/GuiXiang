@@ -37,6 +37,11 @@
 }
 .zoneHead>div{display:flex;gap:.55em;justify-self:end}
 :host .zoneHead [data-do=help]{padding-inline:.66em}
+:host .zoneHead [data-do=source]{padding-inline:.65em;background:var(--jade);color:#fff8df}
+@media(max-width:710px){
+  :host .zoneHead:has([data-do=source]) button{padding-inline:.46em}
+  .zoneHead:has([data-do=source])>div{gap:.28em}
+}
 #slip{
   position:absolute;top:calc(var(--gap) * 1.9 + var(--bar) + env(safe-area-inset-top));left:max(1.7%,env(safe-area-inset-left));z-index:2;
   display:flex;align-items:center;max-width:94%;gap:.6em;background:var(--paper);box-shadow:var(--shadow);

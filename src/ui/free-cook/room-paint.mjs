@@ -4,6 +4,7 @@ import {texture} from '../../shared/landscape.mjs'
 import {rng} from '../../shared/terrain.mjs'
 import {player} from '../../render/cast.mjs'
 import {paint} from './paint.mjs'
+import {careerDishes} from '../../data/career.mjs'
 
 // 地板边缘留出木槛。房间从后墙向两边和门前扩，厨具、人物仍按原来的格距绘制。
 const wallH=292
@@ -171,10 +172,11 @@ export function owner(c,hero,dish){
   c.restore()
   if(!dish)return
   const x=hero.x+(hero.dir==='left'?-29:29),y=hero.y-68
-  if(['rice','cake','tomatoEgg'].includes(dish)){
+  const special=careerDishes.find(d=>d.key===dish)
+  if(special||['rice','cake','tomatoEgg'].includes(dish)){
     paint(c,'bowl',x,y,60,40)
     if(dish==='tomatoEgg')paint(c,'finished',x,y-5,50,34)
-    else sprite(c,'meals',dish==='rice'?0:4,x,y+9,45,29)
+    else sprite(c,'meals',special?.tile??(dish==='rice'?0:4),x,y+9,45,29)
   }else paint(c,dish,x,y,62,54)
 }
 

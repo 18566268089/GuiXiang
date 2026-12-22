@@ -13,6 +13,7 @@ import {nextGuest,quoteTable,readiness,shopRule} from '../../src/systems/career/
 import {scenes} from '../../src/world/geography.mjs'
 import {bus} from '../../src/data/travel.mjs'
 import {setMinute} from '../../src/systems/life/diet.mjs'
+import {stirWok} from './kitchen-gestures.mjs'
 
 const dev=process.argv.includes('--dev')
 const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -48,8 +49,14 @@ async function check(mobile,own,shortage){
   p.setDefaultTimeout(20000)
   const hit=selector=>p.locator(selector)[mobile?'tap':'click']()
   const read=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),saveKey)
-  const stage=key=>p.waitForSelector('#partnerShop[data-stage='+key+']')
-  const next=()=>mobile?hit('#partnerShop [data-next]'):p.keyboard.press('e')
+  const kitchen=p.locator('#freeCook #app.service')
+  const cook=sel=>hit('#freeCook '+sel)
+  const zone=async id=>{
+    await cook('.zoneHead [data-id='+id+']')
+    assert.equal(await kitchen.getAttribute('data-area'),id)
+  }
+  const slip=kitchen.locator('#slip')
+  const receipt=p.locator('#freeCook dialog[open][data-type=payment]')
   const point=own?'ownShop':'noodles'
   const lease=action=>hit('[data-lease-action='+action+']')
   const scene=step=>p.waitForSelector('.leaseScene[data-step='+step+']')
@@ -88,8 +95,15 @@ async function check(mobile,own,shortage){
   const enter=async()=>{
     await hit('[data-point='+point+']')
     if(!own)await hit('#noodle [data-do=partner]')
+    const wish=nextGuest(await read(),own)
+    assert.ok((await p.locator('#workroom [data-spot="3"]').innerText()).includes(wish.name))
     await hit('#workroom [data-spot="3"]')
-    await stage('prep')
+    await kitchen.waitFor()
+    assert.equal(await kitchen.getAttribute('data-area'),'prep')
+    assert.equal(await p.locator('#partnerShop').count(),0,'常客气泡不得进入旧接单页面')
+    assert.ok((await slip.innerText()).includes(wish.name))
+    if(wish.favorite)assert.ok((await slip.innerText()).includes(wish.favorite.label))
+    assert.equal(await kitchen.locator('.zoneHead [data-do=stock]:visible').count(),0,'常客接单不能误入自由试菜')
   }
   try{
     if(dev)await p.route('http://localhost/**',async route=>{
@@ -176,34 +190,41 @@ async function check(mobile,own,shortage){
     assert.deepEqual(restore(JSON.stringify(start)),start)
     const guest=nextGuest(start,own)
     const dish=guest.favorite.key
+    assert.equal(dish,own?'bookDish':'chenDish')
     const bill=quoteTable(start,own,dish,own)
     assert.equal(bill.issue,'')
     assert.equal(bill.share,own?0:shopRule.partnerFee)
-    assert.ok((await p.locator('.psBrief').innerText()).includes(guest.name))
     if(mobile)await p.setViewportSize({width:667,height:375})
-    await hit('#partnerShop [data-dish='+dish+']')
-    await hit(own?'#partnerShop [data-market]':'#partnerShop [data-kitchen]')
-    assert.ok(await p.locator('#partnerShop').evaluate(el=>el.scrollWidth<=el.clientWidth))
-    await next()
-    await stage('cook')
-    await hit('.wrCook button:nth-child('+({chenDish:1,xuDish:1,bookDish:2,homeDish:1}[dish])+')')
-    await next()
-    await hit('.wrCook .wrTools:first-child button:first-child')
-    await next()
-    const target=[3,5,2,6][guest.guest.id-1]
-    const range=p.locator('.wrCook input')
-    await range.press('Home')
-    for(let i=0;i<target;i++)await range.press('ArrowRight')
-    await next()
-    await stage('serve')
-    assert.deepEqual(await read(),start)
-    if(mobile)await hit('.psTray')
-    else await p.locator('.psPlate').dragTo(p.locator('.psTray'))
-    await stage('paid')
+    const source=kitchen.locator('.zoneHead [data-do=source]')
+    assert.equal(await source.getAttribute('data-buy'),String(bill.have<bill.amount))
+    if(!own){
+      await cook('.zoneHead [data-do=source]')
+      assert.equal(await source.getAttribute('data-buy'),'true')
+      await cook('.zoneHead [data-do=source]')
+    }
+    assert.equal(await source.getAttribute('data-buy'),String(bill.buy))
+    assert.ok(await kitchen.evaluate(el=>el.scrollWidth<=el.clientWidth))
+    for(const id of own?['pumpkin','flour']:['greens','noodles'])await cook('#rack [data-id='+id+']')
+    await zone('process')
+    await zone('cook')
+    await cook('[data-do=fire]')
+    await stirWok(p,mobile?await p.context().newCDPSession(p):null)
+    await cook('#serve')
+    await cook('[data-do=send]')
+    const recipient=p.locator('#freeCook #hall [data-guest]')
+    await recipient.waitFor()
+    assert.ok((await recipient.getAttribute('aria-label')).includes(guest.name))
+    assert.deepEqual(await read(),start,'选料、切换来源、翻炒和装盘都不得提前结账')
+    await cook('#hall [data-guest]')
+    await receipt.waitFor()
+    assert.ok((await receipt.innerText()).includes(guest.name))
+    assert.ok(await receipt.locator('[data-do=quick]').isVisible())
     const paid=await read(),shop=paid.career.shop
     assert.equal(paid.career.studios.cook.last.grade,'普通')
+    assert.equal(paid.career.studios.cook.last.id,dish)
     assert.equal(shop.served,1)
     assert.equal(shop[own?'ownCount':'partnerCount'],1)
+    assert.equal(shop.regulars,1)
     assert.deepEqual(shop.remembered,[guest.guest.id])
     assert.equal(shop.receipts,bill.price-bill.share)
     assert.equal(shop.purchases,bill.cost)
@@ -212,6 +233,11 @@ async function check(mobile,own,shortage){
     assert.equal(paid.cooked[dish],(start.cooked[dish]||0)+1)
     assert.equal(paid.minute,start.minute+bill.minutes)
     assert.deepEqual(restore(JSON.stringify(paid)),paid)
+    await cook('dialog[open] [data-do=quick]')
+    await kitchen.waitFor()
+    assert.equal(await kitchen.getAttribute('data-area'),'prep')
+    assert.ok((await slip.innerText()).includes(nextGuest(paid,own).name))
+    assert.deepEqual(await read(),paid,'快速下一单不得重复结算')
 
     await p.reload()
     await hit('[data-do=continue]')
@@ -220,7 +246,7 @@ async function check(mobile,own,shortage){
     const resumed=await read()
     assert.equal(resumed.cash,paid.cash)
     assert.deepEqual(resumed.career.shop,shop)
-    assert.ok((await p.locator('.psBrief').innerText()).includes(nextGuest(resumed,own).name))
+    assert.ok((await slip.innerText()).includes(nextGuest(resumed,own).name))
     assert.deepEqual(errors,[])
     console.log(viewport.width,own?'东门老街盘铺、现买、经营和读档通过':'面馆邀约、合伙、自带食材分账和读档通过')
   }finally{await p.close()}

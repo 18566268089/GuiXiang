@@ -69,7 +69,7 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
       <nav class="hallTop">
         ${actions}
         ${serving?'<button data-return-station>回灶前</button>':''}
-        ${beforeOpen?'':'<button data-close-hall>打烊</button>'}
+      ${beforeOpen||chosen?.bill?'':'<button data-close-hall>打烊</button>'}
       </nav>
       <div class="hallSigns"></div>
       <button data-door ${beforeOpen?'data-return':''}>回街上</button>
@@ -199,7 +199,7 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
     q('[data-free-cook]').onclick=()=>open()
     if(canBuild)q('[data-arrange]').onclick=arrange
   }
-  else q('[data-close-hall]').onclick=()=>{walk.stop();onBack()}
+  else q('[data-close-hall]')?.addEventListener('click',()=>{walk.stop();onBack()})
   if(serving)q('[data-return-station]').onclick=onReturn
   for(const b of el.querySelectorAll('[data-zoom]'))b.onclick=()=>{
     const how=b.dataset.zoom
@@ -218,7 +218,7 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
     targets.find(t=>t.button.dataset.spot==='3'||t.button.dataset.guest)
   const goal=focus?.dest?{
     title:serving?'送上'+ready:chosen?chosen.who+' · '+chosen.tool:regular?beforeOpen.guest+' · 接单':'听客人点单',
-    detail:serving?'点客人送餐，也可以另选一桌':chosen?chosen.line:regular?beforeOpen.wish:'点气泡看口味，再去灶前备菜',
+    detail:serving?guests.length===1?'点客人头顶的气泡送餐':'点客人送餐，也可以另选一桌':chosen?chosen.line:regular?beforeOpen.wish:'点气泡看口味，再去灶前备菜',
     dest:{...point(focus.dest.x,focus.dest.y),r:60}
   }:{title:'回街上',detail:issue||'走到门口往下走，或点门垫出门',dest:{...point(door.x+.5,door.y),r:70}}
   const unlink=attachHall({canvas,hero,venue,goal,paused,interact,dispose,tap,

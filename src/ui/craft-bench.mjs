@@ -1,11 +1,33 @@
 import {assess,studio} from '../systems/career/workmanship.mjs'
 import {shopRule} from '../systems/career/shop.mjs'
-import {buttons,slider} from './stove.mjs'
 import {ct} from '../data/career.mjs'
 import {blueprints,lessonPlan,quoteCraft,finishCraft} from '../systems/career/craft.mjs'
 import {sprite,drawCrop} from '../shared/artwork.mjs'
 import {icon} from '../shared/icons.mjs'
 import {sound} from '../audio/sound.mjs'
+
+function buttons(host,names,act){
+  const row=document.createElement('div')
+  row.className='wrTools'
+  names.forEach((label,i)=>{
+    const b=document.createElement('button')
+    b.textContent=label;b.type='button';b.onclick=()=>act(i)
+    row.append(b)
+  })
+  host.append(row)
+  return row
+}
+function slider(host,max,value,change){
+  const row=document.createElement('div')
+  row.className='wrTools'
+  row.innerHTML='<input type="range" min="0" aria-label="调整用量或位置"><output></output>'
+  const input=row.firstChild
+  input.max=max;input.value=value
+  input.oninput=()=>{row.lastChild.textContent=change(+input.value)}
+  row.onkeydown=e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()}
+  host.append(row);input.oninput()
+  return input
+}
 
 // 同一条笔迹用于落墨、拖动及键盘操作。图纸和工具都铺在 660 × 300 的木案上。
 const traces={

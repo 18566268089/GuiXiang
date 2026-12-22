@@ -6,6 +6,8 @@ import {cropName,cropCatalog} from '../../data/catalog.mjs'
 import {bus,showTime} from '../../data/travel.mjs'
 import {record} from '../life/life.mjs'
 import {enabled,labor,setMinute,workCost,dietRule} from '../life/diet.mjs'
+import {validFitout} from './fitout-state.mjs'
+import {inspect} from './fitout-access.mjs'
 
 export const [shopRule]=rows('shopRule')
 const guests=[...rows('shopGuest')].sort((a,b)=>a.id-b.id)
@@ -27,7 +29,7 @@ function validPantry(s){
   return goods.every(([id,count])=>whole(count)&&count>0&&Object.hasOwn(ingredient,id))
 }
 
-// 当日桌次分店保存。累计收入、购料和开店本金按成交时的实际金额记录，不用今天的价格重算。
+// 当日桌次分店保存。收入、购料、盘铺与家什均按成交时的实际金额记录。
 export function validShop(s){
   const v=s.career?.shop
   if(!v||typeof v.opened!=='boolean'||!Array.isArray(v.remembered))return false
@@ -38,6 +40,7 @@ export function validShop(s){
     if(key!=='opened'&&key!=='remembered'&&!whole(v[key]))return false
   }
   if(v.opened!==(v.capital>0)||v.regulars>v.served||v.partnerCount+v.ownCount>v.served)return false
+  if(Object.hasOwn(v,'fitout')&&(!v.opened||!validFitout(v.fitout,v.capital)))return false
   if(new Set(v.remembered).size!==v.remembered.length||v.remembered.length>v.regulars||
      v.remembered.some(id=>!guests.some(g=>g.id===id)))return false
   if(!validPantry(s)||!v.served&&v.receipts||!!v.served!==!!(v.partnerDay||v.ownDay))return false
@@ -57,6 +60,7 @@ export function readiness(s){
   }
 }
 const present=(s,own)=>enabled(s)&&!s.talk&&!s.trip.pending&&s.trip.stage==='done'&&s.zone===(own?'street':'town')
+export const atOwnShop=s=>s.career.shop.opened&&present(s,true)
 
 // 问话、租约和实际签字都按当前进度核对，不缓存第一次看铺时的条件。
 export function leaseStatus(s){
@@ -105,6 +109,11 @@ export function shiftIssue(s,own,limited=true){
   const v=s.career.shop
   if(!present(s,own)||!(own?v.opened:s.career.partner))return ct('shopAway')
   if(limited&&nextGuest(s,own).taken>=shopRule.servings)return ct('shopClosed')
+  // 常客单在报价和上菜时都复核自营店的现有布局。自由营业另按实际座位与做法筛单。
+  if(limited&&own&&v.fitout){
+    const [problem]=inspect(v.fitout.items).checks
+    if(problem)return problem.text
+  }
   if(s.minute+shopRule.minutes+(s.energy<dietRule.low?dietRule.extraMinutes:0)>bus.lastBack)
     return ct('shopTime',{last:showTime(bus.lastBack)})
   if(!s.energy||s.energy<workCost(s,shopRule.labor).energy)return ct('shopTired')

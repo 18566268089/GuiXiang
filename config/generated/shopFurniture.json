@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "key": "rice",
+    "label": "炒锅",
+    "price": 86
+  },
+  {
+    "id": 2,
+    "key": "cake",
+    "label": "平底锅",
+    "price": 58
+  },
+  {
+    "id": 3,
+    "key": "soup",
+    "label": "汤锅",
+    "price": 64
+  },
+  {
+    "id": 4,
+    "key": "fry",
+    "label": "炸锅",
+    "price": 88
+  },
+  {
+    "id": 5,
+    "key": "steam",
+    "label": "蒸笼",
+    "price": 76
+  },
+  {
+    "id": 6,
+    "key": "grill",
+    "label": "炭烤炉",
+    "price": 104
+  },
+  {
+    "id": 7,
+    "key": "bake",
+    "label": "烤箱",
+    "price": 126
+  },
+  {
+    "id": 8,
+    "key": "pantry",
+    "label": "食材架",
+    "price": 48
+  },
+  {
+    "id": 9,
+    "key": "prep",
+    "label": "备菜台",
+    "price": 52
+  },
+  {
+    "id": 10,
+    "key": "counter",
+    "label": "柜台",
+    "price": 68
+  },
+  {
+    "id": 11,
+    "key": "table",
+    "label": "餐桌",
+    "price": 42
+  },
+  {
+    "id": 12,
+    "key": "chair",
+    "label": "座椅",
+    "price": 12
+  },
+  {
+    "id": 13,
+    "key": "plant",
+    "label": "陈设",
+    "price": 9
+  },
+  {
+    "id": 14,
+    "key": "decor",
+    "label": "桌饰",
+    "price": 6
+  },
+  {
+    "id": 15,
+    "key": "rug",
+    "label": "地毯",
+    "price": 15
+  }
+]

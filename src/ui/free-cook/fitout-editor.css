@@ -1,0 +1,127 @@
+/* 布置和营业共用堂屋画布，只有纸签和购买确认接管点击。 */
+#fitout{
+  position:absolute;inset:0;pointer-events:none;
+  --fitGap:clamp(8px,1.3cqw,20px);--fitKey:clamp(40px,min(3.3cqw,6.8cqh),54px);
+  --fitShelf:clamp(68px,23cqh,105px);
+  color:var(--ink);font:700 clamp(15px,min(1.35cqw,2.3cqh),21px)/1.35 var(--song)
+}
+#fitout :is(.fitSlip,dialog,[data-fit-action=finish]){
+  background:var(--paper);border:var(--paperEdge);border-radius:.65em;box-shadow:var(--lift);pointer-events:auto
+}
+#fitout button{font:inherit;min-width:var(--fitKey);min-height:var(--fitKey);white-space:nowrap;border-radius:.48em;gap:.22em}
+#fitout svg{width:1.28em;height:1.28em;flex-shrink:0}
+#fitout :is(.fitSlip,.fitBar,.fitPalette,footer){display:flex;align-items:center}
+#fitout :is(.fitBar,.fitView,.fitSelection,.fitShelf){position:absolute}
+#fitout .fitBar{
+  top:max(var(--fitGap),env(safe-area-inset-top));gap:.6em;white-space:nowrap;
+  left:max(var(--fitGap),env(safe-area-inset-left));right:max(var(--fitGap),env(safe-area-inset-right))
+}
+#fitout .fitBudget{margin-right:auto;padding-right:.92em}
+#fitout .fitBudget b{font-size:1.12em;color:var(--jade);margin-right:.68em}
+#fitout .fitBudget span,#fitout .fitPalette small{font:500 .8em/1.25 'Microsoft YaHei',sans-serif;color:var(--cedar)}
+#fitout .fitFinishings button{padding:0 .68em}
+#fitout :is(.fitFinishings,.fitActions,.fitBar>.fitSlip) button+button{border-left:1px solid var(--rule);border-radius:0 .48em .48em 0}
+#fitout [data-fit-action=finish],#fitout [data-fit-action=pay],#fitout .fitActions [data-fit-action=apply]{
+  border:1px solid #efce95;background:linear-gradient(136deg,#446e58,#2d5146);color:#fff8dc;
+  padding:0 1.12em;box-shadow:inset 0 0 0 2px #2f534580,inset 0 0 0 3px #ead9a049,0 2px 6px #45290850
+}
+#fitout .fitView{
+  flex-direction:column;right:max(var(--fitGap),env(safe-area-inset-right));
+  top:calc(50% - var(--fitShelf)/2);translate:0 -50%
+}
+#fitout .fitView button+button{border-top:1px solid var(--rule);border-radius:0}
+#fitout .fitShelf{
+  bottom:max(7px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;
+  width:max-content;max-width:calc(100% - 2 * var(--fitGap));height:var(--fitShelf);padding:4px 6px
+}
+#fitout .fitShelf>button{display:none;min-width:32px;height:100%;color:var(--cedar)}
+#fitout .fitPalette{
+  overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;gap:2px;height:100%;touch-action:none;
+  font-size:clamp(14px,min(1.22cqw,2.1cqh),18px)
+}
+#fitout .fitPalette button{
+  position:relative;width:clamp(60px,5.65cqw,86px);height:100%;flex:none;flex-direction:column;
+  line-height:1.1;gap:1px;padding:2px 0;border:1px solid transparent;cursor:grab;touch-action:none
+}
+#fitout .fitPalette button:is([data-fit-type=pantry],[data-fit-type=table],[data-fit-type=plant]):before{
+  content:'';position:absolute;left:-2px;height:62%;width:1px;background:var(--rule)
+}
+#fitout .fitPalette button[aria-pressed=true]{
+  color:#294837;background:#e4e7c9;border-color:#72916b;box-shadow:inset 0 0 0 2px #fffbe1aa
+}
+#fitout .fitPalette button:focus-visible{outline-offset:-2px}
+#fitout .fitPalette button canvas{
+  width:100%;flex:1 1 0;min-height:0;object-fit:contain;pointer-events:none;filter:saturate(.88)
+}
+#fitout .fitPalette small{font-size:clamp(11px,1.52cqh,13px);pointer-events:none}
+#fitout .fitPalette .fitStored small{color:var(--jade);font-weight:700}
+#fitout .fitPalette .fitShort small{color:#a43b29}
+#fitout .fitPalette .fitShort canvas{opacity:.6}
+#fitout .fitSelection{
+  translate:-50% 0;display:grid;justify-items:center;gap:5px;width:max-content;max-width:calc(100% - 10px)
+}
+#fitout .fitHint{
+  color:#fff7dc;background:#345744f5;padding:.38em .9em;border:1px solid #f3d599aa;border-radius:.67em;
+  font-size:.94em;text-align:center;box-shadow:var(--lift)
+}
+#fitout .fitHint.fitBad{background:#96472bee}
+#fitout .fitActions button:not(:first-child){padding:0 .6em}
+#fitout [data-fit-action=remove],#fitout [data-fit-action=discard]{color:#903f29}
+#fitout dialog{
+  width:min(360px,92vw);max-height:94dvh;overflow:auto;
+  padding:1.25em 1.45em;color:var(--ink);box-shadow:2px 9px 32px #43251859
+}
+#fitout dialog::backdrop{background:#2a201886}
+#fitout h2{font:700 1.42em/1.3 var(--song);color:var(--jade)}
+#fitout .fitBill{margin:.95em 0;font:400 max(14px,.9em)/1.6 'Microsoft YaHei',sans-serif}
+#fitout .fitBill div{display:flex;justify-content:space-between;align-items:center;padding:.18em 0}
+#fitout .fitBill div+p{border-top:1px dashed var(--rule);margin-top:.5em;padding-top:.68em}
+#fitout .fitBill b{color:var(--cedar)}
+#fitout footer{gap:.6em}
+#fitout footer button{flex:auto;min-height:42px;border:1px solid var(--rule);padding:0 .48em}
+@media(hover:hover){
+  #fitout button:not(:disabled):hover{background-color:#e3c08955;outline:1px solid #ae764a;outline-offset:-1px;filter:brightness(1.05)}
+}
+@container (max-width:975px){
+  #fitout .fitShelf>button{display:inline-flex}
+  #fitout .fitShelf{padding-inline:0}
+}
+@container (max-width:740px) or (max-height:500px){
+  #fitout{--fitKey:36px;--fitGap:7px;font-size:14px}
+  #fitout .fitBar{gap:.36em}
+  #fitout .fitFinishings button{padding:0 .48em}
+  #fitout .fitBudget{padding-right:.65em}
+  #fitout .fitPalette{font-size:13px}
+  #fitout .fitShelf{padding-block:2px}
+  #fitout .fitPalette button{width:57px}
+  #fitout .fitActions button:not(:first-child){padding:0 .45em}
+}
+@container (max-width:610px){
+  #fitout .fitBudget b{display:none}
+  #fitout [data-fit-action=finish]{padding:0 .58em}
+  #fitout .fitShelf>button{min-width:26px}
+}
+@container (max-width:465px){
+  #fitout .fitFinishings{position:absolute;top:calc(100% + 7px);left:0}
+}
+@container (max-aspect-ratio:1/1){
+  #fitout .fitView{
+    top:calc(max(var(--fitGap),env(safe-area-inset-top)) + var(--fitKey) + 9px);
+    flex-direction:row;translate:0 0
+  }
+  #fitout .fitView button+button{border-top:none;border-left:1px solid var(--rule)}
+}
+@container (max-width:390px){
+  #fitout .fitActions button:not(:first-child) svg{display:none}
+  #fitout .fitActions button:not(:first-child){padding-inline:.72em}
+  #fitout .fitActions [data-fit-action=apply]{padding-inline:.78em}
+}
+@container (max-height:450px){
+  #fitout{--fitKey:33px;--fitGap:5px}
+  #fitout .fitShelf{bottom:max(4px,env(safe-area-inset-bottom))}
+  #fitout .fitFinishings svg{display:none}
+  #fitout .fitView{top:44%;translate:0 -50%}
+  #fitout .fitSelection{gap:2px}
+  #fitout .fitHint{padding:.2em .6em}
+  #fitout dialog{padding:.8em 1.1em}
+}

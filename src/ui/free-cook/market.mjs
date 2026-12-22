@@ -1,12 +1,13 @@
 import {ingredients,dishes,ingredient} from '../../data/free-cook.mjs'
 import {canMake} from '../../systems/cooking/free-cook.mjs'
-import {freeStock,quoteStock,buyStock,freeIssue} from '../../systems/career/free-service.mjs'
+import {freeStock,quoteStock,buyStock,freeIssue,serviceSetup} from '../../systems/career/free-service.mjs'
 import {showTime} from '../../data/travel.mjs'
 import {art} from './paint.mjs'
 
 // 开门前才提供采购。预选某道菜只把缺少的主材放进篮子，直到确认才扣钱或转入自家菜。
 export function market({s,own,dish,show,pop,commit,openDay}){
   const stock=freeStock(s),cart={}
+  const setup=serviceSetup(s,own),menu=dishes.filter(d=>setup.methods.includes(d.method))
   let home=true,bill
   if(dish){
     for(const id of [dish.main1,dish.main2])if(!stock[id])cart[id]=1
@@ -69,10 +70,10 @@ export function market({s,own,dish,show,pop,commit,openDay}){
     q('.total b').textContent=bill.cost+' 元'
     q('[data-empty]').disabled=!bill.count
     const supplied=Object.entries(bill.home).map(([k,n])=>ingredient[k].label+'×'+n).join('、')
-    const count=dishes.filter(d=>canMake(d,available)).length
-    const issue=bill.count?bill.issue:freeIssue(s,own)
+    const count=menu.filter(d=>canMake(d,available)).length
+    const issue=setup.issue||(bill.count?bill.issue:freeIssue(s,own))
     q('.credit').textContent=supplied?'自家 '+supplied:''
-    q('.estimate').textContent=issue||(!count?'选齐一道菜的主材才能开门':`可选 ${count} 种菜 · 本次备货 ${bill.count} 份`)
+    q('.estimate').textContent=issue||(!count?'请按店内厨具备齐一道菜的主材':`可选 ${count} 种菜 · 本次备货 ${bill.count} 份`)
     confirm.disabled=!!issue||!count
     confirm.textContent=bill.cost?`付 ${bill.cost} 元开门`:bill.count?'备好开门':'用库存开门'
   }

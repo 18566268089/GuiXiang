@@ -1,11 +1,12 @@
 import {showTime} from '../../data/travel.mjs'
-import {waitingOrders,quoteOrder,deliverOrder,hallSeats,freeIssue} from '../../systems/career/free-service.mjs'
-import {mountHall} from './hall.mjs'
+import {waitingOrders,quoteOrder,deliverOrder,serviceSetup,freeIssue} from '../../systems/career/free-service.mjs'
+import {mountHall,standAtTool} from './hall.mjs'
 import {recipes,tickets} from './menu.mjs'
 import {plate} from './paint.mjs'
 
 // 堂内的对照单、主角使用的操作台、交付对象分别维护。只有交付会更新营业账本。
-export function dining({s,own,venue,reduced,$,commit,show,beep,start,resume,hide,updateStock,leave,exit}){
+export function dining({s,own,hero,venue,reduced,$,commit,show,beep,start,resume,hide,updateStock,leave,exit}){
+  const {capacity}=serviceSetup(s,own)
   const hall=$('hall'),pop=$('popup')
   let guests=[],selected=null,draft=null,plated=null,dispose,upNext,receipt
   let turns=0,income=0,spent=0
@@ -15,7 +16,7 @@ export function dining({s,own,venue,reduced,$,commit,show,beep,start,resume,hide
     const rest=guests.filter(o=>o.id!==served)
     const ids=waitingOrders(s,own,rest.map(o=>o.id),preferred,served)
     const seats=new Set(rest.filter(o=>ids.includes(o.id)).map(o=>o.no))
-    const vacant=Array.from({length:hallSeats},(_,i)=>i+1).filter(n=>!seats.has(n))
+    const vacant=Array.from({length:capacity},(_,i)=>i+1).filter(n=>!seats.has(n))
     guests=ids.map(id=>{
       const o=tickets[id],{name:label,method,tool}=recipes[o.dish]
       return rest.find(g=>g.id===id)||{...o,label,method,tool,no:vacant.shift()}
@@ -58,7 +59,7 @@ export function dining({s,own,venue,reduced,$,commit,show,beep,start,resume,hide
   function draw(){
     dispose?.()
     hall.hidden=false
-    dispose=mountHall(hall,{orders:guests,selected,venue,reduced,resume:draft?.method,
+    dispose=mountHall(hall,{s,own,hero,orders:guests,selected,venue,reduced,resume:draft?.method,
       ready:plated?recipes[plated.dish].name:'',readyKey:plated?.dish,
       balance:showTime(s.minute)+'　体力 '+s.energy+'　'+s.cash+' 元',
       onStation:chooseStation,onGuest:chooseGuest,onBack:leave,onReturn:backToStation})
@@ -107,7 +108,10 @@ export function dining({s,own,venue,reduced,$,commit,show,beep,start,resume,hide
   function action(act,id){
     if(act==='changeStation'&&recipes[id])enter(id,selected)
     else if(act==='deliver')pay(+id)
-    else if(act==='quick'&&receipt&&upNext)enter(upNext.method,upNext.id)
+    else if(act==='quick'&&receipt&&upNext){
+      standAtTool(s,own,hero,upNext.method)
+      enter(upNext.method,upNext.id)
+    }
     else if(act==='nextGuest'&&receipt&&upNext&&guests.length>1){
       upNext=guests[(guests.indexOf(upNext)+1)%guests.length];showReceipt()
     }else return false

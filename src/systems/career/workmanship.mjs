@@ -40,7 +40,7 @@ export function improve(s,trade){
   if(!d||a.level>=2||a.n<a.need||s.cash<a.fee||!count(d.spent+a.fee)||
     (trade==='cook'?!s.career.shop.opened||s.zone!=='street':!s.career.apprentice||s.zone!=='street'))return false
   d.level++;d.spent+=a.fee;s.cash-=a.fee
-  const msg=(trade==='cook'?'饭铺':'工坊')+(d.level===1?'添置工位':'招收帮手')+'，花了 '+a.fee+' 元。'
+  const msg=(trade==='cook'?'饭铺':'工坊')+(d.level===1?trade==='cook'?'挂上招牌':'添置工位':'招收帮手')+'，花了 '+a.fee+' 元。'
   record(s,msg)
   return msg
 }

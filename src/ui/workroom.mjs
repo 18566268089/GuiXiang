@@ -7,7 +7,7 @@ import {get} from '../data/tables.mjs'
 import {ct} from '../data/career.mjs'
 import {studio,improve,specialize} from '../systems/career/workmanship.mjs'
 import {nextGuest,knownDishes,shiftIssue} from '../systems/career/shop.mjs'
-import {freeIssue} from '../systems/career/free-service.mjs'
+import {freeIssue,serviceSetup} from '../systems/career/free-service.mjs'
 import {blueprints} from '../systems/career/craft.mjs'
 import {renderPartnerShop} from './partner-shop.mjs'
 import {renderBench} from './craft-bench.mjs'
@@ -15,16 +15,16 @@ import {sound} from '../audio/sound.mjs'
 
 export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
   const craft=mode==='bench',own=mode==='lease',trade=craft?'craft':'cook'
-  const p={x:.5,y:.78,dir:'up',phase:-1}
+  const hero={},p={x:.5,y:.78,dir:'up',phase:-1}
   const title=()=>craft?(studio(s,trade).level?'小满的工坊':'老张的五金铺'):own?ct('shopOwn'):'陈记面馆'
   function station(practice=false){
     const options={close:room,commit,independent:own,practice:practice===true,reduced}
     if(craft)renderBench(host,s,options)
     else renderPartnerShop(host,s,options)
   }
-  function openCook(practice){
+  function openCook(practice,initialTool){
     sound.fx('tap')
-    freeCook({mode:practice?'practice':'service',own,close:practice?()=>book(true):room})
+    freeCook({mode:practice?'practice':'service',own,hero,initialTool,close:practice?()=>book(true):room})
   }
   // 开门前仍能接常客、查账和试菜，营业期间沿用同一间堂屋。
   function restaurant(){
@@ -41,14 +41,19 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     const guest=nextGuest(s,own),closed=shiftIssue(s,own),a=studio(s,trade)
     const wish=closed&&!freeIssue(s,own)?'今天的常客单已满，还可以自由营业。':closed||guest.wish
     const depart=fn=>()=>{dispose();fn()}
-    const open=depart(()=>openCook(false))
-    const dispose=mountHall(hall,{venue:title(),orders:[],reduced,
-      balance:showTime(s.minute)+'　体力 '+s.energy+'　'+s.cash+' 元',onBack:depart(close),onStation:open,
+    const open=method=>{dispose();openCook(false,method)}
+    const dispose=mountHall(hall,{s,own,hero,venue:title(),orders:[],reduced,
+      balance:showTime(s.minute)+'　体力 '+s.energy+'　'+s.cash+' 元',onBack:depart(close),
       beforeOpen:{guest:closed?'':guest.name,guestKey:closed?'':get('actor',guest.guest.actorId).key,
         wish,onOpen:open,onRegular:depart(station),
+        onFinish(saved){
+          dispose()
+          if(saved){commit();delete hero.x}
+          room()
+        },
         bookLabel:own&&a.level<2&&a.n>=a.need&&a.last?'账本 · 可升级':'账本',
         onBook:depart(()=>book(false)),onPantry:depart(()=>book(true))}})
-    root.addEventListener('back',depart(close),{once:true})
+    root.addEventListener('back',dispose.back)
     root.focus({preventScroll:true})
   }
   function frame(){
@@ -72,13 +77,13 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
       labels.map(b=>b.label+'　'+(a.best[b.key]||'尚无记录'))
     const last=a.last
     const revenue=craft?c.craftSales:v.receipts,cost=craft?c.craftCost:v.purchases+v.capital
-    const add=craft?'加长木案 · 接定制竹筐':'添备菜台 · 选一道招牌菜加价'
+    const add=craft?'加长木案 · 接定制竹筐':'挂招牌 · 选一道招牌菜加价'
     const helper=craft?'收学徒':'请帮厨'
     area.innerHTML=`<article><h2>${stock?(craft?'图纸与用料':'食材架'):'手艺账本'}</h2>
       <p>${craft?'完工':'接待'} ${a.n} 次　${a.n>=a.practice?'已熟练':'再做 '+(a.practice-a.n)+' 次可简化备料'}</p>
-      <div></div>${stock?'':`<p>累计收款 ${revenue} 元 · 支出 ${cost+a.spent} 元（含扩建 ${a.spent} 元）</p>
+      <div></div>${stock?'':`<p>累计收款 ${revenue} 元 · 支出 ${cost+a.spent} 元（${craft?'含扩建 '+a.spent:'含添置家什 '+(v.fitout?.spent||0)} 元）</p>
       <p>${last?'上次交付　'+labels.find(x=>x.key===last.id)?.label+' · '+last.grade+' · 净得 '+last.net+' 元':'尚未交付'}</p>
-      <p>${a.level?'已扩建　':''}${a.level===2?helper+' · 已带教 '+a.trained+' 次，可代做两道工序':!craft&&!own?'独立开店后可扩建':a.level?helper:add}</p>`}</article>`
+      <p>${a.level?craft?'已扩建　':'已挂招牌　':''}${a.level===2?helper+' · 已带教 '+a.trained+' 次，可代做两道工序':!craft&&!own?'独立开店后可扩建':a.level?helper:add}</p>`}</article>`
     for(const line of list){
       const row=document.createElement('p');row.textContent=line;area.querySelector('div').append(row)
     }
@@ -97,6 +102,10 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     const footer=root.querySelector('footer')
     footer.innerHTML='<button data-start>去'+(craft?'工作台':'接单')+'</button>'
     footer.firstChild.onclick=station
+    if(!craft&&serviceSetup(s,own).issue){
+      footer.firstChild.textContent='回店布置'
+      footer.firstChild.onclick=room
+    }
     if(stock&&!craft){
       const practice=document.createElement('button')
       practice.textContent='试做蛋炒饭';practice.onclick=()=>station(true)
@@ -106,7 +115,7 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     }
     if(!stock&&(craft||own)&&a.level<2){
       const b=document.createElement('button')
-      b.textContent=(a.level?helper:'扩建')+' '+a.fee+' 元 · 需 '+a.need+' 次'
+      b.textContent=(a.level?helper:craft?'扩建':'挂招牌')+' '+a.fee+' 元 · 需 '+a.need+' 次'
       b.disabled=a.n<a.need||s.cash<a.fee||!a.last
       b.onclick=()=>{const msg=improve(s,trade);if(msg){commit(msg);book(false)}}
       footer.append(b)

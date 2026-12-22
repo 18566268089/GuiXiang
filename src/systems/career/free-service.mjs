@@ -4,6 +4,7 @@ import {ct} from '../../data/career.mjs'
 import {dietRule,labor,setMinute} from '../life/diet.mjs'
 import {record} from '../life/life.mjs'
 import {canMake,evaluateMeal} from '../cooking/free-cook.mjs'
+import {fitout,inspect} from './fitout.mjs'
 import {shopRule,shiftIssue} from './shop.mjs'
 
 const crops={radish,pumpkin}
@@ -11,14 +12,20 @@ const whole=n=>Number.isSafeInteger(n)&&n>=0
 export const freeStock=s=>({...s.career.pantry?.stock})
 export const freeIssue=(s,own)=>typeof own==='boolean'?shiftIssue(s,own,false):ct('shopAway')
 
-// 堂内同时容纳四位客人。只在副本中预留主材、体力和时间，真正上菜时才消耗。
+// 可达的座椅决定堂内人数，最多同时服务四人。只在副本中预留主材、体力和时间，真正上菜时才消耗。
 export const hallSeats=4
+export function serviceSetup(s,own){
+  const {methods,seats,checks}=inspect(fitout(s,own).items)
+  return {methods,capacity:Math.min(hallSeats,seats.length),issue:checks[0]?.text||''}
+}
 function workTable(s){
   if(!labor(s,shopRule.labor))return false
   setMinute(s,s.minute+shopRule.minutes)
   return true
 }
 export function waitingOrders(s,own,previous=[],preferredId,servedId){
+  const {methods,capacity}=serviceSetup(s,own)
+  if(!capacity||!methods.length)return []
   const forecast={...s},stock=freeStock(s),waiting=[],guests=new Set()
   const last=Number.isSafeInteger(servedId)&&orderById[servedId]
   const start=orders.indexOf(last)+1
@@ -29,7 +36,7 @@ export function waitingOrders(s,own,previous=[],preferredId,servedId){
     const order=Number.isSafeInteger(id)&&orderById[id]
     if(!order||guests.has(order.who))continue
     const dish=dishByKey[order.dish]
-    if(!canMake(dish,stock))continue
+    if(!methods.includes(dish.method)||!canMake(dish,stock))continue
     if(freeIssue(forecast,own))break
     // 刚结账的客人先离席，只有没人能点单时才请他再来。
     if(order.who===last?.who){
@@ -37,7 +44,7 @@ export function waitingOrders(s,own,previous=[],preferredId,servedId){
       continue
     }
     waiting.push(id)
-    if(waiting.length===hallSeats)break
+    if(waiting.length===capacity)break
     guests.add(order.who)
     stock[dish.main1]--
     stock[dish.main2]--
@@ -65,12 +72,12 @@ export function madeDish(meal,preferredKey){
 const pending=new WeakMap()
 function quote(s,own,details){
   const bill=Object.freeze({day:s.day,own,...details})
-  if(!bill.issue)pending.set(bill,{owner:s,pantry:s.career.pantry,minute:s.minute,energy:s.energy,served:s.career.shop.served})
+  if(!bill.issue)pending.set(bill,{owner:s,layout:s.career.shop.fitout,pantry:s.career.pantry,minute:s.minute,energy:s.energy,served:s.career.shop.served})
   return bill
 }
 function current(s,bill){
   const q=pending.get(bill)
-  return q?.owner===s&&q.pantry===s.career.pantry&&q.minute===s.minute&&q.served===s.career.shop.served&&
+  return q?.owner===s&&q.layout===s.career.shop.fitout&&q.pantry===s.career.pantry&&q.minute===s.minute&&q.served===s.career.shop.served&&
     bill.day===s.day&&q.energy===s.energy&&!freeIssue(s,bill.own)
 }
 
@@ -126,7 +133,10 @@ export function quoteOrder(s,own,ticketId){
   const share=own?0:shopRule.partnerFee
   let issue=freeIssue(s,own)
   if(!issue){
+    const setup=serviceSetup(s,own)
     if(!dish)issue='找不到这份点单。'
+    else if(setup.issue)issue=setup.issue
+    else if(!setup.methods.includes(dish.method))issue='店里没有能用的'+dish.tool+'。'
     else if(!canMake(dish,freeStock(s)))issue=dish.label+'已售罄。'
   }
   return quote(s,own,{ticketId,dish:order?.dish,who:order?.who,minutes,share,issue})
@@ -146,7 +156,8 @@ export function deliverOrder(s,bill,meal){
 function settle(s,bill,meal,delivered){
   if(!current(s,bill)||!bill.ticketId||!Array.isArray(meal?.items))return false
   const {own,ticketId,dish,who,minutes}=bill
-  const stock=freeStock(s)
+  const stock=freeStock(s),setup=serviceSetup(s,own)
+  if(setup.issue||![dish,delivered].every(key=>setup.methods.includes(dishByKey[key].method)))return false
   if(!canMake(dishByKey[dish],stock))return false
   let cost=0
   for(const item of meal.items){

@@ -3,7 +3,7 @@ import {showTime} from '../../data/travel.mjs'
 import {ct} from '../../data/career.mjs'
 import {evaluateMeal,slot,canMake} from '../../systems/cooking/free-cook.mjs'
 import {knifeModel,piece,planStroke,summarize} from '../../systems/cooking/cut.mjs'
-import {freeStock,guessDish,madeDish} from '../../systems/career/free-service.mjs'
+import {freeStock,guessDish,madeDish,serviceSetup} from '../../systems/career/free-service.mjs'
 import {sound} from '../../audio/sound.mjs'
 import {sprite as drawSprite} from '../../shared/artwork.mjs'
 import {icon,foodArt} from './ingredients.mjs'
@@ -34,7 +34,7 @@ function utensils(){
 }
 
 // 仅在进入灶间时创建画布和订单。案板、火候、切片缓存随离场释放。
-export function mountFreeCook(host,s,{mode,own=false,reduced=false,close,commit,meal,done}){
+export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced=false,close,commit,meal,done}){
   const service=mode==='service',home=mode==='meal'
   const venue=home?'老屋灶台':service?(own?ct('shopOwn'):'陈记面馆'):'自由试菜'
   const panel=document.createElement('section')
@@ -55,7 +55,7 @@ export function mountFreeCook(host,s,{mode,own=false,reduced=false,close,commit,
   let opened=false,stock=freeStock(s),finished=false
   let method,zone='prep',plated
   const updateCounter=service?installCounter($):null
-  const diningRoom=service?dining({s,own,venue,reduced,$,commit,show,beep,leave,exit,
+  const diningRoom=service?dining({s,own,hero,venue,reduced,$,commit,show,beep,leave,exit,
     hide(){cancelHand();inMenu=true;$('app').hidden=true;$('catalog').hidden=true;lastFrame=0},
     start(ref,station){method=station;start(ref.id,ref)},
     resume(ready){inMenu=false;$('app').hidden=false;switchZone(ready?'cook':'prep')},
@@ -70,9 +70,10 @@ export function mountFreeCook(host,s,{mode,own=false,reduced=false,close,commit,
   const currentMethod=()=>current().method
   const activeMeal=()=>service?pan.dish:pan.kind===currentMethod()?order.dish:pan.kind
   const category=id=>slot(service?recipes[pan?.dish||targetDish()]:current(),id)
-  const canServe=key=>!service||!opened||canMake(dishByKey[key],stock)
+  const tools=service?serviceSetup(s,own).methods:undefined
+  const canServe=key=>!service||tools.includes(recipes[key].method)&&(!opened||canMake(dishByKey[key],stock))
   const available=id=>home?current().key.includes(id):!service||stock[id]>0
-  const kitchenMenu=menu({$,show,cleared,mode,opened:()=>opened,canServe,stock:()=>stock})
+  const kitchenMenu=menu({$,show,cleared,mode,tools,initialTool,opened:()=>opened,canServe,stock:()=>stock})
   const find=id=>items.find(x=>x.id===id)
   const foodLabel=it=>names[it.id]+(it.cut==='mixed'?'混切':it.cut?cuts[it.cut][1]:'')
   const hasSpace=id=>!!find(id)||items.filter(x=>category(x.id)===category(id)).length<2
@@ -355,7 +356,8 @@ export function mountFreeCook(host,s,{mode,own=false,reduced=false,close,commit,
   function help(){
     if(service)return show('面馆怎么忙',`<div class="steps">
       ${!inMenu&&$('progress').title?'<p><b>灶前做法</b><br>'+$('progress').title+'</p>':''}
-      <p><b>开门</b>　先采购，开门后不补货。点小单看口味，点窗下的操作台走过去。</p>
+      ${own?'<p><b>布置</b>　开门前点「布置店铺」选购厨具，留出操作的一面。方向键走动，靠近后按 E 互动。</p>':''}
+      <p><b>开门</b>　先采购，开门后不补货。点客人头顶的气泡看口味，点店里的厨具走过去。</p>
       <p><b>备菜</b>　点架上的食材取放，主材、配菜、调料各两种。参考单不会替你选料。</p>
       <p><b>处理</b>　点盘中的食材，划过案板下刀，切法自动记下。做饼、蒸蛋等可在这里拌制或成型。不用处理的直接去烹饪区。</p>
       <p><b>烹饪</b>　按 1、2、3 或点顶部切换。离开当前区域时暂停。回面馆后从原台续做，换台需放弃这份进度。</p>

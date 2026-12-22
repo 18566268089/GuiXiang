@@ -8,6 +8,7 @@ import {webFile} from '../../tools/web-files.mjs'
 import {gmKey} from '../../src/debug/gm.mjs'
 import {saveKey} from '../../src/data/data.mjs'
 import {ingredient,orders,dishByKey} from '../../src/data/free-cook.mjs'
+import {catalog} from '../../src/data/fitout.mjs'
 import {shopRule} from '../../src/systems/career/shop.mjs'
 import {workCost} from '../../src/systems/life/diet.mjs'
 import {restore} from '../../src/core/state.mjs'
@@ -50,7 +51,6 @@ async function check(mobile){
   const action=name=>click('dialog[open] .resultFoot [data-do='+name+']')
   const zone=key=>click('.zoneHead [data-do=zone][data-id='+key+']')
   const take=id=>click('#rack [data-id='+id+']')
-  const ticket=o=>'#hall [data-ticket="'+o.id+'"]'
   const guest=o=>'#hall [data-guest="'+o.id+'"]'
   const dialog=el('dialog[open]')
   const next=el('dialog[open] [data-do=nextGuest]')
@@ -99,8 +99,21 @@ async function check(mobile){
     await gm('studio','cook')
     await gm('apply')
     await hit('[data-point=ownShop]')
+    const start=await read()
+    assert.equal(await page.locator('#workroom [data-station]').count(),1)
+    assert.equal(await page.locator('#workroom .hallSlip').count(),0)
+    await hit('#workroom [data-arrange]')
+    for(const type of ['cake','soup']){
+      await hit('[data-fit-type='+type+']')
+      await hit('[data-fit-action=apply]')
+    }
+    await hit('[data-fit-action=finish]')
+    assert.deepEqual(await read(),start)
+    await hit('[data-fit-action=pay]')
     await hit('#workroom [data-free-cook=service]')
     const before=await read()
+    assert.equal(before.cash,start.cash-catalog.cake.price-catalog.soup.price)
+    assert.equal(await el('#catalog [data-method]').count(),3)
     await click('#catalog [data-do=stock]')
     await click('dialog[open] input[type=checkbox]')
     for(const [id,n] of Object.entries(basket))for(let i=0;i<n;i++)await click('[data-add='+id+']')
@@ -110,16 +123,16 @@ async function check(mobile){
     const prepared=await read()
     assert.equal(prepared.cash,before.cash-cost)
     assert.deepEqual(prepared.career.pantry.stock,basket)
-    assert.equal(await el('#hall [data-station]').count(),7)
-    assert.equal(await el('#hall [data-ticket]').count(),4)
+    assert.equal(await el('#hall [data-station]').count(),3)
+    assert.equal(await el('#hall [data-ticket],#hall .hallSlip').count(),0)
+    assert.equal(await el('#hall [data-guest]').count(),4)
     for(const o of [rice,cake,soup,other]){
-      assert.equal(await el(ticket(o)).getAttribute('aria-label'),'查看'+o.who+'，'+o.line)
       assert.equal(await el(guest(o)).getAttribute('aria-label'),'查看'+o.who+'，'+o.line)
-      assert.equal(await el(ticket(o)+' b').innerText(),await el(guest(o)+' b').innerText())
+      assert.ok((await el(guest(o)+' strong').innerText()).includes(dishByKey[o.dish].label))
     }
 
     // 对照周伯的萝卜丝饼，主动点炒锅。先离开再续做，给春禾送辣味蛋炒饭。
-    await click(ticket(cake))
+    await click(guest(cake))
     assert.equal(await el(guest(cake)).getAttribute('aria-pressed'),'true')
     assert.equal(await el('#hall [data-station=cake]').getAttribute('aria-pressed'),'true')
     await click('#hall [data-station=rice]')
@@ -149,8 +162,8 @@ async function check(mobile){
     assert.match(await dialog.innerText(),/春禾[\s\S]*蛋炒饭\s*·\s*非常满意/)
     const paid=await read()
     checkPayment(prepared,paid,price,{egg:1,rice:1,radish:2,shrimp:1,flour:1})
-    assert.equal(await el(ticket(rice)).count(),0)
-    assert.equal(await el(ticket(cake)).count(),1)
+    assert.equal(await el(guest(rice)).count(),0)
+    assert.equal(await el(guest(cake)).count(),1)
     assert.ok((await next.innerText()).includes(cake.who))
     await click('[data-do=nextGuest]')
     assert.ok((await next.innerText()).includes(soup.who))
@@ -166,15 +179,15 @@ async function check(mobile){
       await take('egg')
       await take('rice')
       await cookRice(false)
-      await click(ticket(cake))
+      await click(guest(cake))
       await action('deliver')
       await next.waitFor()
       assert.match(await dialog.innerText(),/周伯[\s\S]*不满意[\s\S]*到账 0 元/)
       const unpaid=await read()
       checkPayment(paid,unpaid,0,{radish:2,shrimp:1,flour:1})
       await action('close')
-      assert.equal(await el(ticket(cake)).count(),0)
-      assert.ok(await el(ticket(soup)).isVisible())
+      assert.equal(await el(guest(cake)).count(),0)
+      assert.ok(await el(guest(soup)).isVisible())
     }else await click('.zoneHead [data-do=hall]')
     await click('#hall [data-close-hall]')
     await action('exit')

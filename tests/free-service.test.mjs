@@ -1,3 +1,4 @@
+import {equip} from './helpers/fitout.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {restore} from '../src/core/state.mjs'
@@ -127,15 +128,17 @@ test('按实用食材和实际口味收款，合伙分成一次，客人没点�
 })
 
 test('炒糊、做法或主材不符、禁忌、缺配料、换档、重复上菜均不结算',()=>{
-  const s=partner()
-  buy(s,{rice:2,egg:2,sugar:1,radish:1,flour:1})
-  const quote=()=>quoteOrder(s,false,riceOrder.id)
+  const s=workroomStart(false)
+  equip(s,'cake')
+  buy(s,{rice:2,egg:2,sugar:1,radish:1,flour:1},true)
+  const quote=()=>quoteOrder(s,true,riceOrder.id)
   const bill=quote(),another=quote(),before=structuredClone(s)
   for(const meal of [null,{...rice(),burnt:true},{...rice(),kind:'soup'},rice('sugar'),rice('pea'),
     rice('egg'),{...rice(),items:[{id:'egg',cut:''}]}]){
     assert.equal(serveOrder(s,bill,meal),false)
   }
-  const cake=quoteOrder(s,false,rows('freeOrder').find(o=>o.dish==='cake').id)
+  const cake=quoteOrder(s,true,rows('freeOrder').find(o=>o.dish==='cake').id)
+  assert.equal(cake.issue,'')
   assert.equal(serveOrder(s,cake,{items:[{id:'radish',cut:'slice'},{id:'flour',cut:''}],kind:'cake',burnt:false}),false)
   assert.equal(serveOrder(reload(s),bill,rice()),false)
   assert.equal(serveOrder(s,{...bill},rice()),false)
@@ -200,12 +203,13 @@ test('GM 直达自营店和陈记合伙店，常客单满桌后可开自由单�
 
 test('所有自由菜谱都可用各自的主材交付，库存与熟练度表分离',()=>{
   for(const ticket of rows('freeOrder')){
-    const s=partner(),dish=byKey('freeDish',ticket.dish)
+    const s=workroomStart(false),dish=byKey('freeDish',ticket.dish)
+    if(dish.method!=='rice')equip(s,dish.method)
     const ingredients=[dish.main1,dish.main2]
     const items=ingredients.map(id=>({id,cut:id===dish.cutFood?dish.cut:''}))
     const cooked={...s.cooked}
-    buy(s,{[dish.main1]:1,[dish.main2]:1})
-    const bill=quoteOrder(s,false,ticket.id)
+    buy(s,{[dish.main1]:1,[dish.main2]:1},true)
+    const bill=quoteOrder(s,true,ticket.id)
     assert.equal(bill.issue,'',dish.label)
     const served=serveOrder(s,bill,{items,kind:dish.method,burnt:false})
     assert.equal(served.dish,dish.key)

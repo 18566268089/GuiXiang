@@ -308,7 +308,11 @@ function back(event){
   const station=sheet.querySelector('#craftBench [data-exit],#partnerShop [data-exit]')
   if(station)return station.click()
   const room=sheet.querySelector('#workroom')
-  if(room)return room.shadowRoot?room.dispatchEvent(new Event('back')):room.querySelector('[data-return]').click()
+  if(room?.shadowRoot){
+    event?.preventDefault()
+    return room.dispatchEvent(new Event('back'))
+  }
+  if(room)return room.querySelector('[data-return]').click()
   if(mode==='seedShop'&&sheet.querySelector('#seedShop[data-step=check]'))return sheet.querySelector('[data-back]').click()
   if(mode==='eat')return open('kitchen',selected,kitchenSource)
   if(mode==='kitchen'&&kitchenSource)return open('bag','',kitchenSource)

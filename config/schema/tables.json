@@ -1969,6 +1969,21 @@
         ]
       ]
     },
+    "shopFurniture": {
+      "workbook": "餐馆经营配置.xlsx",
+      "sheet": "店内家什",
+      "fields": {
+        "id": "int",
+        "key": "str",
+        "label": "tstr",
+        "price": "int"
+      },
+      "unique": [
+        [
+          "key"
+        ]
+      ]
+    },
     "careerStart": {
       "workbook": "职业入门配置.xlsx",
       "sheet": "调试起点",

@@ -173,6 +173,8 @@ class ExportTests(unittest.TestCase):
             ('来客', 1, 'dishKey', 'egg', 'E_REF_MISSING'),
             ('来客', 1, 'actorId', D(9001), 'E_ACTOR'),
             ('来客', 1, 'wish', '捎一份{label}。', 'E_PARAM'),
+            ('店内家什', 1, 'price', D(0), 'E_PRICE'),
+            ('店内家什', 2, 'key', 'unknown', 'E_CAREER'),
             ('食材', 1, 'cost', D(0), 'E_PRICE'),
             ('食材', 1, 'kind', 'spice', 'E_KIND'),
             ('自由菜谱', 1, 'main2', 'missing', 'E_REF_MISSING'),

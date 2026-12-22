@@ -22,9 +22,9 @@ export function portrait(o){
   return 'background-image:var(--faces);background-size:400% 200%;background-position:'+((i%4)*100/3)+'% '+(Math.floor(i/4)*100)+'%'
 }
 
-export function menu({$,show,cleared,mode,opened,canServe,stock}){
+export function menu({$,show,cleared,mode,opened,canServe,stock,tools=methods,initialTool}){
   const meal=mode==='meal',service=mode==='service'
-  let way=methods[0]
+  let way=tools.includes(initialTool)?initialTool:tools[0]
   function materials(r){
     return `<span class="foodPair">${r.key.map(id=>
       `<span>${art(id)}${names[id]}${r.need[id]?' · '+cutName[r.need[id]]:''}</span>`
@@ -43,20 +43,20 @@ export function menu({$,show,cleared,mode,opened,canServe,stock}){
     const title=preparing?'小馆菜簿':service?'今日菜单':'自由试菜'
     const action=preparing?'开门备货':service?'接下这单':'开始试菜'
     const hasOrders=k=>byMethod(k).some(canServe)
-    if(!hasOrders(way))way=methods.find(hasOrders)||methods[0]
+    if(!hasOrders(way))way=tools.find(hasOrders)||tools[0]
     root.innerHTML=`<div class="paperHead">
       <div><button class="goBack" data-do="leave" aria-label="${service?(opened()?'打烊回店':'回饭铺'):'返回'}">‹</button><h2>${title}</h2></div>
       <div class="tools"><span>菜单</span>${topAction}${preparing?'':'<button data-do="guests">街坊点单</button>'}</div>
       <div><span class="ledger">${summary}</span><button data-do="help" aria-label="玩法说明">${icon('help')}</button></div>
     </div>
     <div class="bookTable"><section class="cookPaper">
-      <div class="cookWays" role="group" aria-label="烹饪方式">${methods.map(k=>
+      <div class="cookWays" role="group" aria-label="烹饪方式">${tools.map(k=>
         `<button data-method="${k}" aria-label="${recipes[k].way} · ${recipes[k].tool}" aria-pressed="${way===k}">
           <span class="cookTool">${toolArt(k)}</span><span class="wayName">${recipes[k].way}</span>
           ${!hasOrders(k)?'<small>售罄</small>':byMethod(k).every(id=>cleared.has(id))?'<small>✓</small>':''}
         </button>`).join('')}</div>
       <div class="potName"></div>
-      ${methods.map(k=>`<div class="dishPage" data-page="${k}" hidden>${allMeals.filter(id=>recipes[id].method===k).map(id=>mealTile(id,true)).join('')}</div>`).join('')}
+      ${tools.map(k=>`<div class="dishPage" data-page="${k}" hidden>${allMeals.filter(id=>recipes[id].method===k).map(id=>mealTile(id,true)).join('')}</div>`).join('')}
     </section></div>
     <div class="paperFoot">
       <div class="brief"><h2></h2><p id="invitation" aria-live="polite"></p></div>
@@ -103,7 +103,7 @@ export function menu({$,show,cleared,mode,opened,canServe,stock}){
     show(recipes[key].way+' · 选一道菜',`<div class="chooseThree">${byMethod(key).map(id=>mealTile(id)).join('')}</div><button class="secondary" data-do="switch">查看全部 ${allMeals.length} 道</button>`,'three')
   }
   function chooseOrder(){
-    show('街坊点单',`<p>同一道菜，换一位客人尝尝。</p>${others.map(o=>`<button class="step" data-do="selectMeal" data-id="${o.id}" ${canServe(o.dish)?'':'disabled'}>
+    show('街坊点单',`<p>同一道菜，换一位客人尝尝。</p>${others.filter(o=>tools.includes(recipes[o.dish].method)).map(o=>`<button class="step" data-do="selectMeal" data-id="${o.id}" ${canServe(o.dish)?'':'disabled'}>
       <i class="avatar" style="${portrait(o)}"></i><span>${o.who} · ${recipes[o.dish].name}${o.regular?'（熟客）':''}${canServe(o.dish)?'':' · 售罄'}<small>${o.line}</small></span></button>`).join('')}`,'specials')
   }
   function book(key,onSelect){

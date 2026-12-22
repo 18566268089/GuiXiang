@@ -86,8 +86,8 @@ async function check(mobile){
     await page.waitForSelector('#freeCook [data-confirm]')
     assert.deepEqual(await read(),before,'只选菜不能扣款')
     await cook('[data-confirm]')
-    await page.waitForSelector('#freeCook #hall [data-ticket]')
-    assert.equal(await page.locator('#hall [data-station]').count(),7)
+    await page.waitForSelector('#freeCook #hall [data-guest]')
+    assert.equal(await page.locator('#hall [data-station]').count(),1)
     assert.equal(await page.locator('#hall [data-guest]').count(),1)
     const prepared=await read()
     const cost=ingredient.egg.cost+ingredient.tomato.cost

@@ -42,6 +42,9 @@ def validate(db, parameters, error):
     keys('careerText', 'key', parameters)
     keys('careerDish', 'key', {'xuDish', 'chenDish', 'bookDish', 'homeDish'})
     keys('blueprint', 'key', {'wedge', 'grip', 'basket'})
+    keys('shopFurniture', 'key', set(FREE_METHODS) | {
+        'pantry', 'prep', 'counter', 'table', 'chair', 'plant', 'decor', 'rug'
+    })
     keys('freeIngredient', 'key', CUTTABLE | SEASONINGS | {'egg', 'rice', 'flour', 'shrimp', 'pea'})
     keys('freeDish', 'key', {k for group in FREE_METHODS.values() for k in group})
     keys('careerLine', 'scene', PARTNERS)
@@ -51,7 +54,7 @@ def validate(db, parameters, error):
 
     # 通用纯文本检查已经屏蔽尖括号、引号和空字符。物签和调试入口还会进入 HTML 属性。
     for name in ('careerStart', 'careerText', 'careerDish', 'careerLine', 'blueprint', 'shopGuest',
-                 'freeIngredient', 'freeDish', 'freeOrder'):
+                 'shopFurniture', 'freeIngredient', 'freeDish', 'freeOrder'):
         for rid, row in db[name].items():
             for field, text in row.items():
                 if not isinstance(text, str):
@@ -216,6 +219,9 @@ def validate_economy(db, error):
         sale = plan['key'] == 'basket'
         if (sale and plan['pay'] <= plan['cost']) or (not sale and plan['pay'] != 0):
             error('blueprint', rid, 'pay', 'E_CRAFT', '只有竹菜筐可交货，收入须高于材料费')
+    for rid, item in db['shopFurniture'].items():
+        if item['price'] <= 0:
+            error('shopFurniture', rid, 'price', 'E_PRICE', '家什购入价须为正数')
     for rid, rule in db['shopRule'].items():
         for field in ('openCost', 'practice', 'servings', 'labor', 'serviceFee', 'partnerFee'):
             if rule[field] <= 0:

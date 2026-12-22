@@ -57,7 +57,7 @@ async function check(mobile){
     await stage('trial')
     assert.equal((await read()).career.shop.served,0)
     await hit('[data-exit]')
-    await hit('[data-spot="1"]')
+    await hit('[data-spot="3"]')
     await stage('prep')
     assert.equal(await page.locator('[data-dish]').count(),4)
     await hit('[data-dish=homeDish]')

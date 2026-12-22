@@ -6,6 +6,7 @@
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
 }
 #workroom{display:grid;grid-template-rows:auto minmax(0,1fr) auto;outline:none}
+#workroom.restaurant{display:block;position:relative;padding:0}
 #workroom header,#workroom footer{display:flex;gap:clamp(6px,2vw,25px);align-items:center;padding:9px 3vw}
 #workroom header{background:#304f45;color:#fff3d8;box-shadow:0 2px 8px #3d221b75;z-index:1}
 #workroom h2{font:700 clamp(17px,2.2vw,26px)/1.2 var(--song);margin-right:auto}

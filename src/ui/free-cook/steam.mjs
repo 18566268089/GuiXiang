@@ -77,7 +77,8 @@ export function steam(scene){
         meters=[['蒸汽',Math.min(1,cloud)],[words.meter,firm,'progress']]
         buttons=done?[]:firm>=1?[['lift','揭盖']]:[['shut','盖严',open<.02],['air','留条缝',Math.abs(open-.32)<.01]]
       }
-      return {label,hint,tips,buttons,meters,warn,ready:phase==='done',burnt:phase==='spoiled',reason:'蒸汽过猛，'+words.risk+'。上汽后把笼盖推开一条缝。'}
+      return {label,hint,tips,buttons,meters,warn,preparing:phase==='mix',ready:phase==='done',
+        burnt:phase==='spoiled',reason:'蒸汽过猛，'+words.risk+'。上汽后把笼盖推开一条缝。'}
     }
     function egg(){
       const value=firm

@@ -226,5 +226,53 @@
     "key": "leaseKeeper",
     "preload": true,
     "count": 0
+  },
+  {
+    "id": 39,
+    "key": "hallDining",
+    "preload": true,
+    "count": 9
+  },
+  {
+    "id": 40,
+    "key": "hallKitchen",
+    "preload": true,
+    "count": 12
+  },
+  {
+    "id": 41,
+    "key": "hallExtra",
+    "preload": true,
+    "count": 12
+  },
+  {
+    "id": 42,
+    "key": "hallGuests",
+    "preload": true,
+    "count": 16
+  },
+  {
+    "id": 43,
+    "key": "hallViews",
+    "preload": true,
+    "count": 20
+  },
+  {
+    "id": 44,
+    "key": "orderPantry",
+    "preload": false,
+    "count": 1
+  },
+  {
+    "id": 45,
+    "key": "orderBoard",
+    "preload": false,
+    "count": 1
+  },
+  {
+    "id": 46,
+    "key": "orderStove",
+    "preload": false,
+    "count": 1
   }
 ]

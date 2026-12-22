@@ -225,7 +225,7 @@ function showPanel(){
       }
       options.close()
     }
-    mountFreeCook(sheet,s,{...options,commit,close:()=>finish(false),
+    mountFreeCook(sheet,s,{...options,commit,reduced:controls.prefs.reduced,close:()=>finish(false),
       done:options.mode==='meal'?()=>finish(true):undefined})
   }
   if(mode==='lease'&&!s.career.shop.opened){
@@ -307,7 +307,8 @@ function back(event){
   }
   const station=sheet.querySelector('#craftBench [data-exit],#partnerShop [data-exit]')
   if(station)return station.click()
-  if(sheet.querySelector('#workroom'))return sheet.querySelector('#workroom [data-return]').click()
+  const room=sheet.querySelector('#workroom')
+  if(room)return room.shadowRoot?room.dispatchEvent(new Event('back')):room.querySelector('[data-return]').click()
   if(mode==='seedShop'&&sheet.querySelector('#seedShop[data-step=check]'))return sheet.querySelector('[data-back]').click()
   if(mode==='eat')return open('kitchen',selected,kitchenSource)
   if(mode==='kitchen'&&kitchenSource)return open('bag','',kitchenSource)

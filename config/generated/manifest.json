@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "4113102a34b4383e513754f3c174ad202a7bae938b4da9af9e96b69e4e6f35d7",
+  "contentVersion": "93d9c9f426b7e72e9a7c38201b3e5dd40295405b61402a01b54266a8e50eb367",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -9,8 +9,8 @@
     },
     "atlas": {
       "file": "atlas.json",
-      "rowCount": 38,
-      "sha256": "129e69190027bde245ca4232e5a3feb0a2435c9a91259dd14cf1d2ee46f9ceb6"
+      "rowCount": 46,
+      "sha256": "33d0be33a9203b4193b6936cfd607440f86ce0826108477cee421c2d16f476db"
     },
     "bar": {
       "file": "bar.json",
@@ -454,8 +454,8 @@
     },
     "sprite": {
       "file": "sprite.json",
-      "rowCount": 89,
-      "sha256": "8ec6cda1232824768eaeec563fc0d8e79a83bcaaa0f709a9452c49a628beb3c6"
+      "rowCount": 161,
+      "sha256": "3489137b0e5ada5a18d8ddeee21d34119c1e91b0e4ba0d8b4c3dfc044c6aea13"
     },
     "story": {
       "file": "story.json",

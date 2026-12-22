@@ -1,4 +1,4 @@
-import {ingredient,dishByKey,orderById} from '../../data/free-cook.mjs'
+import {ingredient,dishes,dishByKey,orders,orderById} from '../../data/free-cook.mjs'
 import {radish,pumpkin} from '../../data/catalog.mjs'
 import {ct} from '../../data/career.mjs'
 import {dietRule,labor,setMinute} from '../life/diet.mjs'
@@ -10,6 +10,56 @@ const crops={radish,pumpkin}
 const whole=n=>Number.isSafeInteger(n)&&n>=0
 export const freeStock=s=>({...s.career.pantry?.stock})
 export const freeIssue=(s,own)=>typeof own==='boolean'?shiftIssue(s,own,false):ct('shopAway')
+
+// 堂内同时容纳四位客人。只在副本中预留主材、体力和时间，真正上菜时才消耗。
+export const hallSeats=4
+function workTable(s){
+  if(!labor(s,shopRule.labor))return false
+  setMinute(s,s.minute+shopRule.minutes)
+  return true
+}
+export function waitingOrders(s,own,previous=[],preferredId,servedId){
+  const forecast={...s},stock=freeStock(s),waiting=[],guests=new Set()
+  const last=Number.isSafeInteger(servedId)&&orderById[servedId]
+  const start=orders.indexOf(last)+1
+  const arrivals=orders.slice(start).concat(orders.slice(0,start))
+  const candidates=[...previous,preferredId,...arrivals.map(o=>o.id)]
+  let returning
+  for(const id of candidates){
+    const order=Number.isSafeInteger(id)&&orderById[id]
+    if(!order||guests.has(order.who))continue
+    const dish=dishByKey[order.dish]
+    if(!canMake(dish,stock))continue
+    if(freeIssue(forecast,own))break
+    // 刚结账的客人先离席，只有没人能点单时才请他再来。
+    if(order.who===last?.who){
+      returning??=id
+      continue
+    }
+    waiting.push(id)
+    if(waiting.length===hallSeats)break
+    guests.add(order.who)
+    stock[dish.main1]--
+    stock[dish.main2]--
+    workTable(forecast)
+  }
+  return !waiting.length&&returning?[returning]:waiting
+}
+
+// 同一对主材可能对应不同做法。同一台灶上若有多套主材，优先按玩家对照的菜识别。
+export function guessDish(meal,preferredKey=meal?.dish){
+  if(!Array.isArray(meal?.items))return
+  const ids=new Set(meal.items.map(item=>item?.id))
+  const match=d=>d&&d.method===meal.kind&&ids.has(d.main1)&&ids.has(d.main2)
+  return match(dishByKey[preferredKey])?preferredKey:dishes.find(match)?.key
+}
+
+// 出锅时先确定成品，不能在选择收菜人时换菜。不同客人的口味只影响评级。
+export function madeDish(meal,preferredKey){
+  const key=guessDish(meal,preferredKey)
+  const example=orders.find(o=>o.dish===key)
+  if(example&&evaluateMeal(example.id,meal).ok)return key
+}
 
 // 报价只在本次操作中有效。换档、过夜、备货或完成另一桌后，旧报价都不能再用。
 const pending=new WeakMap()
@@ -82,11 +132,22 @@ export function quoteOrder(s,own,ticketId){
   return quote(s,own,{ticketId,dish:order?.dish,who:order?.who,minutes,share,issue})
 }
 
-// 上桌时按盘中的食材定餐费，开门前付过的采购款只记一次。
+// 直接交单只接受符合原单的菜。堂内选客送餐额外允许玩家确认错送，失败品仍需重做。
 export function serveOrder(s,bill,meal){
+  return settle(s,bill,meal,bill?.dish)
+}
+export function deliverOrder(s,bill,meal){
+  const delivered=madeDish(meal)
+  if(!delivered||meal.dish!==undefined&&meal.dish!==delivered)return false
+  return settle(s,bill,meal,delivered)
+}
+
+// 上桌时按盘中的食材定餐费，开门前付过的采购款只记一次。
+function settle(s,bill,meal,delivered){
   if(!current(s,bill)||!bill.ticketId||!Array.isArray(meal?.items))return false
-  const {own,ticketId,dish,who,minutes,share}=bill
+  const {own,ticketId,dish,who,minutes}=bill
   const stock=freeStock(s)
+  if(!canMake(dishByKey[dish],stock))return false
   let cost=0
   for(const item of meal.items){
     const id=item?.id
@@ -94,15 +155,18 @@ export function serveOrder(s,bill,meal){
     cost+=ingredient[id].cost
     if(--stock[id]===0)delete stock[id]
   }
-  const {ok,grade}=evaluateMeal(ticketId,meal)
-  if(!ok||!['满意','非常满意','完美'].includes(grade))return false
+  const matched=delivered===dish
+  const review=matched?evaluateMeal(ticketId,meal):{
+    ok:false,title:dishByKey[delivered].label,grade:'不满意',reason:'我点的是'+dishByKey[dish].label+'呀。'
+  }
+  if(matched&&!review.ok)return false
+  const {grade}=review
   const bonus=grade==='完美'?shopRule.favoriteBonus:grade==='非常满意'?shopRule.regularBonus:0
-  const price=cost+shopRule.serviceFee+bonus,net=price-share
+  const price=matched?cost+shopRule.serviceFee+bonus:0,share=matched?bill.share:0,net=price-share
   const shop=s.career.shop,key=own?'own':'partner'
   const taken=shop[key+'Day']===s.day?shop[key+'Count']:0
   if(![price,net,s.cash+net,shop.receipts+net,shop.served+1,taken+1].every(whole))return false
-  if(!labor(s,shopRule.labor))return false
-  setMinute(s,s.minute+shopRule.minutes)
+  if(!workTable(s))return false
   pending.delete(bill)
   s.career.pantry={stock}
   s.cash+=net
@@ -111,6 +175,6 @@ export function serveOrder(s,bill,meal){
   shop[key+'Day']=s.day
   shop[key+'Count']=taken+1
   record(s,ct(own?'shopOwn':'shopTogether')+'第 '+(taken+1)+' 桌 · '+who+'点了'+dishByKey[dish].label+
-    '，'+grade+'。餐费 '+price+' 元，分成 '+share+' 元，到账 '+net+' 元。')
-  return {grade,price,share,net,cost,bonus,minutes,dish,who}
+    (matched?'':'，收到'+review.title)+'，'+grade+'。餐费 '+price+' 元，分成 '+share+' 元，到账 '+net+' 元。')
+  return {...review,price,share,net,cost,bonus,minutes,dish,delivered,who}
 }

@@ -1,6 +1,8 @@
 import {sprite,drawCrop} from '../shared/artwork.mjs'
 import {player,resident} from '../render/cast.mjs'
 import {showTime} from '../data/travel.mjs'
+import {mountHall} from './free-cook/hall.mjs'
+import {usePaint} from './free-cook/paint.mjs'
 import {get} from '../data/tables.mjs'
 import {ct} from '../data/career.mjs'
 import {studio,improve,specialize} from '../systems/career/workmanship.mjs'
@@ -20,15 +22,34 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     if(craft)renderBench(host,s,options)
     else renderPartnerShop(host,s,options)
   }
-  function cookButton(practice){
-    const button=document.createElement('button')
-    button.dataset.freeCook=practice?'practice':'service'
-    button.textContent=practice?'自由试菜':'自由营业'
-    button.onclick=()=>{
-      sound.fx('tap')
-      freeCook({mode:button.dataset.freeCook,own,close:practice?()=>book(true):room})
-    }
-    return button
+  function openCook(practice){
+    sound.fx('tap')
+    freeCook({mode:practice?'practice':'service',own,close:practice?()=>book(true):room})
+  }
+  // 开门前仍能接常客、查账和试菜，营业期间沿用同一间堂屋。
+  function restaurant(){
+    const root=document.createElement('section')
+    root.id='workroom';root.tabIndex=-1
+    root.className='restaurant'
+    const shadow=root.attachShadow({mode:'open'})
+    const template=document.getElementById('freeCookTemplate').content
+    for(const link of template.querySelectorAll('link,style'))shadow.append(link.cloneNode(true))
+    const hall=document.createElement('div')
+    hall.id='hall';shadow.append(hall)
+    usePaint(root)
+    host.replaceChildren(root)
+    const guest=nextGuest(s,own),closed=shiftIssue(s,own),a=studio(s,trade)
+    const wish=closed&&!freeIssue(s,own)?'今天的常客单已满，还可以自由营业。':closed||guest.wish
+    const depart=fn=>()=>{dispose();fn()}
+    const open=depart(()=>openCook(false))
+    const dispose=mountHall(hall,{venue:title(),orders:[],reduced,
+      balance:showTime(s.minute)+'　体力 '+s.energy+'　'+s.cash+' 元',onBack:depart(close),onStation:open,
+      beforeOpen:{guest:closed?'':guest.name,guestKey:closed?'':get('actor',guest.guest.actorId).key,
+        wish,onOpen:open,onRegular:depart(station),
+        bookLabel:own&&a.level<2&&a.n>=a.need&&a.last?'账本 · 可升级':'账本',
+        onBook:depart(()=>book(false)),onPantry:depart(()=>book(true))}})
+    root.addEventListener('back',depart(close),{once:true})
+    root.focus({preventScroll:true})
   }
   function frame(){
     host.innerHTML=`<section id="workroom" tabindex="-1">
@@ -79,7 +100,9 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     if(stock&&!craft){
       const practice=document.createElement('button')
       practice.textContent='试做蛋炒饭';practice.onclick=()=>station(true)
-      footer.append(cookButton(true),practice)
+      const free=document.createElement('button')
+      free.dataset.freeCook='practice';free.textContent='自由试菜';free.onclick=()=>openCook(true)
+      footer.append(free,practice)
     }
     if(!stock&&(craft||own)&&a.level<2){
       const b=document.createElement('button')
@@ -90,24 +113,20 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     }
   }
   function room(){
+    if(!craft)return restaurant()
     const root=frame(),floor=root.querySelector('.wrFloor'),footer=root.querySelector('footer')
-    const a=studio(s,trade),guest=craft?null:nextGuest(s,own),closed=!craft&&shiftIssue(s,own)
-    const regularsFull=closed&&!freeIssue(s,own)
+    const a=studio(s,trade)
     const spots=[
-      [craft?'图纸架':'食材架',.16,.37,()=>book(true)],
-      [craft?'工作台':'灶台',.5,.37,station],
-      [a.level===2?'账本':a.n>=a.need&&(craft||own)&&a.last?'账本 · 可升级':'账本',.84,.37,()=>book(false)],
-      [craft?'接委托':regularsFull?'常客单已满':closed?'已打烊':guest.name+' · 接单',.18,.85,station]
+      ['图纸架',.16,.37,()=>book(true)],
+      ['工作台',.5,.37,station],
+      [a.level!==2&&a.n>=a.need&&a.last?'账本 · 可升级':'账本',.84,.37,()=>book(false)],
+      ['接委托',.18,.85,station]
     ]
     floor.innerHTML='<canvas></canvas>'
     const canvas=floor.firstChild,ctx=canvas.getContext('2d')
     footer.innerHTML='<span></span><button data-start></button>'
     const action=footer.lastChild
-    if(!craft)action.before(cookButton(false))
-    const help=craft?(s.career.made.wedge?'挑一张图纸，做件趁手的东西。':'老张　先给门配块合适的木楔。'):
-      regularsFull?'今天的常客单已满，还可以自由营业。':
-      closed||guest.name+'　'+guest.wish
-    footer.firstChild.textContent=help
+    footer.firstChild.textContent=s.career.made.wedge?'挑一张图纸，做件趁手的东西。':'老张　先给门配块合适的木楔。'
     let goal,last=0,near=spots[3],keys=new Set(),w,h
     function go(x,y,spot){
       goal={x,y,spot};root.focus({preventScroll:true})
@@ -165,24 +184,24 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
       if(action.textContent!==near[0]+'  ›')action.textContent=near[0]+'  ›'
       const c=ctx
       c.setTransform(1.65,0,0,1.65,0,0)
-      const sx=craft?770:2,sy=craft?2:514
+      const sx=770,sy=2
       drawCrop(c,'rooms',sx,sy,764,201,0,0,w,h*.32)
       drawCrop(c,'rooms',sx,sy+201,764,306,0,h*.32,w,h*.68)
       const scale=Math.min(1.22,w/435)
       const item=(id,x,y,size)=>sprite(c,'furniture',id,w*x,h*y,size*scale,size*scale)
       const actor=(id,x,y)=>{c.save();c.translate(x*w,y*h);c.scale(scale,scale)
         resident(c,s,{x:(p.x-x)*w,y:(p.y-y)*h},{x:0,y:0},id,t/1000);c.restore()}
-      item(craft?3:6,.16,.39,112)
-      item(craft?1:2,.5,.4,132)
+      item(3,.16,.39,112)
+      item(1,.5,.4,132)
       item(1,.84,.39,102)
       item(7,.94,.65,82)
       item(11,.84,.98,98)
-      if(craft||!own)actor(craft?'hardware':'noodles',.67,.43)
+      actor('hardware',.67,.43)
       if(a.level)item(8,.79,.73,115)
       if(a.level===2)actor('tea',.76,.67)
-      if(!closed)actor(craft?'market':get('actor',guest.guest.actorId).key,.255,.8)
-      item(craft?8:4,.13,.9,94)
-      if(craft)drawCrop(c,'kitchen',80,765,590,188,.13*w-38*scale,.81*h,76*scale,24*scale)
+      actor('market',.255,.8)
+      item(8,.13,.9,94)
+      drawCrop(c,'kitchen',80,765,590,188,.13*w-38*scale,.81*h,76*scale,24*scale)
       if(goal){c.strokeStyle='#fff3c3';c.lineWidth=2;c.beginPath();c.ellipse(goal.x*w,goal.y*h,14,5,0,0,7);c.stroke()}
       c.save();c.translate(p.x*w,p.y*h);c.scale(scale*1.12,scale*1.12)
       player(c,s,{...p,x:0,y:0},t/1000);c.restore()

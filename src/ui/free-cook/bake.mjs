@@ -141,7 +141,8 @@ export function bake(scene){
           if(!ready)buttons=[['insertTray','继续烘烤',false]]
         }else hint=phase==='in'?'烤盘送入烤箱……':pastryName+'出炉……'
       }
-      return {label,hint,tips,meters,buttons,ready,burnt:heat>=1,warn:phase==='oven'&&hot,reason:pastryName+'烤焦了，下次边缘上色就拉出烤盘。'}
+      return {label,hint,tips,meters,buttons,ready,preparing:phase==='roll'||phase==='stamp',
+        burnt:heat>=1,warn:phase==='oven'&&hot,reason:pastryName+'烤焦了，下次边缘上色就拉出烤盘。'}
     }
 
     function box(x,y,w,h,r,fill,stroke,width=1.5){

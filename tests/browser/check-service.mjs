@@ -214,6 +214,8 @@ async function check(mobile,own,shortage){
     const recipient=p.locator('#freeCook #hall [data-guest]')
     await recipient.waitFor()
     assert.ok((await recipient.getAttribute('aria-label')).includes(guest.name))
+    assert.equal(await recipient.locator('strong').innerText(),guest.name+' · 送餐')
+    assert.equal(await recipient.locator('em').innerText(),guest.favorite.label)
     assert.deepEqual(await read(),start,'选料、切换来源、翻炒和装盘都不得提前结账')
     await cook('#hall [data-guest]')
     await receipt.waitFor()

@@ -57,7 +57,7 @@ export function regularTable({s,own,hero,venue,reduced,attachHall,$,commit,show,
   function send(meal){
     if(plated||paid)return
     hide();plated=meal;hall.hidden=false
-    dispose=mountHall(hall,{s,own,hero,venue,reduced,attachHall,orders:[guest],selected:guest.id,ready:guest.label,
+    dispose=mountHall(hall,{s,own,hero,venue,reduced,attachHall,orders:[guest],tableDelivery:true,ready:guest.label,
       readyKey:guest.dish,onGuest:pay,onBack:backToStation,onReturn:backToStation,onDoor(after){
         show('离开面馆？','<p>这份菜还没送到，离开会取消制作，不扣食材或钱。</p><div class="resultFoot"><button class="secondary" data-do="close">继续送餐</button><button class="cta" data-do="leaveTable">离开</button></div>')
         pop.querySelector('[data-do=leaveTable]').onclick=e=>{e.stopPropagation();exit(false,after||(()=>{}))}

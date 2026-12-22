@@ -55,7 +55,7 @@ export function standAtTool(s,own,hero,method){
 }
 
 export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKey,venue,attachHall,onDoor,
-  onStation,onGuest,onBack,onReturn,reduced=false,beforeOpen}){
+  onStation,onGuest,onBack,onReturn,reduced=false,beforeOpen,tableDelivery=false}){
   const serving=!!ready,chosen=orders.find(o=>o.id===selected)
   const layout=fitout(s,own),plan=inspect(layout.items),issue=plan.checks[0]?.text
   const regular=beforeOpen?.guest&&!issue
@@ -69,7 +69,7 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
       <nav class="hallTop">
         ${actions}
         ${serving?'<button data-return-station>回灶前</button>':''}
-      ${beforeOpen||chosen?.bill?'':'<button data-close-hall>打烊</button>'}
+      ${beforeOpen||tableDelivery?'':'<button data-close-hall>打烊</button>'}
       </nav>
       <div class="hallSigns"></div>
       <button data-door ${beforeOpen?'data-return':''}>回街上</button>
@@ -167,8 +167,8 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
     const {seat,id,who,line,label,no}=o
     const attr=regular?`data-spot="3" aria-label="${beforeOpen.guest}，${beforeOpen.wish}"`:
       `data-guest="${id}" aria-pressed="${id===selected}" aria-label="${serving?'送给':'查看'}${who}，${line}"`
-    const title=regular?`${beforeOpen.guest} · 接单`:`<b>${numbers[no-1]}</b> ${label}`
-    const detail=regular?beforeOpen.wish:request(o)
+    const title=regular?`${beforeOpen.guest} · 接单`:tableDelivery?`${who} · 送餐`:`<b>${numbers[no-1]}</b> ${label}`
+    const detail=regular?beforeOpen.wish:tableDelivery?ready:request(o)
     target(`<button class="guestWish" ${attr}><strong>${title}</strong><em>${detail}</em></button>`,
       seat.chair,guestPoint(seat),seat.serve,regular?beforeOpen.onRegular:()=>onGuest(id),!regular&&!serving)
   }

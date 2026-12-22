@@ -14,7 +14,8 @@ function request({line,label}){
 
 // 气泡和小木牌跟着自己的桌椅、厨具走。小屏和紧凑摆放优先保留客人点单。
 function positionLabels(view,layer,targets,top,bottom){
-  const occupied=[...obstacles(),...layer.parentElement.querySelectorAll('.hallTop,.hallZoom,[data-door]')]
+  const occupied=[...obstacles(),...document.querySelectorAll('.vc-play [data-vkey]:not(.tracking)'),
+    ...layer.parentElement.querySelectorAll('.hallTop,.hallZoom,[data-door]')]
     .map(o=>o.getBoundingClientRect?.()||o).filter(r=>r.width)
     .map(r=>({x:r.left,y:r.top,w:r.width,h:r.height}))
   const width=layer.clientWidth,height=layer.clientHeight
@@ -23,16 +24,19 @@ function positionLabels(view,layer,targets,top,bottom){
     button.hidden=x<0||y<0||x>width||y>height
     if(button.hidden)continue
     const w=button.offsetWidth,h=button.offsetHeight
-    let left,row
-    outer:for(const offset of [0,-1,1,-2,2,-3,3]){
-      row=clamp(y-h+offset*(h+7),top,height-bottom-h)
-      const hit=occupied.filter(r=>r.y<row+h+3&&row<r.y+r.h+3)
-      const origin=clamp(x-w/2,5,width-5-w)
-      const edges=hit.flatMap(r=>[r.x+r.w+3,r.x-w-3]).sort((a,b)=>Math.abs(a-origin)-Math.abs(b-origin))
-      for(const candidate of [origin,...edges]){
-        if(candidate<5||candidate>width-5-w||Math.abs(candidate-origin)>w*.62)continue
-        left=candidate
-        if(!hit.some(r=>r.x<left+w+2&&left<r.x+r.w+2))break outer
+    const origin=clamp(x-w/2,5,width-5-w),base=clamp(y-h,top,height-bottom-h)
+    let left=origin,row=base,best=Infinity
+    // 在原行及相邻控件的上下沿寻找最近空隙。客人同排时优先沿桌边横移。
+    const lines=[base,...occupied.flatMap(r=>[r.y+r.h+3,r.y-h-3])]
+    for(const line of lines){
+      const vertical=Math.abs(line-base)*(button.hasAttribute('data-guest')?2:1)
+      if(vertical>=best||line<top||line>height-bottom-h)continue
+      const hit=occupied.filter(r=>r.y<line+h+2&&line<r.y+r.h+2)
+      for(const candidate of [origin,...hit.flatMap(r=>[r.x+r.w+3,r.x-w-3])]){
+        const cost=vertical+Math.abs(candidate-origin)
+        if(cost>=best||candidate<5||candidate>width-5-w)continue
+        if(hit.some(r=>r.x<candidate+w+2&&candidate<r.x+r.w+2))continue
+        best=cost;left=candidate;row=line
       }
     }
     occupied.push({x:left,y:row,w,h})
@@ -250,6 +254,8 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
   const observer=new ResizeObserver(resize)
   observer.observe(canvas)
   observer.observe(dock)
+  const pads=document.querySelector('.vc-play')
+  if(pads)observer.observe(pads)
   resize()
   host.focus({preventScroll:true})
   function dispose(){

@@ -179,4 +179,45 @@ async function check(mobile){
     console.log(viewport.width,'店内常驻界面、背包地图、步行互动出门、打烊确认、库存和家具保留、老街导航通过')
   }finally{await page.close()}
 }
-try{await check(false);await check(true)}finally{await browser.close()}
+async function checkCrowd(){
+  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,offline:true})
+  const hit=sel=>page.locator(sel).tap()
+  page.setDefaultTimeout(12000)
+  try{
+    if(dev)await page.route('http://localhost/**',async route=>{
+      const file=await webFile(new URL(route.request().url()).pathname)
+      return file?route.fulfill(file):route.abort()
+    })
+    const seed=workroomStart(false)
+    seed.cash=1400
+    await page.addInitScript(([k,v])=>localStorage.setItem(k,v),[saveKey,JSON.stringify(seed)])
+    await page.goto(dev?'http://localhost/src/index.html':pathToFileURL(resolve('dist/归乡·新版手机.html')).href)
+    await hit('[data-do=continue]')
+    await hit('[data-point=ownShop]')
+    await hit('[data-arrange]')
+    for(const id of ['cake','soup','fry','steam','grill','bake']){
+      await hit('[data-fit-type='+id+']')
+      await hit('[data-fit-action=apply]')
+    }
+    await hit('[data-fit-action=finish]')
+    await hit('[data-fit-action=pay]')
+    await hit('[data-free-cook=service]')
+    await hit('#catalog [data-do=stock]')
+    for(const key of ['egg','egg','rice','rice','radish','radish','flour','shrimp','chili'])await hit('[data-add='+key+']')
+    await hit('[data-confirm]')
+    await page.locator('#hall [data-guest]').nth(3).waitFor()
+    for(const [width,height] of [[320,568],[390,844],[568,320],[844,390]]){
+      await page.setViewportSize({width,height})
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
+      const buttons=page.locator('#hall [data-guest],#hall [data-station],#hall [data-door]')
+      assert.equal(await buttons.count(),12)
+      const blocked=await buttons.evaluateAll(list=>list.filter(b=>{
+        const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2
+        return !r.width||!b.contains(b.getRootNode().elementFromPoint(x,y))
+      }).map(b=>b.textContent.trim()))
+      assert.deepEqual(blocked,[],width+' 像素宽时每个厨具、客人和门口均可点')
+    }
+    console.log('四种横竖屏下，七种厨具、四桌点单与门口均可点')
+  }finally{await page.close()}
+}
+try{await check(false);await check(true);await checkCrowd()}finally{await browser.close()}

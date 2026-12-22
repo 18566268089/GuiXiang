@@ -6,6 +6,7 @@ import {chromium} from 'playwright-core'
 import {webFile} from '../../tools/web-files.mjs'
 import {saveKey} from '../../src/data/data.mjs'
 import {gmKey} from '../../src/debug/gm.mjs'
+import {stirWok} from './kitchen-gestures.mjs'
 import {restore} from '../../src/core/state.mjs'
 
 const dev=process.argv.includes('--dev')
@@ -47,16 +48,23 @@ async function check(mobile){
     await room('cook')
     await hit('[data-spot="0"]')
     await page.waitForSelector('.wrBook')
-    await hit('#workroom footer button:last-child')
-    await stage('cook')
-    await hit('.wrTools button:first-child')
-    await next()
-    for(let i=0;i<3;i++)await hit('.wrTools:last-child button')
-    await next()
-    await next()
-    await stage('trial')
+    const beforeTrial=await read()
+    assert.equal(await page.getByRole('button',{name:'试做蛋炒饭'}).count(),0)
+    await hit('#workroom [data-free-cook=practice]')
+    await page.waitForSelector('#freeCook #app.service[data-area=prep]')
+    assert.equal(await page.locator('#freeCook #slip b').innerText(),'炒锅')
+    for(const id of ['egg','rice'])await hit('#freeCook #rack [data-id='+id+']')
+    await hit('#freeCook .zoneHead [data-id=cook]')
+    await hit('#freeCook [data-do=fire]')
+    await stirWok(page,mobile?await page.context().newCDPSession(page):null)
+    await hit('#freeCook #serve')
+    const trial=page.locator('#freeCook dialog[open][data-type=result]')
+    assert.match(await trial.innerText(),/蛋炒饭/)
+    assert.match(await trial.innerText(),/不扣库存/)
     assert.equal((await read()).career.shop.served,0)
-    await hit('[data-exit]')
+    assert.deepEqual(await read(),beforeTrial)
+    await hit('#freeCook dialog[open] [data-do=exit]')
+    await hit('#workroom [data-return]')
     await hit('[data-spot="3"]')
     await stage('prep')
     assert.equal(await page.locator('[data-dish]').count(),4)

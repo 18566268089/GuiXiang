@@ -1,5 +1,4 @@
 import {stove} from './stove.mjs'
-import {recipeById} from '../systems/cooking/recipes.mjs'
 import {assess,studio} from '../systems/career/workmanship.mjs'
 import {ct} from '../data/career.mjs'
 import {actorName} from '../data/actors.mjs'
@@ -60,7 +59,7 @@ function carry(plate,target,serve){
   target.onclick=serve
 }
 
-export function renderPartnerShop(host,s,{independent=false,close,commit,reduced,practice=false}){
+export function renderPartnerShop(host,s,{independent=false,close,commit,reduced}){
   const own=independent,ledger=s.career.shop,dishes=knownDishes(s),r=shopRule
   host.innerHTML=`<article id="partnerShop" aria-labelledby="ps-title">
     <header><h2 id="ps-title"></h2><span>${icon('clock')}<b></b></span>
@@ -225,23 +224,5 @@ export function renderPartnerShop(host,s,{independent=false,close,commit,reduced
       focus(choice)
     }
   }
-  function trial(){
-    stage('cook')
-    const tools=document.createElement('div')
-    tools.className='wrCook';q('.psOrder').prepend(tools)
-    back.textContent='回饭铺';back.onclick=close
-    q('h2').textContent='试菜 · 不扣料'
-    const egg={...recipeById('egg'),key:'egg'}
-    stove(s,egg,{name:'试菜',guest:{id:1}},{table,tools,next,speech,info,net,reduced,done:outcome=>{
-      stage('trial')
-      table.append(picture(egg.tile))
-      speech.textContent='蛋炒饭 · '+assess(s,'cook','egg',outcome).grade
-      info.textContent=outcome.notes.join('，')||'蛋香四溢，米粒松散。'
-      net.textContent='试菜不计营业收入和熟练度'
-      next.textContent='再练一次';next.onclick=trial;focus(next)
-    }})
-    focus(tools.querySelector('button'))
-  }
-  if(practice)trial()
-  else begin()
+  begin()
 }

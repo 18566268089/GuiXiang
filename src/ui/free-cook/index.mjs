@@ -1,7 +1,7 @@
 import {ingredients,methods,cutName as cuts,dishByKey} from '../../data/free-cook.mjs'
 import {showTime} from '../../data/travel.mjs'
 import {ct} from '../../data/career.mjs'
-import {evaluateMeal,slot,canMake} from '../../systems/cooking/free-cook.mjs'
+import {evaluateMeal,slot} from '../../systems/cooking/free-cook.mjs'
 import {knifeModel,piece,planStroke,summarize} from '../../systems/cooking/cut.mjs'
 import {freeStock,guessDish,madeDish,serviceSetup} from '../../systems/career/free-service.mjs'
 import {sound} from '../../audio/sound.mjs'
@@ -35,8 +35,9 @@ function utensils(){
 
 // 仅在进入灶间时创建画布和订单。案板、火候、切片缓存随离场释放。
 export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced=false,close,commit,meal,done,attachHall,quit}){
-  const service=mode==='service',home=mode==='meal'
-  const venue=home?'老屋灶台':service?(own?ct('shopOwn'):'陈记面馆'):'自由试菜'
+  const restaurant=mode==='service',home=mode==='meal',practice=mode==='practice'
+  const counter=!home
+  const venue=home?'老屋灶台':restaurant?(own?ct('shopOwn'):'陈记面馆'):'自由试菜'
   const panel=document.createElement('section')
   panel.id='freeCook';panel.tabIndex=-1;panel.setAttribute('aria-label',venue)
   const root=panel.attachShadow({mode:'open'})
@@ -51,14 +52,16 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   const {at,shape,oval,whole,outline,sketch,sprite,grad,palette}=art
   const cleared=new Set(),labels=['主材','配菜','调料']
   let order,items=[],stage='prep',board,pan,drag=null,audioOn=true,noticeTime,dialogType='',t=0
-  let inMenu=true,resume=false,menuScroll=0,boardScroll=0,lastFrame=0
-  let opened=false,stock=freeStock(s),finished=false
+  const app=$('app')
+  let lastFrame=0
+  // 试菜架与经营库存隔离。只有确认开门才切换到真实库存。
+  let opened=false,stock=Object.fromEntries(ingredients.map(i=>[i.key,1])),finished=false
   let method,zone='prep',plated
-  const updateCounter=service?installCounter($):null
-  const diningRoom=service?dining({s,own,hero,venue,reduced,attachHall,$,commit,show,beep,leave,exit,
-    hide(){cancelHand();inMenu=true;$('app').hidden=true;$('catalog').hidden=true;lastFrame=0},
-    start(ref,station){method=station;start(ref.id,ref)},
-    resume(ready){inMenu=false;$('app').hidden=false;switchZone(ready?'cook':'prep')},
+  const updateCounter=counter?installCounter($,restaurant):null
+  const diningRoom=restaurant?dining({s,own,hero,venue,reduced,attachHall,$,commit,show,beep,leave,exit,
+    hide(){cancelHand();app.hidden=true;lastFrame=0},
+    start(ref,station){start(ref,station)},
+    resume(ready){app.hidden=false;switchZone(ready?'cook':'prep')},
     updateStock(){stock=freeStock(s)}
   }):null
   const inferred=()=>guessDish({kind:method,items},order.dish)
@@ -68,12 +71,11 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   const processName=()=>method==='bake'?'成型':method==='steam'||method==='cake'?'拌制':''
   const current=()=>recipes[order.dish]
   const currentMethod=()=>current().method
-  const activeMeal=()=>service?pan.dish:pan.kind===currentMethod()?order.dish:pan.kind
-  const category=id=>slot(service?recipes[pan?.dish||targetDish()]:current(),id)
-  const tools=service?serviceSetup(s,own).methods:undefined
-  const canServe=key=>!service||tools.includes(recipes[key].method)&&(!opened||canMake(dishByKey[key],stock))
-  const available=id=>home?current().key.includes(id):!service||stock[id]>0
-  const kitchenMenu=menu({$,show,cleared,mode,tools,initialTool,opened:()=>opened,canServe,stock:()=>stock})
+  const activeMeal=()=>counter?pan.dish:pan.kind===currentMethod()?order.dish:pan.kind
+  const category=id=>slot(counter?recipes[pan?.dish||targetDish()]:current(),id)
+  const tools=restaurant?serviceSetup(s,own).methods:methods
+  const available=id=>home?current().key.includes(id):stock[id]>0
+  const kitchenMenu=menu({$,show,mode,cleared})
   const find=id=>items.find(x=>x.id===id)
   const foodLabel=it=>names[it.id]+(it.cut==='mixed'?'混切':it.cut?cuts[it.cut][1]:'')
   const hasSpace=id=>!!find(id)||items.filter(x=>category(x.id)===category(id)).length<2
@@ -92,59 +94,42 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   function beep(kind='tap'){
     if(audioOn)sound.fx(({cut:'wood',win:'success',fail:'tap',add:'letter',swish:'wood'})[kind]||'tap')
   }
-  function orderUI(){
-    root.querySelector('.switch').hidden=home
+  function homeMealUI(){
     $('face').style.cssText=portrait(order)
     $('mealName').textContent=current().name
     $('balance').textContent=showTime(s.minute)+'　'+s.cash+' 元'
-    $('words').innerHTML=home?'<strong>给自己做一顿</strong><span>'+current().name+' · '+(meal==='egg'?'鸡蛋和米饭已备好':'面粉由家里提供，开饭时扣白萝卜')+'</span>':
-      `<strong>${order.who}${order.regular?'<small>熟客</small>':''}</strong><span>${order.line}</span>`
+    $('words').innerHTML='<strong>给自己做一顿</strong><span>'+current().name+' · '+(meal==='egg'?'鸡蛋和米饭已备好':'面粉由家里提供，开饭时扣白萝卜')+'</span>'
   }
-  function catalog(back=true){
-    cancelHand()
-    if(pop.open)pop.close()
-    boardScroll=panel.scrollTop
-    resume=back&&stage!=='result'&&!!order
-    inMenu=true;$('app').hidden=true;$('catalog').hidden=false
-    const label=service?showTime(s.minute)+' · '+s.cash+' 元'+(opened?' · 可售 '+allMeals.filter(canServe).length+' 种':''):
-      '已做成 <b>'+cleared.size+'</b> / '+allMeals.length
-    kitchenMenu.catalog(resume,label)
-    panel.scrollTop=menuScroll
-  }
-  function leaveCatalog(){
-    if(!resume)return
-    menuScroll=panel.scrollTop;inMenu=false;$('catalog').hidden=true;$('app').hidden=false
-    lastFrame=0;panel.scrollTop=boardScroll
-  }
-  function shopping(key){
-    market({s,own,dish:dishByKey[key],show,pop,commit,openDay(cost,selected){
+  function shopping(){
+    // 自由营业从空清单开始。灶前已配出一道菜时，仅建议补齐这道菜的主材。
+    const dish=order&&dishByKey[inferred()]
+    market({s,own,dish,show,pop,commit,openDay(cost,selected){
       opened=true;stock=freeStock(s)
       diningRoom.open(cost,selected?firstOrder(selected):undefined)
     }})
   }
-  function start(id,ref){
-    const next=ref||tickets[id]
-    if(!next||!canServe(next.dish))return
-    if(service&&!opened)return shopping(next.dish)
-    if(inMenu)menuScroll=panel.scrollTop
-    inMenu=false;resume=false;$('catalog').hidden=true;$('app').hidden=false;panel.scrollTop=0;lastFrame=0
-    special=null;drafts.clear()
-    pop.close();order=next;items=[];stage='prep';pan=null;drag=null;zone='prep';plated=null
-    orderUI()
+  function start(ref,station=recipes[ref.dish].method){
+    if(!tools.includes(station))return
+    cancelHand();pop.close()
+    method=station;order=ref
+    app.hidden=false;panel.scrollTop=0;lastFrame=0
+    items=[];stage='prep';pan=null;drag=null;zone='prep';plated=null;special=null
+    drafts.clear()
+    if(home)homeMealUI()
     $('stock').scrollLeft=0
-    const idOnBoard=current().board
-    loadBoard(!service&&idOnBoard&&available(idOnBoard)?idOnBoard:null)
+    loadBoard(home&&current().board&&available(current().board)?current().board:null)
   }
-  function fromMenu(id){
-    if(resume&&inMenu&&id===order.id){pop.close();leaveCatalog();return}
-    if((!inMenu||resume)&&stage!=='result'&&(items.length||[...drafts.values()].some(b=>b.cut))){
+  function choosePractice(id){
+    if(!practice||!tickets[id])return
+    if(stage!=='result'&&items.length){
       const name=recipes[tickets[id].dish].name
-      show('接下'+name+'这单？',`<p>换单会清空这次备菜和烹饪进度。食材可以重新取用。</p><div class="resultFoot"><button class="secondary" data-do="close">先不换</button><button class="cta" data-do="order" data-id="${id}">接单</button></div>`)
-    }else start(id)
+      return show('换做'+name+'？',`<p>更换练习会清空这份试菜的备菜盘和火候。</p><div class="resultFoot"><button class="secondary" data-do="close">继续做</button><button class="cta" data-do="order" data-id="${id}">换一道</button></div>`)
+    }
+    start(tickets[id])
   }
   function leave(){
-    if(service&&opened)return diningRoom.closeDay()
-    if((!inMenu||resume)&&(items.length||[...drafts.values()].some(b=>b.cut))){
+    if(opened)return diningRoom.closeDay()
+    if(stage!=='result'&&(items.length||[...drafts.values()].some(b=>b.cut))){
       return show('离开灶台？','<p>这份菜的制作进度会清空，不扣食材。</p><div class="resultFoot"><button class="secondary" data-do="close">继续做</button><button class="cta" data-do="exit">离开</button></div>')
     }
     exit()
@@ -153,22 +138,19 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     if(pop.open){
       if(dialogType==='failed')return rework()
       if(dialogType!=='result')return pop.close()
-      if(home)return exit()
-      return catalog(false)
+      return exit()
     }
-    if(service&&opened)return inMenu?leave():returnToHall()
-    if(inMenu&&resume)return leaveCatalog()
-    if(!inMenu&&!home)return catalog()
+    if(opened)return app.hidden?leave():returnToHall()
     leave()
   }
   panel.addEventListener('back',back)
   // 选料会重绘货架，刚点过的按钮移除后浏览器会把焦点退回 body。
   document.addEventListener('keydown',e=>{
-    if(service&&opened&&!$('hall').hidden&&!pop.open)return
+    if(opened&&!$('hall').hidden&&!pop.open)return
     if(!panel.isConnected||(e.target!==panel&&e.target!==document.body))return
     e.stopPropagation()
     if(e.key==='Escape'){e.preventDefault();if(!e.repeat)back()}
-    else if(service&&!inMenu&&!pop.open&&['1','2','3'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+    else if(counter&&!app.hidden&&!pop.open&&['1','2','3'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
       e.preventDefault();switchZone(['prep','process','cook'][+e.key-1])
     }
   },{signal:signal.signal})
@@ -176,7 +158,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     if(stage==='result'||!pan||(!pan.burnt&&!(special?special.status().ready:ready())))return
     pan.fire=false;stage='result';drag=null
     const mealData={items,kind:pan.kind,burnt:pan.burnt,reason:pan.reason}
-    if(service){
+    if(opened){
       const dish=madeDish(mealData,pan.dish)
       if(dish){
         plated={...mealData,dish}
@@ -189,22 +171,28 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
       }
       return
     }
-    const v=evaluateMeal(order.id,mealData)
-    const pic=v.ok?plate(order.dish):''
-    if(v.ok)cleared.add(order.dish)
+    review(mealData)
+  }
+  function review(mealData){
+    // 未指定练习题时按实际用料认菜，不用虚构客人的口味评价试菜。
+    const key=order.id?order.dish:pan.dish
+    const v=evaluateMeal(order.id||firstOrder(key),mealData)
+    if(v.ok)cleared.add(key)
     beep(v.ok?'win':'fail')
-    const title=v.title+(home?'':' · '+v.grade)
-    let actions=''
-    if(home)actions=`<button class="cta" data-do="${v.ok?'eat':'retry'}">${v.ok?'开饭':'重新做'}</button><button class="secondary" data-do="exit">返回灶台</button>`
-    else actions=`<div class="resultFoot">${canServe(order.dish)?'<button class="secondary" data-do="retry">'+(v.ok?'再做一份':'重新做')+'</button>':''}
-      <button class="cta" data-do="next">下一单 ${icon('arrow')}</button></div><div class="resultLinks">
-      <button data-do="switch">回到菜单</button><button data-do="exit">结束试菜</button></div>`
-    const who=home?'家常饭':`<i class="portrait" style="${portrait(order)}"></i>${order.who}`
-    show(home?(v.ok?'饭做好了':'再试一次'):'饭后评价',`<div class="serving">
-      ${pic}<div class="receiptPaper"><div class="result">
-      <div class="guest">${who}<strong>${home?v.ok?'开饭':'重做':v.grade}</strong></div>
-      <p>${v.reason}</p><h2 class="${v.ok?'':'bad'}">${title}</h2></div>
-      <div class="review"><div>本单用料　${items.map(foodLabel).join('、')}</div>${v.note&&!home?'<div>'+v.note+'</div>':''}</div>
+    const guest=practice&&order.id
+    const title=v.title+(guest?' · '+v.grade:'')
+    const who=home?'家常饭':guest?`<i class="portrait" style="${portrait(order)}"></i>${order.who}`:'自由试菜'
+    const feedback=v.ok&&!home&&!guest?'这份练习不扣库存，也不计入营业收入。':v.reason
+    const actions=home?
+      `<button class="cta" data-do="${v.ok?'eat':'retry'}">${v.ok?'开饭':'重新做'}</button><button class="secondary" data-do="exit">返回灶台</button>`:
+      `<div class="resultFoot"><button class="secondary" data-do="exit">${restaurant?'回面馆':'结束试菜'}</button>
+        <button class="cta" data-do="retry">${v.ok?'再做一份':'重新做'}</button></div>
+        ${practice?'<button data-do="next">下一单 '+icon('arrow')+'</button>':'<button data-do="stock">开门备货</button>'}`
+    show(home?(v.ok?'饭做好了':'再试一次'):guest?'饭后评价':'试菜结果',`<div class="serving">
+      ${v.ok?plate(key):''}<div class="receiptPaper"><div class="result">
+      <div class="guest">${who}<strong>${guest?v.grade:v.ok?'做好了':'重做'}</strong></div>
+      <p>${feedback}</p><h2 class="${v.ok?'':'bad'}">${title}</h2></div>
+      <div class="review"><div>本次用料　${items.map(foodLabel).join('、')}</div>${v.note&&guest?'<div>'+v.note+'</div>':''}</div>
       </div></div><div class="servedActions">${actions}</div>`,'result')
     $('balance').textContent=showTime(s.minute)+'　'+s.cash+' 元'
   }
@@ -217,7 +205,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   const group=s=>`<div class="group">${s}</div>`
   function tile(id,act='pick'){
     const state=find(id)?'chosen':board?.id===id?'active':drafts.get(id)?.history.length?'draft':''
-    const label=names[id]+(service&&stock[id]>1?' ×'+stock[id]:'')
+    const label=names[id]+(counter&&stock[id]>1?' ×'+stock[id]:'')
     const image=id==='egg'?`<span class="eggs">${artTile('bowl')}${foodArt(id)}</span>`:foodArt(id)
     return `<button class="pick ${state}" data-do="${act}" data-id="${id}" aria-label="${names[id]}" aria-pressed="${!!find(id)}">${image}<span class="paperTag">${find(id)?icon('tick'):''}${label}</span></button>`
   }
@@ -248,7 +236,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   }
   function suggest(index){
     const options=Object.keys(names).filter(id=>available(id)&&category(id)===index&&!find(id))
-    if(!options.length)return toast(service?'这一栏没有其他存货了':'可选的食材都在盘里了')
+    if(!options.length)return toast(counter?'这一栏没有其他存货了':'可选的食材都在盘里了')
     const tiles=options.map(id=>`<button class="pick" data-do="fromSlot" data-id="${id}">${foodArt(id)}<span>${names[id]}</span></button>`).join('')
     show('选取'+labels[index],`<div class="foodgrid">${tiles}</div>`)
   }
@@ -267,11 +255,12 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     show(locked?'本单用料':'备菜盘',slots+clear,'tray')
   }
   function returnToHall(){
+    if(!opened)return leave()
     if(plated)return diningRoom.send(plated)
     diningRoom.toHall(!!items.length)
   }
   function switchZone(next){
-    if(inMenu||!['prep','process','cook'].includes(next))return
+    if(app.hidden||!['prep','process','cook'].includes(next))return
     cancelHand();zone=next;lastFrame=0
     if(!locked()){
       pan=null;stage='prep'
@@ -303,7 +292,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   function counterUI(){
     const view=zone==='prep'?'shelf':zone==='process'&&!processing()?'cut':
       zone==='cook'&&plated?'plate':zone==='cook'&&processing()?'waiting':'game'
-    updateCounter({zone,method,order,stock,items,board,category,foodLabel,locked:locked(),
+    updateCounter({zone,method,order,opened,stock,items,board,category,foodLabel,locked:locked(),
       view,process:stage==='shape'?'成型':processName(),dish:pan?.dish||targetDish(),plated})
     if(view!=='game')return
     $('mealName').textContent=recipes[pan.dish].name
@@ -314,7 +303,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   }
   function refresh(){
     $('app').dataset.stage=stage
-    if(service){
+    if(counter){
       $('progress').innerHTML='';$('progress').removeAttribute('title');$('hint').className=''
       return counterUI()
     }
@@ -356,20 +345,20 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     pop.scrollTop=0
   }
   function help(){
-    if(service)return show('面馆怎么忙',`<div class="steps">
-      ${!inMenu&&$('progress').title?'<p><b>灶前做法</b><br>'+$('progress').title+'</p>':''}
-      ${own?'<p><b>布置</b>　开门前点「布置店铺」选购厨具，留出操作的一面。方向键走动，靠近后按 E 互动。</p>':''}
-      <p><b>开门</b>　先采购，开门后不补货。点客人头顶的气泡看口味，点店里的厨具走过去。</p>
+    if(counter)return show(opened?'面馆怎么忙':'试菜怎么做',`<div class="steps">
+      ${!app.hidden&&$('progress').title?'<p><b>灶前做法</b><br>'+$('progress').title+'</p>':''}
+      ${!opened?'<p><b>试菜</b>　食材可以随意取用，不花钱，不消耗库存。'+(practice?'点菜谱可以换菜和厨具。':'需要接客时点开门备货，开门后按真实库存备菜。')+'</p>':''}
+      ${restaurant&&own?'<p><b>布置</b>　开门前点「布置店铺」选购厨具，留出操作的一面。方向键走动，靠近后按 E 互动。</p>':''}
+      ${restaurant?'<p><b>开门</b>　先采购，开门后不补货。点客人头顶的气泡看口味，点店里的厨具走过去。</p>':''}
       <p><b>备菜</b>　点架上的食材取放，主材、配菜、调料各两种。参考单不会替你选料。</p>
       <p><b>处理</b>　点盘中的食材，划过案板下刀，切法自动记下。做饼、蒸蛋等可在这里拌制或成型。不用处理的直接去烹饪区。</p>
-      <p><b>烹饪</b>　按 1、2、3 或点顶部切换。离开当前区域时暂停。回面馆后从原台续做，换台需放弃这份进度。</p>
-      <p><b>送餐</b>　装盘后选一位客人，按实际收菜人的口味结账。错送仍会扣料和计时。打烊后余料保留。</p></div>
+      <p><b>烹饪</b>　按 1、2、3 或点顶部切换。离开当前区域时暂停。${opened?'回面馆后从原台续做，换台需放弃这份进度。':''}</p>
+      ${opened?'<p><b>送餐</b>　装盘后选一位客人，按实际收菜人的口味结账。错送仍会扣料和计时。打烊后余料保留。</p>':''}</div>
       <button class="cta" data-do="close">知道了</button>`)
-    const guide=home?'这顿饭使用家里的主材，点开饭才会消耗。':'试菜已备足食材，不消耗游戏时间、体力或库存。'
-    show('灶台怎么玩',`<div class="steps">${!inMenu&&stage==='special'&&$('progress').title?'<p><b>当前做法</b><br>'+$('progress').title+'</p>':''}<p><b>一 · 挑选食材</b><br>点桌上的食材取料。鸡蛋、米饭、虾仁、青豆和调料等直接入盘。取出需切配的食材时，会自动放到案板上。点备菜盘里的材料可移除。切过的食材会保留，换回来还能接着切。</p>
+    show('灶台怎么玩',`<div class="steps">${!app.hidden&&stage==='special'&&$('progress').title?'<p><b>当前做法</b><br>'+$('progress').title+'</p>':''}<p><b>一 · 挑选食材</b><br>点桌上的食材取料。鸡蛋、米饭、虾仁、青豆和调料等直接入盘。取出需切配的食材时，会自动放到案板上。点备菜盘里的材料可移除。切过的食材会保留，换回来还能接着切。</p>
     <p><b>二 · 动手切配</b><br>按住划过食材，松开下刀。一刀能切过多块，也能只切一块。片、丝、丁、块按形状和分量判断。切好后放入备菜盘。点下方切配结果可查看辨认方式。</p>
     <p><b>三 · 下锅</b><br>去灶台挑选厨具，按每道菜的做法烹饪。注意食材颜色和火候提示，装盘上菜后可以查看客人的评价。</p>
-    <p>${guide}打开菜谱或切出页面时暂停加热。</p></div><button class="cta" data-do="close">知道了</button>`)
+    <p>这顿饭使用家里的主材，点开饭才会消耗。打开菜谱或切出页面时暂停加热。</p></div><button class="cta" data-do="close">知道了</button>`)
   }
 
   const drafts=new Map()
@@ -384,7 +373,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     const b=board
     const {cut,portions}=summarize(b.pieces)
     b.cut=cut;b.portions=portions;still=null
-    if(service){
+    if(counter){
       Object.assign(find(b.id),{cut,portions})
       return refresh()
     }
@@ -415,7 +404,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     detect()
   }
   function resetSlice(){
-    if(service)Object.assign(find(board.id),{cut:'',portions:[]})
+    if(counter)Object.assign(find(board.id),{cut:'',portions:[]})
     if(board.done)items=items.filter(x=>x.id!==board.id)
     drafts.delete(board.id);loadBoard(board.id)
   }
@@ -548,11 +537,11 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     }
   }
   function drawBoard(){
-    if(!board.id){if(!service)drawDirect();return}
+    if(!board.id){if(!counter)drawDirect();return}
     const b=board,tex=setupTexture()
     const since=b.stroke?t-b.stroke.when:10,move=since<.18?Math.sin(since/.18*Math.PI):0
     if(b.cut&&!still&&!move){renderPieces(tex,0);still=backgroundLayer()}
-    if(!service){
+    if(!counter){
       c.save();c.shadowColor='#34140794';c.shadowOffsetY=18;c.shadowBlur=26
       sprite('board',360,234,718,383);c.restore()
     }
@@ -578,7 +567,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
       if(Math.cos(a)<0)a+=Math.PI
       x+=46*Math.cos(a)+39*Math.sin(a);y+=46*Math.sin(a)-39*Math.cos(a)
     }
-    if(!service||move)at(x,y,a,()=>{
+    if(!counter||move)at(x,y,a,()=>{
       c.shadowColor='#3715057d';c.shadowOffsetY=11-move*8;c.shadowBlur=10
       sprite('knife',0,0,285-move*22,102-move*7)
     })
@@ -587,9 +576,9 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
 
   function enterStove(){
     if(stage!=='prep')return
-    if(!items.length&&!service){toast('备菜盘还是空的，先选食材或完成切配');return}
+    if(!items.length&&!counter){toast('备菜盘还是空的，先选食材或完成切配');return}
     stage='tools';drag=null
-    pan={kind:service?method:currentMethod(),dish:service?targetDish():order.dish,heat:[0,0],side:0,flip:0,fire:false,burnt:false,stir:0,angle:0,tip:'',stirred:0,hot:0,mix:0,pressed:0,lastSound:-1,spoonX:456,spoonY:283}
+    pan={kind:counter?method:currentMethod(),dish:counter?targetDish():order.dish,heat:[0,0],side:0,flip:0,fire:false,burnt:false,stir:0,angle:0,tip:'',stirred:0,hot:0,mix:0,pressed:0,lastSound:-1,spoonX:456,spoonY:283}
     refresh()
   }
   function backToPrep(){
@@ -607,7 +596,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     stage='cook';pan.fire=true;drag=null;zone='cook';refresh();beep('swish')
   }
   function startPan(){
-    if(service){
+    if(counter){
       if(!items.length){switchZone('prep');return toast('先从架上取些食材')}
       zone=processName()?'process':'cook'
     }
@@ -739,7 +728,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     at(p.spoonX,p.spoonY,angle,()=>{c.shadowColor='#31190767';c.shadowBlur=8;c.shadowOffsetY=6;sprite('spoon',84,0,252,69)})
   }
   function drawStove(){
-    if(service&&stage==='tools'&&processName()){
+    if(counter&&stage==='tools'&&processName()){
       paint(c,pan.kind==='bake'?'oven':pan.kind==='cake'?'pan':'bamboo',360,235,492,432)
       return
     }
@@ -804,14 +793,15 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     c.restore()
   }
   function initStations(){
-    if(home)start(firstOrder(meal==='egg'?'rice':'cake'))
-    else catalog(false)
+    if(home)start(tickets[firstOrder(meal==='egg'?'rice':'cake')])
+    else if(restaurant&&!initialTool)shopping()
+    else start({dish:initialTool||'rice'})
     requestAnimationFrame(frame)
   }
   function toolPanel(){
     const k=pan.kind,r=recipes[activeMeal()]
     pan.preview=factories[k]?.(activeMeal())
-    if(service){
+    if(counter){
       $('undo').hidden=true
       $('material').textContent=r.tool
       $('hint').textContent=items.length?r.tool+'已就位，点厨具开始制作':'备菜盘还是空的'
@@ -842,7 +832,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   function syncSpecial(){
     if(stage!=='special')return
     const info=special.status()
-    if(service&&zone!==(info.preparing?'process':'cook')){
+    if(counter&&zone!==(info.preparing?'process':'cook')){
       zone=info.preparing?'process':'cook'
       refresh();return
     }
@@ -852,7 +842,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     if(stamp!==specialStamp){
       specialStamp=stamp
       $('actions').innerHTML=buttons.map(([id,title])=>`<button class="secondary" data-do="game" data-id="${id}">${title}</button>`).join('')+'<button class="cta" data-do="serve" id="serve">装盘上菜</button>'
-      if(service&&info.preparing)$('serve').hidden=true
+      if(counter&&info.preparing)$('serve').hidden=true
       $('meterSet').innerHTML=meters.map(([text],i)=>`<div class="meter"><span>${text}</span><div id="heat${i}"></div></div>`).join('')
       $('material').textContent=info.label
     }
@@ -880,7 +870,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   }
   surface.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
   surface.addEventListener('pointerdown',e=>{
-    if(e.button!==0||drag||pop.open||stage==='result'||service&&!canInteract())return
+    if(e.button!==0||drag||pop.open||stage==='result'||counter&&!canInteract())return
     const pt=position(e)
     if(stage==='special'){
       e.preventDefault();surface.setPointerCapture(e.pointerId)
@@ -888,9 +878,9 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
       special.down?.(pt);return
     }
     if(stage==='prep'){
-      if(!board.id){if(!service)directPress(pt);return}
+      if(!board.id){if(!counter)directPress(pt);return}
       if(board.done){toast('已放入备菜盘，点「取回再切」继续');return}
-    }else if(stage==='tools'&&service){startPan();return}
+    }else if(stage==='tools'&&counter){startPan();return}
     else if(stage==='tools'){toast('点下方「'+recipes[activeMeal()].go+'」开始');return}
     else if(!nearPan(pt))return
     e.preventDefault()
@@ -931,7 +921,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   surface.addEventListener('keydown',e=>{
     if(e.key!==' '&&e.key!=='Enter')return
     e.preventDefault()
-    if(stage==='prep'||inMenu||pop.open||service&&!canInteract())return
+    if(stage==='prep'||app.hidden||pop.open||counter&&!canInteract())return
     else if(stage==='mix'||onStove()&&riceMode())swish(186,0)
     else if(stage==='shape'){pan.pressed=1;updateControls()}
     else if(onStove())flipCake()
@@ -963,14 +953,14 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     btn.click()
   },{passive:false})
   root.addEventListener('keydown',e=>{
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!pop.open&&!inMenu&&stage==='prep'&&(!service||zone==='process')){e.preventDefault();undoSlice()}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!pop.open&&!app.hidden&&stage==='prep'&&(!counter||zone==='process')){e.preventDefault();undoSlice()}
   })
-  function serviceAction(act,id){
-    if(diningRoom.action(act,id))return true
+  function counterAction(act,id){
+    if(opened&&diningRoom.action(act,id))return true
     switch(act){
       case 'hall':returnToHall();break
       case 'zone':switchZone(id);break
-      case 'book':kitchenMenu.book(pan?.dish||targetDish(),()=>{});break
+      case 'book':kitchenMenu.book(pan?.dish||targetDish());break
       case 'take':changeStock(id);break
       case 'piece':
         if(locked())toast('已经下锅，重做这份才能改动')
@@ -994,7 +984,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     if(el===pendingTap)pendingTap=null
     const {do:act,id}=el.dataset
     if(act!=='sound'&&act!=='pick'&&act!=='take')beep()
-    if(service&&opened&&serviceAction(act,id))return
+    if(counter&&counterAction(act,id))return
     switch(act){
       case 'close':pop.close();break
       case 'help':help();break
@@ -1002,24 +992,20 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
       case 'exit':exit();break
       case 'leave':leave();break
       case 'eat':if(home&&stage==='result')exit(true);break
-      case 'stock':if(service&&!opened)shopping();break
-      case 'switch':catalog(stage!=='result');break
-      case 'guests':kitchenMenu.chooseOrder();break
-      case 'selectMeal':fromMenu(+id);break
-      case 'leaveMenu':leaveCatalog();break
+      case 'stock':if(restaurant&&!opened)shopping();break
+      case 'selectMeal':choosePractice(+id);break
       case 'random':{
-        const onSale=allMeals.filter(canServe),unseen=onSale.filter(k=>!cleared.has(k)),pool=unseen.length?unseen:onSale
-        start(firstOrder(pool[Math.floor(Math.random()*pool.length)]));break
+        const unseen=allMeals.filter(k=>!cleared.has(k)),pool=unseen.length?unseen:allMeals
+        choosePractice(firstOrder(pool[Math.floor(Math.random()*pool.length)]));break
       }
-      case 'way':kitchenMenu.chooseWay(+id);break
       case 'game':if(stage==='special'){special.press?.(id);syncSpecial()}break
       case 'sound':
         audioOn=!audioOn;el.innerHTML=icon(audioOn?'sound':'mute')
         el.setAttribute('aria-label',audioOn?'关闭音效':'开启音效')
         if(audioOn)beep();break
-      case 'order':start(+id);break
-      case 'next':start(nextOrder(order.id,canServe));break
-      case 'retry':start(order.id);break
+      case 'order':if(practice)start(tickets[+id]);break
+      case 'next':if(practice)start(tickets[nextOrder(order.id||firstOrder(pan.dish))]);break
+      case 'retry':start(order,method);break
       case 'pick':take(id);break
       case 'pantry':pantry();break
       case 'tray':showTray();break
@@ -1046,7 +1032,14 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     }
   })
   pop.addEventListener('cancel',e=>{if(dialogType==='result')e.preventDefault()})
-  pop.addEventListener('close',()=>{if(!pop.open&&dialogType==='failed'&&stage==='result')rework()})
+  pop.addEventListener('close',()=>{
+    if(pop.open||finished)return
+    if(dialogType==='failed'&&stage==='result')rework()
+    if(dialogType==='market'&&!opened){
+      if(!order)return exit()
+      if(stage==='result')review({items,kind:pan.kind,burnt:pan.burnt,reason:pan.reason})
+    }
+  })
   pop.addEventListener('click',e=>{
     if(e.target!==pop||dialogType==='result')return
     const r=pop.getBoundingClientRect()
@@ -1059,7 +1052,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   function frame(ms){
     if(!panel.isConnected||finished){signal.abort();return}
     requestAnimationFrame(frame)
-    if(inMenu||pop.open||document.hidden||stage==='result'||service&&!canInteract()){lastFrame=0;return}
+    if(app.hidden||pop.open||document.hidden||stage==='result'||counter&&!canInteract()){lastFrame=0;return}
     if(lastFrame&&ms-lastFrame<1000/45)return
     const dt=lastFrame?Math.min(.085,(ms-lastFrame)/1000):0
     lastFrame=ms;t+=dt

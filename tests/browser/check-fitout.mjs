@@ -27,6 +27,12 @@ async function check(mobile){
   const enter=async()=>{await hit('[data-do=continue]');await hit('[data-point=ownShop]')}
   const arrange=()=>hit('[data-arrange]')
   const canvas=page.locator('#hall .hallRoom')
+  async function trial(tool){
+    await page.waitForSelector('#freeCook #app.service[data-area=prep]')
+    assert.equal(await page.locator('#freeCook #slip b').innerText(),tool)
+    assert.equal(await page.locator('#freeCook #catalog:visible,#freeCook .mealPick').count(),0)
+    assert.ok(await page.locator('#freeCook #rack [data-do=take]').count()>0)
+  }
   // 从实际画布投影回推物件落点，横屏与竖屏复用同一间店的坐标。
   async function point(x,y){
     return canvas.evaluate((el,{x,y})=>{
@@ -64,10 +70,19 @@ async function check(mobile){
       await page.locator('.hallRoom[data-cell="9,5"]').waitFor()
       await hit('[data-station=rice]')
     }
-    await page.waitForSelector('#catalog [data-method=rice]')
-    assert.equal(await page.locator('#catalog [data-method]').count(),1)
-    assert.equal(await page.locator('#catalog .mealPick').count(),3)
-    await hit('#catalog [data-do=leave]')
+    await trial('炒锅')
+    await hit('#freeCook .zoneHead [data-do=stock]')
+    const market=page.locator('#freeCook dialog[open][data-type=market]')
+    await market.waitFor()
+    assert.equal(await market.locator('select[data-restock] optgroup').count(),1)
+    const options=market.locator('select[data-restock] optgroup option')
+    assert.deepEqual(await options.evaluateAll(list=>list.map(o=>o.value).sort()),['peaChicken','rice','tomatoEgg'])
+    await hit('#freeCook dialog[open] .paperFoot [data-do=close]')
+    await market.waitFor({state:'hidden'})
+    await trial('炒锅')
+    await hit('#freeCook .zoneHead [data-do=hall]')
+    await canvas.waitFor()
+    assert.deepEqual(await read(),before)
     await arrange()
     await item('soup')
     await action('turn')
@@ -129,9 +144,28 @@ async function check(mobile){
     assert.equal(restored.cash,paid.cash)
     assert.deepEqual(inspect(fitout(restored).items).methods,['rice','soup'])
     await hit('[data-station=soup]')
-    await page.waitForSelector('#catalog [data-method=soup][aria-pressed=true]')
+    await trial('汤锅')
+    await hit('#freeCook .zoneHead [data-do=stock]')
+    await market.waitFor()
+    assert.equal(await market.locator('select[data-restock] optgroup').count(),2)
+    assert.equal(await options.count(),6)
+    assert.equal(await market.locator('select[data-restock] option[value=soup]').count(),1)
+    assert.deepEqual(await read(),restored)
+    // 从试菜台确认备货后先回堂屋。重新点汤锅时只能取实际库存里的两样主材。
+    await market.locator('select[data-restock]').selectOption('soup')
+    await hit('#freeCook [data-confirm]')
+    await page.waitForSelector('#shopScene #freeCook #hall [data-guest]')
+    const opened=await read()
+    assert.deepEqual(opened.career.pantry.stock,{radish:1,shrimp:1})
+    await hit('#freeCook [data-station=soup]')
+    await page.waitForSelector('#freeCook #app.service[data-area=prep]')
+    assert.equal(await page.locator('#freeCook #slip b').innerText(),'汤锅')
+    assert.match(await page.locator('#freeCook #slip').innerText(),/萝卜鲜虾汤/)
+    const stock=page.locator('#freeCook #rack [data-do=take]')
+    assert.deepEqual(await stock.evaluateAll(list=>list.map(o=>o.dataset.id).sort()),['radish','shrimp'])
+    assert.deepEqual(await read(),opened)
     assert.deepEqual(errors,[])
-    console.log(viewport.width,'旧档开店、行走、碰撞、收纳取回、重叠、转向、撤销、购置和读档通过')
+    console.log(viewport.width,'旧档开店、行走、碰撞、收纳取回、重叠、转向、撤销、购置、读档和汤锅试菜转营业通过')
   }finally{
     await page.close()
   }

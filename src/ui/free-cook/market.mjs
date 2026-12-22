@@ -6,12 +6,13 @@ import {art} from './paint.mjs'
 
 // 开门前才提供采购。预选某道菜只把缺少的主材放进篮子，直到确认才扣钱或转入自家菜。
 export function market({s,own,dish,show,pop,commit,openDay}){
-  const stock=freeStock(s),cart={}
+  const stock=freeStock(s),cart={},filled=new Set()
   const setup=serviceSetup(s,own),menu=dishes.filter(d=>setup.methods.includes(d.method))
+  const options=setup.methods.map(method=>{
+    const group=menu.filter(d=>d.method===method)
+    return `<optgroup label="${group[0].tool}">${group.map(d=>`<option value="${d.key}">${d.label}</option>`).join('')}</optgroup>`
+  }).join('')
   let home=true,bill
-  if(dish){
-    for(const id of [dish.main1,dish.main2])if(!stock[id])cart[id]=1
-  }
   const tile=({key,label,cost})=>`<div class="goods">
     <button data-add="${key}" aria-label="添加${label}">${art(key)}
       <span>${label}<small>${cost} 元${stock[key]?' · 存'+stock[key]:''}</small></span></button>
@@ -23,8 +24,10 @@ export function market({s,own,dish,show,pop,commit,openDay}){
     <b></b>
   </div>`
   show('开门备货',`<div class="paperHead">
-      <div><button class="goBack" data-do="close" aria-label="返回菜簿">‹</button><h2>开门备货</h2></div>
-      <div class="tools"><button data-do="close">菜单</button><span>备货</span></div>
+      <div><button class="goBack" data-do="close" aria-label="取消备货并返回">‹</button><h2>开门备货</h2></div>
+      <div class="tools"><label class="restock">按菜备货
+        <select data-restock aria-label="按菜备货"><option value="">自选食材</option>${options}</select>
+      </label></div>
       <div class="ledger">${showTime(s.minute)} · ${s.cash} 元</div>
     </div>
     <div class="bookTable">
@@ -34,7 +37,7 @@ export function market({s,own,dish,show,pop,commit,openDay}){
         </div>
         <div class="shelves">${ingredients.map(tile).join('')}</div></div>
         <div class="marketBill">
-          <h2>备货单${dish?'<span>'+dish.label+'</span>':''}</h2>
+          <h2>备货单</h2>
           <div class="buyRows">${ingredients.map(entry).join('')}<p>点击食材即可添加一份。</p></div>
           <div class="total">合计 <b></b></div>
           <p>开门后不补货。没用完的食材，下次开店还能用。</p>
@@ -42,10 +45,23 @@ export function market({s,own,dish,show,pop,commit,openDay}){
       </section>
     </div>
     <div class="paperFoot">
-      <div class="brief"><h2>${dish?.label||'自选备货'}<span class="credit"></span></h2><p class="estimate" role="status"></p></div>
-      <div class="paperActions"><button data-do="close">返回菜单</button><button class="cta" data-confirm></button></div>
+      <div class="brief"><h2><b data-restock-name></b><span class="credit"></span></h2><p class="estimate" role="status"></p></div>
+      <div class="paperActions"><button data-do="close">取消备货</button><button class="cta" data-confirm></button></div>
     </div>`,'market')
-  const q=sel=>pop.querySelector(sel),confirm=q('[data-confirm]')
+  const q=sel=>pop.querySelector(sel),confirm=q('[data-confirm]'),restock=q('[data-restock]')
+  // 换菜只撤掉上次自动补入的一份。手点的数量和已有库存始终保留。
+  function selectDish(key){
+    for(const id of filled)cart[id]--
+    filled.clear()
+    dish=menu.find(d=>d.key===key)
+    restock.value=dish?.key||''
+    if(dish)for(const id of [dish.main1,dish.main2]){
+      if(stock[id]||cart[id])continue
+      cart[id]=1
+      filled.add(id)
+    }
+    render()
+  }
   function render(){
     bill=quoteStock(s,own,cart,home)
     const available={...stock}
@@ -72,19 +88,30 @@ export function market({s,own,dish,show,pop,commit,openDay}){
     const supplied=Object.entries(bill.home).map(([k,n])=>ingredient[k].label+'×'+n).join('、')
     const count=menu.filter(d=>canMake(d,available)).length
     const issue=setup.issue||(bill.count?bill.issue:freeIssue(s,own))
+    q('[data-restock-name]').textContent=dish?.label||'自选备货'
     q('.credit').textContent=supplied?'自家 '+supplied:''
     q('.estimate').textContent=issue||(!count?'请按店内厨具备齐一道菜的主材':`可选 ${count} 种菜 · 本次备货 ${bill.count} 份`)
     confirm.disabled=!!issue||!count
     confirm.textContent=bill.cost?`付 ${bill.cost} 元开门`:bill.count?'备好开门':'用库存开门'
   }
+  restock.onchange=()=>selectDish(restock.value)
   q('input').onchange=e=>{home=e.target.checked;render()}
-  q('[data-empty]').onclick=()=>{for(const k in cart)delete cart[k];render()}
+  q('[data-empty]').onclick=()=>{
+    filled.clear()
+    for(const k in cart)delete cart[k]
+    selectDish('')
+  }
   q('.buySheet').onclick=e=>{
     const b=e.target.closest('button')
     if(!b)return
     const {add,more,less,reduce}=b.dataset,key=add||more||less||reduce
     if(!key)return
     cart[key]=Math.max(0,(cart[key]||0)+(less||reduce?-1:1))
+    if(dish&&[dish.main1,dish.main2].includes(key)&&!stock[key]&&!cart[key]){
+      filled.clear()
+      selectDish('')
+      return
+    }
     render()
     if(add){
       const list=q('.buyRows'),row=q(`[data-item="${key}"]`)
@@ -103,5 +130,5 @@ export function market({s,own,dish,show,pop,commit,openDay}){
     pop.close()
     openDay(bill.cost,dish&&canMake(dish,freeStock(s))?dish.key:null)
   }
-  render()
+  selectDish(dish?.key)
 }

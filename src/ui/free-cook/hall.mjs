@@ -181,7 +181,7 @@ export function mountHall(el,{s,own,hero={},orders,selected,resume,ready,readyKe
     const attr=method?`data-station="${method}" aria-pressed="${chosen?.method===method}"`:
       `data-spot="${{pantry:0,prep:4,counter:2}[item.type]}"`
     const go=method?()=>beforeOpen?open(method):onStation(method):
-      item.type==='counter'?beforeOpen.onBook:item.type==='pantry'?beforeOpen.onPantry:open
+      item.type==='counter'?beforeOpen.onBook:item.type==='pantry'?beforeOpen.onPantry:()=>open(plan.methods[0])
     const tail=!dest?' · 不通':method&&method===resume?' · 续做':''
     target(`<button class="hallTag" ${attr} aria-label="前往${label}${tail}">${label}${tail}</button>`,item,anchor,dest,go)
   }

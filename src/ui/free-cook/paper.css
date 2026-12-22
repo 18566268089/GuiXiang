@@ -1,5 +1,5 @@
-/* 菜簿和采购单都铺在灶间木桌上。采购使用原弹窗的返回与付款逻辑。 */
-:host #catalog:not([hidden]),:host #popup[data-type=market][open]{
+/* 开门备货。自选食材与按菜补齐共用一份采购单。 */
+:host #popup[data-type=market][open]{
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#ae7951;
   padding:0;border:none;margin:0;width:100%;height:100%;max-width:none;max-height:none;
   color:var(--ink);font:16px/1.45 "Microsoft YaHei","PingFang SC",sans-serif;text-align:left;border-radius:0
@@ -18,16 +18,9 @@
   width:38px;height:38px;border:1px solid #f2d29972;border-radius:8px;background:#fff6df10;
   font:24px/1 sans-serif;color:inherit
 }
-:host .paperHead button[data-do="help"]{min-width:32px;height:38px}
 :host .paperHead .tools{
   position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:clamp(15px,2.8vw,56px);
   font:700 var(--label)/1.3 var(--song);letter-spacing:.08em
-}
-:host .paperHead .tools button{height:100%;color:#ede9d0e0;font:inherit}
-:host .paperHead .tools span{display:flex;position:relative;align-items:center;height:100%}
-:host .paperHead .tools span:after{
-  content:"";height:4px;border-radius:40%;background:#f2ce8b;position:absolute;bottom:10%;left:0;right:0;
-  clip-path:polygon(0 48%,12% 24%,62% 0,100% 22%,84% 79%,4% 100%)
 }
 :host .paperHead .ledger{font-size:clamp(14px,1.18vw,20px);font-variant-numeric:tabular-nums}
 :host .paperFoot{
@@ -37,7 +30,7 @@
 :host .paperFoot h2,:host .buySheet h2{
   color:var(--jade);font:700 clamp(22px,1.9vw,34px)/1.27 var(--song);letter-spacing:.045em;margin:0
 }
-:host .paperFoot h2 span:not(:empty),:host .buySheet h2 span{
+:host .paperFoot h2 span:not(:empty){
   border-left:1px solid var(--rule);font-size:.64em;display:inline-block;color:#884a30;
   margin-left:.9em;padding-left:.9em;vertical-align:middle
 }
@@ -58,58 +51,14 @@
   background:var(--paper);box-shadow:0 2px 0 #d1b686,0 5px 0 -1px #ffefc8,0 7px 0 -1px #c3a371,3px 13px 20px #552c2069
 }
 :host .cookPaper:before{content:"";position:absolute;inset:8px;border:1px solid #b995633d;pointer-events:none}
-:host .cookWays,:host .dishPage{display:flex;align-items:center;justify-content:space-evenly}
-:host .cookWays button,:host .mealPick{position:relative;flex:1;min-width:0;flex-direction:column;gap:.25em;font-family:var(--song)}
-:host .cookWays button{min-height:44px;padding:.2em .25em .3em;font-size:clamp(16px,1.45vw,24px)}
-:host .cookWays button:not(:last-child):after{content:"";position:absolute;right:0;top:30%;bottom:30%;border-right:1px solid var(--rule)}
-:host .cookWays .wayName{padding:0 .45em;border-radius:3px}
-:host .cookWays [aria-pressed=true] .wayName{background:#994b33;color:#fffaed;transform:rotate(-4deg)}
-:host .cookTool{display:grid;place-items:center;width:min(8.3cqw,16.5cqh);height:min(7cqw,14cqh);filter:drop-shadow(2px 3px 2px #5831153b)}
-:host .cookWays small{position:absolute;top:0;right:.33em;color:#813720;background:#fff4d8dc;font-size:.7em}
-:host .potName{
-  display:flex;align-items:center;gap:1.3em;color:#7a4c34;font:700 clamp(15px,1.4vw,24px)/1.4 var(--song);
-  letter-spacing:.16em;margin-block:1.4cqh 1.9cqh
-}
-:host .potName:before,:host .potName:after{content:"";flex:1;height:1px;background:var(--rule)}
-:host .dishPage{gap:1.8cqw}
-:host .dishPage .mealPick{padding:1cqh 0 2cqh}
-:host .dishPage .plate{width:min(19cqw,37cqh)}
-:host .dishPage .currentMeal{background:radial-gradient(ellipse,#ecd39960,transparent 72%)}
-:host .mealName{color:var(--jade);line-height:1.5;letter-spacing:.04em;position:relative}
-:host .dishPage .mealName{font-size:clamp(22px,1.95vw,39px)}
-:host .mealName .achieved{color:#a04d2c;padding-left:.25em}
-:host .mealName .sold{color:#8b3521;font-size:.65em;padding-left:.38em}
-:host .dishPage .currentMeal .mealName:before{
-  content:"";position:absolute;bottom:-.07em;left:-.09em;right:0;height:5px;background:#b25d3d;opacity:.88;
-  clip-path:polygon(0 48%,10% 23%,72% 6%,99% 58%,69% 80%,49% 61%,9% 97%)
-}
-:host .foodPair{display:flex;align-items:center;justify-content:center;gap:.45em;font:700 clamp(14px,1.16vw,21px)/1.35 var(--song);color:#684d33;margin-top:.35em}
-:host .foodPair em{color:#ab8553;font-style:normal}
-:host .foodPair span{display:flex;gap:.2em;align-items:center;white-space:nowrap}
-:host .foodPair .art{width:2.15em}
-
-/* 菜谱和街坊点单 */
-:host .recipeTabs{display:flex;border-bottom:1px solid var(--rule)}
-:host .recipeTabs button{flex:1;min-height:40px;font:700 clamp(14px,4vw,18px)/1.25 var(--song);white-space:normal}
-:host .recipeTabs [aria-pressed=true]{color:var(--jade);box-shadow:inset 0 -3px var(--jade)}
-:host .currentCard{text-align:center;margin-bottom:1em}
-:host .currentCard h3{color:var(--jade);font:700 1.45em/1.4 var(--song)}
-:host .currentCard .plate{margin:.5em auto;width:min(220px,30vh,55vw)}
-:host .currentCard .foodPair{margin-bottom:1em}
-:host .currentCard p{font-size:.94em;text-align:left}
-:host .currentCard .taboo{color:#8b4026}
-:host .related{border-top:1px dashed var(--rule);padding:.75em 0 0;font-size:1em;color:var(--jade)}
-:host .otherCards,:host .chooseThree{display:flex;align-items:stretch;gap:.3em;margin-block:.5em 1em}
-:host .otherCards .mealPick{flex-direction:row;gap:.44em}
-:host .otherCards .plate{width:4em;flex-shrink:0}
-:host .chooseThree .plate{width:90%}
-:host .otherCards .mealName,:host .chooseThree .mealName{white-space:normal;font-size:.95em}
-:host .otherCards .achieved{display:none}
-:host #popup[data-type=specials] .step{display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;padding:.5em;gap:.8em;border-bottom:1px solid var(--rule);white-space:normal}
-:host .step .avatar{width:3.2em;height:3.2em;flex:none;border-radius:50%}
-:host .step small{display:block;font-size:.88em;font-weight:400;line-height:1.5;color:var(--dim)}
 
 /* 货架里点食材即可加一份。纸签上的数量随备货单增减。 */
+:host .restock{display:flex;align-items:center;gap:.6em}
+:host .restock select{
+  min-width:8em;height:2.1em;padding:0 .5em;border-radius:.5em;border:1px solid #e1c695;
+  color:var(--jade);background:#fff3d8;font:700 clamp(16px,1.2vw,20px)/1.3 var(--song);cursor:pointer
+}
+:host .restock select:focus-visible{outline:2px solid #f3bd69;outline-offset:2px}
 :host .buySheet{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:2.2cqw;width:min(91cqw,211cqh);padding-block:4cqh}
 :host .buySheet h2{font-size:clamp(20px,1.85vw,32px)}
 :host .shelfTitle{margin-bottom:1.5cqh;font-size:clamp(13px,1.06vw,18px)}
@@ -139,12 +88,8 @@
 :host .marketBill .total{font:700 var(--label)/1.55 var(--song);justify-content:space-between;color:var(--jade);padding-top:.5em}
 :host .marketBill .total b{font-size:1.28em}
 @media (hover:hover){
-  :host .cookWays button:hover,:host .goods:hover,:host .mealPick:enabled:hover{background-color:#cfa3671a}
+  :host .goods:hover{background-color:#cfa3671a}
   :host .paperHead button:hover{color:white}
-  :host .dishPage .mealPick:enabled:hover .plate{transform:translateY(-2%)}
-}
-@media(prefers-reduced-motion:no-preference){
-  :host .dishPage .plate{transition:transform .17s ease-out}
 }
 
 @media(max-aspect-ratio:3/2){
@@ -155,9 +100,7 @@
   :host .paperHead .tools{gap:1.6vw}
   :host .paperFoot .brief p{font-size:13px}
   :host .paperActions button,:host .paperActions button.cta{padding:.48em .8em}
-  :host .foodPair{font-size:13px;gap:.23em}
-  :host .foodPair .art{width:1.8em}
-  :host .buySheet{gap:1.6cqw;padding-inline:2.2cqw}
+  :host .buySheet{gap:1.6cqw;padding:3.5cqh 2.2cqw}
   :host .marketBill{padding-left:1.4cqw}
   :host .buyRow .art{width:3.8cqw}
   :host .goods small{font-size:11px}
@@ -176,22 +119,6 @@
   :host .paperFoot .brief p{font-size:clamp(13px,3.45vw,17px)}
   :host .bookTable{background:var(--vertical) 50% 50% /100% 100% no-repeat}
   :host .cookPaper{width:92cqw;padding:2cqh 3cqw}
-  :host .cookWays button{padding:0;font-size:clamp(14px,3.65vw,21px)}
-  :host .cookTool{width:11.9cqw;height:11cqw}
-  :host .cookWays .wayName{padding:0 .26em}
-  :host .potName{margin-block:1.1cqh}
-  :host .dishPage{display:grid;gap:.55cqh}
-  :host .dishPage .mealPick{
-    display:grid;grid-template-columns:34cqw 1fr;grid-template-rows:auto auto;gap:0 2cqw;
-    place-items:start;width:100%;padding:.65cqh 0;border-radius:6px
-  }
-  :host .dishPage .currentMeal{background:#c7974718}
-  :host .dishPage .plate{grid-row:1/-1;width:min(31cqw,20cqh);place-self:center}
-  :host .dishPage .mealName{align-self:end;font-size:clamp(19px,5.3vw,29px)}
-  :host .foodPair{font-size:clamp(13px,3.52vw,19px);gap:.2em}
-  :host .foodPair .art{width:1.6em}
-  :host .foodPair span{gap:.08em}
-  :host .otherCards .plate{width:3.3em}
   :host .buySheet{grid-template-columns:minmax(0,1fr);gap:1.7cqh;padding:2.2cqh 4cqw}
   :host .buySheet h2{font-size:clamp(18px,4.6vw,22px)}
   :host .shelfTitle{margin-bottom:.85cqh;gap:2vw;font-size:clamp(12px,3.4vw,18px)}
@@ -208,16 +135,13 @@
   :host .marketBill .total{padding:0;gap:.45em;font-size:var(--label)}
 }
 @media(orientation:portrait) and (max-height:690px){
+  :host .restock select{height:1.8em}
   :host .paperHead{min-height:76px;padding-bottom:34px}
   :host .paperHead .tools{height:33px}
   :host .paperHead .ledger{font-size:11px}
   :host .paperFoot{min-height:0;gap:5px;padding-block:9px}
   :host .paperFoot .brief p{font-size:12px}
   :host .paperActions button,:host .paperActions button.cta{min-height:37px;font-size:15px;padding:.4em}
-  :host .cookTool{height:8cqw;width:10cqw}
-  :host .cookWays button{font-size:13px}
-  :host .dishPage .mealName{font-size:17px}
-  :host .dishPage .foodPair .art{display:none}
   :host .goods{font-size:13px}
   :host .goods [data-add]{padding:.14em 0}
   :host .goods [data-add] .art{width:min(11.7cqw,7.4cqh)}
@@ -236,21 +160,11 @@
   :host .paperActions button,:host .paperActions button.cta{min-height:33px;padding:.4em .8em;font-size:14px}
   :host .paperActions{gap:10px}
   :host .cookPaper{padding:2.3cqh 2.4cqw;width:min(94cqw,245cqh)}
-  :host .cookWays button{flex-direction:row;gap:.2em;font-size:14px;min-height:36px}
-  :host .cookTool{width:13cqh;height:12cqh}
-  :host .cookWays .wayName{padding:0 .25em}
-  :host .cookWays small{right:0}
-  :host .potName{margin-block:.3cqh 1cqh;font-size:13px}
-  :host .dishPage .plate{width:34cqh}
-  :host .dishPage .mealName{font-size:16px}
-  :host .foodPair{margin-top:.3em;font-size:12px}
-  :host .dishPage .foodPair .art{display:none}
   :host .buySheet{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);padding:3cqh 2cqw}
   :host .shelfTitle{margin-bottom:.55cqh}
   :host .buyRows{max-height:43cqh}
   :host .marketBill>p{display:none}
   :host .buySheet h2{font-size:16px}
-  :host .buySheet h2 span{font-size:12px}
   :host .goods [data-add]{display:grid;grid-template-columns:auto 1fr;gap:.1em;padding:.3cqh .2em;font-size:12px;align-items:center;line-height:1.08}
   :host .goods [data-add] span{flex-direction:column;gap:.18em}
   :host .goods [data-add] .art{width:min(4.3cqw,13cqh);grid-row:1/3;grid-column:1;margin:0}
@@ -261,13 +175,12 @@
   :host .buyRow{font-size:13px}
 }
 @media(orientation:landscape) and (max-width:810px){
+  :host .restock{font-size:13px;gap:.35em}
+  :host .restock select{min-width:0;width:7.5em;height:2em;padding-inline:.25em}
   :host .paperHead .tools{position:static;transform:none;font-size:14px;gap:1em}
   :host .paperHead .ledger{font-size:11px}
-  :host .paperHead .tools i,:host .buyRow .art{display:none}
+  :host .buyRow .art{display:none}
   :host .paperFoot .brief p{font-size:11px}
-  :host .cookWays button{gap:0;font-size:13px;padding-inline:0}
-  :host .cookTool{width:min(10cqw,11cqh)}
-  :host .dishPage .foodPair .art{display:none}
   :host .shelfTitle{gap:.5em}
   :host .goods [data-add]{padding-inline:0}
   :host .buyRow{gap:.16em}

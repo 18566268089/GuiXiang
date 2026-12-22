@@ -9,32 +9,13 @@ import {gmKey} from '../../src/debug/gm.mjs'
 import {saveKey} from '../../src/data/data.mjs'
 import {ingredient,methods} from '../../src/data/free-cook.mjs'
 import {shopRule} from '../../src/systems/career/shop.mjs'
+import {drag,stirWok} from './kitchen-gestures.mjs'
 import {restore} from '../../src/core/state.mjs'
 
 const dev=process.argv.includes('--dev')
 const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(p=>p&&existsSync(p))
 const browser=await chromium.launch({headless:true,executablePath})
-
-// 只通过画布上的真实鼠标、触屏轨迹下刀和翻炒。坐标使用灶台的 720 × 480 逻辑画布。
-async function drag(page,touch,x1,y1,x2,y2){
-  const surface=page.locator('#freeCook #surface')
-  await surface.scrollIntoViewIfNeeded()
-  const r=await surface.boundingBox()
-  const point=(x,y)=>({x:r.x+x*r.width/720,y:r.y+y*r.height/480})
-  const from=point(x1,y1),to=point(x2,y2)
-  if(touch){
-    const send=(type,touchPoints)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints})
-    await send('touchStart',[from])
-    for(let i=1;i<=6;i++)await send('touchMove',[point(x1+(x2-x1)*i/6,y1+(y2-y1)*i/6)])
-    await send('touchEnd',[])
-  }else{
-    await page.mouse.move(from.x,from.y)
-    await page.mouse.down()
-    await page.mouse.move(to.x,to.y,{steps:6})
-    await page.mouse.up()
-  }
-}
 
 async function check(mobile){
   const viewport=mobile?{width:390,height:844}:{width:1366,height:768}
@@ -51,20 +32,23 @@ async function check(mobile){
   const pick=id=>cook('#stock [data-do=pick][data-id='+id+']')
   const gm=(op,key)=>hit('[data-gm='+op+']'+(key?'[data-key='+key+']':''))
   const result=page.locator('#freeCook dialog[open]')
+  const market=page.locator('#freeCook dialog[open][data-type=market]')
+  const counter=page.locator('#freeCook #app.service')
+  async function zone(key){
+    if(mobile)await cook('.zoneHead [data-id='+key+']')
+    else await page.keyboard.press(String(['prep','process','cook'].indexOf(key)+1))
+    assert.equal(await counter.getAttribute('data-area'),key)
+  }
+  async function stir(){
+    await cook('[data-do=fire]')
+    await stirWok(page,touch)
+    await cook('#serve')
+  }
   async function fry(){
     await cook('[data-do=stove]')
-    await cook('[data-do=fire]')
-    for(let n=0;n<7;n++)await drag(page,touch,190,252,520,160)
-    await cook('#serve')
+    await stir()
     await result.locator('.result').waitFor()
     return result.innerText()
-  }
-  async function tomato(sweet){
-    await drag(page,touch,365,110,365,350)
-    await cook('[data-do=pack]')
-    await pick('egg')
-    if(sweet)await pick('sugar')
-    return fry()
   }
   try{
     if(dev)await page.route('http://localhost/**',async route=>{
@@ -79,11 +63,51 @@ async function check(mobile){
     await gm('studio','cook')
     await gm('apply')
     await hit('[data-point=ownShop]')
-    await hit('#workroom [data-free-cook=service]')
+    await page.waitForSelector('#workroom [data-station=rice]')
     const before=await read()
-    const order='#catalog [aria-label="番茄炒蛋"]'
-    await cook(order)
-    await page.waitForSelector('#freeCook [data-confirm]')
+    assert.deepEqual(before.career.pantry?.stock||{},{})
+    // 开门前直接点炒锅，库存为空也能在三区完成试菜。取消备货后盘中食材仍在。
+    await hit('#workroom [data-station=rice]')
+    await counter.waitFor()
+    assert.equal(await counter.getAttribute('data-area'),'prep')
+    assert.equal(await counter.locator('#slip b').innerText(),'炒锅')
+    assert.equal(await page.locator('#freeCook #catalog:visible,#freeCook .mealPick').count(),0)
+    await cook('.zoneHead [data-do=book]')
+    assert.equal(await result.locator('[data-recipe]').count(),3)
+    assert.equal(await result.locator('[data-do=selectMeal],[data-method]').count(),0,'营业用厨具的菜谱只供查阅')
+    await cook('dialog[open] .dialogTop [data-do=close]')
+    for(const food of ['egg','rice'])await cook('#rack [data-id='+food+']')
+    await cook('.zoneHead [data-do=stock]')
+    await market.waitFor()
+    await market.locator('select[data-restock]').selectOption('tomatoEgg')
+    if(mobile)await cook('dialog[open] .paperFoot [data-do=close]')
+    else await page.keyboard.press('Escape')
+    await market.waitFor({state:'hidden'})
+    await counter.waitFor()
+    assert.equal(await counter.getAttribute('data-area'),'prep')
+    for(const food of ['egg','rice'])assert.ok(await counter.locator('#picked [data-id='+food+']').isVisible())
+    assert.deepEqual(await read(),before,'试菜中取消备货不能开门或扣款')
+    await zone('process')
+    await zone('cook')
+    await stir()
+    await page.waitForSelector('#freeCook dialog[open][data-type=result]')
+    assert.match(await result.innerText(),/蛋炒饭/)
+    await cook('dialog[open] [data-do=stock]')
+    await market.waitFor()
+    assert.equal(await market.locator('select[data-restock]').inputValue(),'rice')
+    await cook('dialog[open] .paperFoot [data-do=close]')
+    await page.waitForSelector('#freeCook dialog[open][data-type=result]')
+    assert.match(await result.innerText(),/蛋炒饭/)
+    await cook('dialog[open] [data-do=exit]')
+    await page.waitForSelector('#workroom [data-free-cook=service]')
+    assert.deepEqual(await read(),before,'试菜完成后库存、钱袋、时间和营业记录都应保持原样')
+
+    // 自由营业直接进备货，可按菜补齐缺少的主材。
+    await hit('#workroom [data-free-cook=service]')
+    await market.waitFor()
+    assert.equal(await page.locator('#freeCook #catalog:visible,#freeCook .mealPick').count(),0)
+    assert.ok(await market.locator('[data-confirm]').isDisabled(),'没有库存或购物清单时不能直接开门')
+    await market.locator('select[data-restock]').selectOption('tomatoEgg')
     assert.deepEqual(await read(),before,'只选菜不能扣款')
     await cook('[data-confirm]')
     await page.waitForSelector('#freeCook #hall [data-guest]')
@@ -96,12 +120,11 @@ async function check(mobile){
     assert.deepEqual(prepared.career.pantry.stock,{tomato:1,egg:1})
     assert.ok(restore(JSON.stringify(prepared)))
 
-    async function zone(key){
-      if(mobile)await cook('.zoneHead [data-id='+key+']')
-      else await page.keyboard.press(String(['prep','process','cook'].indexOf(key)+1))
-      assert.equal(await page.locator('#freeCook #app').getAttribute('data-area'),key)
-    }
     await cook('#hall [data-station=rice]')
+    await counter.waitFor()
+    assert.equal(await counter.getAttribute('data-area'),'prep')
+    assert.equal(await counter.locator('#rack [data-do=take]').count(),2,'营业中只能取已备好的食材')
+    assert.equal(await counter.locator('.zoneHead [data-do=stock]:visible').count(),0)
     await cook('#rack [data-id=tomato]')
     await cook('#rack [data-id=egg]')
     await zone('process')
@@ -113,9 +136,7 @@ async function check(mobile){
     await zone('process')
     assert.equal(await cut.innerText(),form)
     await zone('cook')
-    await cook('[data-do=fire]')
-    for(let n=0;n<7;n++)await drag(page,touch,190,252,520,160)
-    await cook('#serve')
+    await stir()
     await cook('[data-do=send]')
     assert.deepEqual(await read(),prepared,'出锅后尚未指定收菜人，不得扣料或收款')
     await cook('#hall [data-guest]')
@@ -135,25 +156,33 @@ async function check(mobile){
     // 同一位客人想吃甜些。试菜可以自由加糖，不能向已经售罄的饭铺扣料或重复收款。
     await hit('#workroom [data-spot="0"]')
     await hit('#workroom [data-free-cook=practice]')
-    await page.waitForSelector('#freeCook #catalog .mealPick')
-    assert.equal(await page.locator('#freeCook #catalog .mealPick').count(),21)
-    const plates=await page.locator('#freeCook #catalog .portion').evaluateAll(nodes=>new Set(nodes.map(n=>n.src)).size)
+    await counter.waitFor()
+    assert.equal(await counter.getAttribute('data-area'),'prep')
+    assert.equal(await counter.locator('#rack [data-do=take]').count(),19,'试菜展示全部食材')
+    await cook('.zoneHead [data-do=book]')
+    const book=page.locator('#freeCook #popup[data-type=recipes][open]')
+    await book.waitFor()
+    assert.equal(await book.locator('[data-recipe]').count(),21)
+    const plates=await book.locator('.portion').evaluateAll(nodes=>new Set(nodes.map(n=>n.src)).size)
     assert.equal(plates,21,'每道菜各有一张成品图')
     for(const method of [...methods].reverse()){
-      await cook('#catalog [data-method="'+method+'"]')
-      assert.equal(await page.locator('#freeCook #catalog [data-page="'+method+'"] .mealPick:visible').count(),3)
+      await cook('dialog[open] [data-method="'+method+'"]')
+      assert.equal(await book.locator('[data-page="'+method+'"] [data-recipe]:visible').count(),3)
     }
-    await cook(order)
-    await cook('#pantry')
-    assert.equal(await result.locator('[data-do=fromSlot]').count(),19,'试菜展示全部食材')
-    await cook('dialog[open] .dialogTop [data-do=close]')
-    await cook('#material')
+    await cook('dialog[open] [data-recipe=tomatoEgg] [data-do=selectMeal]')
+    for(const food of ['tomato','egg','sugar'])await cook('#rack [data-id='+food+']')
+    await zone('process')
+    await cook('#knifeDesk [data-do=guide]')
     assert.match(await result.innerText(),/怎么认刀法/)
     await cook('dialog[open] .dialogTop [data-do=close]')
     await drag(page,touch,248,225,595,225)
-    await cook('[data-do=undo]')
-    assert.equal(await page.locator('#freeCook [data-do=pack]').count(),0)
-    assert.match(await tomato(true),/番茄炒蛋\s*·\s*完美/)
+    await cook('#knifeDesk [data-do=undo]')
+    assert.equal(await counter.locator('#knifeDesk [data-do=undo]').isDisabled(),true)
+    await drag(page,touch,365,110,365,350)
+    await zone('cook')
+    await stir()
+    await result.locator('.result').waitFor()
+    assert.match(await result.innerText(),/番茄炒蛋\s*·\s*完美/)
     await cook('dialog[open] [data-do=exit]')
     await page.waitForSelector('#workroom .wrBook')
     assert.deepEqual(await read(),paid,'试菜不改库存、钱袋、时间和营业记录')
@@ -169,8 +198,9 @@ async function check(mobile){
     await page.waitForSelector(hand)
     const home=await read()
     await hit('#field [data-free-cook=practice]')
-    await page.waitForSelector('#freeCook #catalog .mealPick')
-    if(mobile)await cook('#catalog [data-do=leave]')
+    await counter.waitFor()
+    assert.equal(await counter.getAttribute('data-area'),'prep')
+    if(mobile)await cook('.zoneHead [data-do=hall]')
     else await page.keyboard.press('Escape')
     await hit(hand)
     await pick('egg')

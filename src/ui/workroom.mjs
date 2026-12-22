@@ -17,8 +17,8 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,attachHall,reduced}
   const craft=mode==='bench',own=mode==='lease',trade=craft?'craft':'cook'
   const hero={},p={x:.5,y:.78,dir:'up',phase:-1}
   const title=()=>craft?(studio(s,trade).level?'小满的工坊':'老张的五金铺'):own?ct('shopOwn'):'陈记面馆'
-  function station(practice=false){
-    const options={close:room,commit,independent:own,practice:practice===true,reduced}
+  function station(){
+    const options={close:room,commit,independent:own,reduced}
     if(craft)renderBench(host,s,options)
     else renderPartnerShop(host,s,options)
   }
@@ -107,11 +107,9 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,attachHall,reduced}
       footer.firstChild.onclick=room
     }
     if(stock&&!craft){
-      const practice=document.createElement('button')
-      practice.textContent='试做蛋炒饭';practice.onclick=()=>station(true)
       const free=document.createElement('button')
       free.dataset.freeCook='practice';free.textContent='自由试菜';free.onclick=()=>openCook(true)
-      footer.append(free,practice)
+      footer.append(free)
     }
     if(!stock&&(craft||own)&&a.level<2){
       const b=document.createElement('button')

@@ -14,7 +14,7 @@
 :host button:active:not(:disabled){transform:translateY(1px)}
 :host button>i:not(.art),:host #hint i{display:inline-flex;width:1.12em;flex-shrink:0}
 :host button i svg,:host #hint svg{width:100%}
-:host :is(.room,#app,#catalog){width:100%;height:100%}
+:host :is(.room,#app){width:100%;height:100%}
 :host #app{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 :host .art{display:block;width:100%;aspect-ratio:var(--ar);background:var(--im) var(--at) / var(--sz) no-repeat;pointer-events:none}
 :host .plate{position:relative;display:grid;place-items:center;aspect-ratio:1;filter:drop-shadow(2px 5px 3px #5a321942)}

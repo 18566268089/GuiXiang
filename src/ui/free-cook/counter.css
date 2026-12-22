@@ -20,7 +20,7 @@
 }
 .service .zoneHead{
   position:absolute;inset:calc(var(--gap) + env(safe-area-inset-top)) max(1.5%,env(safe-area-inset-right)) auto max(1.5%,env(safe-area-inset-left));
-  display:flex;justify-content:space-between;align-items:center;height:var(--bar);z-index:3;pointer-events:none
+  display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:.4em;align-items:center;height:var(--bar);z-index:3;pointer-events:none
 }
 .zoneHead>*,.zoneHead button,#picked button,#knifeDesk button,#counterMessage button{pointer-events:auto}
 .zoneHead nav,.zoneHead>button,.zoneHead>div button,#picked>b,#picked>button,#knifeDesk button,#counterMessage button{
@@ -29,12 +29,13 @@
 :host .zoneHead button,:host #knifeDesk button,:host #counterMessage button{
   min-height:calc(var(--bar) * .9);padding:.4em 1em;font:inherit;color:var(--jade)
 }
-.zoneHead nav{display:flex;position:absolute;left:50%;transform:translateX(-50%);padding:4px}
+.zoneHead>button{justify-self:start}
+.zoneHead nav{display:flex;padding:4px}
 :host .zoneHead nav button{border-radius:3em;color:var(--ink);padding-inline:1.25em;font-size:1.1em}
-:host .zoneHead nav [aria-pressed=true],:host #knifeDesk .knifeWays button,:host #counterMessage button{
+:host .zoneHead nav [aria-pressed=true],:host .zoneHead [data-do=stock],:host #knifeDesk .knifeWays button,:host #counterMessage button{
   color:#fff8df;background:var(--jade)
 }
-.zoneHead>div{display:flex;gap:.55em}
+.zoneHead>div{display:flex;gap:.55em;justify-self:end}
 :host .zoneHead [data-do=help]{padding-inline:.66em}
 #slip{
   position:absolute;top:calc(var(--gap) * 1.9 + var(--bar) + env(safe-area-inset-top));left:max(1.7%,env(safe-area-inset-left));z-index:2;
@@ -111,9 +112,17 @@
   #popup[data-type=payment] .dialogTop,.incomeLine,.nextGuest{margin:0 0 .25em}
   .diningResult .plate{width:20%}
 }
+@media(orientation:landscape) and (max-width:710px){
+  .zoneHead>div{gap:.3em}
+  :host .zoneHead button,:host .zoneHead nav button{padding-inline:.5em}
+}
+@media(orientation:landscape) and (max-width:540px){
+  :host .zoneHead nav button>i,:host .zoneHead [data-do=book]>i{display:none}
+}
 @media(orientation:portrait),(max-width:620px) and (min-height:510px){
   :host #app.service{--bar:38px;--gap:10px;--font:clamp(14px,3.85vw,22px)}
-  .zoneHead nav{top:calc(100% + 8px);padding:3px;width:100%;justify-content:space-between}
+  .service .zoneHead{display:flex;justify-content:space-between}
+  .zoneHead nav{position:absolute;top:calc(100% + 8px);padding:3px;width:100%;justify-content:space-between}
   :host .zoneHead nav button{flex:1;font-size:1em;padding-inline:.25em}
   #slip{top:calc(106px + env(safe-area-inset-top));font-size:.88em!important;left:3%;max-width:94%;flex-wrap:wrap;gap:.18em .5em}
   #slip span{width:100%;font-size:1em}

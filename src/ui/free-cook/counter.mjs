@@ -8,8 +8,8 @@ const areas=[['prep','备菜区','basket'],['process','处理区','knife'],['coo
 const labels=['主材','配菜','调料']
 const button=(action,text,id='',extra='')=>`<button data-do="${action}" data-id="${id}" ${extra}>${text}</button>`
 
-// 食材架只显示已采购的食材，位置按两层木板和右手调料架排布。
-function rack(stock,items,locked){
+// 试菜时优先将本台的主材摆在两排前端，开门后按库存原顺序摆放。
+function rack(stock,items,locked,trial){
   const goods=ingredients.filter(i=>stock[i.key]>0)
   function pick({key,label}){
     const chosen=items.some(it=>it.id===key)
@@ -18,37 +18,47 @@ function rack(stock,items,locked){
       key,`aria-label="${label}" aria-pressed="${chosen}" ${locked?'disabled':''}`)
   }
   const food=goods.filter(i=>i.kind!=='spice'),spices=goods.filter(i=>i.kind==='spice')
+  if(trial){
+    const main=new Set(Object.values(recipes).filter(r=>r.method===trial).flatMap(r=>r.key))
+    food.sort((a,b)=>Number(main.has(b.key))-Number(main.has(a.key)))
+  }
   const mid=Math.ceil(food.length/2)
-  return `<div class="foodRow firstRow">${food.slice(0,mid).map(pick).join('')}</div>
-    <div class="foodRow lastRow">${food.slice(mid).map(pick).join('')}</div>
+  const row=i=>trial?food.filter((_,n)=>n%2===i):food.slice(i*mid,(i+1)*mid)
+  return `<div class="foodRow firstRow">${row(0).map(pick).join('')}</div>
+    <div class="foodRow lastRow">${row(1).map(pick).join('')}</div>
     <div class="seasonings">${spices.map(pick).join('')||'<em>没备调料</em>'}</div>`
 }
 
-export function installCounter($){
+export function installCounter($,restaurant){
   const app=$('app')
   app.classList.add('service')
   for(const key of ['orderPantry','orderBoard','orderStove'])app.style.setProperty('--'+key,'url("'+url(key)+'")')
   app.insertAdjacentHTML('beforeend',`<header class="zoneHead">
-    ${button('hall','← 回面馆')}
+    ${button('hall',restaurant?'← 回面馆':'← 结束试菜')}
     <nav aria-label="工作区域">${areas.map(([key,name,im])=>button('zone',icon(im)+name,key)).join('')}</nav>
-    <div>${button('book',icon('book')+'菜谱') }${button('help',icon('help'),'','aria-label="玩法说明"')}</div>
+    <div>${restaurant?button('stock','开门备货'):''}${button('book',icon('book')+'菜谱')}${button('help',icon('help'),'','aria-label="玩法说明"')}</div>
     </header>
     <div id="slip"></div>
     <div id="rack"></div>
     <div id="knifeDesk"></div>
     <div id="picked" aria-label="备菜盘"></div>
     <div id="counterMessage"></div>`)
-  function update({zone,method,order,stock,items,board,category,foodLabel,locked,view,process,dish,plated}){
+  const stockButton=app.querySelector('.zoneHead [data-do=stock]')
+  function update({zone,method,order,opened,stock,items,board,category,foodLabel,locked,view,process,dish,plated}){
     app.dataset.area=zone;app.dataset.view=view
     for(const tab of app.querySelectorAll('.zoneHead nav button'))tab.setAttribute('aria-pressed',tab.dataset.id===zone)
-    $('slip').innerHTML=`<b>${recipes[method].tool}</b><strong>${'壹贰叁肆'[order.no-1]}　${order.who} · ${order.label}</strong><span>${order.line}</span>`
+    if(stockButton)stockButton.hidden=opened
+    const title=opened?'壹贰叁肆'[order.no-1]+'　'+order.who+' · '+order.label:
+      order.id?'试菜 · '+recipes[order.dish].name:'试菜 · 不扣库存'
+    const hint=opened?order.line:order.id?order.who+'「'+order.line+'」':restaurant?'':'点菜谱换一道练手'
+    $('slip').innerHTML=`<b>${recipes[method].tool}</b><strong>${title}</strong>${hint?'<span>'+hint+'</span>':''}`
     const cut=view==='cut',prep=view==='shelf'
     $('scene').hidden=cut&&(locked||!board.id)
     $('rack').hidden=!prep
     if(prep){
       const shelf=$('rack')
       const scroll=[...shelf.querySelectorAll('.foodRow')].map(row=>row.scrollLeft)
-      shelf.innerHTML=rack(stock,items,locked)
+      shelf.innerHTML=rack(stock,items,locked,opened?null:method)
       shelf.querySelectorAll('.foodRow').forEach((row,i)=>{row.scrollLeft=scroll[i]||0})
     }
     $('picked').hidden=!(cut||prep)

@@ -69,17 +69,16 @@
 <template id="freeCookTemplate">
 <link rel="stylesheet" href="ui/free-cook/room.css">
 <link rel="stylesheet" href="ui/free-cook/paper.css">
+<link rel="stylesheet" href="ui/free-cook/recipe-book.css">
 <link rel="stylesheet" href="ui/free-cook/hall.css">
 <link rel="stylesheet" href="ui/free-cook/fitout-editor.css">
 <link rel="stylesheet" href="ui/free-cook/counter.css">
 <div class="room">
   <div id="hall" hidden></div>
-  <div id="catalog" hidden></div>
   <div id="app" hidden>
     <header class="cookHead">
       <div class="place"><button class="exitRoom" data-do="leave" aria-label="返回">‹</button><h1 id="venue"></h1></div>
       <nav aria-label="灶间操作">
-        <button class="switch" data-do="switch">菜单</button>
         <button id="pantry" data-do="pantry">食材篮</button>
         <button id="prepTab" data-do="back">切配</button>
         <button id="cookTab" data-do="station">灶台</button>

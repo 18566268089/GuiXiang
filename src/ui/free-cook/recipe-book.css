@@ -1,0 +1,52 @@
+/* 只在翻书时展示。横屏时菜谱正文可以滚动，页签和关闭键留在手边。 */
+:host #popup[data-type=recipes][open]{
+  display:flex;flex-direction:column;overflow:hidden;width:min(620px,94vw);max-height:92dvh;
+  padding:clamp(10px,2.6vw,24px) clamp(12px,3vw,28px);border-radius:12px
+}
+#popup[data-type=recipes] .dialogTop{margin:0 0 .35em}
+#popup[data-type=recipes] .dialogTop h2{font-size:clamp(19px,3vw,25px)}
+#popup[data-type=recipes] .dialogTop h2:before{
+  content:'';display:inline-block;margin-right:.5em;vertical-align:-.06em;width:.32em;height:1em;border-radius:2px;background:#ae5435
+}
+.recipeBook{display:flex;flex-direction:column;min-height:0;font-size:clamp(14px,1.7vw,16px)}
+.recipeBook nav,.recipeBook footer{display:flex;align-items:center;gap:.25em;color:var(--jade)}
+.recipeBook nav button{flex:1;min-height:38px;white-space:nowrap;font:700 1.14em/1.2 var(--song)}
+.recipeBook nav [aria-pressed=true]{background:var(--jade);color:#fff8df;border-radius:7px}
+.recipeBook section{
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#af966a70 transparent;
+  margin:.35em 0;border-block:1px solid var(--rule)
+}
+.recipeBook article{
+  display:grid;grid-template-columns:clamp(74px,16vw,100px) minmax(0,1fr) auto;
+  align-items:center;column-gap:1em;padding:.9em 0
+}
+.recipeBook article+article,.recipeOrders button+button{border-top:1px dashed var(--rule)}
+.recipeBook article .plate{grid-row:1/3}
+.recipeBook article h3{font:700 1.28em/1.25 var(--song);color:var(--jade)}
+.recipeBook article small,.recipeBook article em{color:var(--cedar);font:normal .85rem/1.4 var(--song);white-space:nowrap;margin-left:.7em}
+.recipeBook .recipePair,.recipeBook .recipePair span{display:flex;gap:.28em;align-items:center;flex-wrap:wrap}
+.recipeBook .recipePair{margin:.12em 0;color:#785135;font:700 .98em/1.4 var(--song)}
+.recipeBook .recipePair span{gap:.15em;flex-wrap:nowrap}
+.recipeBook .recipePair .art{width:1.8em}
+.recipeBook article p{grid-column:2/-1;font-size:.93em;line-height:1.6}
+.recipeBook article .secondary{font-size:.95em;min-height:37px;padding:.36em .77em;border-color:#9e71484a;color:#864523;background:#f1d8a75e}
+.recipeBook footer span{margin-right:auto;color:var(--dim);font-size:.9em}
+.recipeBook footer button{min-height:40px;font-size:1em;padding-inline:.5em}
+.recipeBook .recipeOrders button{display:flex;width:100%;text-align:left;justify-content:flex-start;font-size:1em;gap:1em;padding:.9em .3em}
+.recipeBook .recipeOrders button i{width:3.5em;height:3.5em;border-radius:50%}
+.recipeOrders b{display:block;font-size:1.12em;color:var(--jade);margin-bottom:.3em}
+@media (max-width:520px){
+  .recipeBook article{grid-template-columns:62px minmax(0,1fr) auto;column-gap:.6em}
+  .recipeBook article .plate{grid-row:auto}
+  .recipeBook article p{grid-column:1/-1;margin-top:.46em}
+  .recipeBook .recipePair{font-size:.94em;gap:.14em}
+  .recipeBook .recipePair .art{display:none}
+  .recipeBook article .secondary{padding-inline:.4em}
+  .recipeBook footer button{padding-inline:.24em}
+}
+@media (max-height:440px){
+  :host #popup[data-type=recipes][open]{padding-block:8px;max-height:96dvh}
+  #popup[data-type=recipes] .dialogTop{margin-bottom:0}
+  .recipeBook nav button,.recipeBook footer button{min-height:32px}
+  .recipeBook article{padding:.55em 0;grid-template-columns:70px minmax(0,1fr) auto}
+}

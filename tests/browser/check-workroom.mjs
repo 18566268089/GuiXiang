@@ -15,6 +15,22 @@ const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Ap
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(p=>p&&existsSync(p))
 const browser=await chromium.launch({executablePath,headless:true})
 
+// 满架试菜和仅两种主材的常客单应使用相同比例，特别是超宽屏下的南瓜花糕。
+async function rackSizes(page,kitchen,viewport,mobile){
+  const sizes={}
+  const views=mobile?[{width:844,height:390},viewport]:[{width:2552,height:1274},viewport]
+  for(const view of views){
+    await page.setViewportSize(view)
+    const row=sizes[view.width]={}
+    for(const id of ['pumpkin','flour','salt','sugar']){
+      const {width,height}=await kitchen.locator('#rack [data-id='+id+'] .art').boundingBox()
+      assert.ok(width>0&&width<=180&&height>0&&height<=180,view.width+' '+id+' 图像超出备菜格')
+      row[id]=[Math.round(width),Math.round(height)]
+    }
+  }
+  return sizes
+}
+
 async function check(mobile){
   const viewport=mobile?{width:390,height:844}:{width:1366,height:768}
   const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,offline:true})
@@ -62,6 +78,7 @@ async function check(mobile){
     await hit('#workroom [data-free-cook=practice]')
     await page.waitForSelector('#freeCook #app.service[data-area=prep]')
     assert.equal(await page.locator('#freeCook #slip b').innerText(),'炒锅')
+    const fullRack=await rackSizes(page,kitchen,viewport,mobile)
     for(const id of ['egg','rice'])await hit('#freeCook #rack [data-id='+id+']')
     await hit('#freeCook .zoneHead [data-id=cook]')
     await hit('#freeCook [data-do=fire]')
@@ -85,6 +102,8 @@ async function check(mobile){
     }
     await hit('[data-spot="3"]')
     await regular(guest)
+    assert.equal(await kitchen.locator('#rack .foodRow button').count(),2)
+    assert.deepEqual(await rackSizes(page,kitchen,viewport,mobile),fullRack,'从顾客气泡进入时食材和调料的大小应与试菜一致')
     await cook('.zoneHead [data-do=book]')
     const book=page.locator('#freeCook dialog[open]')
     assert.equal(await book.locator('[data-do=regularRecipe]').count(),4)

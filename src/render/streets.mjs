@@ -1,6 +1,6 @@
 // 复用「远行」与村里已有的绘本图集。地面笔触在切换街区时绘制一次，
 // 灯笼、人物等按脚底排序。店招、遮阳篷和檐下陈设跟着各自的房子淡出。
-import {sprite} from '../shared/artwork.mjs'
+import {img,sprite} from '../shared/artwork.mjs'
 import {ct} from '../data/career.mjs'
 import {pointLabel} from '../data/maps.mjs'
 import {children} from './cast.mjs'
@@ -123,12 +123,21 @@ function paving(c,a,rand){
  }
  c.restore()
 }
+// 倾听、说话、递钥匙三格共用脚底锚点，站在待租招牌左下方。
+function shopkeeper(c,x,y,pose){
+ const art=img.leaseKeeper,w=art.naturalWidth/3
+ const frame=pose==='key'?2:pose==='speak'?1:0
+ c.fillStyle='#49301b42'
+ c.beginPath();c.ellipse(x,y+1,16,4,0,0,PI*2);c.fill()
+ c.drawImage(art,w*frame,0,w,art.naturalHeight,x-(frame?15:23),y-86,45,90)
+}
 export const streetArt={
  ground:paving,shop:streetShop,
  layers(c,s,p,t,add){
   const shop=this.points.find(a=>a.id==='ownShop')
   if(shop&&s.trip?.stage==='done'){
    const open=s.career?.shop.opened
+   if(!open||p.leasePose)add(shop.y-5,()=>shopkeeper(c,shop.tx-24,shop.y-5,p.leasePose))
    add(shop.y-70,()=>{
     sign(c,shop.tx,shop.ty-73,112,open?ct('shopOwn'):pointLabel('street','ownShop'),open?'#456856':'#865939')
     if(open)lanterns(c,shop.tx-109,shop.ty-62,218,10,t)

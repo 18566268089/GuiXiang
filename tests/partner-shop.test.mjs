@@ -1,12 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {chapter} from '../src/debug/gm-chapters.mjs'
+import {careerStart} from '../src/debug/career-start.mjs'
+import {act,restore} from '../src/core/state.mjs'
+import {encodeProgress} from '../src/save/dialogue-save.mjs'
 import {rows} from '../src/data/tables.mjs'
 import {careerDishes,careerRule} from '../src/data/career.mjs'
 import {bus} from '../src/data/travel.mjs'
 import {dietRule} from '../src/systems/life/diet.mjs'
 import {
-  shopDefaults,validShop,canOpenShop,openShop,quoteTable,serveTable,nextGuest,shopRule,shiftIssue
+  shopDefaults,validShop,canOpenShop,leaseStatus,rememberLease,openShop,quoteTable,serveTable,nextGuest,shopRule,shiftIssue
 } from '../src/systems/career/shop.mjs'
 
 function chef(){
@@ -85,6 +88,72 @@ test('缺菜缺钱、未学会、旧账单、换地点、没合伙、剧情中�
   assert.equal(serveTable(s,{...favorite(s,false,false),issue:''}),false)
   assert.equal(serveTable(s,{...bill,net:bill.net+1}),false)
   assert.equal(quoteTable(s,false,'unknown',true),undefined)
+})
+
+test('谈过租约才记住回访。旧档无标记也可读，暂缓后离开老街再读档仍可接着谈',()=>{
+  const old=careerStart('lease')
+  assert.equal(Object.hasOwn(old.career.shop,'leaseSeen'),false)
+  const s=restore(encodeProgress(old))
+  assert.deepEqual(s,old)
+  assert.equal(leaseStatus(s).again,false)
+  assert.equal(rememberLease(s),true)
+  assert.equal(rememberLease(s),false)
+  const seen=structuredClone(old)
+  seen.career.shop.leaseSeen=true
+  assert.deepEqual(s,seen)
+  act(s,'go-town')
+  assert.equal(s.zone,'town')
+  const back=restore(encodeProgress(s))
+  assert.deepEqual(back,s)
+  act(back,'go-street')
+  assert.equal(leaseStatus(back).again,true)
+  assert.equal(openShop(back),true)
+  assert.equal(leaseStatus(back).again,false)
+  assert.equal(rememberLease(back),false)
+  assert.deepEqual(restore(encodeProgress(back)),back)
+  for(const [state,value] of [[old,'true'],[old,null],[chapter('town'),true],[back,true]]){
+    const invalid=structuredClone(state)
+    invalid.career.shop.leaseSeen=value
+    assert.equal(restore(encodeProgress(invalid)),undefined)
+  }
+})
+
+test('盘店按签字当时的菜谱、下厨和钱袋复核，条件不足不扣款，补齐后只签一次',()=>{
+  const s=careerStart('lease'),key=s.career.recipes[0]
+  rememberLease(s)
+  assert.equal(leaseStatus(s).canSign,true)
+  const last=s.career.recipes.pop()
+  s.cooked[key]=shopRule.practice-2
+  s.cash=shopRule.openCost-68
+  const before=structuredClone(s),terms=leaseStatus(s)
+  assert.deepEqual(terms.missing,{recipes:1,practice:2,cash:68})
+  assert.equal(terms.canSign,false)
+  assert.equal(openShop(s),false)
+  assert.deepEqual(s,before)
+  s.career.recipes.push(last)
+  s.cooked[key]=shopRule.practice+1
+  s.cash=shopRule.openCost
+  assert.deepEqual(leaseStatus(s).missing,{recipes:0,practice:0,cash:0})
+  assert.equal(openShop(s),true)
+  assert.equal(s.cash,0)
+  const signed=structuredClone(s)
+  assert.equal(openShop(s),false)
+  assert.deepEqual(s,signed)
+})
+
+test('末班车时刻、离开老街或有其他剧情时，即使手艺和资金齐备也不能签字',()=>{
+  const s=careerStart('lease')
+  s.minute=bus.lastBack-1
+  assert.equal(leaseStatus(s).canSign,true)
+  for(const patch of [{minute:bus.lastBack},{zone:'town'},{talk:'mendPay'},{trip:{...s.trip,pending:'ledger'}}]){
+    const copy={...structuredClone(s),...patch},before=structuredClone(copy)
+    assert.equal(canOpenShop(copy),true)
+    assert.equal(leaseStatus(copy).late,copy.minute===bus.lastBack)
+    assert.equal(leaseStatus(copy).canSign,false)
+    assert.equal(openShop(copy),false)
+    if(!patch.minute)assert.equal(rememberLease(copy),false)
+    assert.deepEqual(copy,before)
+  }
 })
 
 test('不合伙也可独立盘铺。检查门槛和地点，一次支付本金，独立经营不抽成',()=>{

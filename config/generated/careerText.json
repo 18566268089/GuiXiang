@@ -798,5 +798,225 @@
     "id": 160,
     "key": "shopMaterial",
     "text": "{crop} × {amount}"
+  },
+  {
+    "id": 161,
+    "key": "leaseOwner",
+    "text": "老掌柜"
+  },
+  {
+    "id": 162,
+    "key": "leaseStart",
+    "text": "做了半辈子面，我也想歇歇啦。这铺子打算租出去，就盼着赶早班车的人还能在这儿吃口热的。"
+  },
+  {
+    "id": 163,
+    "key": "leaseReply",
+    "text": "那我来接手吧。早上还卖热汤面，晌午再添几样家常菜。"
+  },
+  {
+    "id": 164,
+    "key": "leaseAgain",
+    "text": "小满，来啦！上回的租约我还给你留着呢。"
+  },
+  {
+    "id": 165,
+    "key": "leaseOffer",
+    "text": "押金和家什一共 {cost} 元。"
+  },
+  {
+    "id": 166,
+    "key": "leaseAsk",
+    "text": "小满，确定要接手这间铺子吗？"
+  },
+  {
+    "id": 167,
+    "key": "leaseLater",
+    "text": "行，回去慢慢想。想好了，就到这儿来找我。"
+  },
+  {
+    "id": 168,
+    "key": "leaseSigned",
+    "text": "钥匙拿好。开张那天，给我留个靠窗的座儿。我也来吃碗热汤面，多搁点儿葱花。"
+  },
+  {
+    "id": 169,
+    "key": "leaseShortCash",
+    "text": "钱先收好，还差 {n} 元呢。等你凑齐了，再来找我签字。"
+  },
+  {
+    "id": 170,
+    "key": "leaseShortPractice",
+    "text": "掌勺得靠手熟。回去再下厨 {n} 回，做顿饭给自己尝尝，改天再来找我。"
+  },
+  {
+    "id": 171,
+    "key": "leaseShortRecipes",
+    "text": "有时候客人一坐下，就问你最拿手的是哪几样。你再学 {n} 道拿手菜，回头来找我吧。"
+  },
+  {
+    "id": 172,
+    "key": "leaseNeedRecipes",
+    "text": "再学 {n} 道拿手菜"
+  },
+  {
+    "id": 173,
+    "key": "leaseNeedPractice",
+    "text": "多下厨 {n} 回"
+  },
+  {
+    "id": 174,
+    "key": "leaseNeedCash",
+    "text": "再攒 {n} 元"
+  },
+  {
+    "id": 175,
+    "key": "leaseShortMany",
+    "text": "开店的事急不得。你先{needs}，准备好了再来找我。"
+  },
+  {
+    "id": 176,
+    "key": "leaseLate",
+    "text": "末班车快走了，赶紧去车站吧。签字的事，明儿早点来找我。"
+  },
+  {
+    "id": 177,
+    "key": "leaseTime",
+    "text": "已到末班车时间"
+  },
+  {
+    "id": 178,
+    "key": "leaseNext",
+    "text": "继续"
+  },
+  {
+    "id": 179,
+    "key": "leaseResume",
+    "text": "接着聊"
+  },
+  {
+    "id": 180,
+    "key": "leaseWait",
+    "text": "我再想想"
+  },
+  {
+    "id": 181,
+    "key": "leaseCheck",
+    "text": "好，看看租约"
+  },
+  {
+    "id": 182,
+    "key": "leaseSign",
+    "text": "确认盘下"
+  },
+  {
+    "id": 183,
+    "key": "leaseExit",
+    "text": "回到街上"
+  },
+  {
+    "id": 184,
+    "key": "leaseComeBack",
+    "text": "好，改天再来"
+  },
+  {
+    "id": 185,
+    "key": "leaseEnter",
+    "text": "进店看看"
+  },
+  {
+    "id": 186,
+    "key": "leaseContract",
+    "text": "铺面租约"
+  },
+  {
+    "id": 187,
+    "key": "leaseSeal",
+    "text": "租"
+  },
+  {
+    "id": 188,
+    "key": "leaseIntro",
+    "text": "老掌柜将铺面租给小满，灶台、桌椅和锅碗一并留下。"
+  },
+  {
+    "id": 189,
+    "key": "leaseRecipes",
+    "text": "学会拿手菜"
+  },
+  {
+    "id": 190,
+    "key": "leasePractice",
+    "text": "累计下厨"
+  },
+  {
+    "id": 191,
+    "key": "leaseCash",
+    "text": "随身钱款"
+  },
+  {
+    "id": 192,
+    "key": "leaseRecipeTerm",
+    "text": "拿手菜 {now}/{need} 道"
+  },
+  {
+    "id": 193,
+    "key": "leasePracticeTerm",
+    "text": "下厨 {now}/{need} 回"
+  },
+  {
+    "id": 194,
+    "key": "leaseCashTerm",
+    "text": "钱袋 {cash} 元"
+  },
+  {
+    "id": 195,
+    "key": "leaseRecipeQty",
+    "text": "{now} / {need} 道"
+  },
+  {
+    "id": 196,
+    "key": "leasePracticeQty",
+    "text": "{now} / {need} 回"
+  },
+  {
+    "id": 197,
+    "key": "leaseLackRecipes",
+    "text": "差 {n} 道"
+  },
+  {
+    "id": 198,
+    "key": "leaseLackPractice",
+    "text": "差 {n} 回"
+  },
+  {
+    "id": 199,
+    "key": "leaseLackCash",
+    "text": "差 {n} 元"
+  },
+  {
+    "id": 200,
+    "key": "leaseDue",
+    "text": "签约需 {cost} 元，签后余 {cash} 元"
+  },
+  {
+    "id": 201,
+    "key": "leasePay",
+    "text": "押金和家什共 {cost} 元"
+  },
+  {
+    "id": 202,
+    "key": "leasePaid",
+    "text": "付了 {cost} 元"
+  },
+  {
+    "id": 203,
+    "key": "leaseGot",
+    "text": "已接手铺面"
+  },
+  {
+    "id": 204,
+    "key": "leaseLeft",
+    "text": "钱袋剩 {cash} 元"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "5ca4ac36c31daf15c03ecc7a31edbae253f7b8fb0338c2479da5c1172c6793ca",
+  "contentVersion": "4113102a34b4383e513754f3c174ad202a7bae938b4da9af9e96b69e4e6f35d7",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -9,8 +9,8 @@
     },
     "atlas": {
       "file": "atlas.json",
-      "rowCount": 37,
-      "sha256": "b2a93707b13e76ceb11b58477428a530fc8d88831c53b3790f1ea1e75d13f026"
+      "rowCount": 38,
+      "sha256": "129e69190027bde245ca4232e5a3feb0a2435c9a91259dd14cf1d2ee46f9ceb6"
     },
     "bar": {
       "file": "bar.json",
@@ -54,8 +54,8 @@
     },
     "careerText": {
       "file": "careerText.json",
-      "rowCount": 160,
-      "sha256": "b4a8c7a87ae0942c81fce60c18dfaad7e071fae2c88583d177e39bc25c6a5e54"
+      "rowCount": 204,
+      "sha256": "a9bca05efad9587190b62e6e79ce3fa1aaac2c90141e0f52bb223db1e82ea248"
     },
     "castPose": {
       "file": "castPose.json",

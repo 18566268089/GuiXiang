@@ -140,6 +140,8 @@ export function player(c,s,p,t,carrying,bag){
     }else if(moving){
       pose=playerMotion((p.running?'run':'walk')+dir)[step]
       lift=p.running?(pass?0:4):pass*1.4
+    }else if(p.leasePose){
+      pose=playerMotion(p.leasePose==='listen'?'speak':'listen')[0]
     }else if(s.talk&&dir==='side'){
       const who=talking(s)
       if(s.talk==='teacher'&&currentCue(s)==='reachBoat')pose=playerMotion('reachBoat')[0]

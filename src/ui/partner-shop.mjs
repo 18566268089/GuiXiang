@@ -3,7 +3,7 @@ import {recipeById} from '../systems/cooking/recipes.mjs'
 import {assess,studio} from '../systems/career/workmanship.mjs'
 import {ct} from '../data/career.mjs'
 import {actorName} from '../data/actors.mjs'
-import {bus,showTime} from '../data/travel.mjs'
+import {showTime} from '../data/travel.mjs'
 import {cropCatalog} from '../data/catalog.mjs'
 import {sound} from '../audio/sound.mjs'
 import {drawCrop,sprite} from '../shared/artwork.mjs'
@@ -11,20 +11,17 @@ import {icon} from '../shared/icons.mjs'
 import {drawing} from '../shared/satchel.mjs'
 import {portraitStyle} from '../render/cast-portraits.mjs'
 import {
-  shopRule,knownDishes,nextGuest,readiness,canOpenShop,openShop,quoteTable,serveTable,shiftIssue
+  shopRule,knownDishes,nextGuest,quoteTable,serveTable,shiftIssue
 } from '../systems/career/shop.mjs'
 
-function picture(tile,shop=false){
+function picture(tile){
   const canvas=document.createElement('canvas')
   canvas.width=336
   canvas.height=306
   canvas.setAttribute('aria-hidden','true')
   const c=canvas.getContext('2d')
-  if(shop)sprite(c,'district',4,168,294,334,259)
-  else{
-    sprite(c,'kitchen',2,168,305,334,303)
-    sprite(c,'meals',tile,165,248,242,211)
-  }
+  sprite(c,'kitchen',2,168,305,334,303)
+  if(tile!==undefined)sprite(c,'meals',tile,165,248,242,211)
   return canvas
 }
 
@@ -63,7 +60,7 @@ function carry(plate,target,serve){
   target.onclick=serve
 }
 
-export function renderPartnerShop(host,s,{independent=false,close,commit,leave=close,reduced,practice=false}){
+export function renderPartnerShop(host,s,{independent=false,close,commit,reduced,practice=false}){
   const own=independent,ledger=s.career.shop,dishes=knownDishes(s),r=shopRule
   host.innerHTML=`<article id="partnerShop" aria-labelledby="ps-title">
     <header><h2 id="ps-title"></h2><span>${icon('clock')}<b></b></span>
@@ -85,43 +82,19 @@ export function renderPartnerShop(host,s,{independent=false,close,commit,leave=c
   const stage=step=>{
     card.dataset.stage=step
     q('.wrCook')?.remove()
-    q('[data-exit]').onclick=['sign','lease'].includes(step)?leave:close
     table.replaceChildren()
-    q('h2').textContent=ct(own&&!ledger.opened?'shopLeaseTitle':own?'shopOwn':'shopTogether')
+    q('h2').textContent=ct(own?'shopOwn':'shopTogether')
     q('header span b').textContent=showTime(s.minute)
     q('header span+span b').textContent=ct('shopCash',{cash:s.cash})
     source.hidden=step!=='prep'
     face.hidden=!['prep','serve','paid'].includes(step)
     small.hidden=face.hidden
-    back.hidden=!['sign','serve','cook'].includes(step)
+    back.hidden=!['serve','cook'].includes(step)
     net.classList.remove('psWarn')
     next.disabled=false
   }
   q('[data-exit]').setAttribute('aria-label',ct('shopClose'))
   q('[data-exit]').onclick=close
-
-  function lease(sign=false){
-    stage(sign?'sign':'lease')
-    table.append(picture(null,true))
-    const ready=canOpenShop(s)&&s.minute<bus.lastBack
-    speech.textContent=sign?ct('shopCheck',{cost:r.openCost,cash:s.cash-r.openCost}):
-      s.minute>=bus.lastBack?ct('shopTime',{last:showTime(bus.lastBack)}):ct(ready?'shopReady':'shopHold')
-    info.textContent=ct('shopPractice',readiness(s))
-    net.textContent=issue
-    back.hidden=false
-    back.textContent=ct(sign?'shopBack':'shopLeave')
-    back.onclick=sign?()=>lease():leave
-    next.textContent=sign?ct('shopStamp'):ct('shopSign',{cost:r.openCost})
-    next.disabled=!ready
-    next.onclick=()=>{
-      if(!sign){sound.fx('letter');return lease(true)}
-      if(!openShop(s)){issue=ct('shopChanged');return lease()}
-      commit(ct('shopOpenLog',{cost:ledger.capital}))
-      sound.fx('success')
-      close()
-    }
-    focus(ready?next:back)
-  }
 
   function showBill(){
     info.textContent=ct(own?'shopOwnBill':'shopBill',{...bill,chef:actorName('noodles')})
@@ -152,7 +125,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit,leave=c
     issue=shiftIssue(s,own)
     if(issue||!dishes.length){
       stage('closed')
-      table.append(picture(null,true))
+      table.append(picture())
       speech.textContent=issue||ct('shopHold')
       info.textContent=ct('shopTotals',ledger)
       net.textContent=ct('shopTab',ledger)
@@ -239,7 +212,7 @@ export function renderPartnerShop(host,s,{independent=false,close,commit,leave=c
     if(e.altKey||e.ctrlKey||e.metaKey)return
     const key=e.key.toLowerCase()
     if(e.repeat&&[' ','enter','e'].includes(key)){e.preventDefault();return}
-    if(key==='e'||(key==='escape'&&['sign','serve','cook'].includes(card.dataset.stage))){
+    if(key==='e'||(key==='escape'&&['serve','cook'].includes(card.dataset.stage))){
       e.preventDefault()
       e.stopPropagation()
       return (key==='e'?next:back).click()
@@ -270,6 +243,5 @@ export function renderPartnerShop(host,s,{independent=false,close,commit,leave=c
     focus(tools.querySelector('button'))
   }
   if(practice)trial()
-  else if(own&&!ledger.opened)lease()
   else begin()
 }

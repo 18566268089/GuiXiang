@@ -15,6 +15,7 @@ import {ct} from './data/career.mjs'
 import {beginCareer,approachNoodles} from './systems/career/introductions.mjs'
 import {mountCareerBook} from './ui/career-book.mjs'
 import {enterRoom} from './ui/workroom.mjs'
+import {mountLease} from './ui/lease.mjs'
 import {mountSeedShop} from './ui/seed-shop.mjs'
 import {rest,eatCarried,stateHint,shareLunch,joinFair,foragePoint} from './systems/life/diet.mjs'
 import {cookMeal} from './systems/inventory/inventory.mjs'
@@ -227,6 +228,13 @@ function showPanel(){
     mountFreeCook(sheet,s,{...options,commit,close:()=>finish(false),
       done:options.mode==='meal'?()=>finish(true):undefined})
   }
+  if(mode==='lease'&&!s.career.shop.opened){
+    disposeObject=mountLease(sheet,s,{close,commit,enter(){
+      disposeObject();disposeObject=null
+      showPanel()
+    }})
+    return
+  }
   if(['bench','lease','partner'].includes(mode))
     return enterRoom(sheet,s,{mode,close,commit,freeCook,reduced:controls.prefs.reduced})
   if(mode==='trip'){
@@ -286,6 +294,11 @@ function submitObject(value){
   persist();close()
 }
 function back(event){
+  const lease=sheet.querySelector('.leaseScene')
+  if(lease){
+    event?.preventDefault()
+    return lease.dispatchEvent(new Event('back'))
+  }
   const cook=sheet.querySelector('#freeCook')
   if(cook){
     // 选料时按钮会重绘，焦点可能已回到页面。避免同一次 Esc 又关闭刚弹出的离开确认。

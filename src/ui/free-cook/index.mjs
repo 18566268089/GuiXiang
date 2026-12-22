@@ -1,5 +1,6 @@
 import {ingredients,methods,cutName as cuts,dishByKey} from '../../data/free-cook.mjs'
 import {showTime} from '../../data/travel.mjs'
+import {ct} from '../../data/career.mjs'
 import {evaluateMeal,slot,canMake} from '../../systems/cooking/free-cook.mjs'
 import {knifeModel,piece,planStroke,summarize} from '../../systems/cooking/cut.mjs'
 import {freeIssue,freeStock,quoteOrder,serveOrder} from '../../systems/career/free-service.mjs'
@@ -33,7 +34,7 @@ function utensils(){
 // 仅在进入灶间时创建画布和订单。案板、火候、切片缓存随离场释放。
 export function mountFreeCook(host,s,{mode,own=false,close,commit,meal,done}){
   const service=mode==='service',home=mode==='meal'
-  const venue=home?'老屋灶台':service?(own?'东门小馆':'陈记面馆'):'自由试菜'
+  const venue=home?'老屋灶台':service?(own?ct('shopOwn'):'陈记面馆'):'自由试菜'
   const panel=document.createElement('section')
   panel.id='freeCook';panel.tabIndex=-1;panel.setAttribute('aria-label',venue)
   const root=panel.attachShadow({mode:'open'})

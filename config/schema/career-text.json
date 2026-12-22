@@ -299,5 +299,94 @@
   "shopMaterial": [
     "amount",
     "crop"
+  ],
+  "leaseOwner": [],
+  "leaseStart": [],
+  "leaseReply": [],
+  "leaseAgain": [],
+  "leaseOffer": [
+    "cost"
+  ],
+  "leaseAsk": [],
+  "leaseLater": [],
+  "leaseSigned": [],
+  "leaseShortCash": [
+    "n"
+  ],
+  "leaseShortPractice": [
+    "n"
+  ],
+  "leaseShortRecipes": [
+    "n"
+  ],
+  "leaseNeedRecipes": [
+    "n"
+  ],
+  "leaseNeedPractice": [
+    "n"
+  ],
+  "leaseNeedCash": [
+    "n"
+  ],
+  "leaseShortMany": [
+    "needs"
+  ],
+  "leaseLate": [],
+  "leaseTime": [],
+  "leaseNext": [],
+  "leaseResume": [],
+  "leaseWait": [],
+  "leaseCheck": [],
+  "leaseSign": [],
+  "leaseExit": [],
+  "leaseComeBack": [],
+  "leaseEnter": [],
+  "leaseContract": [],
+  "leaseSeal": [],
+  "leaseIntro": [],
+  "leaseRecipes": [],
+  "leasePractice": [],
+  "leaseCash": [],
+  "leaseRecipeTerm": [
+    "need",
+    "now"
+  ],
+  "leasePracticeTerm": [
+    "need",
+    "now"
+  ],
+  "leaseCashTerm": [
+    "cash"
+  ],
+  "leaseRecipeQty": [
+    "need",
+    "now"
+  ],
+  "leasePracticeQty": [
+    "need",
+    "now"
+  ],
+  "leaseLackRecipes": [
+    "n"
+  ],
+  "leaseLackPractice": [
+    "n"
+  ],
+  "leaseLackCash": [
+    "n"
+  ],
+  "leaseDue": [
+    "cash",
+    "cost"
+  ],
+  "leasePay": [
+    "cost"
+  ],
+  "leasePaid": [
+    "cost"
+  ],
+  "leaseGot": [],
+  "leaseLeft": [
+    "cash"
   ]
 }

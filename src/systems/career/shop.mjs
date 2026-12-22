@@ -31,6 +31,9 @@ function validPantry(s){
 export function validShop(s){
   const v=s.career?.shop
   if(!v||typeof v.opened!=='boolean'||!Array.isArray(v.remembered))return false
+  // 只在谈过租约但尚未签下时保留标记，旧档无此字段。
+  if(Object.hasOwn(v,'leaseSeen')&&(v.leaseSeen!==true||v.opened||s.trip?.stage!=='done'||
+     !Array.isArray(s.walks?.visited)||!s.walks.visited.includes('street')))return false
   for(const key of Object.keys(shopDefaults())){
     if(key!=='opened'&&key!=='remembered'&&!whole(v[key]))return false
   }
@@ -53,17 +56,35 @@ export function readiness(s){
     practice:Object.values(s.cooked).reduce((sum,n)=>sum+n,0),min:shopRule.practice
   }
 }
-export function canOpenShop(s){
-  const x=readiness(s)
-  return !s.career.shop.opened&&s.cash>=shopRule.openCost&&x.practice>=x.min&&x.recipes>=x.count
-}
 const present=(s,own)=>enabled(s)&&!s.talk&&!s.trip.pending&&s.trip.stage==='done'&&s.zone===(own?'street':'town')
+
+// 问话、租约和实际签字都按当前进度核对，不缓存第一次看铺时的条件。
+export function leaseStatus(s){
+  const x=readiness(s),cash=s.cash,cost=shopRule.openCost
+  const missing={
+    recipes:Math.max(0,x.count-x.recipes),
+    practice:Math.max(0,x.min-x.practice),
+    cash:Math.max(0,cost-cash)
+  }
+  const ready=!s.career.shop.opened&&Object.values(missing).every(n=>n===0)
+  const late=s.minute>=bus.lastBack
+  const canSign=ready&&!late&&present(s,true)
+  return {...x,cash,cost,missing,ready,late,canSign,again:s.career.shop.leaseSeen===true}
+}
+export const canOpenShop=s=>leaseStatus(s).ready
+export function rememberLease(s){
+  const v=s.career.shop
+  if(v.opened||v.leaseSeen||!present(s,true))return false
+  v.leaseSeen=true
+  return true
+}
 export function openShop(s){
-  if(!present(s,true)||!canOpenShop(s)||s.minute>=bus.lastBack)return false
+  if(!leaseStatus(s).canSign)return false
   const v=s.career.shop
   s.cash-=shopRule.openCost
   v.capital=shopRule.openCost
   v.opened=true
+  delete v.leaseSeen
   record(s,ct('shopOpenLog',{cost:v.capital}))
   return true
 }

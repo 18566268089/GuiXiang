@@ -2,6 +2,7 @@ import {sprite,drawCrop} from '../shared/artwork.mjs'
 import {player,resident} from '../render/cast.mjs'
 import {showTime} from '../data/travel.mjs'
 import {get} from '../data/tables.mjs'
+import {ct} from '../data/career.mjs'
 import {studio,improve,specialize} from '../systems/career/workmanship.mjs'
 import {nextGuest,knownDishes,shiftIssue} from '../systems/career/shop.mjs'
 import {freeIssue} from '../systems/career/free-service.mjs'
@@ -13,9 +14,9 @@ import {sound} from '../audio/sound.mjs'
 export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
   const craft=mode==='bench',own=mode==='lease',trade=craft?'craft':'cook'
   const p={x:.5,y:.78,dir:'up',phase:-1}
-  const title=()=>craft?(studio(s,trade).level?'小满的工坊':'老张的五金铺'):own?'东门小馆':'陈记面馆'
+  const title=()=>craft?(studio(s,trade).level?'小满的工坊':'老张的五金铺'):own?ct('shopOwn'):'陈记面馆'
   function station(practice=false){
-    const options={leave:close,close:room,commit,independent:own,practice:practice===true,reduced}
+    const options={close:room,commit,independent:own,practice:practice===true,reduced}
     if(craft)renderBench(host,s,options)
     else renderPartnerShop(host,s,options)
   }
@@ -189,6 +190,5 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,reduced}){
     }
     requestAnimationFrame(tick)
   }
-  if(own&&!s.career.shop.opened)station()
-  else room()
+  room()
 }

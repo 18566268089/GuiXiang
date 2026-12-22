@@ -1,4 +1,4 @@
-// 用 GM 的手艺起点生成两份独立测试档。地图移动、对话、营业与读档均走完整游戏。
+// 用 GM 的手艺起点生成独立测试档。地图移动、对话、营业与读档均走完整游戏。
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import {resolve} from 'node:path'
@@ -9,15 +9,36 @@ import {saveKey} from '../../src/data/data.mjs'
 import {ct} from '../../src/data/career.mjs'
 import {careerStart} from '../../src/debug/career-start.mjs'
 import {restore} from '../../src/core/state.mjs'
-import {nextGuest,quoteTable,shopRule} from '../../src/systems/career/shop.mjs'
+import {nextGuest,quoteTable,readiness,shopRule} from '../../src/systems/career/shop.mjs'
+import {scenes} from '../../src/world/geography.mjs'
+import {bus} from '../../src/data/travel.mjs'
+import {setMinute} from '../../src/systems/life/diet.mjs'
 
 const dev=process.argv.includes('--dev')
 const executablePath=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(p=>p&&existsSync(p))
 const browser=await chromium.launch({headless:true,executablePath})
 
-async function check(mobile,own){
+// 额外分支由相同的合法存档起步，直接站到待租铺面门前。
+const shortages=[
+  {mobile:true,change:s=>{s.cash=shopRule.openCost-68},reason:/差\s*68\s*元/},
+  {mobile:false,change:s=>s.career.recipes.pop(),reason:/再学\s*1\s*道/},
+  {mobile:true,change:s=>{s.cooked[s.career.recipes[0]]--},reason:/下厨\s*1\s*回/},
+  {mobile:false,change:s=>setMinute(s,bus.lastBack),reason:/末班车/},
+  {mobile:true,change:s=>{
+    s.career.recipes.pop()
+    s.cooked[s.career.recipes[0]]-=2
+    s.cash=shopRule.openCost-108
+  },reason:/1\s*道.*2\s*回.*108\s*元/}
+]
+
+async function check(mobile,own,shortage){
   const sample=careerStart(own?'lease':'partner')
+  if(shortage){
+    const {x,y}=scenes.street.points.find(a=>a.id==='ownShop')
+    sample.pos={x,y}
+    shortage.change(sample)
+  }
   assert.deepEqual(restore(JSON.stringify(sample)),sample)
   const viewport=mobile?{width:390,height:844}:{width:1366,height:768}
   const p=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,offline:true})
@@ -30,6 +51,40 @@ async function check(mobile,own){
   const stage=key=>p.waitForSelector('#partnerShop[data-stage='+key+']')
   const next=()=>mobile?hit('#partnerShop [data-next]'):p.keyboard.press('e')
   const point=own?'ownShop':'noodles'
+  const lease=action=>hit('[data-lease-action='+action+']')
+  const scene=step=>p.waitForSelector('.leaseScene[data-step='+step+']')
+  const words=p.locator('.leaseWords')
+  const contract=p.locator('dialog.leaseContract[open]')
+  const unsigned=async()=>{
+    const saved=await read()
+    assert.equal(saved.cash,sample.cash)
+    assert.equal(saved.career.shop.opened,false)
+    assert.equal(saved.career.shop.capital,0)
+    assert.deepEqual(restore(JSON.stringify(saved)),saved)
+  }
+  async function viewContract(){
+    await lease('check')
+    await contract.waitFor()
+    assert.ok((await contract.innerText()).includes(String(shopRule.openCost)))
+    assert.ok(await contract.locator('[data-lease-action=sign]').isEnabled())
+    assert.ok(await contract.evaluate(node=>node.scrollWidth<=node.clientWidth))
+    await unsigned()
+  }
+  async function revisit(){
+    if(mobile)await lease('street')
+    else await p.keyboard.press('e')
+    await p.locator('.leaseScene').waitFor({state:'detached'})
+    assert.equal((await read()).career.shop.leaseSeen,true)
+    if(!mobile&&!shortage){
+      await p.reload()
+      await hit('[data-do=continue]')
+    }
+    await hit('[data-point=ownShop]')
+    await scene('again')
+    await lease('offer')
+    await scene('offer')
+    await unsigned()
+  }
   const enter=async()=>{
     await hit('[data-point='+point+']')
     if(!own)await hit('#noodle [data-do=partner]')
@@ -44,20 +99,63 @@ async function check(mobile,own){
     await p.addInitScript(([k,v])=>{if(!localStorage.getItem(k))localStorage.setItem(k,v)},[saveKey,JSON.stringify(sample)])
     await p.goto(dev?'http://localhost/src/index.html':pathToFileURL(resolve(mobile?'dist/归乡·新版手机.html':'dist/归乡·新版.html')).href)
     await hit('[data-do=continue]')
-    await hit('[data-do=map]')
-    await hit('.lx-stops [data-key='+point+']')
+    if(shortage)await hit('[data-point=ownShop]')
+    else{
+      await hit('[data-do=map]')
+      await hit('.lx-stops [data-key='+point+']')
+    }
     if(own){
-      await stage('lease')
-      await next()
-      await stage('sign')
-      await hit('#partnerShop [data-back]')
-      await stage('lease')
-      assert.equal((await read()).cash,sample.cash)
-      await next()
-      await stage('sign')
-      await next()
-      await hit('#workroom [data-spot="3"]')
-    await stage('prep')
+      await scene('start')
+      assert.equal(await p.locator('#partnerShop').count(),0)
+      assert.match(await words.innerText(),/租/)
+      if(mobile)await lease('reply')
+      else await p.keyboard.press('e')
+      await scene('reply')
+      await lease('offer')
+      await scene('offer')
+      const {recipes,count,practice,min}=readiness(sample)
+      const terms=(await p.locator('.leaseTerms').innerText()).replace(/\s/g,'')
+      for(const value of [recipes+'/'+count,practice+'/'+min,sample.cash+'元'])assert.ok(terms.includes(value),terms)
+      assert.ok((await words.innerText()).includes(String(shopRule.openCost)))
+      assert.equal(await contract.count(),0)
+      await viewContract()
+      if(shortage){
+        await lease('sign')
+        await scene('insufficient')
+        assert.equal(await contract.count(),0)
+        assert.match(await words.innerText(),shortage.reason)
+        await unsigned()
+        await revisit()
+        assert.deepEqual(errors,[])
+        console.log(viewport.width,'盘店条件不足返回对话、未扣款和再次来访通过',shortage.reason)
+        return
+      }
+      if(mobile)await lease('back')
+      else await p.keyboard.press('Escape')
+      await contract.waitFor({state:'hidden'})
+      await scene('offer')
+      await unsigned()
+      await lease('later')
+      await scene('later')
+      await revisit()
+      if(mobile)await p.setViewportSize({width:667,height:375})
+      await viewContract()
+      assert.ok((await contract.innerText()).includes(String(sample.cash-shopRule.openCost)))
+      await lease('sign')
+      await scene('signed')
+      assert.equal(await contract.count(),0)
+      assert.match(await words.innerText(),/钥匙/)
+      const signed=await read()
+      assert.equal(signed.cash,sample.cash-shopRule.openCost)
+      assert.equal(signed.career.shop.opened,true)
+      assert.equal(signed.career.shop.capital,shopRule.openCost)
+      assert.equal(Object.hasOwn(signed.career.shop,'leaseSeen'),false)
+      assert.deepEqual(restore(JSON.stringify(signed)),signed)
+      await lease('in')
+      assert.equal(await p.locator('#workroom h2').innerText(),ct('shopOwn'))
+      await hit('#workroom [data-return]')
+      if(mobile)await p.setViewportSize(viewport)
+      await enter()
     }else{
       await p.waitForSelector('#talk')
       assert.equal((await read()).talk,'cookInvite')
@@ -129,4 +227,5 @@ async function check(mobile,own){
 }
 try{
   for(const mobile of [false,true])for(const own of [false,true])await check(mobile,own)
+  for(const shortage of shortages)await check(shortage.mobile,true,shortage)
 }finally{await browser.close()}

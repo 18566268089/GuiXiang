@@ -1,0 +1,125 @@
+/* 看铺留在老街上，只有租约盖在街景之上。 */
+#overlay:has(> .leaseScene){padding:0;backdrop-filter:none}
+.leaseScene{
+  --gutter:clamp(18px,2.5vw,48px);--base:clamp(17px,1.35vw,23px);
+  width:100%;height:100%;position:relative;isolation:isolate;background:#6d6142;outline:none;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0 max(var(--gutter),env(safe-area-inset-right)) max(4.8vh,env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left))
+}
+.leaseScene>canvas,.leaseScene:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.leaseScene:after{content:"";background:linear-gradient(#39241021,transparent 19%,transparent 54%,#4125194a),radial-gradient(ellipse,transparent 54%,#48261121)}
+.leaseScene header{
+  position:absolute;inset:max(env(safe-area-inset-top),var(--gutter)) max(env(safe-area-inset-right),var(--gutter)) auto max(env(safe-area-inset-left),var(--gutter));
+  display:flex;justify-content:space-between;gap:6px
+}
+.leaseScene header span{
+  display:flex;align-items:center;gap:.4em;border-radius:11px 14px 10px 14px;background:#2c493deb;box-shadow:0 3px 8px #32160330;
+  white-space:nowrap;padding:0 17px;min-height:42px;color:var(--paper);font:700 var(--base)/1.4 var(--song);border:1px solid #fff1ca9c
+}
+.leaseScene header span+span{background:var(--grain);border-color:#cba674;color:#5f4025;border-radius:22px;font:600 clamp(15px,1.18vw,20px)/1.3 Georgia,"Microsoft YaHei",sans-serif}
+.leaseScene header i{width:1px;height:1.2em;margin-inline:.32em;background:#ab794589}
+.leaseScene .ic{width:1.15em;height:1.15em}
+.leaseScene span+span .ic{color:#97673a;fill:#f7ce7e;fill-rule:evenodd}
+.leaseLine,.leaseContract{
+  background:var(--grain);border:1px solid #a97c51;outline:1px solid #bd885772;outline-offset:-7px;
+  border-radius:11px 18px 12px 18px;box-shadow:0 8px 24px #42261050
+}
+.leaseLine{
+  --face:clamp(105px,9.5vw,170px);position:relative;width:min(100%,clamp(770px,64vw,1180px));min-height:calc(var(--face) + 40px);
+  padding:clamp(30px,2.25vw,43px) clamp(32px,3vw,69px) clamp(22px,1.7vw,35px) calc(var(--face) + 3.6vw);
+  display:flex;flex-direction:column;justify-content:center
+}
+.leaseFace{
+  position:absolute;left:2vw;top:50%;width:var(--face);aspect-ratio:1;transform:translateY(-50%) rotate(-4deg);
+  border-radius:50% 50% 48% 45%;border:4px solid #fff6dc;box-shadow:0 0 0 1px #cb9c64,0 2px 6px #62422554;
+  background:#e7d0ae 6.1% 6.6% / 450% auto no-repeat;background-clip:padding-box
+}
+.leaseLine h2{
+  position:absolute;top:-.91em;left:calc(var(--face) + 3.5vw);padding:.33em 1.1em;
+  color:#fff2c8;font:700 clamp(20px,1.59vw,29px)/1.2 var(--song);letter-spacing:.09em;
+  background:linear-gradient(140deg,#416953,#2d5545);border:1px solid #e8ce99;border-radius:8px 14px 8px 12px;box-shadow:0 3px 5px #4f281a30
+}
+.leaseWords{font:600 clamp(20px,1.59vw,29px)/1.62 var(--song);letter-spacing:.023em;white-space:pre-line;text-wrap:balance}
+.leaseTerms:not(:empty){
+  display:flex;align-items:center;flex-wrap:wrap;gap:.25em 1em;margin-top:.6em;padding-top:.6em;border-top:1px dashed #9f724e73;
+  color:var(--green);font-weight:600;font-size:clamp(15px,1.12vw,21px);line-height:1.45
+}
+.leaseTerms span{white-space:nowrap}
+.leaseChoices,.leaseContract footer{display:flex;align-items:center;gap:.8em;flex-wrap:nowrap}
+.leaseChoices{justify-content:flex-end;margin-top:.95em}
+.leaseChoices:has(.leaseNext){margin-top:.15em}
+.leaseScene button{font:700 var(--base)/1.3 var(--song);min-height:44px;padding:.53em 1.2em;letter-spacing:.045em;white-space:nowrap;border-radius:8px 11px 8px 11px}
+.leaseScene .primary{background:linear-gradient(125deg,#396b58,#305747);border:1px solid #2e5145;box-shadow:0 3px 0 #1e382d2e}
+.leaseScene .leaseNext{gap:.7em;padding:0;min-height:33px;color:#795231;font:normal clamp(14px,1.02vw,19px)/1.2 "Microsoft YaHei",sans-serif}
+.leaseNext:after{content:"";margin-right:4px;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}
+
+.leaseScene:has(dialog[open]) .leaseLine{visibility:hidden}
+.leaseContract{
+  margin:auto;color:var(--ink);padding:clamp(22px,4vh,44px) clamp(32px,3.4vw,64px);width:min(91vw,clamp(506px,39vw,700px));
+  max-width:none;max-height:calc(100dvh - 2 * var(--gutter));overflow:auto;box-shadow:0 16px 55px #3215035e;overscroll-behavior:contain
+}
+.leaseContract::backdrop{background:#29190770;backdrop-filter:blur(3px)}
+.leasePlace{font:700 .9em var(--song);display:flex;align-items:center;justify-content:center;gap:1em;letter-spacing:.15em;color:#92643c}
+.leasePlace:before,.leasePlace:after{content:"";width:3.6em;height:1px;background:#b7884e88}
+.leaseContract h2{margin:.2em 0 .35em;text-align:center;font:700 clamp(27px,2.3vw,38px)/1.3 var(--song);letter-spacing:.16em;color:var(--green)}
+.leaseContract i{
+  position:absolute;right:9%;top:9%;transform:rotate(8deg);border:3px double #ae5037;
+  color:#ae5037;font:700 1.5em/1.15 var(--song);padding:.12em .17em;border-radius:5px
+}
+.leaseContract p{text-align:center;font:600 clamp(16px,1.26vw,22px)/1.6 var(--song);color:#79502e;text-wrap:balance}
+.leaseContract dl{margin:1em auto .8em;font-size:clamp(15px,1.12vw,21px);font-variant-numeric:tabular-nums}
+.leaseContract dl>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #af804c70;gap:6px;padding:.75em 0}
+.leaseContract dl>div:first-child{border-top:1px solid #af804c90}
+.leaseContract dt{font:bold 1.13em var(--song)}
+.leaseContract dd{margin:0;display:flex;gap:.75em;align-items:center}
+.leaseContract b,.leaseContract .leaseDue{color:var(--green)}
+.leaseContract .leaseDue{font:700 clamp(17px,1.32vw,23px)/1.4 var(--song)}
+.leaseScene .leaseShort{color:#9e4124}
+.leaseContract footer{margin-top:1.4em}
+.leaseContract button{flex:1;max-width:18em}
+@media(max-width:760px){
+  .leaseScene{--gutter:14px;--base:16px;padding-bottom:max(17px,env(safe-area-inset-bottom))}
+  .leaseScene header span,.leaseScene header span+span{font-size:15px;padding-inline:10px;min-height:38px;gap:.2em}
+  .leaseLine{padding:35px 22px 19px;min-height:154px;--face:76px}
+  .leaseLine h2{left:calc(20px + var(--face));font-size:18px}
+  .leaseFace{top:-.8em;left:12px}
+  .leaseWords{font-size:18px;line-height:1.5}
+  .leaseChoices{gap:8px;margin-top:12px}
+  .leaseChoices button:not(.leaseNext){flex:1;padding-inline:4px;letter-spacing:0}
+  .leaseTerms:not(:empty){font-size:13px;column-gap:10px}
+  .leaseContract{font-size:15px;width:min(94vw,510px);padding:26px 23px}
+  .leaseContract h2{font-size:25px}
+  .leaseContract dl{font-size:14px}
+  .leaseContract footer{gap:8px}
+  .leaseContract button{padding-inline:6px}
+  .leaseContract i{top:8%;right:7%;font-size:1.2em}
+}
+@media(max-width:365px){
+  .leaseScene{--gutter:10px;--base:15px}
+  .leaseLine{padding:29px 17px 15px;--face:66px}
+  .leaseWords{font-size:17px}
+  .leaseTerms:not(:empty){font-size:12px;column-gap:7px}
+  .leaseScene header span,.leaseScene header span+span{font-size:13px;padding-inline:7px}
+  .leaseContract{padding:21px 17px}
+  .leaseContract dl{font-size:12px}
+  .leaseContract i{display:none}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .leaseScene{--gutter:9px;--base:15px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+  .leaseScene header span,.leaseScene header span+span{font-size:14px;min-height:36px;padding-inline:11px}
+  .leaseLine{--face:70px;min-height:100px;padding:18px 20px 11px 106px;max-width:720px}
+  .leaseFace{top:50%;left:18px}
+  .leaseLine h2{left:100px;font-size:16px;padding:4px 16px}
+  .leaseWords{font-size:16px;line-height:1.33;white-space:normal}
+  .leaseChoices{margin-top:5px;gap:8px}
+  .leaseChoices button:not(.leaseNext),.leaseContract button{min-height:37px;padding:5px 13px}
+  .leaseScene .leaseNext{min-height:24px}
+  .leaseTerms:not(:empty){gap:.8em;font-size:12px;padding-top:.28em;margin-top:.28em}
+  .leaseContract{width:min(94vw,495px);padding:15px 29px;max-height:96dvh}
+  .leasePlace,.leaseContract i,.leaseContract br{display:none}
+  .leaseContract h2{font-size:23px;margin:0 0 5px}
+  .leaseContract p,.leaseContract dl,.leaseContract .leaseDue{font-size:14px;line-height:1.4}
+  .leaseContract dl{margin:6px 0}
+  .leaseContract dl>div{padding:.4em 0}
+  .leaseContract footer{margin-top:9px}
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "ca56e551250253eda1a1f73cdb64645b048f08e8f81cf0480666c632d6b5e71d",
+  "contentVersion": "5ca4ac36c31daf15c03ecc7a31edbae253f7b8fb0338c2479da5c1172c6793ca",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -9,8 +9,8 @@
     },
     "atlas": {
       "file": "atlas.json",
-      "rowCount": 30,
-      "sha256": "3e1f80414497befc0b32fb540f0428b5cdcbf30e3734f3b0b2e0c0ff683158e4"
+      "rowCount": 37,
+      "sha256": "b2a93707b13e76ceb11b58477428a530fc8d88831c53b3790f1ea1e75d13f026"
     },
     "bar": {
       "file": "bar.json",

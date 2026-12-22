@@ -1,7 +1,8 @@
 import {ingredients,dishes,ingredient} from '../../data/free-cook.mjs'
 import {canMake} from '../../systems/cooking/free-cook.mjs'
 import {freeStock,quoteStock,buyStock,freeIssue} from '../../systems/career/free-service.mjs'
-import {foodArt} from './ingredients.mjs'
+import {showTime} from '../../data/travel.mjs'
+import {art} from './paint.mjs'
 
 // 开门前才提供采购。预选某道菜只把缺少的主材放进篮子，直到确认才扣钱或转入自家菜。
 export function market({s,own,dish,show,pop,commit,openDay}){
@@ -11,45 +12,85 @@ export function market({s,own,dish,show,pop,commit,openDay}){
     for(const id of [dish.main1,dish.main2])if(!stock[id])cart[id]=1
   }
   const tile=({key,label,cost})=>`<div class="goods">
-    <button data-add="${key}" aria-label="添加${label}">${foodArt(key)}
-      <span>${label}<small>${cost} 元 · 存 ${stock[key]||0}</small></span></button>
-    <div class="quantity"><button data-less="${key}" aria-label="减少${label}">−</button><b>0</b><button data-more="${key}" aria-label="增加${label}">＋</button></div>
+    <button data-add="${key}" aria-label="添加${label}">${art(key)}
+      <span>${label}<small>${cost} 元${stock[key]?' · 存'+stock[key]:''}</small></span></button>
+    <button data-less="${key}" aria-label="减少${label}" hidden>−</button><b hidden></b>
   </div>`
-  show('开门备货',`<p>${dish?'已为<b>'+dish.label+'</b>选好缺少的主材。':''}开门后不补货，没用完的食材下次还能用。</p>
-    <div class="shelves">${ingredients.map(tile).join('')}</div>
-    <div class="marketBill">
-      <div><label><input type="checkbox" checked> 优先用自家白萝卜、南瓜</label><button data-empty>清空</button></div>
-      <p class="credit"></p><p class="estimate" role="status"></p>
-      <div class="resultFoot"><button class="secondary" data-do="close">返回菜单</button><button class="cta" data-confirm></button></div>
+  const entry=({key,label})=>`<div class="buyRow" data-item="${key}" hidden>
+    ${art(key)}<strong>${label}</strong>
+    <button data-reduce="${key}" aria-label="去掉一份${label}">−</button><span></span><button data-more="${key}" aria-label="增加${label}">＋</button>
+    <b></b>
+  </div>`
+  show('开门备货',`<div class="paperHead">
+      <div><button class="goBack" data-do="close" aria-label="返回菜簿">‹</button><h2>开门备货</h2></div>
+      <div class="tools"><button data-do="close">菜单</button><span>备货</span></div>
+      <div class="ledger">${showTime(s.minute)} · ${s.cash} 元</div>
+    </div>
+    <div class="bookTable">
+      <section class="cookPaper buySheet">
+        <div class="marketList"><div class="shelfTitle"><h2>食材架</h2>
+          <label><input type="checkbox" checked> 优先用自家白萝卜、南瓜</label><button data-empty>清空</button>
+        </div>
+        <div class="shelves">${ingredients.map(tile).join('')}</div></div>
+        <div class="marketBill">
+          <h2>备货单${dish?'<span>'+dish.label+'</span>':''}</h2>
+          <div class="buyRows">${ingredients.map(entry).join('')}<p>点击食材即可添加一份。</p></div>
+          <div class="total">合计 <b></b></div>
+          <p>开门后不补货。没用完的食材，下次开店还能用。</p>
+        </div>
+      </section>
+    </div>
+    <div class="paperFoot">
+      <div class="brief"><h2>${dish?.label||'自选备货'}<span class="credit"></span></h2><p class="estimate" role="status"></p></div>
+      <div class="paperActions"><button data-do="close">返回菜单</button><button class="cta" data-confirm></button></div>
     </div>`,'market')
-  const confirm=pop.querySelector('[data-confirm]')
+  const q=sel=>pop.querySelector(sel),confirm=q('[data-confirm]')
   function render(){
     bill=quoteStock(s,own,cart,home)
     const available={...stock}
     for(const row of pop.querySelectorAll('.goods')){
-      const key=row.firstElementChild.dataset.add
-      const n=cart[key]||0
+      const key=row.firstElementChild.dataset.add,n=cart[key]||0
       available[key]=(stock[key]||0)+n
-      row.querySelector('b').textContent=n
-      row.querySelector('[data-less]').disabled=!n
+      const badge=row.querySelector('b')
+      badge.hidden=!n
+      badge.textContent=n
+      row.querySelector('[data-less]').hidden=!n
       row.classList.toggle('chosen',n>0)
+      row.firstElementChild.setAttribute('aria-label',`添加${ingredient[key].label}，库存${stock[key]||0}，已选${n}份`)
     }
+    for(const row of pop.querySelectorAll('.buyRow')){
+      const key=row.dataset.item,n=cart[key]||0
+      row.hidden=!n
+      if(!n)continue
+      row.querySelector('span').textContent=n
+      row.querySelector('b').textContent=(n-(bill.home[key]||0))*ingredient[key].cost+' 元'
+    }
+    q('.buyRows p').hidden=!!bill.count
+    q('.total b').textContent=bill.cost+' 元'
+    q('[data-empty]').disabled=!bill.count
     const supplied=Object.entries(bill.home).map(([k,n])=>ingredient[k].label+'×'+n).join('、')
     const count=dishes.filter(d=>canMake(d,available)).length
     const issue=bill.count?bill.issue:freeIssue(s,own)
-    pop.querySelector('.credit').textContent=`钱袋 ${s.cash} 元${supplied?' · 自家 '+supplied:''}`
-    pop.querySelector('.estimate').textContent=issue||(!count?'选齐一道菜的主材才能开门':`可选 ${count} 种菜 · 本次备货 ${bill.count} 份`)
+    q('.credit').textContent=supplied?'自家 '+supplied:''
+    q('.estimate').textContent=issue||(!count?'选齐一道菜的主材才能开门':`可选 ${count} 种菜 · 本次备货 ${bill.count} 份`)
     confirm.disabled=!!issue||!count
     confirm.textContent=bill.cost?`付 ${bill.cost} 元开门`:bill.count?'备好开门':'用库存开门'
   }
-  pop.querySelector('input').onchange=e=>{home=e.target.checked;render()}
-  pop.querySelector('[data-empty]').onclick=()=>{for(const k in cart)delete cart[k];render()}
-  pop.querySelector('.shelves').onclick=e=>{
+  q('input').onchange=e=>{home=e.target.checked;render()}
+  q('[data-empty]').onclick=()=>{for(const k in cart)delete cart[k];render()}
+  q('.buySheet').onclick=e=>{
     const b=e.target.closest('button')
     if(!b)return
-    const {add,more,less}=b.dataset,key=add||more||less
-    cart[key]=Math.max(0,(cart[key]||0)+(less?-1:1))
+    const {add,more,less,reduce}=b.dataset,key=add||more||less||reduce
+    if(!key)return
+    cart[key]=Math.max(0,(cart[key]||0)+(less||reduce?-1:1))
     render()
+    if(add){
+      const list=q('.buyRows'),row=q(`[data-item="${key}"]`)
+      if(list.offsetHeight&&row.offsetTop<list.scrollTop)list.scrollTop=row.offsetTop
+      if(list.offsetHeight&&row.offsetTop+row.offsetHeight>list.scrollTop+list.clientHeight)
+        list.scrollTop=row.offsetTop+row.offsetHeight-list.clientHeight
+    }
   }
   confirm.onclick=()=>{
     if(!confirm.isConnected||confirm.disabled)return

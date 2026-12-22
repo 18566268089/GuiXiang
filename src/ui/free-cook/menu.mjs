@@ -1,5 +1,6 @@
 import {dishes,orders,ingredients,methods,cutName} from '../../data/free-cook.mjs'
-import {icon,foodArt} from './ingredients.mjs'
+import {icon} from './ingredients.mjs'
+import {art,plate,toolArt} from './paint.mjs'
 
 export const names=Object.fromEntries(ingredients.map(i=>[i.key,i.label]))
 export const recipes=Object.fromEntries(dishes.map(d=>[d.key,{
@@ -21,56 +22,112 @@ export function portrait(o){
   return 'background-image:var(--faces);background-size:400% 200%;background-position:'+((i%4)*100/3)+'% '+(Math.floor(i/4)*100)+'%'
 }
 
-export function menu({$,media,show,cleared,mode,opened,canServe,stock}){
+export function menu({$,show,cleared,mode,opened,canServe,stock}){
   const meal=mode==='meal',service=mode==='service'
-  function platePic(id){
-    return `<span class="platePic"><img alt="" class="porcelain" src="${media.bowl}"><img alt="" class="portion" src="${media[id+'Dish']}"></span>`
+  let way=methods[0]
+  function materials(r){
+    return `<span class="foodPair">${r.key.map(id=>
+      `<span>${art(id)}${names[id]}${r.need[id]?' · '+cutName[r.need[id]]:''}</span>`
+    ).join('<em>＋</em>')}</span>`
   }
-  function mealTile(id){
+  function mealTile(id,detail=false){
     const r=recipes[id],sold=opened()&&!canServe(id),made=cleared.has(id)
     const tag=sold?'<small class="sold">售罄</small>':made?'<span class="achieved">✓</span>':''
     return `<button data-do="selectMeal" data-id="${firstOrder(id)}" class="mealPick" aria-label="${r.name}${sold?' 已售罄':made?' 已做成':''}" ${sold?'disabled':''}>
-      ${platePic(id)}<span class="mealName">${r.name}</span>${tag}</button>`
+      ${plate(id)}<span class="mealName">${r.name}${tag}</span>${detail?materials(r):''}</button>`
   }
   function catalog(resume,summary){
-    const preparing=service&&!opened()
-    const button=resume?'<button class="tool" data-do="leaveMenu">继续制作</button>':preparing?
-      '<button class="tool" data-do="stock">选购食材</button>':'<button class="tool" data-do="random">'+icon('swap')+'随机接单</button>'
-    const catchline=preparing?'点一道菜，先备好主材':service?'点可售的菜接单，食材用完自动打烊':'点一道菜，接单试做 · 不扣食材'
-    const root=$('catalog')
-    root.innerHTML=`<div class="marketTop"><button class="logo" data-do="leave">
-      <b>‹</b> ${service?(opened()?'打烊':'回饭铺'):'返回'}</button>
-      <div class="marketTitle"><h2>${preparing?'开门备货':service?'今日菜单':'自由试菜'}</h2><span>${summary}</span></div>
-      <div class="tools">${button}<button class="tool round" data-do="help" aria-label="玩法说明">${icon('help')}</button></div></div>
-      <div class="mealRows">${methods.map(k=>`<section class="menuColumn" aria-label="${recipes[k].way}"><h3>${recipes[k].way}</h3>${allMeals.filter(id=>recipes[id].method===k).map(mealTile).join('')}</section>`).join('')}</div>
-      <footer class="menuFoot"><span id="invitation" aria-live="polite">${catchline}</span>
-      <button data-do="${preparing?'stock':'guests'}">${icon('book')}${preparing?'查看库存':'街坊点单'} ${icon('arrow')}</button></footer>`
+    const root=$('catalog'),preparing=service&&!opened()
+    const topAction=resume?'<button data-do="leaveMenu">继续制作</button>':preparing?
+      '<button data-do="stock">选购食材</button>':'<button data-do="random">'+icon('swap')+'随机接单</button>'
+    const title=preparing?'小馆菜簿':service?'今日菜单':'自由试菜'
+    const action=preparing?'开门备货':service?'接下这单':'开始试菜'
+    const hasOrders=k=>byMethod(k).some(canServe)
+    if(!hasOrders(way))way=methods.find(hasOrders)||methods[0]
+    root.innerHTML=`<div class="paperHead">
+      <div><button class="goBack" data-do="leave" aria-label="${service?(opened()?'打烊回店':'回饭铺'):'返回'}">‹</button><h2>${title}</h2></div>
+      <div class="tools"><span>菜单</span>${topAction}${preparing?'':'<button data-do="guests">街坊点单</button>'}</div>
+      <div><span class="ledger">${summary}</span><button data-do="help" aria-label="玩法说明">${icon('help')}</button></div>
+    </div>
+    <div class="bookTable"><section class="cookPaper">
+      <div class="cookWays" role="group" aria-label="烹饪方式">${methods.map(k=>
+        `<button data-method="${k}" aria-label="${recipes[k].way} · ${recipes[k].tool}" aria-pressed="${way===k}">
+          <span class="cookTool">${toolArt(k)}</span><span class="wayName">${recipes[k].way}</span>
+          ${!hasOrders(k)?'<small>售罄</small>':byMethod(k).every(id=>cleared.has(id))?'<small>✓</small>':''}
+        </button>`).join('')}</div>
+      <div class="potName"></div>
+      ${methods.map(k=>`<div class="dishPage" data-page="${k}" hidden>${allMeals.filter(id=>recipes[id].method===k).map(id=>mealTile(id,true)).join('')}</div>`).join('')}
+    </section></div>
+    <div class="paperFoot">
+      <div class="brief"><h2></h2><p id="invitation" aria-live="polite"></p></div>
+      <div class="paperActions"><button data-read>${icon('book')}菜谱</button><button class="cta" data-do="selectMeal">${action} ${icon('arrow')}</button></div>
+    </div>`
+    const buttons=root.querySelectorAll('[data-method]'),pages=root.querySelectorAll('[data-page]')
+    const confirm=root.querySelector('.paperActions .cta')
+    // 选中一道菜只更新纸签，购买、换单与恢复制作仍由灶间统一处理。
+    function focusMeal(btn){
+      if(!btn||btn.disabled&&hasOrders(way))return
+      const o=tickets[btn.dataset.id],r=recipes[o.dish]
+      root.querySelector('.currentMeal')?.classList.remove('currentMeal')
+      btn.classList.add('currentMeal')
+      root.querySelector('.brief h2').textContent=r.name
+      const stores=r.key.map(id=>names[id]+'（存 '+(stock()[id]||0)+'）').join(' ＋ ')
+      $('invitation').textContent=btn.disabled?'主材售罄，换一道菜吧。':
+        preparing?stores+'，点菜可预选缺少的主材。':o.who+'「'+o.line+'」'
+      confirm.dataset.id=o.id
+      confirm.disabled=btn.disabled
+    }
+    function turn(method){
+      way=method
+      buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.method===way))
+      pages.forEach(page=>{page.hidden=page.dataset.page!==way})
+      root.querySelector('.potName').textContent=recipes[way].tool
+      const page=root.querySelector('[data-page]:not([hidden])')
+      focusMeal(page.querySelector('.mealPick:enabled')||page.querySelector('.mealPick'))
+    }
+    root.onclick=e=>{
+      const b=e.target.closest('button')
+      if(b?.dataset.method)turn(b.dataset.method)
+      if(b?.hasAttribute('data-read'))book(tickets[confirm.dataset.id].dish,id=>{
+        focusMeal(root.querySelector(`.mealPick[data-id="${firstOrder(id)}"]`))
+      })
+    }
     root.onpointerover=e=>{
-      const el=e.target.closest('.mealPick')
-      if(!el)return
-      const o=tickets[el.dataset.id]
-      $('invitation').textContent=preparing?recipes[o.dish].key.map(k=>names[k]+'（存 '+(stock()[k]||0)+'）').join(' ＋ '):o.who+'「'+o.line+'」'
+      if(e.pointerType==='mouse')focusMeal(e.target.closest('.mealPick'))
     }
-    root.onpointerout=e=>{
-      if(e.target.closest('.mealPick')&&!e.relatedTarget?.closest?.('.mealPick'))$('invitation').textContent=catchline
-    }
+    root.onfocusin=e=>focusMeal(e.target.closest('.mealPick'))
+    turn(way)
   }
   function chooseWay(i){
     const key=methods[i]
-    show(recipes[key].way+' · 选一道菜',`<div class="chooseThree">${byMethod(key).map(mealTile).join('')}</div><button class="secondary" data-do="switch">查看全部 ${allMeals.length} 道</button>`,'three')
+    show(recipes[key].way+' · 选一道菜',`<div class="chooseThree">${byMethod(key).map(id=>mealTile(id)).join('')}</div><button class="secondary" data-do="switch">查看全部 ${allMeals.length} 道</button>`,'three')
   }
   function chooseOrder(){
     show('街坊点单',`<p>同一道菜，换一位客人尝尝。</p>${others.map(o=>`<button class="step" data-do="selectMeal" data-id="${o.id}" ${canServe(o.dish)?'':'disabled'}>
       <i class="avatar" style="${portrait(o)}"></i><span>${o.who} · ${recipes[o.dish].name}${o.regular?'（熟客）':''}${canServe(o.dish)?'':' · 售罄'}<small>${o.line}</small></span></button>`).join('')}`,'specials')
   }
-  function book(key){
+  function book(key,onSelect){
     const r=recipes[key]
-    const main=r.key.map(id=>`<span class="materialIcon">${foodArt(id)}<strong>${names[id]}</strong>${r.need[id]?'<small>'+cutName[r.need[id]]+'</small>':''}</span>`).join('<b>＋</b>')
-    const taboo=r.sweet?'忌辣椒':r.allowSugar?'忌水果，可加糖':'忌水果和糖'
-    const more=meal?'':`<h3 class="related">也能用${r.tool}做</h3><div class="otherCards">${byMethod(r.method).filter(k=>k!==key).map(mealTile).join('')}</div>`
-    show('菜谱',`<div class="currentCard"><div class="recipeHead">${platePic(key)}<div><h3>${r.name}</h3><p>${r.way} · ${r.tool}</p></div></div>
-      <div class="needed">${main}</div><p>${r.how}</p>${meal?'':'<p class="taboo">配菜和调料各可选两种。'+taboo+'。</p>'}</div>
-      ${more}<button class="cta" data-do="close">继续制作</button>`,'single')
+    function detail(id){
+      const dish=recipes[id],taboo=dish.sweet?'忌辣椒':dish.allowSugar?'忌水果，可加糖':'忌水果和糖'
+      return `${plate(id)}${materials(dish)}<p>${dish.how}</p>${meal?'':'<p class="taboo">配菜和调料各可选两种。'+taboo+'。</p>'}`
+    }
+    // 触屏上点菜直接进入备货，菜谱内可翻看同类三道菜。
+    const tabs=onSelect?`<div class="recipeTabs">${allMeals.filter(id=>recipes[id].method===r.method).map(id=>
+      `<button data-recipe="${id}" aria-pressed="${key===id}">${recipes[id].name}</button>`).join('')}</div>`:''
+    const more=meal||onSelect?'':`<h3 class="related">也能用${r.tool}做</h3><div class="otherCards">${byMethod(r.method).filter(k=>k!==key).map(id=>mealTile(id)).join('')}</div>`
+    show('手写菜谱',`${tabs}<div class="currentCard">${onSelect?'':'<h3>'+r.name+'</h3>'}${detail(key)}</div>
+      ${more}<button class="cta" data-do="close">${onSelect?'收起菜谱':'继续制作'}</button>`,'single')
+    if(onSelect){
+      const tabs=$('popup').querySelector('.recipeTabs')
+      tabs.onclick=e=>{
+        const id=e.target.closest('button')?.dataset.recipe
+        if(!id)return
+        for(const tab of tabs.children)tab.setAttribute('aria-pressed',tab.dataset.recipe===id)
+        $('popup').querySelector('.currentCard').innerHTML=detail(id)
+        onSelect(id)
+      }
+    }
   }
   return {catalog,chooseWay,chooseOrder,book}
 }

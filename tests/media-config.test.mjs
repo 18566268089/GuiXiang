@@ -65,6 +65,9 @@ test('资源导表拦截丢图、预加载遗漏、帧号缺口、越界裁剪�
   const one=table=>({id:rows(table)[0].id})
   validateCases([
     ['atlas',{key:'logo'},null,['atlas','key']],
+    ['atlas',{key:'cookVertical'},null,['atlas','key']],
+    ...['goods1','goods2','cookTomato','cookPantry','cookPlates1','cookPlates2','cookTools','cookCuts'].map(key=>
+      ['atlas',{key},{preload:false},['atlas','preload']]),
     ['atlas',{key:'cover'},{key:'../cover'},['atlas','key']],
     ['atlas',{key:'castHome'},{preload:false},['atlas','preload']],
     ['sprite',one('sprite'),null,['atlas','count']],

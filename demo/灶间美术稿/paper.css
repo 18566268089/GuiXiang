@@ -1,0 +1,62 @@
+/* 开门前摊在桌上的菜簿和进货单 */
+.library,.shop{display:grid;place-items:center}
+.paper{width:min(86cqw,210cqh);position:relative;isolation:isolate;padding:2.6cqh 3.3cqw 3.7cqh;border-radius:4px 2px 8px 3px;background:var(--paper);box-shadow:0 2px 0 #d1b686,0 5px 0 -1px #ffefc8,0 7px 0 -1px #c3a371,3px 13px 20px #552c2069}
+.paper:before{content:"";position:absolute;inset:8px;border:1px solid #b995633d;pointer-events:none}
+.ways,.dishes{display:flex;align-items:center;justify-content:space-evenly}
+.ways button,.dishes button{position:relative;flex:1;flex-direction:column;gap:.25em}
+.ways button{min-height:44px;padding:.2em .4em .3em;font-size:clamp(16px,1.45vw,24px)}
+.ways button:not(:last-child):after{content:"";position:absolute;right:0;top:30%;bottom:30%;border-right:1px solid var(--rule)}
+.ways button span:not(.object){padding:0 .5em;border-radius:3px}
+.ways [aria-pressed=true] span:not(.object){background:#994b33;color:#fffaed;transform:rotate(-4deg)}
+.object{width:min(8.3cqw,16.5cqh);height:min(7cqw,14cqh);filter:drop-shadow(2px 3px 2px #5831153b)}
+.bookHead{display:flex;align-items:center;gap:1.3em;color:#7a4c34;font-size:clamp(15px,1.4vw,24px);letter-spacing:.16em;margin-block:1.4cqh 1.9cqh}
+.bookHead span{flex:1;position:relative;height:1px;background:#a17a4a4a}
+.bookHead span:after{content:"";width:6px;height:6px;background:#b8895a;transform:rotate(45deg);position:absolute;top:-3px}
+.bookHead span:first-child:after{right:0}
+.dishes{gap:1.8cqw}
+.dishes button{padding:1cqh 0 2cqh}
+.dishes .plate{width:min(19cqw,37cqh)}
+.dishes button[aria-pressed=true]{background:radial-gradient(ellipse,#ecd39960,transparent 72%)}
+.name{font-size:clamp(22px,1.95vw,39px);color:var(--jade);line-height:1.5;letter-spacing:.06em;position:relative}
+.dishes button[aria-pressed=true] .name:before{content:"";position:absolute;bottom:-.07em;left:-.09em;right:0;height:5px;background:#b25d3d;opacity:.88;clip-path:polygon(0 48%,10% 23%,72% 6%,99% 58%,69% 80%,49% 61%,9% 97%)}
+.pair{display:flex;align-items:center;justify-content:center;gap:.52em;font-size:clamp(14px,1.16vw,21px);color:#684d33;margin-top:.35em}
+.pair em{color:#ab8553;font-style:normal}
+.pair span{display:flex;gap:.2em;align-items:center;white-space:nowrap}
+.pair .art{width:2.15em}
+.lists{display:grid;grid-template-columns:2.3fr 1fr;gap:2.2cqw;width:min(91cqw,211cqh);padding-block:4.3cqh}
+.lists h2{font-size:clamp(20px,1.85vw,32px);margin-bottom:1.6cqh}
+.receipt{border-left:1px dashed #9361386b;padding-left:2.4cqw}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:.45cqh .8cqw}
+.shelf button{font-size:clamp(14px,1.26vw,23px);display:grid;grid-template-columns:1fr auto;gap:.3em;justify-items:center;position:relative;padding:.25em .35em;border-radius:6px;border:1px solid transparent}
+.shelf .art{grid-column:1/-1;width:min(6.1cqw,11.9cqh)}
+.shelf button>span{justify-self:end}
+.shelf small,.entry small{color:var(--dim);font:normal .76em/1.2 "Microsoft YaHei",sans-serif;justify-self:start}
+.shelf small{margin-right:1vw;white-space:nowrap}
+.shelf .chosen{background:#3e7e5010;border-color:#3e6a5070;color:var(--jade)}
+.shelf svg{border-radius:50%;background:var(--jade);color:#fff7de;position:absolute;top:3px;right:4px;padding:3px}
+.entry{display:flex;align-items:center;gap:1vw;width:100%;min-height:12.2cqh;border-bottom:1px solid #a27c503d}
+.entry .art{width:min(4.7cqw,10cqh)}
+.receipt,.sum,.receipt button{font-size:var(--label)}
+.receipt button{width:100%;min-height:12.2cqh;position:relative;color:var(--jade)}
+.entry b{margin-left:auto;font-family:var(--song)}
+.receipt em{font-style:normal;font-family:sans-serif;padding-left:.25em}
+.receipt .sum{border:0;padding-top:.4em}
+.receipt p{margin-top:1.1em;line-height:1.75}
+dialog{border:1px solid #e7cfa1;box-shadow:2px 12px 18px #3d1b1566;border-radius:6px;background:var(--paper);width:min(430px,90vw);text-align:center;padding:28px 32px;color:var(--ink);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#25191385}
+dialog [aria-label]{position:absolute;right:10px;top:10px;width:40px;height:40px}
+dialog h2{margin:.45em 0}
+dialog .plate{width:min(220px,36vh);margin:auto}
+dialog p{border-top:1px dashed var(--rule);margin:18px 0;text-align:left;line-height:1.8;padding-top:14px}
+#toast{position:fixed;bottom:18%;pointer-events:none;left:50%;transform:translateX(-50%);background:#463628eb;color:#fff7dc;font:700 var(--label)/1.45 var(--song);padding:.6em 1.2em;opacity:0;max-width:88vw;width:max-content;text-align:center;transition:opacity .15s;border-radius:5px;z-index:5}
+#toast.show{opacity:1}
+@media(hover:hover){
+ button:not(:disabled):hover{filter:brightness(1.05)}
+ header button:hover{color:white}
+ .side:hover>span:before{box-shadow:inset 0 -4px #c88740}
+ .ways button:hover,.shelf button:hover,.dishes button:hover{background-color:#cfa3671a}
+ .dishes button:hover .plate{transform:translateY(-2%)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dishes .plate,.skillet :is(.done,.wedges,.folds),.side .eggs,.side>.art{transition:opacity .22s,transform .17s ease-out}
+}

@@ -7,7 +7,7 @@ import {chromium} from 'playwright-core'
 import {webFile} from '../../tools/web-files.mjs'
 import {gmKey} from '../../src/debug/gm.mjs'
 import {saveKey} from '../../src/data/data.mjs'
-import {ingredient} from '../../src/data/free-cook.mjs'
+import {ingredient,methods} from '../../src/data/free-cook.mjs'
 import {shopRule} from '../../src/systems/career/shop.mjs'
 import {restore} from '../../src/core/state.mjs'
 
@@ -111,7 +111,22 @@ async function check(mobile){
     await hit('#workroom [data-free-cook=practice]')
     await page.waitForSelector('#freeCook #catalog .mealPick')
     assert.equal(await page.locator('#freeCook #catalog .mealPick').count(),21)
+    const plates=await page.locator('#freeCook #catalog .portion').evaluateAll(nodes=>new Set(nodes.map(n=>n.src)).size)
+    assert.equal(plates,21,'每道菜各有一张成品图')
+    for(const method of [...methods].reverse()){
+      await cook('#catalog [data-method="'+method+'"]')
+      assert.equal(await page.locator('#freeCook #catalog [data-page="'+method+'"] .mealPick:visible').count(),3)
+    }
     await cook(order)
+    await cook('#pantry')
+    assert.equal(await result.locator('[data-do=fromSlot]').count(),19,'试菜展示全部食材')
+    await cook('dialog[open] .dialogTop [data-do=close]')
+    await cook('#material')
+    assert.match(await result.innerText(),/怎么认刀法/)
+    await cook('dialog[open] .dialogTop [data-do=close]')
+    await drag(page,touch,248,225,595,225)
+    await cook('[data-do=undo]')
+    assert.equal(await page.locator('#freeCook [data-do=pack]').count(),0)
     assert.match(await tomato(true),/番茄炒蛋\s*·\s*完美/)
     await cook('dialog[open] [data-do=exit]')
     await page.waitForSelector('#workroom .wrBook')

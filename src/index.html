@@ -66,47 +66,44 @@
 <input id="file" type="file" accept=".json,application/json" hidden>
 <template id="freeCookTemplate">
 <link rel="stylesheet" href="ui/free-cook/room.css">
+<link rel="stylesheet" href="ui/free-cook/paper.css">
 <div class="room">
-<div class="cloth"></div><div class="cloth corner"></div>
-<div id="catalog" hidden></div><div id="app" hidden>
-  <header>
-    <div class="logo">
-      <svg viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 30Q8 50 32 52T58 30Q30 39 6 30Z" fill="currentColor" stroke-width="2"/>
-        <path d="M7 26Q31 20 57 26Q33 35 7 26ZM23 56H41M22 18C14 12 26 11 21 4M32 17C24 10 37 9 32 2M42 18C34 12 47 11 42 4" stroke-width="3.5"/>
-      </svg>
-      <h1><span id="venue"></span></h1><span class="stamp">灶<br>间</span>
-    </div>
-    <div class="order">
-      <span id="face" aria-hidden="true"></span>
-      <div id="words" aria-live="polite"></div>
-      <button data-do="switch" class="switch"><i data-ico="swap"></i>菜单</button>
-    </div>
-    <div class="tools">
-      <button class="tool" data-do="leave">返回</button>
-      <button data-do="book" class="tool"><i data-ico="book"></i>菜谱</button>
-      <button data-do="sound" aria-label="关闭音效" id="sound" class="tool round"><i data-ico="volume"></i></button>
-      <button data-do="help" aria-label="玩法说明" class="tool round"><i data-ico="help"></i></button>
-    </div>
-  </header>
-  <main>
-    <section class="paper stock" id="stock"></section>
-    <section class="center">
-      <nav id="methods" aria-label="选择烹饪方式"></nav><div class="stations">
-        <button id="prepTab" data-do="back"><i data-ico="knife"></i>备菜区</button>
-        <button id="cookTab" aria-current="step"><i data-ico="pan"></i>灶台</button>
+  <div id="catalog" hidden></div>
+  <div id="app" hidden>
+    <header class="cookHead">
+      <div class="place"><button class="exitRoom" data-do="leave" aria-label="返回">‹</button><h1 id="venue"></h1></div>
+      <nav aria-label="灶间操作">
+        <button class="switch" data-do="switch">菜单</button>
+        <button id="pantry" data-do="pantry">食材篮</button>
+        <button id="prepTab" data-do="back">切配</button>
+        <button id="cookTab" data-do="station">灶台</button>
+      </nav>
+      <div class="tools">
+        <span id="balance"></span>
+        <button data-do="sound" aria-label="关闭音效" id="sound"><i data-ico="volume"></i></button>
+        <button data-do="help" aria-label="玩法说明"><i data-ico="help"></i></button>
       </div>
+    </header>
+    <main class="table">
+      <div class="order"><i id="face"></i><div id="words"></div><button data-do="book"><i data-ico="book"></i>菜谱</button></div>
       <div id="scene">
         <canvas id="surface" width="1440" height="960" aria-label="自由切菜和烹饪操作区" tabindex="0"></canvas>
-        <div class="badge" id="material"></div>
-        <button data-do="reCut" id="undo" class="inboard"><i data-ico="undo"></i>重切</button>
-        <div id="hint"></div>
       </div>
-      <div id="actions"></div>
-    </section>
-    <section class="paper tray" id="tray"></section>
-  </main>
-</div>
+      <section id="stock"></section>
+    </main>
+    <footer class="work">
+      <div class="brief">
+        <div class="row"><h2 id="mealName"></h2><button id="material" data-do="guide"></button></div>
+        <div id="hint" aria-live="polite"></div>
+      </div>
+      <div id="progress"></div>
+      <div class="choices">
+        <button id="undo" data-do="reCut">重切</button>
+        <div id="actions"></div>
+        <div id="tray"></div>
+      </div>
+    </footer>
+  </div>
 <div id="notice" role="status"></div>
 <dialog id="popup" class="paper"></dialog>
 </div>

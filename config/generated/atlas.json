@@ -140,13 +140,13 @@
   {
     "id": 24,
     "key": "goods1",
-    "preload": false,
+    "preload": true,
     "count": 0
   },
   {
     "id": 25,
     "key": "goods2",
-    "preload": false,
+    "preload": true,
     "count": 0
   },
   {
@@ -177,6 +177,48 @@
     "id": 30,
     "key": "benchTop",
     "preload": false,
+    "count": 0
+  },
+  {
+    "id": 31,
+    "key": "cookTomato",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 32,
+    "key": "cookPantry",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 33,
+    "key": "cookPlates1",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 34,
+    "key": "cookPlates2",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 35,
+    "key": "cookTools",
+    "preload": true,
+    "count": 0
+  },
+  {
+    "id": 36,
+    "key": "cookVertical",
+    "preload": false,
+    "count": 0
+  },
+  {
+    "id": 37,
+    "key": "cookCuts",
+    "preload": true,
     "count": 0
   }
 ]

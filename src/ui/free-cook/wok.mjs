@@ -1,3 +1,6 @@
+import {sprite as mealSprite} from '../../shared/artwork.mjs'
+import {paint} from './paint.mjs'
+
 export function wok(scene){
   const {c,at,shape,oval,grad,newPalette,palette,sprite,find,recipes,activeMeal,category,prawnArt,scallion,riceMode,woodSpoon}=scene
   const extrasWok=new Set(['tomatoEgg','peaChicken','pumpkinPan','eggTofu'])
@@ -18,69 +21,70 @@ export function wok(scene){
   }
   function tofuPiece(x,y,angle,temp,dipped=true){
     at(x,y,angle,()=>{
-      roundFood(0,5,81,56,8,temp>.81?'#81371f':'#b8762e','#92461d',2.6)
-      roundFood(0,-3,81,53,7,grad(-25,-29,14,22,'#fff7c7',dipped?'#ffc944':'#fff2c7',temp>.47?'#d37a1e':'#f5be55'),temp>.5?'#ac5a1e':'#e1a145',3)
-      roundFood(0,-4,71,45,7,'#fff4bf75','#fff1b0',2.6)
-      for(let j=0;j<31;j++){
-        const dx=Math.sin(j*4.8)*29,dy=Math.cos(j*5.4)*17-3
-        oval(dx,dy,1.7+j%5,1+j%3,j%3===1?'#fff8c090':temp>.38?'#d88b2888':'#cc921641',j)
+      roundFood(0,5,81,56,8,temp>.81?'#81371f':'#ba7c3f','#854e2c',1.6)
+      roundFood(0,-3,81,53,7,dipped?'#ffe292':'#fff3cb','#c8995f',1.7)
+      c.clip()
+      if(dipped){
+        c.globalAlpha=Math.min(1,.12+temp*1.45)
+        paint(c,'tofuCrust',0,-3,82,55)
+        if(temp>.73){
+          c.globalAlpha=(temp-.73)*3
+          roundFood(0,-3,81,53,7,'#71320dce')
+        }
       }
-      if(temp>.28){
-        c.globalAlpha=Math.min(1,(temp-.28)*2)
-        for(let i=0;i<6;i++)shape('M-29 '+(i*7-23)+'q12 -3 20 0t23 1l10 -1',null,'#ac57155c',1+i%3)
-      }
-      if(temp>.85)roundFood(0,-3,81,53,7,'#56250c77')
     })
   }
   function pumpkinRound(x,y,s,temp){
     at(x,y,0,()=>{
       c.scale(s,s)
-      oval(0,7,66,51,'#aa5514',0,'#8b3d0b',3)
-      oval(0,-2,66,51,grad(-25,-57,9,49,'#fff291','#ffc027','#de7315'),0,temp>.43?'#bc5c0f':'#f4ad1f',4)
-      oval(-1,-4,58,44,'#ffaf24',0,'#ffe778',2.5)
-      for(let i=0;i<88;i++){
-        const a=i*2.4,r=Math.sqrt(i/89)
-        const x=r*53*Math.cos(a),y=r*39*Math.sin(a)-4
-        oval(x,y,3+i%6,2+i%3,i%3?'#ffe08566':temp>.48?'#c55d1173':'#ffcf486a',a)
-        if(i%5===2)oval(x-1,y-1,5,2,'#fff0ad',a,'#c57224',.8)
-      }
-      if(temp>.85)oval(0,0,63,50,'#7b280679')
+      oval(0,6,66,51,'#a75a2b',0,'#884628',2)
+      oval(0,-2,66,51,'#ffc964',0,'#dd9a50',2)
+      c.clip()
+      c.globalAlpha=Math.min(1,.25+temp*1.2)
+      paint(c,'pumpkinCrust',0,-2,134,105)
+      if(temp>.77)oval(0,0,65,51,'#73281179')
     })
   }
-  function wokMorsel(id,h,n){
-    if(id==='tomato'){
-      shape('M-35 -8Q-4 29 31 -12Q27 31 -2 31Q-28 30 -35 -8Z','#c43416','#97301a',2)
-      shape('M-35 -10Q-6 -28 30 -16Q29 23 -1 23Q-28 22 -35 -10Z',grad(-18,-14,17,24,'#ffab49','#f74a23','#e52e0c'),'#bc401c',2)
-      shape('M-28 -7Q-8 25 19 -6M-8 -12Q-1 8 14 7',null,'#ffbd6c',3.3)
-      for(let i=0;i<5;i++)oval(-18+i*8,Math.sin(i*1.9)*6-3,3.2,1.8,'#ffe097',i)
-    }else if(id==='egg'){
-      shape('M-31 7Q-40 -5 -23 -13Q-17 -31 5 -21Q27 -30 30 -8Q41 9 22 13Q19 26 4 20Q-14 34 -31 7Z',grad(-5,-22,15,16,'#fffbd2','#ffd54b','#f6a529'),'#c87717',2)
-      shape('M-27 -3Q-12 -17 0 -10T21 -14M-5 8Q12 -1 19 4',null,'#fff6b5',6)
-    }else if(id==='chicken'){
-      shape('M-17 -10L5 -16 19 -6 16 13 -3 18 -17 9Z',h>.38?'#c4752e':'#e5977d','#844627',2)
-      shape('M-17 -10L4 -17Q26 -12 16 1L-2 8Q-15 5 -17 -10Z',grad(-12,-12,12,2,'#fff2b6',h>.4?'#ecaa58':'#ffc2a3'))
-      shape('M-10 -8L3 -12M-7 -3L4 -6',null,'#fff2bd',2.1)
-      if(n%2===0)oval(11,0,4,2,'#b66827',.34)
-    }else if(id==='pea'){
-      oval(0,0,12,11,grad(-5,-10,5,9,'#d7ed72','#8aca44','#3e801c'),0,'#44701f',1.6)
-      oval(-2,-5,5.1,2.9,'#edf5a1',-.28)
+  function wokMorsel(id,h){
+    if(id==='chicken'){
+      c.beginPath();c.roundRect(-20,-14,40,30,8);c.clip()
+      paint(c,'cut-chicken',0,0,84,107)
+      c.globalAlpha=Math.min(1,h*2.2)
+      paint(c,'searedChicken',0,1,41,32)
+    }else{
+      oval(0,0,12,12,'#59351c75')
+      c.clip()
+      paint(c,id==='pea'?'friedPea':'curd',0,0,25,25)
     }
   }
-  function stirPlate(key,hot,stir=0,angle=0,fixed=false){
-    const tomato=key==='tomatoEgg',xRadius=tomato?109:122,yRadius=tomato?78:94
-    oval(0,6,135,96,tomato?'#e75320b5':'#6b350d66')
-    const count=tomato?31:75
-    for(let n=0;n<count;n++){
-      const a=n*2.4,r=Math.sqrt(1-(n+.5)/count),dx=r*xRadius*Math.cos(a),dy=r*yRadius*Math.sin(a)
-      const v=stir*(18+12*Math.sin(n*4.3)),id=tomato?(n%2?'egg':'tomato'):(n%3?'pea':'chicken')
-      at(dx+Math.cos(angle)*v,dy+Math.sin(angle)*v-12*stir,n*2.73+stir*.92,()=>{
+  function stirPlate(key,hot,stir,angle){
+    const dx=Math.cos(angle)*stir,dy=Math.sin(angle)*stir
+    if(key==='tomatoEgg'){
+      const cooked=Math.max(0,Math.min(1,(hot-.31)/.28))
+      at(21*dx,17*dy-16*stir,.12*stir,()=>{
+        if(cooked<1){
+          c.globalAlpha=1-cooked
+          paint(c,'folds',-31+16*dx,-23+20*dy,280,253)
+          paint(c,'wedges',22-16*dx,9-12*dy,301,264)
+        }
+        if(cooked>0){
+          c.globalAlpha=cooked
+          paint(c,'finished',0,0,351,304)
+        }
+      })
+      return
+    }
+    oval(0,6,135,96,'#6b350d66')
+    for(let n=0;n<75;n++){
+      const a=n*2.4,r=Math.sqrt(1-(n+.5)/75),v=18+12*Math.sin(n*4.3)
+      at(122*r*Math.cos(a)+dx*v,94*r*Math.sin(a)+dy*v-12*stir,n*2.73+stir*.92,()=>{
         const scale=.85+.21*Math.cos(7*n)
         c.scale(scale,scale)
-        oval(0,4,tomato?25:17,tomato?21:14,'#72371470')
-        wokMorsel(id,hot,n)
+        oval(0,4,17,14,'#72371470')
+        wokMorsel(n%3?'pea':'chicken',hot)
       })
     }
-    if(fixed||hot>.4)scallion(0,0,16,112,79)
+    if(hot>.4)scallion(0,0,16,112,79)
   }
   function stoveSides(){
     const extra=scene.items.filter(it=>!recipes[activeMeal()].key.includes(it.id)&&category(it.id)===1)
@@ -89,7 +93,7 @@ export function wok(scene){
         const a=(i+k/2)*Math.PI/4,r=75+i*7
         at(Math.cos(a)*r,Math.sin(a)*r*.79,a,()=>{
           if(newPalette[it.id])smallGarnish(it.id,it.cut)
-          else if(it.id==='pea'||it.id==='egg')wokMorsel(it.id,.62,i)
+          else if(it.id==='pea'||it.id==='egg')wokMorsel(it.id,.62)
           else if(it.id==='shrimp')prawnArt(0,0,.4,a)
           else{
             const [edge,mid]=palette[it.id]||['#b54819','#d34f20']
@@ -100,18 +104,14 @@ export function wok(scene){
     })
     if(find('chili'))for(let i=0;i<9;i++)oval(106*Math.sin(i*7),72*Math.cos(i*7),9,4,'#f63c19',i*1.3,'#a62215',1.5)
   }
-  function panArrangement(key,h,fixed){
+  function panArrangement(key,h){
     if(key==='eggTofu'){
       const points=[[-76,-65,-.31],[5,-69,.1],[84,-47,.22],[-88,4,.17],[-6,-5,-.24],[81,21,-.1],[-48,65,-.3],[38,75,.19]]
       for(const [x,y,a]of points)tofuPiece(x,y,a,h)
-      if(fixed||h>.48)scallion(2,2,26,99,71)
+      if(h>.48)scallion(2,2,26,99,71)
     }else{
       pumpkinRound(-67,-36,1,h);pumpkinRound(64,-35,1,h);pumpkinRound(1,49,1.12,h)
     }
-  }
-  function drawWokDish(key){
-    if(recipes[key].method==='rice')stirPlate(key,.69,0,0,true)
-    else panArrangement(key,.71,true)
   }
   function newPanFood(){
     const key=activeMeal(),p=scene.pan,h=p.heat[p.side]
@@ -127,7 +127,7 @@ export function wok(scene){
     else{
       const f=Math.sin(p.flip*Math.PI)
       c.translate(0,-34*f);c.scale(1+f*.03,Math.max(.08,Math.abs(Math.cos(p.flip*Math.PI))))
-      panArrangement(key,p.flip>.5?p.heat[1-p.side]:h,false)
+      panArrangement(key,p.flip>.5?p.heat[1-p.side]:h)
     }
     stoveSides()
     if(h>.83)oval(0,0,137,98,'#4b1a0855')
@@ -227,22 +227,26 @@ export function wok(scene){
       const layer = sheet.getContext('2d')
       layer.setTransform(2,0,0,2,0,0)
       layer.clearRect(0,0,400,80)
-      const base = tint(rich ? 0xcaa07a : 0xf3d4a0, rich ? 0xbe6a28 : 0xedb94a, color)
-      const top = [tint(0xfffcde,rich ? 0xffcf8c : 0xffec95,color),
-        tint(0xf6e8c7,rich ? 0xf4a759 : 0xffcc51,color),
-        tint(0xfff8d3,rich ? 0xe29041 : 0xf0a52d,color),base]
-      seed = 1807
-      for(let i=0;i<5;i++) {
-        const x=40+i*80, y=40, r=30+rand()*3
-        oval(x,y+4,r+2,r,'#441d1670',0,layer)
-        oval(x,y,r,r,base,0,layer)
-        for(let j=0;j<40;j++){
-          const a = j*turn, l = r*sqrt(j/40), theta = rand()*PI
-          const xx=x+cos(a)*l, yy=y+sin(a)*l, size=4.7+rand()*2.8
-          oval(xx,yy+1.4,size+.4,3.6,'#792e0c75',theta,layer)
-          oval(xx,yy,size,3.3,top[Math.floor(rand()*4)],theta,layer)
-          if(j%2===0) oval(xx-1,yy-1,size*.63,1.4,'#ffffe782',theta,layer)
+      for(let i=0;i<5;i++){
+        const x=40+i*80,r=30+rand()*3
+        layer.save()
+        layer.translate(x,40)
+        layer.rotate(i*2.4)
+        // 饭团的边缘由散落的米粒组成，随木铲分开时仍能看见米粒。
+        layer.beginPath()
+        layer.arc(0,0,r-4,0,tau)
+        for(let j=0;j<24;j++){
+          const a=j*turn,rr=r-5+rand()*6
+          const gx=cos(a)*rr,gy=sin(a)*rr
+          layer.moveTo(gx,gy)
+          layer.ellipse(gx,gy,4+rand()*2,3+rand()*2,a+rand()*PI,0,tau)
         }
+        layer.clip()
+        paint(layer,'grain',0,0,78,78)
+        layer.fillStyle=rich?'#75380d':'#eb9a28'
+        layer.globalAlpha=(rich ? .49 : .32)*color
+        layer.fillRect(-39,-39,78,78)
+        layer.restore()
       }
       drawPanFood.riceTexture = {key,sheet}
       return sheet
@@ -277,18 +281,11 @@ export function wok(scene){
     }
     function garnish({id,cut}) {
       if(id==='shrimp') return shrimp()
-      if(id==='egg') {
-        blob(0,2,13,11,.62,'#b4671d')
-        blob(0,0,12,11,.56,'#fff1b0')
-        blob(-1,-1,10,11,.55,tint(0xffb61d,0xf39a0c,raw))
-        oval(-3,-4,5,2,'#ffea64',-.45)
-        oval(5,2,3,3,'#ffd840')
-        return
-      }
-      if(id==='pea'){
-        oval(0,1,9,9,'#534b18')
-        oval(0,0,8.5,8.5,glaze(-3,-4,13,['#ddf584','#7bb831','#3f741c']))
-        oval(-3,-4,3,1.8,'#f6ffbd',-.5)
+      if(id==='egg'||id==='pea'){
+        c.save()
+        if(id==='pea')c.scale(.77,.77)
+        wokMorsel(id,heat)
+        c.restore()
         return
       }
       if(id==='chili'){
@@ -318,6 +315,10 @@ export function wok(scene){
       c.fillStyle=shine
       c.fillRect(-w/2+1,-h/2+1,w-3,2)
       if(id==='ham')oval(-w*.2,h*.14,2,1.5,shine)
+      c.beginPath()
+      c.roundRect(-w/2,-h/2,w,h,1.6)
+      c.clip()
+      paint(c,'cut-'+id,0,0,w*2.5,h*3.5)
     }
     function stirFry() {
       const lift = sin(PI*unit(stir)), dx = cos(angle), dy = sin(angle)
@@ -378,22 +379,19 @@ export function wok(scene){
       c.scale(1,shrink)
       seed = (flip>.5 ? !side : side) ? 4411 : 3311
       blob(0,2,130,88,.044,rim)
-      blob(0,0,127,88,.04,glaze(-22,-27,149,[
-        tint(0xfff6d9,0xffdf80,raw),tint(0xfbeab9,0xffb640,raw),tint(0xe8cc89,0xc1671c,raw)]))
-      for(let i=0;i<98;i++){
-        const a = i*turn, r=115*sqrt(rand()), s=rand()
-        const x = r*cos(a), y=r*sin(a)
-        blob(x,y,2+s*10,9,.93,tint(0xf2d9a1, s>.6 ? 0xc76a1a : 0xe88c23,raw))
-        oval(x-2,y-2,1+s*4,1+s*1.5,'#fff0a991',a)
-      }
+      c.save()
+      c.rotate(seed===4411?Math.PI:0)
+      c.globalAlpha=.28+.72*raw
+      mealSprite(c,'meals',4,0,144,288,288)
+      c.restore()
       const radish = items.find(item=>item.id==='radish')
       c.lineCap = 'round'
-      for(let i=0;i<56;i++){
+      for(let i=0;i<30;i++){
         const a = i*turn, r = 107*sqrt((i+.4)/56)
         c.save()
         c.translate(r*cos(a),r*sin(a))
         c.rotate(a+1.3+rand()*.8)
-        const bit=samplePiece(radish,(i*17)%56,56)
+        const bit=samplePiece(radish,(i*17)%30,30)
         if(bit?.cut==='strip'){
           c.beginPath()
           c.moveTo(-18,1)
@@ -402,7 +400,7 @@ export function wok(scene){
           c.strokeStyle='#ad571839'
           c.stroke()
           c.lineWidth=4
-          c.strokeStyle=i%3===0?'#fff8cdad':'#ffffdc72'
+          c.strokeStyle=i%3===0?'#fff8cd92':'#ffffdc54'
           c.stroke()
         }else if(bit && i%2===0)garnish(bit)
         if(radish && i%3===0){
@@ -443,5 +441,5 @@ export function wok(scene){
     else stirFry()
     c.restore()
   }
-  return {drawWokDish,drawPanFood,extrasWok,newPanFood,mixNewFood}
+  return {drawPanFood,extrasWok,newPanFood,mixNewFood}
 }

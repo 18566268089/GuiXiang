@@ -1,3 +1,5 @@
+import {paint} from './paint.mjs'
+
 export function fry(scene){
   const {c,at,shape,oval,grad,beep,toast}=scene
   function fryGame(recipeId='fry'){
@@ -115,7 +117,7 @@ export function fry(scene){
       c.beginPath();c.ellipse(x,y,w,h,0,a,b)
       c.strokeStyle=color;c.lineWidth=width;c.stroke()
     }
-    function paint(a,b,u){
+    function blend(a,b,u){
       return 'rgb('+[16,8,0].map(n=>Math.round(((a>>n)&255)*(1-u)+((b>>n)&255)*u)).join(',')+')'
     }
     function crisp(heat,index){
@@ -127,7 +129,9 @@ export function fry(scene){
         [0x291716,0x35170e,0x572410,0x8e4724]
       ]
       const z=heat<gold?heat/gold:heat<.8?1+(heat-gold)/.2:heat<.93?2+(heat-.8)/.13:3+limit((heat-.93)/.07)
-      const i=Math.min(3,Math.floor(z)), [edge,low,mid,hi]=shades[i].map((n,k)=>paint(n,shades[i+1][k],z-i))
+      const i=Math.min(3,Math.floor(z)), [edge,low,mid,hi]=shades[i].map((n,k)=>blend(n,shades[i+1][k],z-i))
+      // 色阶保留生熟、焦糊提示，酥皮和薯条使用原画纹理。
+      const detail=1-limit((heat-.78)/.22),cooking=limit(heat/gold)
       if(fries){
         for(let j=0;j<6;j++){
           const a=j*11+index*5
@@ -135,13 +139,12 @@ export function fry(scene){
             const w=40+9*Math.sin(a*1.9)
             const crust='M-'+w+' -8h'+2*w+'l4 4v9l-6 3h-'+(2*w-2)+'l-3 -4v-8Z'
             shape(crust,grad(0,-7,0,8,hi,mid,mid,low,edge),edge,1.3)
-            box(-w+1,-6,w*2-3,6,2,hi)
-            box(-w+4,-5,w*1.1,2,1,'#fff3c389')
-            shape('M'+w+' -7l4 4v9l-7 2 1 -12Z',low,edge,.9)
-            for(let n=0;n<8;n++){
-              const x=(w-5)*Math.cos(n*7.4+a)
-              oval(x,Math.sin(n*5+a)*4,1.4,.8,n%2?low:hi,n)
-            }
+            c.clip(new Path2D(crust))
+            c.globalAlpha=.8*(1-cooking)
+            paint(c,'cut-potato',0,0,128,61)
+            c.rotate(.38)
+            c.globalAlpha=.89*cooking*detail
+            paint(c,'fries',1,45,240,246)
           })
         }
         return
@@ -158,17 +161,10 @@ export function fry(scene){
         c.save();c.translate(0,4);c.fillStyle=edge;c.fill(crust);c.restore()
         c.fillStyle=grad(-24,-28,7,32,hi,mid,mid,low,edge)
         c.fill(crust);c.strokeStyle=edge;c.lineWidth=1.7;c.stroke(crust);c.clip(crust)
-        for(let j=0;j<145;j++){
-          const a=j*2.4+index,r=Math.sqrt((j+1)/121)
-          const x=Math.cos(a)*r*45,y=Math.sin(a)*r*34
-          at(x,y,a+j*2.2,()=>{
-            const size=.66+.37*Math.sin(j*9)
-            c.scale(size,size)
-            shape('M-6 1Q-7 -2 -2 -4L3 -5Q6 -4 5 0L2 5Q-3 6 -6 1Z',low,j%9?low:edge,.9)
-            shape('M-5 0Q-4 -6 3 -5L5 -2 2 2Z',j%5?mid:hi)
-            if(j%2)shape('M-4 -2Q-2 -5 2 -4',null,hi,1.7)
-          })
-        }
+        c.globalAlpha=1-cooking
+        paint(c,'cut-chicken',17,0,177,173)
+        c.globalAlpha=cooking*detail
+        paint(c,'nuggets',-3,63,292,284)
         c.restore()
         return
       }
@@ -180,61 +176,16 @@ export function fry(scene){
       shape(crust,grad(-14,-39,0,30,hi,mid,mid,low),edge,1.8)
       shape('M-46 -10Q-39 -31 -15 -31M-8 -31Q11 -32 18 -22M26 -18L32 -10',null,hi,4)
       c.save();c.clip(new Path2D(crust))
-      for(let j=0;j<94;j++){
-        const x=-53+(j*37.73)%95,y=-36+(j*13.95)%65,r=1.1+(j*1.37)%2.9
-        oval(x,y+1,r+.45,r*.7,j%4?low:edge,j*.7)
-        oval(x-.4,y-.6,r,r*.74,j%3?mid:hi,j*.7)
-        if(j%5===0)oval(x-1,y-1,r*.53,r*.39,hi,.3)
-      }
+      c.globalAlpha*=detail*(.35+.6*cooking)
+      paint(c,'nuggets',0,82,365,365)
       c.restore()
-      shape('M-37 19Q-29 16 -22 18M-44 1L-33 -1M-34 -18L-29 -21M-8 -22L0 -25',null,hi,2.4)
     }
     function tray(){
-      at(rackX,215,0,()=>{
-        box(-77,-165,160,343,23,'#4421146e')
-        box(-80,-170,160,340,22,grad(-70,-165,53,163,'#f7cd81','#a6532a','#672a1e'),'#753c1d',2)
-        box(-78,-171,156,334,20,grad(-64,-151,70,157,'#fff4ca','#fff9df','#e9c783'),'#b37343',2)
-        box(-69,-162,138,315,16,grad(-60,-140,65,140,'#a86a35','#cd9655','#ffe4a1'),'#30766d',3)
-        for(let j=-5;j<=5;j++){
-          const x=j*11.6
-          box(x-4,-152,9,295,4,grad(x-4,0,x+5,0,'#f7db9a','#fff1bd','#d49554'),'#a8642e',.9)
-        }
-        for(let y of [-148,-55,52,139]){
-          box(-65,y-3,130,8,3,grad(0,y-3,0,y+5,'#c07d44','#ffdf9d','#be7c42'),'#8e522b',1)
-          for(let x of [-55,54])shape('M'+x+' '+(y-5)+'l5 12m-6 -1l6 -10',null,'#844632',2.4)
-        }
-      })
+      for(const p of batch)paint(c,'bowl',rackX,p.rackY,145,118)
     }
     function vessel(){
       at(cx,cy,0,()=>{
-        oval(2,38,191,145,'#2413086e')
-        oval(0,24,192,150,grad(-188,10,180,10,'#532414','#9d351b','#df6a36','#882a1b','#421d15'),0,'#4d2818',3)
-        arc(0,18,191,150,.5,2.8,'#e58747',4)
-        for(let side of [-1,1]){
-          at(side*180,0,0,()=>{
-            c.scale(side,1)
-            box(-15,-31,53,72,17,grad(-2,-31,4,38,'#ecc68d','#683329','#4d241b'),'#502818',2)
-            box(7,-20,20,45,8,'#542a1b')
-            box(14,-37,26,73,9,grad(14,-4,40,0,'#773724','#cf7345','#f5bb6b','#88351d'),'#6d321e',2)
-            for(let j=-3;j<=3;j++)shape('M17 '+j*8+'l20 -5',null,'#6b2d1766',2)
-          })
-        }
-        oval(0,0,195,156,grad(-155,-125,159,111,'#f8da97','#b57d4a','#ffefbe','#ba7948','#e9bc75'),0,'#482617',3)
-        oval(0,0,187,149,grad(-46,-145,15,155,'#241f22','#604739','#33282a','#8a7362'),0,'#633921',2.5)
-        arc(0,0,190,151,3.66,5.12,'#fffbdf',3)
-        arc(0,0,193,155,.5,1.4,'#ffdfae',2.2)
-        for(let side of [-1,1]) for(let y of [-24,11]){
-          oval(side*176,y,5,8,'#211c1b')
-          oval(side*175,y-1,4,7,'#98785a')
-          oval(side*175-1,y-4,1.5,3,'#f7d89f')
-        }
-        oval(0,8,172,131,'#4f2710')
-        const g=c.createRadialGradient(-50,-34,5,-25,24,188)
-        g.addColorStop(0,'#ffcc61');g.addColorStop(.6,'#df8723');g.addColorStop(1,'#984010')
-        oval(0,9,169,128,g,0,'#ebac45',2)
-        arc(0,9,167,126,3.8,4.54,'#ffef9f',3.3)
-        arc(0,9,167,126,4.61,4.74,'#ffe795',2)
-        arc(0,9,167,126,.23,1.6,'#ffdc768c',2.5)
+        paint(c,'fryer',10,16,556,505)
         for(let j=0;j<14;j++){
           const a=j*1.8+clock*.09,r=48+j*8
           arc(0,9,r,r*.75,a,a+.24+.16*Math.sin(j*4+clock*1.4),j%2?'#fff0ab51':'#ac561533',1.6+j%3)
@@ -330,47 +281,7 @@ export function fry(scene){
       }
       c.restore()
     }
-    function dish(){
-      c.save();c.lineCap='round';c.lineJoin='round'
-      for(let j=0;j<9;j++){
-        at(0,0,j*tau/9,()=>{
-          c.scale(1-.19*Math.abs(Math.sin(j*tau/9)),.85)
-          shape('M8 0Q27 -49 66 -36Q74 -60 92 -34Q122 -38 114 -16Q139 -9 112 9Q121 27 99 26Q87 48 66 32Q23 38 8 0Z',
-            grad(35,0,110,5,'#366829','#80a93b','#aeca51'),'#527b2c',2)
-          shape('M11 0Q59 -4 109 -8M53 -5L76 -28M67 -4L93 15',null,'#dbe875',2.4)
-        })
-      }
-      const plated=fries?[[-54,-31,-.98],[20,-32,-1.15],[-18,32,-.15]]:[[-46,-39,-.22],[49,-27,.46],[-6,45,-.32]]
-      for(const [i,[x,y,a]] of plated.entries()){
-        at(x,y,a,()=>{
-          const size=fries?1.18:1.35
-          c.scale(size,size)
-          oval(0,6,55,33,'#542c1882')
-          crisp(.72,i)
-        })
-      }
-      at(87,47,-.55,()=>{
-        if(fries||chicken){
-          oval(0,6,37,32,'#7638177f')
-          oval(0,3,36,32,'#c4a875',0,'#724226',1.7)
-          oval(0,-1,36,32,'#fff7da')
-          oval(0,-1,29,25,chicken?'#ffda85':'#9d2115',0,'#af5b2a',2)
-          oval(-1,-1,26,22,chicken?'#fff4c1':'#e6411e')
-          shape('M-20 -7Q-2 -26 16 -9Q20 6 1 10Q-7 10 -9 4',null,chicken?'#f2b34b':'#ff9360',3)
-          return
-        }
-        shape('M-39 0A39 39 0 0 0 39 0Z','#fff7af','#edaf28',6)
-        for(let j=0;j<5;j++){
-          at(0,0,-.055-j*Math.PI/5,()=>shape('M-3 2L-32 2Q-32 11 -28 17Z','#ffcf36','#fffbd3',1))
-        }
-      })
-      for(let i=0;i<30;i++){
-        const a=i*2.4,r=Math.sqrt(i/30)*105
-        oval(Math.cos(a)*r,.82*Math.sin(a)*r,3.4,1.6,i%5?'#fff5cd':'#60963d',a+.5)
-      }
-      c.restore()
-    }
-    return {draw,dish,tick,down,move,up,cancel,press,status}
+    return {draw,tick,down,move,up,cancel,press,status}
   }
   return fryGame
 }

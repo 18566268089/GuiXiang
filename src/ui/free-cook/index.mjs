@@ -4,8 +4,7 @@ import {ct} from '../../data/career.mjs'
 import {evaluateMeal,slot} from '../../systems/cooking/free-cook.mjs'
 import {knifeModel,piece,planStroke,summarize} from '../../systems/cooking/cut.mjs'
 import {freeStock,freeIssue,guessDish,madeDish,serviceSetup} from '../../systems/career/free-service.mjs'
-import {tableWork,tableOrder,tableMenu} from '../../systems/career/regular-service.mjs'
-import {shiftIssue} from '../../systems/career/shop.mjs'
+import {tableWork,tableOrder} from '../../systems/career/regular-service.mjs'
 import {studio} from '../../systems/career/workmanship.mjs'
 import {sound} from '../../audio/sound.mjs'
 import {sprite as drawSprite} from '../../shared/artwork.mjs'
@@ -71,7 +70,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   const diningRoom=restaurant?dining(roomOptions):null
   const regularRoom=restaurant?regularTable(roomOptions):null
   const setup=restaurant?serviceSetup(s,own):null
-  const learned=restaurant&&!shiftIssue(s,own)?tableMenu(s,setup):[]
+  const learned=restaurant?tableOrder(s,own)?.menu||[]:[]
   // 订单只在同一盘食材有多种做法时优先匹配。无订单时仍可按手艺菜的主材认菜。
   function inferred(tray=items){
     const free=guessDish({kind:method,items:tray},order.dish)
@@ -120,7 +119,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   function shopping(){
     const key=order&&inferred()
     const dish=dishByKey[key]||learned.find(d=>d.key===key)
-    market({s,own,dish,show,pop,commit,
+    market({s,own,dish,show,pop,commit,learned:order?learned:[],
       store:order&&(()=>{
         stock=freeStock(s)
         if(order.bill)Object.assign(order,tableOrder(s,own,order.dish))

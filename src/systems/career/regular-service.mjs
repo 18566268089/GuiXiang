@@ -9,7 +9,7 @@ import {assess,studio} from './workmanship.mjs'
 
 export {regularDishes}
 
-export function tableMenu(s,{methods,issue}){
+function tableMenu(s,{methods,issue}){
   if(issue)return []
   return knownDishes(s).filter(d=>methods.includes('rice')||d.key==='xuDish'&&methods.includes('cake')).map(d=>regularDishes[d.key])
 }
@@ -19,6 +19,8 @@ export function tableOrder(s,own,key){
   const {guest,name,favorite,wish}=nextGuest(s,own)
   const setup=serviceSetup(s,own),menu=tableMenu(s,setup)
   const pick=id=>menu.find(d=>d.key===id)
+  // 已点名的菜缺对应厨具时，不拿另一道菜代替这桌的需求。
+  if(favorite&&!pick(favorite.key))return
   const dish=key?pick(key):pick(favorite?.key)||pick(studio(s,'cook').special)||menu[0]
   if(!dish)return
   const bill=quoteTable(s,own,dish.key)

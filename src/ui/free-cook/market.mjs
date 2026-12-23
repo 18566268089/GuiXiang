@@ -1,15 +1,14 @@
 import {ingredients,dishes,ingredient} from '../../data/free-cook.mjs'
 import {canMake} from '../../systems/cooking/free-cook.mjs'
 import {freeStock,quoteStock,buyStock,freeIssue,serviceSetup} from '../../systems/career/free-service.mjs'
-import {tableMenu} from '../../systems/career/regular-service.mjs'
 import {showTime} from '../../data/travel.mjs'
 import {art} from './paint.mjs'
 
 // 开门前才提供采购。预选某道菜只把缺少的主材放进篮子，直到确认才扣钱或转入自家菜。
-export function market({s,own,dish,show,pop,commit,openDay,store}){
+export function market({s,own,dish,show,pop,commit,openDay,store,learned}){
   const stock=freeStock(s),cart={},filled=new Set()
   const setup=serviceSetup(s,own),daily=dishes.filter(d=>setup.methods.includes(d.method))
-  const learned=store?tableMenu(s,setup):[],menu=[...daily,...learned]
+  const menu=[...daily,...learned]
   const title=store?'采购备货':'开门备货'
   const groupOptions=setup.methods.map(method=>{
     const group=menu.filter(d=>d.method===method)

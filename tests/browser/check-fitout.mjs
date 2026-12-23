@@ -5,6 +5,8 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import {webFile} from '../../tools/web-files.mjs'
 import {workroomStart} from '../../src/debug/career-start.mjs'
+import {shopRule,quoteTable,serveTable} from '../../src/systems/career/shop.mjs'
+import {buyStock,quoteStock} from '../../src/systems/career/free-service.mjs'
 import {restore} from '../../src/core/state.mjs'
 import {saveKey} from '../../src/data/data.mjs'
 import {catalog,fitout,inspect,X,Y,CW,CH} from '../../src/systems/career/fitout.mjs'
@@ -134,6 +136,31 @@ async function check(mobile){
     await page.reload()
     await enter()
     assert.deepEqual(fitout(await read()),layout)
+    // 有汤锅可以自由营业，但不能接需要炒锅的常客单，其他入口也不能替这桌推荐备货。
+    const wok=layout.items.find(o=>o.type==='rice')
+    await arrange()
+    await pick(wok.x+1,wok.y+1)
+    await action('remove')
+    await action('finish')
+    await page.waitForSelector('[data-station=soup]')
+    assert.equal(await page.locator('[data-spot="3"]').count(),0)
+    await hit('[data-spot="0"]')
+    assert.equal(await page.locator('#workroom [data-start]').innerText(),'回面馆')
+    await hit('#workroom [data-start]')
+    await hit('[data-station=soup]')
+    await emptyStation('汤锅')
+    await hit('#freeCook .zoneHead [data-do=stock]')
+    await market.waitFor()
+    assert.equal(await market.locator('[data-regular]').count(),0)
+    assert.equal(await options.count(),3)
+    await hit('#freeCook dialog[open] .paperFoot [data-do=close]')
+    await hit('#freeCook .zoneHead [data-do=hall]')
+    await arrange()
+    await item('rice')
+    await pick(wok.x+1,wok.y+1)
+    await action('apply')
+    await action('finish')
+    await page.waitForSelector('[data-spot="3"]')
     await arrange()
     await pick(newPot.x+1,newPot.y+1)
     await action('remove')
@@ -169,6 +196,25 @@ async function check(mobile){
     const stock=page.locator('#freeCook #rack [data-do=take]')
     assert.deepEqual(await stock.evaluateAll(list=>list.map(o=>o.dataset.id).sort()),['radish','shrimp'])
     assert.deepEqual(await read(),opened)
+    // 只达到常客限额仍可自由营业，采购单不能再承诺能做常客菜。
+    const full=workroomStart(false),n=shopRule.servings
+    assert.ok(buyStock(full,quoteStock(full,true,{greens:n,noodles:n})))
+    for(let i=0;i<n;i++)assert.ok(serveTable(full,quoteTable(full,true,'chenDish')))
+    assert.deepEqual(restore(JSON.stringify(full)),full)
+    await page.addInitScript(([k,v])=>localStorage.setItem(k,v),[saveKey,JSON.stringify(full)])
+    await page.reload()
+    await enter()
+    await page.waitForSelector('[data-station=rice]')
+    assert.equal((await read()).career.shop.ownCount,n)
+    assert.equal(await page.locator('[data-spot="3"]').count(),0)
+    await hit('[data-station=rice]')
+    await emptyStation('炒锅')
+    await hit('#freeCook .zoneHead [data-do=stock]')
+    await market.waitFor()
+    assert.equal(await market.locator('[data-regular]').count(),0)
+    assert.equal(await options.count(),3)
+    await market.locator('select[data-restock]').selectOption('rice')
+    assert.ok(await market.locator('[data-open]').isEnabled())
     assert.deepEqual(errors,[])
     console.log(viewport.width,'旧档开店、行走、碰撞、收纳取回、重叠、转向、撤销、购置、读档和汤锅备货开门通过')
   }finally{

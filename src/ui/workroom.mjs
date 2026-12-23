@@ -3,12 +3,12 @@ import {player,resident} from '../render/cast.mjs'
 import {showTime} from '../data/travel.mjs'
 import {mountHall} from './free-cook/hall.mjs'
 import {usePaint} from './free-cook/paint.mjs'
-import {get} from '../data/tables.mjs'
 import {ct} from '../data/career.mjs'
 import {ingredients} from '../data/free-cook.mjs'
 import {studio,improve,specialize} from '../systems/career/workmanship.mjs'
-import {nextGuest,knownDishes,shiftIssue} from '../systems/career/shop.mjs'
-import {freeIssue,serviceSetup} from '../systems/career/free-service.mjs'
+import {knownDishes} from '../systems/career/shop.mjs'
+import {tableOrder} from '../systems/career/regular-service.mjs'
+import {serviceSetup} from '../systems/career/free-service.mjs'
 import {blueprints} from '../systems/career/craft.mjs'
 import {renderBench} from './craft-bench.mjs'
 import {sound} from '../audio/sound.mjs'
@@ -38,14 +38,13 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,attachHall,reduced}
     hall.id='hall';shadow.append(hall)
     usePaint(root)
     host.replaceChildren(root)
-    const guest=nextGuest(s,own),closed=shiftIssue(s,own),a=studio(s,trade)
-    const wish=closed&&!freeIssue(s,own)?'今天的常客单已满，还可以自由营业。':closed||guest.wish
+    const guest=tableOrder(s,own),a=studio(s,trade)
     const depart=fn=>()=>{dispose();fn()}
     const open=method=>{dispose();openCook(false,method)}
     const dispose=mountHall(hall,{s,own,hero,venue:title(),orders:[],reduced,
       attachHall,onBack:depart(close),onDoor(after){dispose();close();after?.()},
-      beforeOpen:{guest:closed?'':guest.name,guestKey:closed?'':get('actor',guest.guest.actorId).key,
-        wish,onOpen:open,onRegular:depart(station),
+      beforeOpen:{guest:guest?.who,guestKey:guest?.guestKey,
+        wish:guest?.line,onOpen:open,onRegular:depart(station),
         onFinish(saved){
           dispose()
           if(saved){commit();delete hero.x}
@@ -104,8 +103,8 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,attachHall,reduced}
     const footer=root.querySelector('footer')
     footer.innerHTML='<button data-start>去'+(craft?'工作台':'接单')+'</button>'
     footer.firstChild.onclick=station
-    if(!craft&&serviceSetup(s,own).issue){
-      footer.firstChild.textContent='回店布置'
+    if(!craft&&!tableOrder(s,own)){
+      footer.firstChild.textContent=serviceSetup(s,own).issue?'回店布置':'回面馆'
       footer.firstChild.onclick=room
     }
     if(stock&&!craft){

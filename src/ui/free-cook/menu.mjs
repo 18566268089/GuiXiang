@@ -4,7 +4,6 @@ import {art,plate} from './paint.mjs'
 import {regularDishes} from '../../systems/career/regular-service.mjs'
 
 export const names=Object.fromEntries(ingredients.map(i=>[i.key,i.label]))
-Object.assign(names,{greens:'菜心',noodles:'面条'})
 export const recipes=Object.fromEntries(dishes.map(d=>[d.key,{
   ...d,name:d.label,key:[d.main1,d.main2],need:d.cut?{[d.cutFood]:d.cut}:{}
 }]))

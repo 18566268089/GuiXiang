@@ -37,11 +37,6 @@
 }
 .zoneHead>div{display:flex;gap:.55em;justify-self:end}
 :host .zoneHead [data-do=help]{padding-inline:.66em}
-:host .zoneHead [data-do=source]{padding-inline:.65em;background:var(--jade);color:#fff8df}
-@media(max-width:710px){
-  :host .zoneHead:has([data-do=source]) button{padding-inline:.46em}
-  .zoneHead:has([data-do=source])>div{gap:.28em}
-}
 #slip{
   position:absolute;top:calc(var(--gap) * 1.9 + var(--bar) + env(safe-area-inset-top));left:max(1.7%,env(safe-area-inset-left));z-index:2;
   display:flex;align-items:center;max-width:94%;gap:.6em;background:var(--paper);box-shadow:var(--shadow);
@@ -61,8 +56,13 @@
 }
 #rack button:disabled,#picked button:disabled{opacity:.89}
 #rack .art,#rack .eggs,#picked .art{max-width:100%;width:auto;max-height:100%;height:auto;flex:none}
-/* 每排最多八份。以满架格宽和南瓜、面粉原图宽度为上限，少量备料也保留点击范围。 */
-#rack .art,#rack .eggs{width:min(100%,calc(var(--row-width) / 8),18dvh,180px)}
+/* 每排最多九份。以满架格宽和南瓜、面粉原图宽度为上限，少量备料也保留点击范围。 */
+#rack .art,#rack .eggs{width:min(100%,calc(var(--row-width) / 9),18dvh,180px)}
+#rack .emptyRack{
+  left:36%;top:41%;transform:translate(-50%,-50%);padding:.35em .45em .35em 1em;align-items:center;
+  white-space:nowrap;gap:.85em;background:var(--paper);box-shadow:var(--shadow);border-radius:2em;font:700 var(--font)/1.4 var(--song)
+}
+#rack .emptyRack button{flex:none;max-width:none;height:auto;border-radius:2em;font:inherit;background:var(--jade);color:#fff8df;padding:.5em .9em;filter:none}
 #rack .eggs{aspect-ratio:1}
 #rack .eggs i+i{width:75%}
 #rack button span:not(.eggs),#picked button span,#knifeDesk p,#counterMessage h2{
@@ -136,6 +136,7 @@
   #rack{top:clamp(140px,20%,205px);bottom:20%;background:var(--orderPantry) left 75%/140% 122% no-repeat}
   #rack:before{content:"";position:absolute;inset:69% 0 0;background:var(--orderPantry) right 29%/380% 425%}
   #rack .foodRow{left:4%;width:92%;height:31%;overflow-x:auto;overflow-y:hidden;justify-content:safe center;pointer-events:auto;scrollbar-width:thin;touch-action:pan-x}
+  #rack .emptyRack{left:50%;top:28%}
   #rack .firstRow{bottom:62%}#rack .lastRow{bottom:31%}
   #rack .foodRow button{min-width:24.5%;max-width:27%}
   #rack .foodRow:has(:nth-child(5)) button{min-width:27%}

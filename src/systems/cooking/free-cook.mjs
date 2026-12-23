@@ -3,7 +3,7 @@ import {ingredient,dishByKey,orderById,cutName} from '../../data/free-cook.mjs'
 // 案板和交付共用这套槽位。米饭、面粉占主材位，不能当作配菜补进去。
 export function slot(dish,id){
   if(ingredient[id]?.kind==='spice')return 2
-  return id===dish.main1||id===dish.main2||id==='rice'||id==='flour'?0:1
+  return id===dish.main1||id===dish.main2||id==='rice'||id==='flour'||id==='noodles'?0:1
 }
 
 export function canMake(dish,stock){

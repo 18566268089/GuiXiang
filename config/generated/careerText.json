@@ -762,7 +762,7 @@
   {
     "id": 153,
     "key": "shopRecord",
-    "text": "在{shop}给{guest}做了{dish}。餐费 {price} 元，分给搭档 {share} 元，买菜花了 {cost} 元，落袋 {net} 元。"
+    "text": "在{shop}给{guest}做了{dish}。餐费 {price} 元，分给搭档 {share} 元，用掉店内食材 {count} 份，落袋 {net} 元。"
   },
   {
     "id": 154,

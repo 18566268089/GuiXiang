@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 import {webFile} from '../../tools/web-files.mjs'
 import {saveKey} from '../../src/data/data.mjs'
+import {ingredient} from '../../src/data/free-cook.mjs'
 import {ct} from '../../src/data/career.mjs'
 import {careerStart} from '../../src/debug/career-start.mjs'
 import {restore} from '../../src/core/state.mjs'
@@ -103,7 +104,9 @@ async function check(mobile,own,shortage){
     assert.equal(await p.locator('#partnerShop').count(),0,'常客气泡不得进入旧接单页面')
     assert.ok((await slip.innerText()).includes(wish.name))
     if(wish.favorite)assert.ok((await slip.innerText()).includes(wish.favorite.label))
-    assert.equal(await kitchen.locator('.zoneHead [data-do=stock]:visible').count(),0,'常客接单不能误入自由试菜')
+    assert.ok(await kitchen.locator('.zoneHead [data-do=stock]').isVisible())
+    assert.equal(await kitchen.locator('[data-do=source]').count(),0)
+    assert.doesNotMatch(await slip.innerText(),/试菜/)
   }
   try{
     if(dev)await p.route('http://localhost/**',async route=>{
@@ -191,20 +194,33 @@ async function check(mobile,own,shortage){
     const guest=nextGuest(start,own)
     const dish=guest.favorite.key
     assert.equal(dish,own?'bookDish':'chenDish')
-    const bill=quoteTable(start,own,dish,own)
+    const mains=own?['pumpkin','flour']:['greens','noodles']
+    assert.equal(await kitchen.locator('#rack [data-do=take]').count(),0)
+    assert.ok(quoteTable(start,own,dish).issue)
+    if(mobile)await p.setViewportSize({width:667,height:375})
+    await cook('#rack .emptyRack [data-do=stock]')
+    const market=p.locator('#freeCook dialog[open][data-type=market]')
+    await market.locator('[data-restock]').selectOption(dish)
+    assert.equal(await market.locator('[data-open]').count(),0)
+    const preferHome=market.locator('input[type=checkbox]')
+    await preferHome.uncheck()
+    assert.equal(await market.locator('.total b').innerText(),mains.reduce((n,id)=>n+ingredient[id].cost,0)+' 元')
+    if(!own)await preferHome.check()
+    const cost=ingredient[mains[1]].cost+(own?ingredient.pumpkin.cost:0)
+    assert.equal(await market.locator('.total b').innerText(),cost+' 元')
+    assert.deepEqual(await read(),start,'只选货不转入自家菜或扣钱')
+    await cook('dialog[open] [data-confirm]')
+    await market.waitFor({state:'hidden'})
+    const stocked=await read(),bill=quoteTable(stocked,own,dish)
     assert.equal(bill.issue,'')
     assert.equal(bill.share,own?0:shopRule.partnerFee)
-    if(mobile)await p.setViewportSize({width:667,height:375})
-    const source=kitchen.locator('.zoneHead [data-do=source]')
-    assert.equal(await source.getAttribute('data-buy'),String(bill.have<bill.amount))
-    if(!own){
-      await cook('.zoneHead [data-do=source]')
-      assert.equal(await source.getAttribute('data-buy'),'true')
-      await cook('.zoneHead [data-do=source]')
-    }
-    assert.equal(await source.getAttribute('data-buy'),String(bill.buy))
+    assert.deepEqual(stocked.career.pantry.stock,{[mains[0]]:1,[mains[1]]:1})
+    assert.equal(stocked.cash,start.cash-cost)
+    assert.equal(stocked.career.shop.purchases,start.career.shop.purchases+cost)
+    assert.equal(stocked.produce[bill.crop],start.produce[bill.crop]-(own?0:bill.amount))
+    assert.ok((await slip.innerText()).includes(guest.name))
     assert.ok(await kitchen.evaluate(el=>el.scrollWidth<=el.clientWidth))
-    for(const id of own?['pumpkin','flour']:['greens','noodles'])await cook('#rack [data-id='+id+']')
+    for(const id of mains)await cook('#rack [data-id='+id+']')
     await zone('process')
     await zone('cook')
     await cook('[data-do=fire]')
@@ -216,7 +232,7 @@ async function check(mobile,own,shortage){
     assert.ok((await recipient.getAttribute('aria-label')).includes(guest.name))
     assert.equal(await recipient.locator('strong').innerText(),guest.name+' · 送餐')
     assert.equal(await recipient.locator('em').innerText(),guest.favorite.label)
-    assert.deepEqual(await read(),start,'选料、切换来源、翻炒和装盘都不得提前结账')
+    assert.deepEqual(await read(),stocked,'选料、切换分区、翻炒和装盘都不得提前结账')
     await cook('#hall [data-guest]')
     await receipt.waitFor()
     assert.ok((await receipt.innerText()).includes(guest.name))
@@ -229,8 +245,9 @@ async function check(mobile,own,shortage){
     assert.equal(shop.regulars,1)
     assert.deepEqual(shop.remembered,[guest.guest.id])
     assert.equal(shop.receipts,bill.price-bill.share)
-    assert.equal(shop.purchases,bill.cost)
-    assert.equal(paid.cash,start.cash+bill.net)
+    assert.equal(shop.purchases,stocked.career.shop.purchases)
+    assert.equal(paid.cash,stocked.cash+bill.net)
+    assert.deepEqual(paid.career.pantry.stock,{})
     assert.equal(paid.produce[bill.crop],start.produce[bill.crop]-(own?0:bill.amount))
     assert.equal(paid.cooked[dish],(start.cooked[dish]||0)+1)
     assert.equal(paid.minute,start.minute+bill.minutes)
@@ -239,6 +256,7 @@ async function check(mobile,own,shortage){
     await kitchen.waitFor()
     assert.equal(await kitchen.getAttribute('data-area'),'prep')
     assert.ok((await slip.innerText()).includes(nextGuest(paid,own).name))
+    assert.equal(await kitchen.locator('#rack [data-do=take]').count(),0,'下一桌不生成食材')
     assert.deepEqual(await read(),paid,'快速下一单不得重复结算')
 
     await p.reload()

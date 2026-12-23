@@ -1,6 +1,7 @@
 import {assess,remember} from './workmanship.mjs'
 import {rows,get} from '../../data/tables.mjs'
-import {ct} from '../../data/career.mjs'
+import {ct,regularDishes} from '../../data/career.mjs'
+import {freeStock,portion} from './pantry.mjs'
 import {ingredient} from '../../data/free-cook.mjs'
 import {cropName,cropCatalog} from '../../data/catalog.mjs'
 import {bus,showTime} from '../../data/travel.mjs'
@@ -120,46 +121,52 @@ export function shiftIssue(s,own,limited=true){
   return ''
 }
 
-// 摆菜、看客人的请求与试装都不扣料。上桌那一刻才确认本桌的料钱和分成。
-export function quoteTable(s,own,key,buy){
-  if(typeof own!=='boolean'||typeof buy!=='boolean')return
+// 采购已付清。手艺菜保留原有定价和分成，库存变化后须用新报价。
+const pending=new WeakMap()
+export function quoteTable(s,own,key){
+  if(typeof own!=='boolean')return
   const dish=knownDishes(s).find(d=>d.key===key)
   if(!dish)return
   const {guest,name,favorite,regular,taken}=nextGuest(s,own)
-  const crop=cropName(dish.cropId),amount=dish.amount,have=s.produce[crop]
+  const crop=cropName(dish.cropId),amount=dish.amount
   const value=cropCatalog[crop].price*amount
   const matched=favorite?.key===key
   const signature=own&&s.career.studios?.cook?.special===key?shopRule.regularBonus:0
   const price=signature+value+shopRule.serviceFee+(matched?shopRule.favoriteBonus:0)+(regular?shopRule.regularBonus:0)
   const share=own?0:shopRule.partnerFee
-  const cost=buy?value+shopRule.markup*amount:0
-  const net=price-share-cost
   const minutes=shopRule.minutes+(s.energy<dietRule.low?dietRule.extraMinutes:0)
-  const issue=shiftIssue(s,own)||(!buy&&have<amount?ct('shopNeed',{crop,amount:amount-have}):
-    s.cash<cost?ct('shopLack',{gap:cost-s.cash}):'')
-  return {day:s.day,own,key,buy,guestId:guest.id,name,matched,taken,crop,amount,have,signature,price,share,cost,net,minutes,issue}
+  const {main1,main2}=regularDishes[key],stock=freeStock(s)
+  const missing=[main1,main2].filter(id=>!stock[id]).map(id=>ingredient[id].label)
+  const issue=shiftIssue(s,own)||(missing.length?'缺'+missing.join('、')+'，请先备货。':'')
+  const bill=Object.freeze({day:s.day,own,key,guestId:guest.id,name,matched,taken,crop,amount,signature,price,share,cost:0,net:price-share,minutes,issue})
+  if(!issue)pending.set(bill,{s,pantry:s.career.pantry,layout:s.career.shop.fitout,minute:s.minute,energy:s.energy})
+  return bill
 }
 
-export function serveTable(s,bill,work){
-  if(!bill||bill.issue)return false
-  const live=quoteTable(s,bill.own,bill.key,bill.buy)
+export function serveTable(s,bill,work,items){
+  const q=pending.get(bill)
+  if(q?.s!==s||q.pantry!==s.career.pantry||q.layout!==s.career.shop.fitout||q.minute!==s.minute||q.energy!==s.energy)return false
+  const live=quoteTable(s,bill.own,bill.key)
   if(!live||live.issue||Object.keys(live).some(k=>bill[k]!==live[k]))return false
-  const {key,own,cost,share,taken,buy,crop,amount,matched,guestId,name}=live
+  const {key,own,share,taken,matched,guestId,name}=live
+  const {main1,main2}=regularDishes[key]
+  const tray=items??[{id:main1},{id:main2}],used=portion(s,tray)
+  if(!used||![main1,main2].every(id=>tray.some(it=>it.id===id)))return false
   const result=assess(s,'cook',key,work)
   if(!result)return false
   const price=live.price+result.delta,net=live.net+result.delta
   const v=s.career.shop,shop=shift(own),cooked=(s.cooked[key]||0)+1
-  if(![s.cash+net,v.receipts+price-share,v.purchases+cost,v.served+1,cooked].every(whole)||
+  if(![s.cash+net,v.receipts+price-share,v.served+1,cooked].every(whole)||
      cooked===Number.MAX_SAFE_INTEGER)return false
   if(!labor(s,shopRule.labor))return false
   setMinute(s,s.minute+shopRule.minutes)
-  if(!buy)s.produce[crop]-=amount
+  pending.delete(bill)
+  s.career.pantry={stock:used.stock}
   s.cooked[key]=cooked
   s.cash+=net
   v[shop+'Day']=s.day
   v[shop+'Count']=taken+1
   v.receipts+=price-share
-  v.purchases+=cost
   v.served++
   if(matched){
     v.regulars++
@@ -168,7 +175,7 @@ export function serveTable(s,bill,work){
   remember(s,'cook',key,result,net,work?.assist)
   record(s,(result.grade?result.grade+' · ':'')+ct('shopRecord',{
     shop:ct(own?'shopOwn':'shopTogether'),guest:name,dish:dishes.find(d=>d.key===key).label,
-    price,share,cost,net
+    price,share,count:tray.length,net
   }))
   return true
 }

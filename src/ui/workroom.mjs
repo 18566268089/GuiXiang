@@ -5,6 +5,7 @@ import {mountHall} from './free-cook/hall.mjs'
 import {usePaint} from './free-cook/paint.mjs'
 import {get} from '../data/tables.mjs'
 import {ct} from '../data/career.mjs'
+import {ingredients} from '../data/free-cook.mjs'
 import {studio,improve,specialize} from '../systems/career/workmanship.mjs'
 import {nextGuest,knownDishes,shiftIssue} from '../systems/career/shop.mjs'
 import {freeIssue,serviceSetup} from '../systems/career/free-service.mjs'
@@ -71,9 +72,11 @@ export function enterRoom(host,s,{mode,close,commit,freeCook,attachHall,reduced}
     back.textContent='‹ 返回';back.onclick=room
     const area=root.querySelector('.wrFloor')
     area.className='wrBook'
+    const pantry=c.pantry?.stock||{}
     const list=stock?(craft?labels.map(b=>b.label+'　'+(c.plans.includes(b.key)?'已学':'跟老张学')+'　用料 '+b.cost+' 元'):
-      Object.entries(s.produce).map(([k,n])=>k+'　库存 '+n+' 份')):
+      ingredients.filter(i=>pantry[i.key]).map(i=>i.label+'　库存 '+pantry[i.key]+' 份')):
       labels.map(b=>b.label+'　'+(a.best[b.key]||'尚无记录'))
+    if(stock&&!craft&&!list.length)list.push('店里还没备货。到灶台点「备货」，可以采购或带入自家菜。')
     const last=a.last
     const revenue=craft?c.craftSales:v.receipts,cost=craft?c.craftCost:v.purchases+v.capital
     const add=craft?'加长木案 · 接定制竹筐':'挂招牌 · 选一道招牌菜加价'

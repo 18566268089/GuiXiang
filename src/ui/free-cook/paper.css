@@ -66,7 +66,7 @@
 :host .shelfTitle label{display:flex;align-items:center;gap:.25em;cursor:pointer}
 :host .shelfTitle input{accent-color:var(--jade);margin:0;width:1.18em;height:1.18em}
 :host .shelfTitle button{color:#8b422a;padding:.25em .4em;font-family:var(--song)}
-:host .shelves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.52cqh .8cqw}
+:host .shelves{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.52cqh .6cqw}
 :host .goods{position:relative;font-size:clamp(14px,1.26vw,23px);border-radius:6px;border:1px solid transparent}
 :host .goods [data-add]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;width:100%;height:100%;padding:.35em .14em;font-size:inherit;line-height:1.28}
 :host .goods [data-add] .art{width:min(6.1cqw,11.9cqh)}
@@ -122,11 +122,11 @@
   :host .buySheet{grid-template-columns:minmax(0,1fr);gap:1.7cqh;padding:2.2cqh 4cqw}
   :host .buySheet h2{font-size:clamp(18px,4.6vw,22px)}
   :host .shelfTitle{margin-bottom:.85cqh;gap:2vw;font-size:clamp(12px,3.4vw,18px)}
-  :host .shelves{gap:.4cqh .35cqw}
+  :host .shelves{grid-template-columns:repeat(5,minmax(0,1fr));gap:.4cqh .35cqw}
   :host .goods{font-size:clamp(14px,3.55vw,20px)}
   :host .goods [data-add]{gap:.1em;padding:.32em 0;line-height:1.19}
   :host .goods [data-add] span{flex-direction:column;gap:.15em}
-  :host .goods [data-add] .art{width:min(13cqw,9cqh);margin:0 0 .1em}
+  :host .goods [data-add] .art{width:min(12cqw,7.7cqh);margin:0 0 .1em}
   :host .goods small{font-size:clamp(10px,2.85vw,14px);white-space:normal}
   :host .goods b{right:1px;top:1px}
   :host .goods [data-less]{display:block;left:0;top:0;right:auto;width:1.6em;height:1.6em;pointer-events:auto;font-size:1em;line-height:1}
@@ -144,7 +144,7 @@
   :host .paperActions button,:host .paperActions button.cta{min-height:37px;font-size:15px;padding:.4em}
   :host .goods{font-size:13px}
   :host .goods [data-add]{padding:.14em 0}
-  :host .goods [data-add] .art{width:min(11.7cqw,7.4cqh)}
+  :host .goods [data-add] .art{width:min(11.7cqw,6.3cqh)}
   :host .goods [data-less]{font-size:13px}
   :host .buySheet h2{font-size:16px}
   :host .marketBill{padding-top:.5cqh}
@@ -175,6 +175,9 @@
   :host .buyRow{font-size:13px}
 }
 @media(orientation:landscape) and (max-width:810px){
+  :host .goods [data-add]{display:flex;gap:0;line-height:1}
+  :host .goods [data-add] .art{width:min(5cqw,10cqh)}
+  :host .goods [data-add] span{gap:.1em}
   :host .restock{font-size:13px;gap:.35em}
   :host .restock select{min-width:0;width:7.5em;height:2em;padding-inline:.25em}
   :host .paperHead .tools{position:static;transform:none;font-size:14px;gap:1em}

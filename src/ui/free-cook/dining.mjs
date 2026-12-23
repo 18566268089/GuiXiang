@@ -35,7 +35,7 @@ export function dining({s,own,hero,venue,reduced,attachHall,$,commit,show,beep,s
     if(!draft)return
     const carrying=!!plated
     plated=null
-    clear();resume(carrying)
+    clear();resume(carrying,draft.ref)
   }
   function chooseStation(method){
     if(plated||pop.open)return
@@ -69,9 +69,13 @@ export function dining({s,own,hero,venue,reduced,attachHall,$,commit,show,beep,s
     else if(draft)draft.started=true
     draw()
   }
-  function open(cost,preferred){
+  function open(cost,preferred,meal){
     spent=cost;arrange(preferred)
     selected=guests[0]?.id===preferred?preferred:null
+    if(meal){
+      draft={method:meal.kind,ref:find(preferred)}
+      return send(meal)
+    }
     toHall(false)
   }
   function send(meal){

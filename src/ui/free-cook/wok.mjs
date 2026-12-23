@@ -2,19 +2,8 @@ import {sprite as mealSprite} from '../../shared/artwork.mjs'
 import {paint} from './paint.mjs'
 
 export function wok(scene){
-  const {c,at,shape,oval,grad,newPalette,palette,sprite,find,recipes,activeMeal,category,prawnArt,scallion,riceMode,woodSpoon}=scene
+  const {c,at,shape,oval,grad,newPalette,palette,smallGarnish,sprite,find,recipes,activeMeal,category,prawnArt,scallion,riceMode,woodSpoon}=scene
   const extrasWok=new Set(['tomatoEgg','peaChicken','pumpkinPan','eggTofu'])
-  function smallGarnish(id,cut){
-    const [edge,mid,hi,core]=newPalette[id]
-    const w=cut==='strip'?18:cut==='dice'?7:12,h=cut==='strip'?3:cut==='dice'?7:9
-    if(cut==='slice'){
-      oval(0,2,16,12,mid,0,edge,1.5);oval(0,0,16,11,core,0,hi,1.6)
-    }else{
-      c.fillStyle=mid;c.strokeStyle=edge;c.lineWidth=1.5;c.beginPath()
-      c.roundRect(-w,-h,w*2,h*2,Math.min(w,h)*.32);c.fill();c.stroke()
-      shape('M'+(2-w)+' '+(2-h)+'h'+(w*1.44),null,hi,1.8)
-    }
-  }
   function roundFood(x,y,w,h,rad,fill,edge,line=2){
     c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,rad);c.fillStyle=fill;c.fill()
     if(edge){c.strokeStyle=edge;c.lineWidth=line;c.stroke()}
@@ -398,7 +387,9 @@ export function wok(scene){
     }
     function stirFry() {
       const lift = sin(PI*unit(stir)), dx = cos(angle), dy = sin(angle)
-      const ingredients = items.filter(({id})=>['egg','shrimp','pea','radish','ham','carrot','chili','apple'].includes(id)||newPalette[id])
+      // 菜心面单独画整株菜心，避免再撒一层配菜，也保持原有的配菜位置。
+      const ingredients = items.filter(({id})=>!(dish==='chenDish'&&id==='greens')&&
+        (['egg','shrimp','pea','radish','ham','carrot','chili','apple'].includes(id)||newPalette[id]))
       const pile = has('rice')
       const reach = pile ? 122 : 100
       function toss(x,y,i,draw) {

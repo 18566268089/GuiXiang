@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import {careerStart,workroomStart} from '../src/debug/career-start.mjs'
 import {restore} from '../src/core/state.mjs'
 import {methods} from '../src/data/free-cook.mjs'
+import {regularDishes} from '../src/data/career.mjs'
 import {byKey} from '../src/data/tables.mjs'
 import {validShop,quoteTable,serveTable,shiftIssue} from '../src/systems/career/shop.mjs'
+import {buyStock,quoteStock,freeStock} from '../src/systems/career/free-service.mjs'
 import {
   catalog,door,COLS,ROWS,fitout,inspect,opening,validLayout,problem,placed,removed,
   footprint,turned,walkable,walkRoute,saveFitout,quoteFitout
@@ -17,6 +19,11 @@ const table=piece(1,'table',8,4)
 const chair=piece(2,'chair',5,4,0,3)
 const owner=()=>workroomStart(false)
 const price=type=>byKey('shopFurniture',type).price
+function prepare(s,key){
+  const {main1,main2}=regularDishes[key]
+  assert.ok(buyStock(s,quoteStock(s,true,{[main1]:1,[main2]:1},false)))
+  return quoteTable(s,true,key)
+}
 
 test('旧档继承两桌四座和一口炒锅，搭伙店另有汤锅，两边互不串改',()=>{
   const s=owner(),before=structuredClone(s)
@@ -67,7 +74,8 @@ test('20×11 旧铺保持原朝向和桌面摆件，整间平移只做一次，�
   assert.ok(saveFitout(s,current))
   assert.deepEqual(fitout(reload(s)),current)
   assert.equal(s.cash,old.cash)
-  assert.ok(serveTable(s,quoteTable(s,true,s.career.recipes[0],true)))
+  assert.ok(serveTable(s,prepare(s,s.career.recipes[0])))
+  assert.deepEqual(freeStock(s),{})
   assert.deepEqual(reload(s),s)
   // 新区能容纳的物件位置也必须先符合原档的边界和门槛，不能借扩容接纳坏档。
   for(const change of [o=>o.x=20,o=>o.y=11,o=>o.x=9,o=>o.x=10,o=>o.x=-1]){
@@ -166,7 +174,7 @@ test('确认时重新核对位置、产权、资金、边界、重叠和数字�
 })
 
 test('常客单报价和交付都要核对当前的可用厨具与座位，空铺不能用旧单结账',()=>{
-  const s=owner(),key=s.career.recipes[0],old=quoteTable(s,true,key,true)
+  const s=owner(),key=s.career.recipes[0],old=prepare(s,key)
   assert.equal(old.issue,'')
   const tool=piece(3,'rice',8,0)
   for(const items of [[],[tool],[table,chair,{...tool,rot:2}],[table,{...chair,rot:1},tool]]){
@@ -174,12 +182,13 @@ test('常客单报价和交付都要核对当前的可用厨具与座位，空�
     const before=structuredClone(s)
     const issue=inspect(items).checks[0].text
     assert.equal(shiftIssue(s,true),issue)
-    assert.equal(quoteTable(s,true,key,true).issue,issue)
+    assert.equal(quoteTable(s,true,key).issue,issue)
     assert.equal(serveTable(s,old),false)
     assert.deepEqual(s,before)
   }
   assert.equal(saveFitout(s,{items:[table,chair,tool],wall:1,floor:1}),true)
-  assert.equal(serveTable(s,quoteTable(s,true,key,true)),true)
+  assert.equal(serveTable(s,quoteTable(s,true,key)),true)
+  assert.deepEqual(freeStock(s),{})
 })
 
 test('读档拒绝无主、超额家什和不合法布局，保留历史成交价',()=>{

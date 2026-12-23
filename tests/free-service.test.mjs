@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {restore} from '../src/core/state.mjs'
 import {careerStart,workroomStart} from '../src/debug/career-start.mjs'
 import {byKey,rows} from '../src/data/tables.mjs'
+import {regularDishes} from '../src/data/career.mjs'
 import {radish,pumpkin} from '../src/data/catalog.mjs'
 import {bus} from '../src/data/travel.mjs'
 import {dietRule} from '../src/systems/life/diet.mjs'
@@ -176,11 +177,35 @@ test('两店共用备货，剩菜跨天可用，自营不分成，超过旧限�
   assert.equal(validShop(next),true)
 })
 
+test('常客的萝卜干炒饭和自由营业的蛋炒饭共用最后一份米饭，两个入口均不能重复交付',()=>{
+  for(const regularFirst of [true,false]){
+    const s=workroomStart(false)
+    buy(s,{egg:1,rice:1,radish:1},true)
+    const regular=quoteTable(s,true,'homeDish'),free=quoteOrder(s,true,riceOrder.id)
+    assert.equal(regular.issue,'')
+    assert.equal(free.issue,'')
+    const serveRegular=()=>serveTable(s,regular)
+    const serveFree=()=>serveOrder(s,free,rice())
+    const [first,second]=regularFirst?[serveRegular,serveFree]:[serveFree,serveRegular]
+    assert.ok(first())
+    assert.deepEqual(freeStock(s),regularFirst?{egg:1}:{radish:1})
+    assert.ok(quoteTable(s,true,'homeDish').issue)
+    assert.ok(quoteOrder(s,true,riceOrder.id).issue)
+    const after=structuredClone(s)
+    assert.equal(second(),false)
+    assert.deepEqual(s,after)
+    assert.deepEqual(reload(s),s)
+  }
+})
+
 test('GM 直达自营店和陈记合伙店，常客单满桌后可开自由单，两边不会重复收款',()=>{
   for(const own of [true,false]){
     const s=own?workroomStart(false):partner()
-    const key=s.career.recipes[0]
-    for(let i=0;i<shopRule.servings;i++)assert.equal(serveTable(s,quoteTable(s,own,key,true)),true)
+    const key=s.career.recipes[0],{main1,main2}=regularDishes[key]
+    const purchased=buy(s,{[main1]:shopRule.servings,[main2]:shopRule.servings},own)
+    for(let i=0;i<shopRule.servings;i++)assert.equal(serveTable(s,quoteTable(s,own,key)),true)
+    assert.deepEqual(freeStock(s),{})
+    assert.equal(s.career.shop.purchases,purchased.cost)
     assert.ok(shiftIssue(s,own))
     assert.equal(freeIssue(s,own),'')
     const old=structuredClone(s)

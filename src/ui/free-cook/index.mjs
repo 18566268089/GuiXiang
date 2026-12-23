@@ -3,8 +3,9 @@ import {showTime} from '../../data/travel.mjs'
 import {ct} from '../../data/career.mjs'
 import {evaluateMeal,slot} from '../../systems/cooking/free-cook.mjs'
 import {knifeModel,piece,planStroke,summarize} from '../../systems/cooking/cut.mjs'
-import {freeStock,guessDish,madeDish,serviceSetup} from '../../systems/career/free-service.mjs'
-import {tableWork} from '../../systems/career/regular-service.mjs'
+import {freeStock,freeIssue,guessDish,madeDish,serviceSetup} from '../../systems/career/free-service.mjs'
+import {tableWork,tableOrder,tableMenu} from '../../systems/career/regular-service.mjs'
+import {shiftIssue} from '../../systems/career/shop.mjs'
 import {studio} from '../../systems/career/workmanship.mjs'
 import {sound} from '../../audio/sound.mjs'
 import {sprite as drawSprite} from '../../shared/artwork.mjs'
@@ -38,8 +39,8 @@ function utensils(){
 
 // 仅在进入灶间时创建画布和订单。案板、火候、切片缓存随离场释放。
 export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced=false,close,commit,meal,done,attachHall,quit}){
-  const regular=mode==='regular',restaurant=mode==='service'||regular,home=mode==='meal',practice=mode==='practice'
-  const recipes=regular?{...freeRecipes,...tableRecipes}:freeRecipes
+  const restaurant=mode==='service'||mode==='regular',home=mode==='meal',practice=mode==='practice'
+  const recipes=restaurant?{...freeRecipes,...tableRecipes}:freeRecipes
   const counter=!home
   const venue=home?'老屋灶台':restaurant?(own?ct('shopOwn'):'陈记面馆'):'自由试菜'
   const panel=document.createElement('section')
@@ -58,27 +59,37 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   let order,items=[],stage='prep',board,pan,drag=null,audioOn=true,noticeTime,dialogType='',t=0
   const app=$('app')
   let lastFrame=0
-  // 试菜架与经营库存隔离。只有确认开门才切换到真实库存。
-  let opened=false,stock=Object.fromEntries(ingredients.map(i=>[i.key,1])),finished=false
+  // 两个店内入口都从同一库存取料，只有独立练习提供全套食材。
+  let opened=false,stock=practice?Object.fromEntries(ingredients.map(i=>[i.key,1])):freeStock(s),finished=false
   let method,zone='prep',plated
-  const updateCounter=counter?installCounter($,restaurant,regular,recipes):null
+  const updateCounter=counter?installCounter($,restaurant,recipes):null
   const roomOptions={s,own,hero,venue,reduced,attachHall,$,commit,show,beep,leave,exit,
     hide(){cancelHand();app.hidden=true;lastFrame=0},
-    start, resume(ready){app.hidden=false;switchZone(ready||regular?'cook':'prep')},
+    start, resume(ready,ref){if(ref)order=ref;app.hidden=false;switchZone(ready||order.bill?'cook':'prep')},
     updateStock(){stock=freeStock(s)}
   }
-  const diningRoom=regular?regularTable(roomOptions):restaurant?dining(roomOptions):null
-  const inferred=()=>guessDish({kind:method,items},order.dish)
-  const targetDish=()=>regular?order.dish:inferred()||(method===currentMethod()?order.dish:method)
+  const diningRoom=restaurant?dining(roomOptions):null
+  const regularRoom=restaurant?regularTable(roomOptions):null
+  const setup=restaurant?serviceSetup(s,own):null
+  const learned=restaurant&&!shiftIssue(s,own)?tableMenu(s,setup):[]
+  // 订单只在同一盘食材有多种做法时优先匹配。无订单时仍可按手艺菜的主材认菜。
+  function inferred(tray=items){
+    const free=guessDish({kind:method,items:tray},order.dish)
+    if(!restaurant||opened)return free
+    const pairs=learned.filter(d=>(d.kind===method||d.key==='xuDish'&&method==='rice'&&!setup.methods.includes('cake'))&&
+      [d.main1,d.main2].every(id=>tray.some(it=>it.id===id)))
+    return pairs.find(d=>d.key===order.dish)?.key||free||pairs[0]?.key
+  }
+  const targetDish=()=>inferred()||(order.bill||method===currentMethod()?order.dish:method)
   const locked=()=>stage!=='prep'&&stage!=='tools'
   const processing=()=>stage==='mix'||stage==='shape'||stage==='special'&&special.status().preparing
-  const cookingKind=()=>regular?current().kind:counter?method:currentMethod()
+  const cookingKind=()=>counter?recipes[targetDish()].kind||method:currentMethod()
   const processName=()=>method==='bake'?'成型':method==='steam'||cookingKind()==='cake'?'拌制':''
   const current=()=>recipes[order.dish]
   const currentMethod=()=>current().method
   const activeMeal=()=>counter?pan.dish:pan.kind===currentMethod()?order.dish:pan.kind
   const category=id=>slot(counter?recipes[pan?.dish||targetDish()]:current(),id)
-  const tools=restaurant?serviceSetup(s,own).methods:methods
+  const tools=setup?.methods||methods
   const available=id=>home?current().key.includes(id):stock[id]>0
   const kitchenMenu=menu({$,show,mode,cleared})
   const find=id=>items.find(x=>x.id===id)
@@ -89,6 +100,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     if(finished||!panel.isConnected)return
     finished=true
     diningRoom?.clear()
+    regularRoom?.clear()
     signal.abort()
     clearTimeout(noticeTime)
     if(pop.open)pop.close()
@@ -106,18 +118,24 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     $('words').innerHTML='<strong>给自己做一顿</strong><span>'+current().name+' · '+(meal==='egg'?'鸡蛋和米饭已备好':'面粉由家里提供，开饭时扣白萝卜')+'</span>'
   }
   function shopping(){
-    // 自由营业从空清单开始。灶前已配出一道菜时，仅建议补齐这道菜的主材。
-    const dish=order&&dishByKey[inferred()]
-    market({s,own,dish,show,pop,commit,openDay(cost,selected){
-      opened=true;stock=freeStock(s)
-      diningRoom.open(cost,selected?firstOrder(selected):undefined)
-    }})
+    const key=order&&inferred()
+    const dish=dishByKey[key]||learned.find(d=>d.key===key)
+    market({s,own,dish,show,pop,commit,
+      store:order&&(()=>{
+        stock=freeStock(s)
+        if(order.bill)Object.assign(order,tableOrder(s,own,order.dish))
+        refresh()
+      }),
+      openDay:order?.bill?null:(cost,selected)=>{
+        opened=true;stock=freeStock(s)
+        diningRoom.open(cost,selected?firstOrder(selected):undefined)
+      }})
   }
   function start(ref,station=recipes[ref.dish].method){
     if(!tools.includes(station))return
     cancelHand();pop.close()
     method=station;order=ref
-    if(regular)stock=ref.stock
+    if(restaurant)stock=freeStock(s)
     app.hidden=false;panel.scrollTop=0;lastFrame=0
     items=[];stage='prep';pan=null;drag=null;zone='prep';plated=null;special=null
     drafts.clear()
@@ -134,9 +152,9 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     start(tickets[id])
   }
   function leave(){
-    if(regular&&app.hidden)return diningRoom.backToStation()
     if(opened)return diningRoom.closeDay()
-    if((regular||stage!=='result')&&(items.length||[...drafts.values()].some(b=>b.cut))){
+    if(order?.bill&&app.hidden)return regularRoom.backToStation()
+    if((restaurant||stage!=='result')&&(items.length||[...drafts.values()].some(b=>b.cut))){
       return show('离开灶台？','<p>这份菜的制作进度会清空，不扣食材。</p><div class="resultFoot"><button class="secondary" data-do="close">继续做</button><button class="cta" data-do="exit">离开</button></div>')
     }
     exit()
@@ -153,7 +171,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   panel.addEventListener('back',back)
   // 选料会重绘货架，刚点过的按钮移除后浏览器会把焦点退回 body。
   document.addEventListener('keydown',e=>{
-    if((opened||regular)&&!$('hall').hidden&&!pop.open)return
+    if((opened||order?.bill)&&!$('hall').hidden&&!pop.open)return
     if(!panel.isConnected||(e.target!==panel&&e.target!==document.body))return
     e.stopPropagation()
     if(e.key==='Escape'){e.preventDefault();if(!e.repeat)back()}
@@ -165,12 +183,14 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     if(stage==='result'||!pan||(!pan.burnt&&!(special?special.status().ready:ready())))return
     pan.fire=false;stage='result';drag=null
     const mealData={items,kind:pan.kind,burnt:pan.burnt,reason:pan.reason}
-    if(opened||regular){
-      if(regular)Object.assign(mealData,{overheated:Math.max(pan.hot,...pan.heat)>=tuning.danger,assist:pan.assist})
-      const check=regular?tableWork(s,order.dish,mealData):null
-      const dish=regular?check.ok&&order.dish:madeDish(mealData,pan.dish)
+    if(restaurant){
+      const hand=tableRecipes[pan.dish]
+      if(hand)Object.assign(mealData,{overheated:Math.max(pan.hot,...pan.heat)>=tuning.danger,assist:pan.assist})
+      const check=hand?tableWork(s,pan.dish,mealData):null
+      const dish=hand?check.ok&&pan.dish:madeDish(mealData,pan.dish)
       if(dish){
-        plated={...mealData,dish}
+        const recipient=hand?(order.bill&&dish===order.dish?order:tableOrder(s,own,dish)):null
+        plated={...mealData,dish,recipient:recipient?.who,table:recipient}
         beep('add');switchZone('cook')
       }else{
         const failed=check||evaluateMeal(firstOrder(pan.dish),mealData)
@@ -194,9 +214,9 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     const feedback=v.ok&&!home&&!guest?'这份练习不扣库存，也不计入营业收入。':v.reason
     const actions=home?
       `<button class="cta" data-do="${v.ok?'eat':'retry'}">${v.ok?'开饭':'重新做'}</button><button class="secondary" data-do="exit">返回灶台</button>`:
-      `<div class="resultFoot"><button class="secondary" data-do="exit">${restaurant?'回面馆':'结束试菜'}</button>
+      `<div class="resultFoot"><button class="secondary" data-do="exit">结束试菜</button>
         <button class="cta" data-do="retry">${v.ok?'再做一份':'重新做'}</button></div>
-        ${practice?'<button data-do="next">下一单 '+icon('arrow')+'</button>':'<button data-do="stock">开门备货</button>'}`
+        <button data-do="next">下一单 ${icon('arrow')}</button>`
     show(home?(v.ok?'饭做好了':'再试一次'):guest?'饭后评价':'试菜结果',`<div class="serving">
       ${v.ok?plate(key):''}<div class="receiptPaper"><div class="result">
       <div class="guest">${who}<strong>${guest?v.grade:v.ok?'做好了':'重做'}</strong></div>
@@ -286,7 +306,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
       if(board.id===id)return loadBoard(null)
     }else{
       const candidate=[...items,{id,cut:''}]
-      const recipe=regular?current():recipes[guessDish({items:candidate,kind:method},order.dish)||targetDish()]
+      const recipe=recipes[inferred(candidate)||targetDish()]
       const sizes=[0,0,0]
       for(const it of candidate)sizes[slot(recipe,it.id)]++
       const over=sizes.findIndex(n=>n>2)
@@ -354,11 +374,12 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     pop.scrollTop=0
   }
   function help(){
-    if(counter)return show(regular?'常客点单':opened?'面馆怎么忙':'试菜怎么做',`<div class="steps">
+    if(counter)return show(order.bill?'常客点单':restaurant?'面馆怎么忙':'试菜怎么做',`<div class="steps">
       ${!app.hidden&&$('progress').title?'<p><b>灶前做法</b><br>'+$('progress').title+'</p>':''}
-      ${regular?'<p><b>常客</b>　看纸签备齐两样主材。点右上角自带或代购切换来源，店里提供米面和调料。上桌才扣料结账。点菜谱可以换一道已学会的菜。</p>':!opened?'<p><b>试菜</b>　食材可以随意取用，不花钱，不消耗库存。'+(practice?'点菜谱可以换菜和厨具。':'需要接客时点开门备货，开门后按真实库存备菜。')+'</p>':''}
+      ${practice?'<p><b>试菜</b>　食材随意取用，不花钱，不消耗库存。点菜谱可以换菜和厨具。</p>':
+        '<p><b>食材架</b>　店里共用一份库存。开门前点备货，确认入库时付钱或转入自家菜。送餐后才扣掉盘中的用料。</p>'}
       ${restaurant&&own?'<p><b>布置</b>　开门前点「布置店铺」选购厨具，留出操作的一面。方向键走动，靠近后按 E 互动。</p>':''}
-      ${regular?'<p><b>送餐</b>　装盘后回堂屋，点头顶的气泡将成品送到客人手里。</p>':restaurant?'<p><b>开门</b>　先采购，开门后不补货。点客人头顶的气泡看口味，点店里的厨具走过去。</p>':''}
+      ${order.bill?'<p><b>常客</b>　纸签上是客人的需求。主材、配菜和调料各可选两种，装盘后点客人送餐。</p>':restaurant?'<p><b>开门</b>　开门后不补货。点气泡看口味，点厨具走过去。想练习可从店内食材架进入自由试菜。</p>':''}
       <p><b>备菜</b>　点架上的食材取放，主材、配菜、调料各两种。参考单不会替你选料。</p>
       <p><b>处理</b>　点盘中的食材，划过案板下刀，切法自动记下。做饼、蒸蛋等可在这里拌制或成型。不用处理的直接去烹饪区。</p>
       <p><b>烹饪</b>　按 1、2、3 或点顶部切换。离开当前区域时暂停。${opened?'回面馆后从原台续做，换台需放弃这份进度。':''}</p>
@@ -605,10 +626,10 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     stage='cook';pan.fire=true;drag=null;zone='cook';refresh();beep('swish')
   }
   function startPan(assist=false){
-    if(regular){
-      if(order.bill.issue)return toast(order.bill.issue)
-      const missing=current().key.filter(id=>!find(id))
-      if(missing.length){switchZone('prep');return toast('还需要'+missing.map(id=>names[id]).join('和'))}
+    const issue=restaurant&&!opened&&freeIssue(s,own)
+    if(issue)return toast(issue)
+    if(tableRecipes[pan.dish]){
+      if(!inferred()){switchZone('prep');return toast('主材还没配齐，可查看菜谱或先备货')}
       if(assist&&studio(s,'cook').level===2){
         pan.assist=true;pan.heat.fill(tuning.gold)
         return serve()
@@ -747,7 +768,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   }
   function drawStove(){
     if(counter&&stage==='tools'&&processName()){
-      if(regular&&method==='rice')sprite('pan',360,217,584,395)
+      if(tableRecipes[pan.dish]&&method==='rice')sprite('pan',360,217,584,395)
       else paint(c,pan.kind==='bake'?'oven':pan.kind==='cake'?'pan':'bamboo',360,235,492,432)
       return
     }
@@ -757,7 +778,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     at(360,217,0,()=>{
       c.save()
       c.shadowColor=p.fire?'#b6572599':'#51362865';c.shadowBlur=p.fire?36:18;c.shadowOffsetY=12
-      if(riceMode()||regular&&method==='rice')sprite('pan',0,0,584,395)
+      if(riceMode()||tableRecipes[pan.dish]&&method==='rice')sprite('pan',0,0,584,395)
       else skillet()
       c.restore()
       if(onStove()){
@@ -812,7 +833,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     c.restore()
   }
   function initStations(){
-    if(regular)diningRoom.begin()
+    if(mode==='regular')regularRoom.begin()
     else if(home)start(tickets[firstOrder(meal==='egg'?'rice':'cake')])
     else if(restaurant&&!initialTool)shopping()
     else start({dish:initialTool||'rice'})
@@ -827,7 +848,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
       $('material').textContent=tool
       $('hint').textContent=items.length?tool+'已就位，点厨具开始制作':'备菜盘还是空的'
       $('actions').innerHTML=`<button class="secondary" data-do="zone" data-id="prep">返回备菜</button>
-        ${regular&&studio(s,'cook').level===2?'<button class="secondary" data-do="assist">请帮厨</button>':''}
+        ${tableRecipes[pan.dish]&&studio(s,'cook').level===2?'<button class="secondary" data-do="assist">请帮厨</button>':''}
         <button class="cta fire" data-do="fire">${icon('flame')}${items.length?processName()?'去处理区'+processName():r.go:'去取料'}</button>`
       return
     }
@@ -978,24 +999,22 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!pop.open&&!app.hidden&&stage==='prep'&&(!counter||zone==='process')){e.preventDefault();undoSlice()}
   })
   function counterAction(act,id){
-    if(regular){
-      if(act==='book'){diningRoom.book();return true}
-      if(act==='source'){toast(diningRoom.changeSource());refresh();return true}
+    if(order?.bill&&!opened){
+      if(act==='book'){regularRoom.book();return true}
       if(act==='regularRecipe'){
         if(id===order.dish)pop.close()
         else if(items.length)show('换做'+recipes[id].name+'？',`<p>换菜会清空当前的备菜盘和火候，不扣料。</p><div class="resultFoot"><button class="secondary" data-do="close">继续做</button><button class="cta" data-do="changeRecipe" data-id="${id}">换一道</button></div>`)
-        else diningRoom.begin(id)
+        else regularRoom.begin(id)
         return true
       }
-      if(act==='changeRecipe'||act==='quick'){diningRoom.begin(id||undefined);return true}
-      if(act==='assist'){startPan(true);return true}
-      if(act==='send'&&order.bill.issue){toast(order.bill.issue);return true}
+      if(act==='changeRecipe'||act==='quick'){regularRoom.begin(id||undefined);return true}
     }
     if(opened&&diningRoom.action(act,id))return true
     switch(act){
       case 'hall':returnToHall();break
       case 'zone':switchZone(id);break
-      case 'book':kitchenMenu.book(pan?.dish||targetDish());break
+      case 'book':kitchenMenu.book(freeRecipes[targetDish()]?targetDish():method);break
+      case 'assist':startPan(true);break
       case 'take':changeStock(id);break
       case 'piece':
         if(locked())toast('已经下锅，重做这份才能改动')
@@ -1008,7 +1027,17 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
         <div class="resultFoot"><button class="secondary" data-do="close">继续做</button><button class="cta" data-do="rework">重做</button></div>`);break
       case 'rework':case 'resetPan':rework();break
       case 'retryHall':rework();returnToHall();break
-      case 'send':if(plated)diningRoom.send(plated);break
+      case 'send':
+        if(!plated)break
+        if(plated.table){
+          order=plated.table
+          regularRoom.send(plated,order)
+        }else if(opened)diningRoom.send(plated)
+        else{
+          opened=true
+          diningRoom.open(0,firstOrder(plated.dish),plated)
+        }
+        break
       default:return false
     }
     return true
@@ -1070,10 +1099,7 @@ export function mountFreeCook(host,s,{mode,own=false,hero={},initialTool,reduced
   pop.addEventListener('close',()=>{
     if(pop.open||finished)return
     if(dialogType==='failed'&&stage==='result')rework()
-    if(dialogType==='market'&&!opened){
-      if(!order)return exit()
-      if(stage==='result')review({items,kind:pan.kind,burnt:pan.burnt,reason:pan.reason})
-    }
+    if(dialogType==='market'&&!opened&&!order)return exit()
   })
   pop.addEventListener('click',e=>{
     if(e.target!==pop||dialogType==='result')return

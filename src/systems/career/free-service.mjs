@@ -1,5 +1,6 @@
 import {ingredient,dishes,dishByKey,orders,orderById} from '../../data/free-cook.mjs'
-import {radish,pumpkin} from '../../data/catalog.mjs'
+import {choy,radish,pumpkin} from '../../data/catalog.mjs'
+import {freeStock,portion} from './pantry.mjs'
 import {ct} from '../../data/career.mjs'
 import {dietRule,labor,setMinute} from '../life/diet.mjs'
 import {record} from '../life/life.mjs'
@@ -7,9 +8,9 @@ import {canMake,evaluateMeal} from '../cooking/free-cook.mjs'
 import {fitout,inspect} from './fitout.mjs'
 import {shopRule,shiftIssue} from './shop.mjs'
 
-const crops={radish,pumpkin}
+const crops={greens:choy,radish,pumpkin}
 const whole=n=>Number.isSafeInteger(n)&&n>=0
-export const freeStock=s=>({...s.career.pantry?.stock})
+export {freeStock}
 export const freeIssue=(s,own)=>typeof own==='boolean'?shiftIssue(s,own,false):ct('shopAway')
 
 // 可达的座椅决定堂内人数，最多同时服务四人。只在副本中预留主材、体力和时间，真正上菜时才消耗。
@@ -156,16 +157,12 @@ export function deliverOrder(s,bill,meal){
 function settle(s,bill,meal,delivered){
   if(!current(s,bill)||!bill.ticketId||!Array.isArray(meal?.items))return false
   const {own,ticketId,dish,who,minutes}=bill
-  const stock=freeStock(s),setup=serviceSetup(s,own)
+  const setup=serviceSetup(s,own)
   if(setup.issue||![dish,delivered].every(key=>setup.methods.includes(dishByKey[key].method)))return false
-  if(!canMake(dishByKey[dish],stock))return false
-  let cost=0
-  for(const item of meal.items){
-    const id=item?.id
-    if(typeof id!=='string'||!Object.hasOwn(ingredient,id)||!whole(stock[id])||!stock[id])return false
-    cost+=ingredient[id].cost
-    if(--stock[id]===0)delete stock[id]
-  }
+  if(!canMake(dishByKey[dish],freeStock(s)))return false
+  const used=portion(s,meal.items)
+  if(!used)return false
+  const {stock,cost}=used
   const matched=delivered===dish
   const review=matched?evaluateMeal(ticketId,meal):{
     ok:false,title:dishByKey[delivered].label,grade:'不满意',reason:'我点的是'+dishByKey[dish].label+'呀。'

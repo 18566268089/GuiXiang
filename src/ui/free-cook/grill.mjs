@@ -10,7 +10,7 @@ export function grill(scene){
     const {rows,first,spacing,count,gold,danger,seconds,turnTime}=cfg
     const stock=scene.items
     const fixed=Array.from({length:count},(_,i)=>({id:pair[i%2],cut:'chunk'}))
-    const extras=stock.filter(it=>!pair.includes(it.id)&&['pea','shrimp','apple','radish','mushroom','carrot','ham','tomato','chicken'].includes(it.id))
+    const extras=stock.filter(it=>!pair.includes(it.id)&&['pea','shrimp','apple','radish','mushroom','carrot','ham','tomato','chicken','greens'].includes(it.id))
     const food=fixed.map((it,i)=>{
       if(i===1&&extras[0])return extras[0]
       if(i===5&&extras[1])return extras[1]
@@ -161,7 +161,8 @@ export function grill(scene){
         })
       }else{
         const root=id==='carrot'||id==='radish'
-        paint(c,'cut-'+id,root?12:0,root?-4:0,110,root?219:163)
+        if(id==='greens')paint(c,'greens',0,0,110,110)
+        else paint(c,'cut-'+id,root?12:0,root?-4:0,110,root?219:163)
         if(cut==='strip'||cut==='dice'){
           for(const n of [-15,0,15]){
             box(-29,n,58,2,1,'#79412275')

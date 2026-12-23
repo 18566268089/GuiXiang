@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "296353a3d443004f2b916d64a4394285d008c243e74177d9d4a4822fb04687a6",
+  "contentVersion": "b151e103bb26402e024b9d8f601098004e606e9f51c1567f2d1eae3aa4188e08",
   "tables": {
     "actor": {
       "file": "actor.json",
@@ -55,7 +55,7 @@
     "careerText": {
       "file": "careerText.json",
       "rowCount": 208,
-      "sha256": "c4d8b032857537ce8634c82c98e324f9249634e5ee3d9081ad9673a7e7ec92ca"
+      "sha256": "dbaf9fa2f9a2cd75f3208ada765d4225f7a307847b1e5a8038a3b87f03d8733c"
     },
     "castPose": {
       "file": "castPose.json",
@@ -159,8 +159,8 @@
     },
     "freeIngredient": {
       "file": "freeIngredient.json",
-      "rowCount": 19,
-      "sha256": "5250d974205ff3349e4c96cc314ff8799bd9c033256ee4f09a3b1ad8124a6098"
+      "rowCount": 21,
+      "sha256": "cb99fe618193e8975bd5250975b8af368c382c34e0f13e4b6cec323dc4f1b7c9"
     },
     "freeOrder": {
       "file": "freeOrder.json",

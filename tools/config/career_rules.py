@@ -14,7 +14,7 @@ QUOTES = {'cookInvite': 'share', 'cookAgain': 'share', 'mendPay': 'fee'}
 TOKEN = re.compile(r'\{([a-zA-Z]\w*)\}')
 
 # 自由灶台的刀切轮廓和成品画法按键分派，菜名、原料搭配和对白由工作簿维护。
-CUTTABLE = {'carrot', 'radish', 'ham', 'apple', 'tomato', 'chicken', 'tofu', 'pumpkin', 'potato', 'mushroom'}
+CUTTABLE = {'carrot', 'radish', 'ham', 'apple', 'tomato', 'chicken', 'tofu', 'pumpkin', 'potato', 'mushroom', 'greens'}
 SEASONINGS = {'salt', 'soy', 'chili', 'sugar'}
 FREE_METHODS = {
     'rice': ('rice', 'tomatoEgg', 'peaChicken'),
@@ -45,7 +45,7 @@ def validate(db, parameters, error):
     keys('shopFurniture', 'key', set(FREE_METHODS) | {
         'pantry', 'prep', 'counter', 'table', 'chair', 'plant', 'decor', 'rug'
     })
-    keys('freeIngredient', 'key', CUTTABLE | SEASONINGS | {'egg', 'rice', 'flour', 'shrimp', 'pea'})
+    keys('freeIngredient', 'key', CUTTABLE | SEASONINGS | {'egg', 'rice', 'flour', 'shrimp', 'pea', 'noodles'})
     keys('freeDish', 'key', {k for group in FREE_METHODS.values() for k in group})
     keys('careerLine', 'scene', PARTNERS)
     for name in ('careerRule', 'shopRule'):

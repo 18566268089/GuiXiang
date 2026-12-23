@@ -31,6 +31,7 @@ export function drawing(c,img){
   }
   // 新菜的色板依次是轮廓、底色、高光和刀口的颜色。
   const newPalette={
+    greens:['#416132','#82994c','#e2ecad','#bbd66f'],
     tomato:['#a62d1d','#ed3927','#ffd074','#ff7544'],
     chicken:['#ab5b45','#ee9478','#fff0ce','#ffbcaa'],
     tofu:['#9f7749','#f0d5a0','#fffced','#fff5d4'],
@@ -38,7 +39,21 @@ export function drawing(c,img){
     potato:['#925024','#dd9f50','#ffe2a1','#ffda81'],
     mushroom:['#5b2c19','#975027','#ffe09d','#e2bc80']
   }
-  const palette={...newPalette,greens:['#416132','#82994c','#e2ecad','#bbd66f'],carrot:['#b43a0a','#ed6c11','#ffbd45','#ff9833'],radish:['#b3ac88','#f5edce','#fffff4','#fff9dd'],ham:['#9e3b32','#e86861','#ffb498','#fc9081'],apple:['#a33520','#d63c24','#ffbb64','#ffe3a0']}
+  const palette={...newPalette,carrot:['#b43a0a','#ed6c11','#ffbd45','#ff9833'],radish:['#b3ac88','#f5edce','#fffff4','#fff9dd'],ham:['#9e3b32','#e86861','#ffb498','#fc9081'],apple:['#a33520','#d63c24','#ffbb64','#ffe3a0']}
+  function smallGarnish(id,cut){
+    const [edge,mid,hi,core]=newPalette[id]
+    const w=cut==='strip'?18:cut==='dice'?7:12,h=cut==='strip'?3:cut==='dice'?7:9
+    if(id==='greens'&&(!cut||cut==='chunk')){
+      shape('M-17 1Q-6 -14 9 -8Q22 -4 15 5Q3 15 -17 1Z',mid,edge,1.5)
+      shape('M-18 1Q-7 -1 8 0',null,core,3)
+    }else if(cut==='slice'){
+      oval(0,2,16,12,mid,0,edge,1.5);oval(0,0,16,11,core,0,hi,1.6)
+    }else{
+      c.fillStyle=mid;c.strokeStyle=edge;c.lineWidth=1.5;c.beginPath()
+      c.roundRect(-w,-h,w*2,h*2,Math.min(w,h)*.32);c.fill();c.stroke()
+      shape('M'+(2-w)+' '+(2-h)+'h'+(w*1.44),null,hi,1.8)
+    }
+  }
   // 主视图仍使用 720 × 480 的逻辑坐标。标定的是图格的宽高，留白不计入可切面积。
   const extent={tomato:[306,268],greens:[370,370],radish:[475,387],carrot:[450,413],ham:[442,323],
     apple:[362,310],chicken:[419,304],tofu:[466,305],pumpkin:[458,363],potato:[438,310],mushroom:[332,292]}
@@ -64,5 +79,5 @@ export function drawing(c,img){
     }
     return hull(points)
   }
-  return {c,at,oval,shape,grad,sprite,sketch,newPalette,palette,outline,whole}
+  return {c,at,oval,shape,grad,sprite,sketch,newPalette,palette,smallGarnish,outline,whole}
 }

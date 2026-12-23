@@ -1,7 +1,7 @@
 import {paint} from './paint.mjs'
 
 export function soup(scene){
-  const {c,at,shape,oval,grad,find,beep,sprite}=scene
+  const {c,at,shape,oval,grad,find,beep,sprite,smallGarnish}=scene
   // 汤锅和蒸蛋使用同一批虾仁与葱花绘制函数。
   function prawnArt(x,y,scale,angle,hot=1){
     at(x,y,angle,()=>{
@@ -320,6 +320,11 @@ export function soup(scene){
           c.restore()
         }
         ingredients()
+        const greens=find('greens')
+        if(greens)for(let i=0;i<8;i++){
+          const a=i*2.4,r=112+temp*Math.sin(scene.time*2+i)*5
+          at(r*Math.cos(a),r*.62*Math.sin(a),a,()=>smallGarnish('greens',greens.cut))
+        }
         if(water>0){
           oval(0,0,167,124,'#ffc65726')
           for(let j=0;j<58;j++){
